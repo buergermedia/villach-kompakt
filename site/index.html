@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-AT">
+<html lang="de-AT" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,23 +7,32 @@
 <meta name="claude:search" content="A mobile-first local portal for Villach showing today's restaurant lunch menus with search, favourites and price filter, plus events, traffic notices, news headlines and a stories section. Dark design with a gold accent and tabbed navigation, like a city info app or lunch-menu aggregator.">
 
 <meta name="description" content="Mittagsmenüs, Veranstaltungen, Verkehr und Nachrichten aus Villach – plus Drau G'schichten.">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<script>/* Farbschema vor dem ersten Zeichnen setzen (kein Aufblitzen) */
+try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="VI kompakt">
+<meta name="application-name" content="VI kompakt">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
+  <div class="brandrow">
   <a class="brand" href="#start" aria-label="Zur Startseite">
-    <span class="logo" aria-hidden="true">V</span>
+    <span class="logo" aria-hidden="true">VI</span>
     <div>
       <div class="name">Villach kompakt</div>
       <div class="sub" id="today">Villach heute</div>
     </div>
   </a>
+  <button class="theme-btn" id="theme-btn" type="button" aria-label="Farbschema wechseln"><span class="ti"></span><span class="tl">Auto</span></button>
+  </div>
   <nav class="tabs" aria-label="Bereiche">
     <a href="#start" data-tab="start">Start</a>
     <a href="#mittag" data-tab="mittag">Mittag</a>

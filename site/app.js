@@ -340,7 +340,7 @@
   function icsText(c) {
     const x = (t) => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
     const fold = (l) => l.length <= 74 ? l : l.match(/.{1,73}/gu).join("\r\n ");
-    const uid = `${dayStamp(c.date)}-${Math.abs([...c.title].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7))}@villach-kompakt`;
+    const uid = `${c.allDay ? dayStamp(c.date) : utcStamp(c.start)}-${Math.abs([...c.title].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7))}@villach-kompakt`;
     return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Villach kompakt//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
       `UID:${uid}`, `DTSTAMP:${utcStamp(new Date())}`,
       ...(c.allDay ? [`DTSTART;VALUE=DATE:${dayStamp(c.date)}`, `DTEND;VALUE=DATE:${dayStamp(addDays(c.date, 1))}`]
@@ -357,24 +357,30 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
   let calList = [];
-  function calButton(e) {
-    const i = calList.push(e) - 1, c = calEvent(e);
-    return `<details class="cal"><summary>📅 Zum Kalender</summary><div class="cal-menu">
+  function calMenu(c, summary = "📅 Zum Kalender", cls = "cal") {
+    const i = calList.push(c) - 1;
+    return `<details class="${cls}"><summary>${summary}</summary><div class="cal-menu">
       <button type="button" data-ics="${i}">Apple / Outlook (.ics)</button>
       <a href="${esc(googleUrl(c))}" target="_blank" rel="noopener">Google Kalender</a>
       <a href="${esc(outlookUrl(c))}" target="_blank" rel="noopener">Outlook.com</a>
       <a href="${esc(outlookUrl(c, "outlook.office.com"))}" target="_blank" rel="noopener">Microsoft 365</a></div></details>`;
   }
+  const calButton = (e) => calMenu(calEvent(e));
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-ics]");
-    if (b) { downloadIcs(calEvent(calList[+b.dataset.ics])); b.closest("details").open = false; }
+    if (b) { downloadIcs(calList[+b.dataset.ics]); b.closest("details").open = false; }
   });
+  // nur ein Kalender-Menü gleichzeitig offen
+  document.addEventListener("toggle", (ev) => {
+    const d = ev.target;
+    if (d.matches && d.matches("details.cal, details.kt") && d.open)
+      $$("details.cal[open], details.kt[open]").forEach((o) => { if (o !== d) o.open = false; });
+  }, true);
 
   async function renderEvents() {
     const j = await load("events");
     if (!j) { $("#events").innerHTML = `<p class="empty">Veranstaltungen konnten nicht geladen werden.</p>`; return; }
     const { upcoming, ongoing } = j.data;
-    calList = [];
     const tomorrow = viennaISO(new Date(Date.now() + 864e5));
     $("#ongoing").innerHTML = ongoing.length ? `<div class="ongoing"><h2>Laufend</h2><ul>${ongoing.map((e) =>
       `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.until ? ` <span class="tag">bis ${fmtDate(e.until, { day: "numeric", month: "numeric" })}</span>` : ""}</li>`).join("")}</ul></div>` : "";
@@ -394,6 +400,24 @@
 
   // ------------------------------------------------------------------ Kino
   let kinoData = null, kinoDay = null;
+  // Anschriften der Kinos (für den Kalendereintrag)
+  const KINO_ADR = {
+    "Cineplexx Villach": "Maria-Gailer-Straße 39, 9500 Villach",
+    "Stadtkino Villach": "10.-Oktober-Straße 1, 9500 Villach",
+    "Filmstudio im Stadtkino": "Stadtkino, 10.-Oktober-Straße 1, 9500 Villach",
+  };
+  function kinoTime(f, t, cinema, past) {
+    const start = viennaUTC(f.date, t.t);
+    const end = new Date(start.getTime() + ((f.runtime || 130) + 20) * 6e4);   // + ca. 20 Min. Werbung/Trailer
+    const desc = [
+      [f.genre, f.runtime ? `${f.runtime} Min. Film (Ende inkl. ca. 20 Min. Werbung geschätzt)` : null, f.rating].filter(Boolean).join(" · "),
+      cinema.phone ? `Karten: ${cinema.phone}` : null,
+      `Infos: ${f.url || cinema.url}`,
+    ].filter(Boolean).join("\n");
+    const c = { title: `🎬 ${f.title}${t.tag ? ` (${t.tag})` : ""}`, where: [cinema.name, KINO_ADR[cinema.name]].filter(Boolean).join(", "),
+      desc, url: f.url || cinema.url, allDay: false, start, end, date: f.date };
+    return calMenu(c, `${esc(t.t)}${t.tag ? `<small>${esc(t.tag)}</small>` : ""}`, `kt${past ? " past" : ""}`);
+  }
   function drawKino() {
     const shows = kinoData.shows.filter((x) => x.date === kinoDay);
     const nowHM = new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" });
@@ -403,7 +427,7 @@
       return `<div class="cinema"><h2>${esc(c.name)}</h2>${c.phone ? `<div class="ph">Karten: ${esc(c.phone)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Website</a></div>` : ""}
         ${films.map((f) => `<div class="film"><a class="t" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a>
           <div class="info">${esc([f.genre, f.runtime ? f.runtime + " Min." : null, f.rating].filter(Boolean).join(" · "))}</div>
-          <div class="times">${f.times.map((t) => `<span class="${kinoDay === TODAY && t.t < nowHM ? "past" : ""}">${esc(t.t)}${t.tag ? `<small>${esc(t.tag)}</small>` : ""}</span>`).join("")}</div></div>`).join("")}</div>`;
+          <div class="times">${f.times.map((t) => kinoTime(f, t, c, kinoDay === TODAY && t.t < nowHM)).join("")}</div></div>`).join("")}</div>`;
     }).join("") || `<p class="empty">Für diesen Tag ist noch kein Programm da.</p>`;
   }
   async function renderKino() {
@@ -562,6 +586,44 @@
         ${s.thumbnail ? `<img src="${esc(s.thumbnail)}" alt="" loading="lazy">` : `<div class="ph">DG</div>`}
         <div class="in"><h3>${esc(s.title)}</h3><p>${esc(s.teaser || s.platform || "")}${s.date ? " · " + fmtDate(s.date.slice(0, 10), { day: "numeric", month: "long", year: "numeric" }) : ""}</p></div>
       </a>`).join("") : `<p class="empty">Bald gibt's hier G'schichten.</p>`;
+  }
+
+  // ------------------------------------------------------------------ Farbschema: Auto → Hell → Dunkel
+  const ico = (d) => `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${d}</svg>`;
+  const THEMES = {
+    auto: [ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>'), "Auto"],
+    light: [ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>'), "Hell"],
+    dark: [ico('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/>'), "Dunkel"],
+  };
+  function applyTheme(t) {
+    const root = document.documentElement;
+    root.dataset.theme = t;
+    const btn = $("#theme-btn");
+    if (btn) {
+      btn.innerHTML = `<span class="ti">${THEMES[t][0]}</span><span class="tl">${THEMES[t][1]}</span>`;
+      btn.title = `Farbschema: ${THEMES[t][1]} – tippen zum Wechseln`;
+    }
+    // Statusleiste/Browserleiste mitfärben
+    const metas = document.querySelectorAll('meta[name="theme-color"]');
+    metas.forEach((m) => {
+      if (!m.dataset.orig) m.dataset.orig = m.getAttribute("media") || "";
+      if (t === "auto") m.setAttribute("media", m.dataset.orig);
+      else m.setAttribute("media", m.content === (t === "dark" ? "#111111" : "#f6f2ea") ? "all" : "not all");
+    });
+  }
+  let theme = "auto";
+  try { theme = localStorage.getItem("theme") || "auto"; } catch (e) {}
+  if (!THEMES[theme]) theme = "auto";
+  applyTheme(theme);
+  $("#theme-btn")?.addEventListener("click", () => {
+    theme = { auto: "light", light: "dark", dark: "auto" }[theme];
+    try { theme === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", theme); } catch (e) {}
+    applyTheme(theme);
+  });
+
+  // ------------------------------------------------------------------ Offline: letzter Stand bleibt verfügbar
+  if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|claudeusercontent/.test(location.hostname)) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 
   const RENDER = { start: renderStart, mittag: renderMittag, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten };
