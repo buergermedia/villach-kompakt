@@ -474,15 +474,25 @@ def fetch_news(fetch, cfg: dict, today: date) -> dict:
 # --------------------------------------------------------------------------- YouTube (Drau G'schichten)
 
 def parse_youtube(xml: str) -> list[dict]:
+    """Öffentlicher Video-Feed eines Kanals (letzte 15 Videos/Shorts)."""
     ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
           "media": "http://search.yahoo.com/mrss/"}
     root = ET.fromstring(xml.encode("utf-8"))
     out = []
     for e in root.findall("a:entry", ns):
         vid = e.findtext("yt:videoId", namespaces=ns)
+        link = e.find("a:link[@rel='alternate']", ns)
+        title = clean(re.sub(r"(\s#[\wÄÖÜäöüß]+)+\s*$", "", e.findtext("a:title", default="", namespaces=ns)))
+        title = re.sub(r"#(\w)", r"\1", title)                        # "#Stadtpfarrturm" -> "Stadtpfarrturm"
+        desc = e.findtext("media:group/media:description", default="", namespaces=ns)
+        first = clean(desc.strip().split("\n")[0]) if desc else ""
+        if first.startswith("#") or len(first) < 15:
+            first = ""
+        m = re.match(r"(.{20,170}?[.!?])(\s|$)", first)
         out.append({
-            "title": clean(e.findtext("a:title", namespaces=ns)),
-            "url": f"https://www.youtube.com/watch?v={vid}",
+            "title": title,
+            "teaser": m.group(1) if m else first[:170],
+            "url": link.get("href") if link is not None else f"https://www.youtube.com/watch?v={vid}",
             "date": e.findtext("a:published", namespaces=ns),
             "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
             "platform": "YouTube",
