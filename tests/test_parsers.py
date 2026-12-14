@@ -665,3 +665,12 @@ def test_youtube_feed():
     assert v[0]["url"] == "https://www.youtube.com/shorts/WtHubswvhko"
     assert v[0]["teaser"].startswith("Die Tabula Peutingeriana zeigt") and v[0]["teaser"].endswith("kein Name.")
     assert v[1]["title"] == "Heute vor 336 Jahren stürzte der Stadtpfarrturm ein." and v[1]["teaser"] == ""
+
+
+def test_youtube_kurztext_datum_kein_satzende():
+    from sources.info import parse_youtube
+    xml = ('<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" '
+           'xmlns:media="http://search.yahoo.com/mrss/"><entry><yt:videoId>x</yt:videoId><title>T</title>'
+           '<media:group><media:description>Eröffnet wurde er am 30. Mai 1864 als Südbahnhof. Später mehr.</media:description>'
+           '</media:group></entry></feed>')
+    assert parse_youtube(xml)[0]["teaser"] == "Eröffnet wurde er am 30. Mai 1864 als Südbahnhof."
