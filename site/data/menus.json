@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-14T17:12+01:00",
+ "updated": "2026-12-14T19:59+01:00",
  "restaurants": [
   {
    "name": "Augustin Atrio",
@@ -53,7 +53,8 @@
    "status": "menu",
    "source": "mittag.at",
    "source_url": "https://www.mittag.at/r/cafe-racers",
-   "detail_error": "offline: https://www.mittag.at/r/cafe-racers",
+   "address": "Gewerbezeile 2a, 9500 Villach",
+   "website": "https://www.racerscafe.at",
    "dishes": [
     {
      "lines": [
@@ -70,9 +71,7 @@
      "label": null
     }
    ],
-   "address": "Gewerbezeile 2a, 9500 Villach",
-   "menu_price": null,
-   "website": "https://www.racerscafe.at"
+   "menu_price": null
   },
   {
    "name": "Café Konditorei Restaurant Rainer",
@@ -100,8 +99,88 @@
    ],
    "menu_price": "10,90 €",
    "source": "villach.at",
-   "source_url": "https://villach.at/stadtmarketing/mittagsmenue/details?id=2041&lunch=true",
+   "source_url": "mittagsmenue/details?id=2041&lunch=true",
    "website": "https://www.konditorei-rainer-restaurant.at"
+  },
+  {
+   "name": "Der Stadtwirt",
+   "address": "Italiener Straße 14, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61076,
+   "lon": 13.84292,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Kärntner Steinpilznudeln mit brauner Butter",
+      "und frischem Parmesan"
+     ],
+     "price": "17,90 €",
+     "label": null
+    },
+    {
+     "lines": [
+      "Zwiebelrostbraten mit Röstzwiebel und Zwiebelsauce, Speckbohnen und Butterbandnudeln"
+     ],
+     "price": "26,90 €",
+     "label": null
+    },
+    {
+     "lines": [
+      "Stadtwirt-Schnitzel vom Grill mit Schinken, Tomaten und Käse",
+      "überbacken, Gemüse und Butterreis"
+     ],
+     "price": "17,90 €",
+     "label": null
+    },
+    {
+     "lines": [
+      "Gebackenes Fischfilet mit Knoblauchdip und hausgemachtem Kartoffelsalat"
+     ],
+     "price": "19,90 €",
+     "label": null
+    },
+    {
+     "lines": [
+      "Steirisches Hühnerschnitzel in Kürbiskernpanade mit Kartoffelsalat und Kürbiskernöl"
+     ],
+     "price": "17,90 €",
+     "label": null
+    },
+    {
+     "lines": [
+      "Neptunsalat mit gegrilltem Lachsfilet auf Toast und Salatgarnitur mit Joghurtdressing"
+     ],
+     "price": "20,90 €",
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+   "website": "https://www.stadtwirt-villach.at"
+  },
+  {
+   "name": "FantasTisch Villach",
+   "lat": 46.61119,
+   "lon": 13.88788,
+   "town": "Villach",
+   "status": "menu",
+   "source": "mittag.at",
+   "source_url": "https://www.mittag.at/r/fantastisch-villach",
+   "address": "Europastraße 9, 9524 Villach",
+   "website": "https://www.facebook.com",
+   "dishes": [
+    {
+     "lines": [
+      "Kärntner Kasnudl’n",
+      "Braune Butter / Salat"
+     ],
+     "price": "9,80 €",
+     "label": null
+    }
+   ],
+   "menu_price": null
   },
   {
    "name": "Fleischerei Fruhmann",
@@ -111,7 +190,8 @@
    "status": "menu",
    "source": "mittag.at",
    "source_url": "https://www.mittag.at/r/fruhmann",
-   "detail_error": "offline: https://www.mittag.at/r/fruhmann",
+   "address": "Triester Straße 1, 9241 Wernberg",
+   "website": "https://www.fruhmann.at",
    "dishes": [
     {
      "lines": [
@@ -122,9 +202,7 @@
      "label": null
     }
    ],
-   "address": "Triester Straße 1, 9241 Wernberg",
-   "menu_price": null,
-   "website": "https://www.fruhmann.at"
+   "menu_price": null
   },
   {
    "name": "Frierss feines Haus",
@@ -148,6 +226,54 @@
    "source": "Website des Lokals",
    "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
    "website": "https://feines-haus.at"
+  },
+  {
+   "name": "Gasthaus Bacchus",
+   "address": "Khevenhüllergasse 13, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61265,
+   "lon": 13.84803,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Gebratenes Hühnerschnitzel mit Rosmarinsaft, Reis und glasierten Karotten"
+     ],
+     "price": null,
+     "label": null
+    },
+    {
+     "lines": [
+      "Gebackene Champignons mit Sauce Tartare und Kartoffeln"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": "14,90 €",
+   "source": "Website des Lokals",
+   "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+   "website": "https://gasthaus-bacchus.at"
+  },
+  {
+   "name": "Grubers in the City",
+   "address": "Hauptplatz 1 9500 Villach",
+   "town": "Villach",
+   "lat": null,
+   "lon": null,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Geröstete Knödel mit Ei und grünem Salat"
+     ],
+     "price": null,
+     "label": "Hauptspeise"
+    }
+   ],
+   "menu_price": "10,90 €",
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2039&lunch=true"
   },
   {
    "name": "Hanschur Imbisse",
@@ -178,6 +304,61 @@
    "website": "https://www.hanschur.at"
   },
   {
+   "name": "Imbisse Hanschur",
+   "lat": 46.61328,
+   "lon": 13.84627,
+   "town": "Villach",
+   "status": "menu",
+   "source": "mittag.at",
+   "source_url": "https://www.mittag.at/r/imbisse-hanschur",
+   "address": "Hauptplatz 31, 9500 Villach",
+   "website": "http://www.hanschur.at",
+   "dishes": [
+    {
+     "lines": [
+      "Schinken-Fleckerln mit kleinem Salat"
+     ],
+     "price": "10,50 €",
+     "label": null
+    },
+    {
+     "lines": [
+      "Fleisch-Nudel mit Sauerkraut"
+     ],
+     "price": "9,40 / 11,60 €",
+     "label": null
+    }
+   ],
+   "menu_price": null
+  },
+  {
+   "name": "INTERSPAR Restaurant",
+   "address": "Ringmauergasse 9 9500 Villach",
+   "town": "Villach",
+   "lat": null,
+   "lon": null,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Suppe oder Salat"
+     ],
+     "price": null,
+     "label": "Vorspeise"
+    },
+    {
+     "lines": [
+      "Spaghetti Bolognese mit Gran Moravia"
+     ],
+     "price": null,
+     "label": "Hauptspeise"
+    }
+   ],
+   "menu_price": "9,40 €",
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2068&lunch=true"
+  },
+  {
    "name": "INTERSPAR-Restaurant (Innenstadt & ATRIO)",
    "lat": 46.61469,
    "lon": 13.84232,
@@ -185,7 +366,8 @@
    "status": "menu",
    "source": "mittag.at",
    "source_url": "https://www.mittag.at/r/interspar-restaurant-villach",
-   "detail_error": "offline: https://www.mittag.at/r/interspar-restaurant-villach",
+   "address": "Ringmauergasse 9, 9500 Villach",
+   "website": "https://www.interspar.at/restaurant/menueplan",
    "dishes": [
     {
      "lines": [
@@ -211,9 +393,7 @@
      "label": null
     }
    ],
-   "address": "Ringmauergasse 9, 9500 Villach",
-   "menu_price": null,
-   "website": "https://www.interspar.at/restaurant/menueplan"
+   "menu_price": null
   },
   {
    "name": "Restaurant Milo",
@@ -223,7 +403,8 @@
    "status": "menu",
    "source": "mittag.at",
    "source_url": "https://www.mittag.at/r/milo",
-   "detail_error": "offline: https://www.mittag.at/r/milo",
+   "address": "Kleinsattelstraße 2/1, 9500 Villach",
+   "website": "https://www.hotel-seven.at",
    "dishes": [
     {
      "lines": [
@@ -242,9 +423,7 @@
      "label": null
     }
    ],
-   "address": "Kleinsattelstraße 2/1, 9500 Villach",
-   "menu_price": null,
-   "website": "https://www.hotel-seven.at"
+   "menu_price": null
   },
   {
    "name": "SEVEN FOUR EIGHT",
@@ -282,6 +461,27 @@
    "website": "https://www.748.at"
   },
   {
+   "name": "Stadtschenke",
+   "address": "Nikolaigasse 14, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61496,
+   "lon": 13.85145,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Kürbissuppe/ Faschierter Braten mit Pürre und Rahmgemüse"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": "10,90 €",
+   "source": "Website des Lokals",
+   "source_url": "https://www.stadtschenke.at",
+   "website": "https://www.stadtschenke.at"
+  },
+  {
    "name": "Stern",
    "address": "Hans-Gasser-Platz 9, 9500 Villach",
    "town": "Villach",
@@ -308,6 +508,35 @@
    "source": "Website des Lokals",
    "source_url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
    "website": "https://stern-villach.jimdofree.com"
+  },
+  {
+   "name": "STERN Restaurant - Frühstück",
+   "address": "Hans-Gasser-Platz 9, 9500 Villach",
+   "town": "Villach",
+   "lat": null,
+   "lon": null,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Suppe oder Salat"
+     ],
+     "price": null,
+     "label": "Vorspeise"
+    },
+    {
+     "lines": [
+      "Ofenkartoffel mit gegrilltem Hühnerfilet und Kräutersauce",
+      "Suppe der Woche",
+      "Rindssuppe mit Risottobällchen – € 5,90"
+     ],
+     "price": "10,40 €",
+     "label": "Hauptspeise"
+    }
+   ],
+   "menu_price": "12,90 €",
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2043&lunch=true"
   },
   {
    "name": "Gasthof zum Zauchnerwirt",
@@ -552,6 +781,27 @@
      "website": "https://www.748.at"
     },
     {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Hühnersuppe mit Reis/ Gebratene Hühnerkeule mit mediterranem Gemüse"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "10,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "website": "https://www.stadtschenke.at"
+    },
+    {
      "name": "Stern",
      "address": "Hans-Gasser-Platz 9, 9500 Villach",
      "town": "Villach",
@@ -578,6 +828,27 @@
      "source": "Website des Lokals",
      "source_url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
      "website": "https://stern-villach.jimdofree.com"
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "status": "ruhetag",
+     "dishes": [
+      {
+       "lines": [
+        "Feiertag – geöffnet von 12:00 bis 20:00 Uhr A-la-carte-Küche"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "website": "https://gasthaus-bacchus.at"
     },
     {
      "name": "Gasthof zum Zauchnerwirt",
@@ -698,6 +969,34 @@
      "source": "Website des Lokals",
      "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
      "website": "https://feines-haus.at"
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Faschierte Laibchen mit Letschogemüse und Kartoffelpüree"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Tagliatelle in cremiger, getrüffelter Lachssauce"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "14,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "website": "https://gasthaus-bacchus.at"
     },
     {
      "name": "Gasthaus Inside",
@@ -828,6 +1127,27 @@
      "website": "https://www.748.at"
     },
     {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Nudelsuppe/ Kalbsrahmgulasch mit Butternudeln und Salat"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "10,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "website": "https://www.stadtschenke.at"
+    },
+    {
      "name": "Stern",
      "address": "Hans-Gasser-Platz 9, 9500 Villach",
      "town": "Villach",
@@ -954,6 +1274,34 @@
      "source": "Website des Lokals",
      "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
      "website": "https://feines-haus.at"
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Schopfbraten mit Bayrisch Kraut und Bratkartoffeln"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Kartoffelpuffer mit Apfelmus"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "14,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "website": "https://gasthaus-bacchus.at"
     },
     {
      "name": "Gasthaus Inside",
@@ -1084,6 +1432,27 @@
      "website": "https://www.748.at"
     },
     {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Fleischstrudelsuppe/ Majoranfleisch mit Gemüse und Butterhörnchen"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "10,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "website": "https://www.stadtschenke.at"
+    },
+    {
      "name": "Stern",
      "address": "Hans-Gasser-Platz 9, 9500 Villach",
      "town": "Villach",
@@ -1212,6 +1581,27 @@
      "website": "https://feines-haus.at"
     },
     {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Tagsüber geschlossene Gesellschaft"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "14,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "website": "https://gasthaus-bacchus.at"
+    },
+    {
      "name": "Gasthaus Inside",
      "address": "Ossiacher Zeile 70, 9500 Villach",
      "town": "Villach",
@@ -1338,6 +1728,27 @@
      "source": "Website des Lokals",
      "source_url": "https://www.748.at/hungry-thirsty",
      "website": "https://www.748.at"
+    },
+    {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Eintropfsuppe/ Schweinsbraten mit Speckkraut und mitgebratenen Erdäpfeln"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "10,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "website": "https://www.stadtschenke.at"
     },
     {
      "name": "Stern",

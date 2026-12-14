@@ -1,20 +1,90 @@
 {
- "updated": "2026-12-14T17:12+01:00",
+ "updated": "2026-12-14T19:59+01:00",
  "data": {
   "items": [
    {
-    "title": "Nach tödlichem Pool-Unfall in Italien: Ermittlungen sind beendet",
-    "url": "https://www.5min.at/oesterreich/5202612140911/nach-toedlichem-pool-unfall-in-italien-ermittlungen-sind-beendet/",
-    "date": "2026-12-14T09:11:30+01:00",
+    "title": "„Anna Neumann“ erobert Burg Landskron: Vorverkauf für 2027 läuft",
+    "url": "https://www.5min.at/villach/5202612141927/anna-neumann-erobert-burg-landskron-vorverkauf-fuer-2027-laeuft/",
+    "date": "2026-12-14T19:27:38+01:00",
     "source": "5 Minuten",
-    "teaser": "Nach dem Tod eines vierjährigen Mädchens aus Österreich in einem italienischen Hotelpool sind die Ermittlungen abgeschlossen. Dem Vater sowie zwei Hotelvertretern droht nun eine Anklage. Es gilt die …"
+    "teaser": "Die Sommerspiele Landskron kehren vom 10. Juni bis zum 3. Juli 2027 mit der Uraufführung von „Anna Neumann“ als Freilichtbühne auf der Burganlage nahe Villach und des Ossiacher Sees zurück."
    },
    {
-    "title": "Schlagerstars laden heute in Villach zum Weihnachtskonzert",
-    "url": "https://www.5min.at/villach/5202612140831/schlagerstars-laden-heute-in-villach-zum-weihnachtskonzert/",
-    "date": "2026-12-14T08:31:54+01:00",
-    "source": "5 Minuten",
-    "teaser": "Noch nichts vor heute Abend? Die Paldauer gastieren mit ihrem Weihnachtskonzert im Congress Center Villach. Für Kurzentschlossene gibt es noch Restkarten an der Abendkassa."
+    "title": "Aus ehemaligem Seehotel in Villach wird eine Wohnanlage",
+    "url": "https://www.kleinezeitung.at/artikel/41547341/aus-ehemaligem-seehotel-in-villach-wird-eine-wohnanlage",
+    "date": "2026-12-14T19:00:00+01:00",
+    "source": "Kleine Zeitung",
+    "teaser": "Seit mehr als einem Jahrzehnt gibt es Pläne für die Nachnutzung des ehemaligen Seehotels Schmid am St. Leonharder See. Nun ist die Umwidmung durch."
+   },
+   {
+    "title": "KPÖ Villach tritt zur Gemeinderats- und Bürgermeisterwahl an",
+    "url": "https://www.meinbezirk.at/villach/c-politik/kpoe-villach-tritt-zur-gemeinderats-und-buergermeisterwahl-an_a9071111",
+    "date": "2026-12-14T17:43:26+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Erstmals seit 18 Jahren tritt die KPÖ Villach wieder mit einer eigenen Liste zur Gemeinderats- und Bürgermeisterwahl an. Heute wurde das Wahlprogramm präsentiert. VILLACH. Erstmals seit 18 Jahren …"
+   },
+   {
+    "title": "Die Westbahnhoffnung sammelt wieder Weihnachts-Packerln",
+    "url": "https://www.meinbezirk.at/villach/c-lokales/die-westbahnhoffnung-sammelt-wieder-weihnachts-packerln_a9063563",
+    "date": "2026-12-14T16:00:18+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Der Verein Westbahnhoffnung Villach ist bekannt für seine niederschwellige und unkomplizierte Hilfe für Menschen in Not. Auch heuer organisiert der Verein wieder seine Weihnachts-Geschenk-Aktion für …"
+   },
+   {
+    "title": "Fahrplanwechsel: Das ändert sich für Busfahrgäste in Villach",
+    "url": "https://www.kleinezeitung.at/artikel/41549616/fahrplanwechsel-das-aendert-sich-fuer-busfahrgaeste-in-villach",
+    "date": "2026-12-14T16:00:00+01:00",
+    "source": "Kleine Zeitung",
+    "teaser": "Seit 13. Dezember gelten in Villach neue Busfahrpläne. Änderungen gibt es bei mehreren Linien, auch das Angebot der Mikro-Bus:sis wird ausgeweitet."
+   },
+   {
+    "title": "Neue APP holt den Villacher Mikro-Bus fast vor die Haustür",
+    "url": "https://www.meinbezirk.at/villach/c-lokales/neue-app-holt-den-villacher-mikro-bus-fast-vor-die-haustuer_a9070523",
+    "date": "2026-12-14T14:50:12+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Im Zuge des Fahrplanwechsels (13. Dezember 2026) wurde auch eine große Neuerung für den Villacher Mikro-ÖV eingeführt. Website und APP ergänzen die telefonische Buchung der barrierefreien Mini-Busse. …"
+   },
+   {
+    "title": "Nach 18 Jahren: Kommunisten starten in Villach in den Wahlkampf",
+    "url": "https://www.kleinezeitung.at/artikel/41549106/nach-18-jahren-kommunisten-starten-in-villach-in-den-wahlkampf",
+    "date": "2026-12-14T13:01:56+01:00",
+    "source": "Kleine Zeitung",
+    "teaser": "Die KPÖ tritt in Villach wieder zur Gemeinderats- und Bürgermeisterwahl an. Spitzenkandidat Sebastian Steinwender präsentiert sein Team und die Schwerpunkte."
+   },
+   {
+    "title": "Erste Fahrt der Westbahn Spittal-Wien",
+    "url": "https://kaernten.orf.at/stories/3383616/",
+    "date": "2026-12-14T12:26:41+01:00",
+    "source": "ORF Kärnten",
+    "teaser": "Am Montag ist die private Westbahn zum ersten Mal an einem Arbeits- und Schultag zwischen Spittal an der Drau und Wien gefahren. Bis Villach fährt sie schon seit März, nun geht es noch weiter. Die …"
+   },
+   {
+    "title": "Bärenstark durch den Kindergartenalltag",
+    "url": "https://www.meinbezirk.at/villach/c-lokales/baerenstark-durch-den-kindergartenalltag_a9069509",
+    "date": "2026-12-14T10:50:35+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Mit dem Training „Bärenstark mit Lissi“ stärkt die Stadt Villach das Selbstvertrauen von Kindergartenkindern und bindet dabei auch die Eltern aktiv ein. VILLACH. Die eigenen Stärken erkennen, Gefühle …"
+   },
+   {
+    "title": "Bei der Pöllinger Hütte auf der Gerlitzen gibt's jetzt eine Hüttenampel",
+    "url": "https://www.meinbezirk.at/villach/c-lokales/bei-der-poellinger-huette-auf-der-gerlitzen-gibts-jetzt-eine-huettenampel_a9068621",
+    "date": "2026-12-14T10:41:24+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Mit einer ungewöhnlichen Idee sorgen die neuen Pächter der Pöllinger Hütte, René Koch und Nicole Bundi, für Aufmerksamkeit. Eine Verkehrsampel informiert die Gäste über die aktuelle Wartezeit auf ihr …"
+   },
+   {
+    "title": "Wo vor Weihnachten in Villach dringend Hilfe benötigt wird",
+    "url": "https://www.kleinezeitung.at/artikel/41542405/wo-vor-weihnachten-in-villach-dringend-hilfe-benoetigt-wird",
+    "date": "2026-12-14T10:00:00+01:00",
+    "source": "Kleine Zeitung",
+    "teaser": "Die Westbahnhoffnung und die Kärntner Tiertafel bitten vor Weihnachten noch um Spenden. Die Arge Sozial freut sich über eine erfolgreiche Sammelaktion von Hygieneartikeln."
+   },
+   {
+    "title": "Bildungsmesse bietet Orientierung für Jugendliche",
+    "url": "https://www.meinbezirk.at/villach/c-lokales/bildungsmesse-bietet-orientierung-fuer-jugendliche_a9069134",
+    "date": "2026-12-14T09:48:48+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Wie geht es nach der Mittelschule oder der Unterstufe im Gymnasium weiter? Die Villacher Bildungsmesse unterstützt Jugendliche bei der Wahl ihres weiteren Bildungsweges. VILLACH. Am Dienstag, dem 15. …"
    },
    {
     "title": "Weihnachten mit meinem Schutzengel, Folge 14",
@@ -31,11 +101,32 @@
     "teaser": "In einer Wohnung im Stadtteil Perau brach am Samstagvormittag ein Brand aus. Auslöser war eine Wärmelampe in einem Tierkäfig. Zwei Feuerwehren wurden alarmiert. VILLACH. Ein aufmerksamer Nachbar im …"
    },
    {
+    "title": "Eine Klinik zieht samt Patienten um",
+    "url": "https://kaernten.orf.at/stories/3383528/",
+    "date": "2026-12-14T05:54:35+01:00",
+    "source": "ORF Kärnten",
+    "teaser": "Ein Krankenhaus samt Patienten und Mitarbeitern bei laufendem Betrieb zu übersiedeln, ist eine besondere Herausforderung. Am 11. Jänner zieht das auf Abhängigkeitserkrankungen spezialisierte …"
+   },
+   {
     "title": "Vom Corona-Protest zum extrem rechten Netzwerk",
     "url": "https://www.kleinezeitung.at/artikel/41545045/vom-corona-protest-zum-extrem-rechten-netzwerk",
     "date": "2026-12-14T05:30:00+01:00",
     "source": "Kleine Zeitung",
     "teaser": "In Oberkärnten organisiert das so genannte „Demoteam Spittal“ immer wieder Treffen rechter und rechtsextremer Netzwerke. Auch FPÖ-Politiker nehmen regelmäßig daran teil."
+   },
+   {
+    "title": "Bildungsmesse: Der eigenen Zukunft auf der Spur",
+    "url": "https://villach.at/Stadt-Erleben/News/Bildungsmesse-Der-eigenen-Zukunft-auf-der-Spur",
+    "date": "2026-12-14",
+    "source": "Stadt Villach",
+    "teaser": "Welche Schule passt zu mir? Wo liegen meine Stärken? Die Stadt Villach bietet Jugendlichen mit ihrer Bildungsmesse auch heuer wieder eine umfassende und kostenlose Orientierungshilfe. Am 15. Dezember …"
+   },
+   {
+    "title": "Villach macht Kinder bärenstark für das Leben",
+    "url": "https://villach.at/Stadt-Erleben/News/Villach-macht-Kinder-baerenstark-fuer-das-Leben",
+    "date": "2026-12-14",
+    "source": "Stadt Villach",
+    "teaser": "Auf die eigenen Stärken vertrauen und selbstbewusst Grenzen setzen: Das vermittelt das Training „Bärenstark mit Lissi“, das in allen städtischen Kindergärten angeboten wird. Eine wichtige Rolle …"
    },
    {
     "title": "Pretty Old rocken das Aichwaldseebad",
@@ -80,6 +171,13 @@
     "teaser": "Durch Mentoring, Sprachkurse oder gemeinsames Musizieren wird in Kärnten Integration gelebt. Das Land zeichnete mehrere Institutionen für ihr Engagement aus."
    },
    {
+    "title": "Spezialdrohne unterstützt Feuerwehren",
+    "url": "https://kaernten.orf.at/stories/3383501/",
+    "date": "2026-12-13T12:35:00+01:00",
+    "source": "ORF Kärnten",
+    "teaser": "Die Freiwillige Feuerwehr Weißenstein hat sich auf den Einsatz von Drohnen spezialisiert. Die Drohne unterstützt die Einsatzkräfte bei der Lagebeurteilung und kann etwa bei der Suche nach vermissten …"
+   },
+   {
     "title": "Weihnachten mit meinem Schutzengel, Folge 13",
     "url": "https://www.kleinezeitung.at/artikel/41545547/weihnachten-mit-meinem-schutzengel-folge-13",
     "date": "2026-12-13T09:23:19+01:00",
@@ -92,6 +190,13 @@
     "date": "2026-12-13T08:57:05+01:00",
     "source": "Krone Kärnten",
     "teaser": "Die Rotjacken-Stürmer Jan Mursak & Nick Petersen werden noch mehrere Wochen fehlen. Mit Linz gastiert auch der Spittaler Luis Lindner in der Horten-Arena. Der Verteidiger spielt bei den …"
+   },
+   {
+    "title": "Zwei Fahrzeugbrände auf A10",
+    "url": "https://kaernten.orf.at/stories/3383489/",
+    "date": "2026-12-13T07:41:23+01:00",
+    "source": "ORF Kärnten",
+    "teaser": "Zweimal musste die Feuerwehr wegen brennender Fahrzeuge auf der Tauernautobahn (A10) ausrücken. Bereits am Samstagabend war bei Feistritz an der Drau ein Pkw während der Fahrt in Brand geraten. Am …"
    },
    {
     "title": "Kärntnerin mischt bei internationaler Disney-Produktion mit",
@@ -122,13 +227,6 @@
     "teaser": "Ein Auffahrunfall auf der Tauernautobahn bei Villach forderte Samstagmittag zwei Verletzte, die nach dem Zusammenstoß in ein Krankenhaus gebracht wurden. VILLACH. Am 12. Dezember ereignete sich um 12 …"
    },
    {
-    "title": "Nach Unfall auf Autobahn in Kärnten „holte“ Auto selbst Hilfe",
-    "url": "https://www.kleinezeitung.at/artikel/41544916/nach-unfall-auf-autobahn-in-kaernten-holte-auto-selbst-hilfe",
-    "date": "2026-12-12T18:33:36+01:00",
-    "source": "Kleine Zeitung",
-    "teaser": "Mittels E-Call wurden Einsatzkräfte zu einem Auffahrunfall in Villach gerufen. In Klagenfurt kam es zu einem Unfall mit einem Rettungsfahrzeug im Einsatz."
-   },
-   {
     "title": "Verkehrsunfall im Bezirk Villach Land",
     "url": "https://www.polizei.gv.at/ktn/presse/aussendungen/presse.html",
     "date": "2026-12-12T18:22:00+01:00",
@@ -136,60 +234,11 @@
     "teaser": "Am 12.12.2026 gegen 12:00 Uhr ereignete sich auf der A10 auf Höhe des Knoten Villach in Fahrtrichtung A2 ein Auffahrunfall. Ein 45-jähriger Mann aus dem Bezirk Villach Land fuhr aus bislang …"
    },
    {
-    "title": "Babys aus der Region Villach",
-    "url": "https://www.kleinezeitung.at/artikel/39568090/babys-aus-der-region-villach",
-    "date": "2026-12-12T17:00:00+01:00",
-    "source": "Kleine Zeitung",
-    "teaser": "Sie sind die Zukunft Villachs, das ganze Glück ihrer Eltern und die beste Nachricht, die wir überbringen können. Klicken Sie sich hier durch Villachs Babywelt."
-   },
-   {
     "title": "Kulturforum Villach: Die Zukunft ist gesichert – drei Jahre Förderung durch die Stadt Villach!",
     "url": "https://www.meinbezirk.at/villach/c-regionauten-community/kulturforum-villach-die-zukunft-ist-gesichert-drei-jahre-foerderung-durch-die-stadt-villach_a9067121",
     "date": "2026-12-12T15:43:42+01:00",
     "source": "MeinBezirk Villach",
     "teaser": "Kulturforum Villach: Die Zukunft ist gesichert – drei Jahre Förderung durch die Stadt Villach! Nach einer langen Phase der Unsicherheit gibt es nun eine erfreuliche und wichtige Entscheidung für die …"
-   },
-   {
-    "title": "Messerattacke: Ermittlungen wegen versuchten Mordes",
-    "url": "https://kaernten.orf.at/stories/3383441/",
-    "date": "2026-12-12T14:43:09+01:00",
-    "source": "ORF Kärnten",
-    "teaser": "Nach einer Messerattacke in Villach ermittelt die Polizei."
-   },
-   {
-    "title": "Verrauchte Wohnung - Rauchmelder schlug Alarm: Schildkröte gerettet",
-    "url": "https://www.krone.at/4411220",
-    "date": "2026-12-12T13:47:02+01:00",
-    "source": "Krone Kärnten",
-    "teaser": "Am Samstagvormittag wurden mehrerer Feuerwehren zu einem Einsatz in einer Erdgeschosswohnung im Villacher Stadtteil Perau gerufen. Der Grund war ein Heimrauchmelder, der Alarm schlug. Eine …"
-   },
-   {
-    "title": "Kleine Bewohnerin von Feuerwehreinsatz in Villach unbeeindruckt",
-    "url": "https://www.kleinezeitung.at/artikel/41544447/kleine-bewohnerin-von-feuerwehreinsatz-in-villach-unbeeindruckt",
-    "date": "2026-12-12T13:22:34+01:00",
-    "source": "Kleine Zeitung",
-    "teaser": "In einer Wohnung in Villach kam es Samstag zu einer starken Rauchentwicklung. Zwei Feuerwehren rückten aus – und retteten eine Schildkröte."
-   },
-   {
-    "title": "Die besten Fotos: Neue Partyreihe brachte Villach zum Tanzen",
-    "url": "https://www.kleinezeitung.at/artikel/41543114/die-besten-fotos-neue-partyreihe-brachte-villach-zum-tanzen",
-    "date": "2026-12-12T13:00:00+01:00",
-    "source": "Kleine Zeitung",
-    "teaser": "Die Villacher Daniel Müller und Sebastian Schneeberger luden am Freitag, 11. Dezember, zur Partyreihe „zu.house“. Zahlreiche Gäste feierten mit."
-   },
-   {
-    "title": "Wohnungsbrand: Schildkröte unverletzt gerettet",
-    "url": "https://kaernten.orf.at/stories/3383422/",
-    "date": "2026-12-12T12:17:58+01:00",
-    "source": "ORF Kärnten",
-    "teaser": "Ein Heimrauchmelder hat in Villach-Perau einen Wohnungsbrand gemeldet."
-   },
-   {
-    "title": "Nach einem Jahr: Koralmbahn mehr Fahrgäste",
-    "url": "https://kaernten.orf.at/stories/3383415/",
-    "date": "2026-12-12T12:15:00+01:00",
-    "source": "ORF Kärnten",
-    "teaser": "Neue Fernverkehrsverbindungen, unter anderem zwischen Villach und Graz."
    },
    {
     "title": "Aus Schmäh wurde Ernst und Freude",
@@ -211,20 +260,6 @@
     "date": "2026-12-11T14:35:30+01:00",
     "source": "MeinBezirk Villach",
     "teaser": "Ein Streit zwischen zwei alkoholisierten Männern sei Freitagfrüh auf brutale Weise eskaliert: Ein Mann soll dabei zum Messer gegriffen und seinem Kontrahenten in den Hals gestochen haben. VILLACH. Im …"
-   },
-   {
-    "title": "🎄⚽ Gemeinsamer Jahresabschluss des ESV Admira Villach – Sektion Fußball und des FC Schütt!⚽🎄",
-    "url": "https://www.meinbezirk.at/villach/c-regionauten-community/-gemeinsamer-jahresabschluss-des-esv-admira-villach-sektion-fussball-und-des-fc-schuett_a9066206",
-    "date": "2026-12-11T14:28:11+01:00",
-    "source": "MeinBezirk Villach",
-    "teaser": "Nach vielen Jahren ist es uns endlich wieder gelungen: Am 5. Dezember haben wir ab Mittag im Volkshaus Völkendorf eine große, gemeinsame Weihnachtsfeier auf die Beine gestellt!🥳 Vom …"
-   },
-   {
-    "title": "Mann (48) nach Messerattacke in Villach festgenommen",
-    "url": "https://www.meinbezirk.at/villach/c-lokales/mann-48-nach-messerattacke-in-villach-festgenommen_a9066161",
-    "date": "2026-12-11T14:15:05+01:00",
-    "source": "MeinBezirk Villach",
-    "teaser": "Wie berichtet, kam es Freitagfrüh im Zuge eines Streits in einer Villacher Wohnung zu einer Messerstecherei. Dabei soll ein Mann schwer am Hals verletzt worden sein. Der Zweitbeteiligte wurde …"
    },
    {
     "title": "Vortäuschen einer mit Strafe bedrohten Handlung - COM Bezug",
@@ -255,27 +290,6 @@
     "teaser": "Ein Lkw-Fahrer soll auf glatter Straße in Paternion die Kontrolle über sein Fahrzeug verloren haben und in einen Graben gerutscht sein. Dabei sei er der 61-Jährige verletzt worden. PATERNION. Am 11. …"
    },
    {
-    "title": "Charity-Auktion für den Villacher VSV",
-    "url": "https://www.meinbezirk.at/villach/c-lokales/charity-auktion-fuer-den-villacher-vsv_a9065315",
-    "date": "2026-12-11T10:46:21+01:00",
-    "source": "MeinBezirk Villach",
-    "teaser": "Über den traditionsreichen Villacher Eishockey-Club wurde Anfang November 2026 ein Insolvenzverfahren eröffnet. Um die laufende Spielsaison sichern zu können, läuft nun eine Charity-Auktion. VILLACH. …"
-   },
-   {
-    "title": "„Salud“ zieht auf den Villacher Hauptplatz",
-    "url": "https://www.meinbezirk.at/villach/c-wirtschaft/salud-zieht-auf-den-villacher-hauptplatz_a9065282",
-    "date": "2026-12-11T10:40:25+01:00",
-    "source": "MeinBezirk Villach",
-    "teaser": "Für das ehemalige KFC-Lokal am Villacher Hauptplatz steht ein Nachfolger fest: Die Brüder Musti und Mehmet Keceli planen dort ein gemeinsames Gastronomieprojekt. VILLACH. Das mexikanische Lokal …"
-   },
-   {
-    "title": "Ein Grünes Eck für Alice Strobl",
-    "url": "https://www.meinbezirk.at/villach/c-lokales/ein-gruenes-eck-fuer-alice-strobl_a9064991",
-    "date": "2026-12-11T09:31:31+01:00",
-    "source": "MeinBezirk Villach",
-    "teaser": "Mit der Benennung eines Grünen Ecks in St. Martin würdigt die Stadt Villach das langjährige Engagement von Alice Strobl. VILLACH. Ein Grünes Eck in der Schlossgasse in St. Martin wird künftig an …"
-   },
-   {
     "title": "Verkehrsunfall im Bezirk Villach",
     "url": "https://www.polizei.gv.at/ktn/presse/aussendungen/presse.html",
     "date": "2026-12-11T09:16:00+01:00",
@@ -288,20 +302,6 @@
     "date": "2026-12-11T09:08:44+01:00",
     "source": "MeinBezirk Villach-Land",
     "teaser": "Winterliche Kulisse, musikalische Darbietungen und leuchtende Kinderaugen prägten den traditionellen Wernberger Advent. WERNBERG. Rund 30 Aussteller und zahlreiche Besucher sorgten für ein reges …"
-   },
-   {
-    "title": "Gemeinsam Gutes tun in der Weihnachtszeit in Villach",
-    "url": "https://www.meinbezirk.at/villach/c-lokales/gemeinsam-gutes-tun-in-der-weihnachtszeit-in-villach_a9064607",
-    "date": "2026-12-11T07:53:56+01:00",
-    "source": "MeinBezirk Villach",
-    "teaser": "Mit einer Spendenaktion zugunsten der Arge Sozial Villach setzten Nicole und Jakob Ottacher vom Boutique Hotel Goldenes Lamm ein Zeichen der Solidarität. VILLACH. Vom 1. bis 8. Dezember sammelte das …"
-   },
-   {
-    "title": "Bildungsmesse: Der eigenen Zukunft auf der Spur",
-    "url": "https://villach.at/Stadt-Erleben/News/Bildungsmesse-Der-eigenen-Zukunft-auf-der-Spur",
-    "date": "2026-12-11",
-    "source": "Stadt Villach",
-    "teaser": "Welche Schule passt zu mir? Wo liegen meine Stärken? Die Stadt Villach bietet Jugendlichen mit ihrer Bildungsmesse auch heuer wieder eine umfassende und kostenlose Orientierungshilfe. Am 15. Dezember …"
    },
    {
     "title": "Neuer Standort für Christbaumverkauf",
@@ -344,13 +344,6 @@
     "date": "2026-12-09",
     "source": "Stadt Villach",
     "teaser": "Die Schule als Kompass für das Leben. Die MS Auen setzt ab dem Schuljahr 2027/28 einen neuen pädagogischen Schwerpunkt. Herzstück ist die Projektwerkstatt, die die Schüler:innen über alle vier …"
-   },
-   {
-    "title": "Villacher Alpen Arena startete in die Wintersaison",
-    "url": "https://villach.at/Stadt-Erleben/News/Alpenarena-Wintersaison",
-    "date": "2026-12-08",
-    "source": "Stadt Villach",
-    "teaser": "Mit 5. Dezember startete die Wintersaison in der Villacher Alpen Arena. Der Rodelhügel für Kinder ist ab sofort wieder gratis für alle nutzbar. Das Eisklettern wird voraussichtlich ab Jänner möglich …"
    }
   ],
   "sources": [

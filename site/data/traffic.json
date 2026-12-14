@@ -1,8 +1,17 @@
 {
- "updated": "2026-12-14T17:12+01:00",
+ "updated": "2026-12-14T19:59+01:00",
  "data": {
   "stand": "13.12.2026",
   "items": [
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A10 Straßensperre, Folgen Sie der beschilderten Umleitung",
+    "text": "A10 Tauern Autobahn, Villach-West Richtung Knoten Villach, zwischen Villach West (km 173.2) und Knoten Villach (km 183.6), Tunnel Oswaldiberg, im Baustellenbereich, Totalsperre aufgrund von Instandhaltungsarbeiten, Voraussichtliche Dauer: bis circa 05:00 Uhr, Alle werden ab Villach West über U2 zur Auffahrt Villach Warmbad (A2) umgeleitet",
+    "author": "ASFINAG",
+    "updated": "2026-12-14T16:41:14Z",
+    "id": "b2gj1SjzVAVFMoITznkNtQ_A10_1",
+    "origin": "ASFINAG"
+   },
    {
     "section": "Sperren & Umleitungen",
     "text": "Aufgrund eines Fahrbahnschadens auf der A10 Tauernautobahn im Bereich der Baustelle St. Andrä ist eine Sanierungsmaßnahme von Montag, 14. Dezember bis Dienstag, 15. Dezember, erforderlich. Daher kommt es am Montag ab 18 Uhr bis Dienstag, 5 Uhr, in Fahrtrichtung Italien zu einer Sperre des betreffenden Abschnittes. Eine Ableitung von der Autobahn wird es im Bereich Villach West (Abfahrt vor dem Oswaldibergtunnel) geben. Zudem ist die Anschlussstelle Villach-Ossiacher See in Fahrtrichtung Villach im genannten Zeitraum gesperrt.",
@@ -21,6 +30,15 @@
     "updated": "2026-12-11T08:44:37Z",
     "id": "OEAMTC-EVIS/r_OEAMTC-EVIS/3644_TIC-OEAMTC-EVIS/1",
     "origin": "EVIS.AT"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "L32 Ampelregelung, Überlastung, Bauarbeiten, Geschwindigkeitslimits beachten",
+    "text": "L32 - Stockenboier Straße Feistritz an der Drau – Zlan: Im Gemeindegebiet von Stockenboi in beide Richtungen zwischen Kilometer 5.20 und Kilometer 5.56 auf Grund einer Baustelle Geschwindigkeitsbeschränkungen, Wartezeit bei Gegenverkehr und provisorische Ampelregelung von Mittwoch, 02. Dezember 2026, 06.30 Uhr bis Freitag, 18. Dezember 2026, 18.00 Uhr.",
+    "author": "Land Kärnten",
+    "updated": "2026-12-02T12:47:48Z",
+    "id": "EVIS-MC/982c40ec-56ae-4f15-8782-2bfaea5a7fa9",
+    "origin": "Land Kärnten"
    },
    {
     "section": "Baustellen & Sperren",
@@ -51,29 +69,20 @@
    },
    {
     "section": "Baustellen & Sperren",
-    "title": "A10 Reparaturarbeiten, Geschwindigkeitslimits beachten",
-    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach bei Anschlussstelle Paternion-Feistritz ist der rechte Fahrstreifen gesperrt, 14.12.2026 13:45 - 14.12.2026 16:00, Instandsetzung.",
+    "title": "A10 Straßensperre, Instandhaltungsarbeiten",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach zwischen Anschlussstelle Villach West und Anschlussstelle Villach-Ossiacher See gesperrt, 14.12.2026 18:00 - 15.12.2026 05:00, Kleinflächensanierung.",
     "author": "ASFINAG",
-    "updated": "2026-12-14T13:25:25Z",
-    "id": "2395200_1",
+    "updated": "2026-12-14T17:01:25Z",
+    "id": "2394912_1",
     "origin": "ASFINAG"
    },
    {
     "section": "Baustellen & Sperren",
-    "title": "A02 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
-    "text": "A2 Süd Autobahn: In Fahrtrichtung von Arnoldstein nach Klagenfurt zwischen Anschlussstelle Velden West und Anschlussstelle Velden Ost ist der rechte Fahrstreifen gesperrt, 14.12.2026 09:00 - 14.12.2026 15:30, Sonstige Arbeiten.",
+    "title": "A10 Instandhaltungsarbeiten, Geschwindigkeitslimits beachten",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach bei Anschlussstelle Paternion-Feistritz ist der rechte Fahrstreifen gesperrt, 14.12.2026 08:30 - 17.12.2026 15:30, Kleinflächensanierung.",
     "author": "ASFINAG",
-    "updated": "2026-12-14T08:15:25Z",
-    "id": "2395146_2",
-    "origin": "ASFINAG"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A02 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
-    "text": "A2 Süd Autobahn: In Fahrtrichtung von Wien nach Villach bei Anschlussstelle Wernberg ist der rechte Fahrstreifen gesperrt, 14.12.2026 08:30 - 14.12.2026 15:30, Sonstige Arbeiten.",
-    "author": "ASFINAG",
-    "updated": "2026-12-14T07:35:25Z",
-    "id": "2395137_1",
+    "updated": "2026-12-14T07:41:25Z",
+    "id": "2395140_1",
     "origin": "ASFINAG"
    },
    {
@@ -101,15 +110,6 @@
     "author": "ASFINAG",
     "updated": "2026-12-11T08:03:21Z",
     "id": "2395037_1",
-    "origin": "ASFINAG"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A10 Straßensperre, Instandhaltungsarbeiten",
-    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach zwischen Anschlussstelle Villach West und Anschlussstelle Villach-Ossiacher See gesperrt, 14.12.2026 18:00 - 15.12.2026 05:00, Kleinflächensanierung.",
-    "author": "ASFINAG",
-    "updated": "2026-12-09T14:45:19Z",
-    "id": "2394912_1",
     "origin": "ASFINAG"
    },
    {

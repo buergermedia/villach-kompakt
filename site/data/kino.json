@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:12+01:00",
+ "updated": "2026-12-14T19:59+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,130 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Der Kater mit Hut",
-    "times": [
-     {
-      "t": "16:45",
-      "tag": "3D ATMOS"
-     },
-     {
-      "t": "17:45",
-      "tag": null
-     }
-    ],
-    "runtime": 115,
-    "genre": "Komödie, Abenteuer",
-    "rating": "ab 6",
-    "url": "https://www.cineplexx.at/film/der-kater-mit-hut"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Asterix und das Königreich Nubien",
-    "times": [
-     {
-      "t": "17:00",
-      "tag": null
-     }
-    ],
-    "runtime": 88,
-    "genre": "Animation",
-    "rating": "jugendfrei",
-    "url": "https://www.cineplexx.at/film/asterix-und-das-königreich-nubien"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Wie verhext",
-    "times": [
-     {
-      "t": "17:15",
-      "tag": null
-     }
-    ],
-    "runtime": 110,
-    "genre": "Komödie, Abenteuer",
-    "rating": "ab 8",
-    "url": "https://www.cineplexx.at/film/wie-verhext"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Meine Frau, unsere Schwiegertochter und ich",
-    "times": [
-     {
-      "t": "17:30",
-      "tag": null
-     }
-    ],
-    "runtime": 106,
-    "genre": "Komödie",
-    "rating": "ab 6",
-    "url": "https://www.cineplexx.at/film/meine-frau-unsere-schwiegertochter-und-ich"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "I Play Rocky",
-    "times": [
-     {
-      "t": "17:45",
-      "tag": null
-     }
-    ],
-    "runtime": 130,
-    "genre": "Drama",
-    "rating": "ab 10",
-    "url": "https://www.cineplexx.at/film/i-play-rocky"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Ebenezer: Eine Weihnachtsgeschichte",
-    "times": [
-     {
-      "t": "19:00",
-      "tag": null
-     }
-    ],
-    "runtime": 116,
-    "genre": "Fantasy",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/ebenezer-a-christmas-carol"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Die Tribute von Panem: Sunrise on the Reaping",
-    "times": [
-     {
-      "t": "19:15",
-      "tag": "ATMOS"
-     }
-    ],
-    "runtime": 159,
-    "genre": "Fantasy, Action",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Aufputzt is'",
-    "times": [
-     {
-      "t": "19:30",
-      "tag": null
-     }
-    ],
-    "runtime": 99,
-    "genre": "Komödie",
-    "rating": "ab 6",
-    "url": "https://www.cineplexx.at/film/aufputzt-is"
-   },
    {
     "date": "2026-12-14",
     "cinema": "Cineplexx Villach",
@@ -237,7 +113,7 @@
      }
     ],
     "runtime": 88,
-    "genre": "Animation",
+    "genre": "Animation/Zeichentrick",
     "rating": "jugendfrei",
     "url": "https://www.cineplexx.at/film/asterix-und-das-königreich-nubien"
    },
@@ -286,7 +162,7 @@
      }
     ],
     "runtime": 150,
-    "genre": "Action, sci-fi",
+    "genre": "Action, Science-Fiction",
     "rating": "jugendfrei",
     "url": "https://www.cineplexx.at/film/dune-part-three"
    },
@@ -354,7 +230,7 @@
      }
     ],
     "runtime": 150,
-    "genre": "Action, sci-fi",
+    "genre": "Action, Science-Fiction",
     "rating": "jugendfrei",
     "url": "https://www.cineplexx.at/film/dune-part-three"
    },
@@ -369,7 +245,7 @@
      }
     ],
     "runtime": 73,
-    "genre": "Animation",
+    "genre": "Animation/Zeichentrick",
     "rating": "jugendfrei",
     "url": "https://www.cineplexx.at/film/auf-der-suche-nach-der-weihnachtswerkstatt"
    },
@@ -419,7 +295,7 @@
      }
     ],
     "runtime": 88,
-    "genre": "Animation",
+    "genre": "Animation/Zeichentrick",
     "rating": "jugendfrei",
     "url": "https://www.cineplexx.at/film/asterix-und-das-königreich-nubien"
    },
@@ -488,66 +364,6 @@
     "url": "https://www.cineplexx.at/film/violent-night-2"
    },
    {
-    "date": "2026-12-14",
-    "cinema": "Stadtkino Villach",
-    "title": "Die andere Seite",
-    "times": [
-     {
-      "t": "17:15",
-      "tag": null
-     }
-    ],
-    "runtime": null,
-    "genre": "Thriller",
-    "rating": "ab 16",
-    "url": "https://www.cineplexx.at/film/die-andere-seite"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Stadtkino Villach",
-    "title": "Die lieben Eltern",
-    "times": [
-     {
-      "t": "17:30",
-      "tag": null
-     }
-    ],
-    "runtime": null,
-    "genre": "Komödie",
-    "rating": "ab 10",
-    "url": "https://www.cineplexx.at/film/die-lieben-eltern"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Stadtkino Villach",
-    "title": "You Can See Everything",
-    "times": [
-     {
-      "t": "19:15",
-      "tag": "OmU"
-     }
-    ],
-    "runtime": null,
-    "genre": "Doku",
-    "rating": "ab 10",
-    "url": "https://www.cineplexx.at/film/you-can-see-everything"
-   },
-   {
-    "date": "2026-12-14",
-    "cinema": "Stadtkino Villach",
-    "title": "2 Aile Arasında",
-    "times": [
-     {
-      "t": "19:45",
-      "tag": "OmU"
-     }
-    ],
-    "runtime": null,
-    "genre": "Komödie, Familie",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/2-aile-arasinda"
-   },
-   {
     "date": "2026-12-15",
     "cinema": "Stadtkino Villach",
     "title": "Auf der Suche nach der Weihnachtswerkstatt",
@@ -558,7 +374,7 @@
      }
     ],
     "runtime": 73,
-    "genre": "Animation",
+    "genre": "Animation/Zeichentrick",
     "rating": "jugendfrei",
     "url": "https://www.cineplexx.at/film/auf-der-suche-nach-der-weihnachtswerkstatt"
    },
@@ -573,7 +389,7 @@
      }
     ],
     "runtime": 116,
-    "genre": "Drama, biographie",
+    "genre": "Drama, Biografie",
     "rating": "ab 12",
     "url": "https://www.cineplexx.at/film/bruno-der-junge-kreisky"
    },
@@ -617,7 +433,7 @@
       "tag": null
      }
     ],
-    "runtime": null,
+    "runtime": 93,
     "genre": "Krimi",
     "rating": "ab 12",
     "url": "https://www.cineplexx.at/film/kommissar-jennerwein-hochsaison"
@@ -632,8 +448,8 @@
       "tag": "OV"
      }
     ],
-    "runtime": null,
-    "genre": "Doku",
+    "runtime": 175,
+    "genre": "Dokumentation",
     "rating": "ab 10",
     "url": "https://www.cineplexx.at/film/you-can-see-everything"
    },
@@ -647,7 +463,7 @@
       "tag": "OmU"
      }
     ],
-    "runtime": null,
+    "runtime": 144,
     "genre": "Komödie, Familie",
     "rating": "ab 12",
     "url": "https://www.cineplexx.at/film/2-aile-arasinda"
@@ -665,7 +481,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
+    "url": "/movies/film.php?movie_id=24400"
    },
    {
     "date": "2026-12-14",
@@ -680,7 +496,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
+    "url": "/movies/film.php?movie_id=24397"
    },
    {
     "date": "2026-12-15",
@@ -695,7 +511,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
+    "url": "/movies/film.php?movie_id=24400"
    },
    {
     "date": "2026-12-15",
@@ -710,7 +526,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
+    "url": "/movies/film.php?movie_id=24397"
    },
    {
     "date": "2026-12-16",
@@ -725,7 +541,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
+    "url": "/movies/film.php?movie_id=24400"
    },
    {
     "date": "2026-12-16",
@@ -740,7 +556,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
+    "url": "/movies/film.php?movie_id=24397"
    }
   ],
   "errors": []
