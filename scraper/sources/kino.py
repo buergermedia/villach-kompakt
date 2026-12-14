@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from urllib.parse import urljoin
 import re
 from datetime import date, timedelta
 
@@ -79,7 +80,7 @@ def parse_uncut(html: str, cinema: str, link: str) -> list[dict]:
                 a = li.find("a")
                 out.append({"date": d.isoformat(), "cinema": cinema, "title": clean(title_el.get_text()),
                             "times": times, "runtime": None, "genre": None, "rating": None,
-                            "url": a["href"] if a and a.get("href") else link})
+                            "url": urljoin(link, a["href"]) if a and a.get("href") else link})  # Links auf uncut.at sind relativ
     return out
 
 
