@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>Drau G'schichten</title>
+ <entry>
+  <id>yt:video:WtHubswvhko</id>
+  <yt:videoId>WtHubswvhko</yt:videoId>
+  <title>Auf der berühmtesten Römerkarte klafft bei Villach eine Lücke. 🗺️</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/WtHubswvhko"/>
+  <published>2026-12-11T09:00:35+00:00</published>
+  <media:group>
+   <media:thumbnail url="https://i4.ytimg.com/vi/WtHubswvhko/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Die Tabula Peutingeriana zeigt die Straße von Italien nach Virunum – aber an drei Stationen steht kein Name. Eine davon war wohl Santicum.
+
+📚 Quellen:
+https://tp-online.ku.de/
+
+#villach #draugschichten</media:description>
+  </media:group>
+ </entry>
+ <entry>
+  <yt:videoId>7KHBp5XICWE</yt:videoId>
+  <title>Heute vor 336 Jahren stürzte der #Stadtpfarrturm ein. #villach #kaernten #geschichte #draugschichten</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/7KHBp5XICWE"/>
+  <published>2026-12-04T09:00:00+00:00</published>
+  <media:group><media:description>#villach</media:description></media:group>
+ </entry>
+</feed>
