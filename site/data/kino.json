@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:02+01:00",
+ "updated": "2026-12-14T20:16+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,21 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Der perfekte Urlaub",
-    "times": [
-     {
-      "t": "20:00",
-      "tag": null
-     }
-    ],
-    "runtime": 126,
-    "genre": "Komödie",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/der-perfekte-urlaub"
-   },
    {
     "date": "2026-12-14",
     "cinema": "Cineplexx Villach",
