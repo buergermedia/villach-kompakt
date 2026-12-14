@@ -1,15 +1,7 @@
 {
-  "_info": "Diese Datei pflegst du selbst: neue Reels oben in 'stories' eintragen. url = Link zum Reel, thumbnail = Bild-URL (optional).",
+  "_info": "Videos vom YouTube-Kanal erscheinen automatisch. Hier nur zusätzliche Beiträge eintragen, die es nicht auf YouTube gibt (z. B. nur auf Instagram): title, teaser, url, date, platform, thumbnail (optional).",
   "intro": "Villach in kurzen Reels – Geschichte, Kurioses und Menschen aus der Stadt.",
   "instagram": "https://www.instagram.com/drau.gschichten/",
   "youtube": "https://www.youtube.com/@drau.geschichten",
-  "stories": [
-    {
-      "title": "Der Villacher Kirchtag",
-      "teaser": "Wie aus einem Fest Österreichs größtes Brauchtumsfest wurde.",
-      "url": "https://www.instagram.com/drau.gschichten/",
-      "date": "2026-11-21",
-      "platform": "Instagram"
-    }
-  ]
+  "stories": []
 }
