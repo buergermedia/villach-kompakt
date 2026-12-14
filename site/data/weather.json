@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14T22:24+01:00",
+ "updated": "2026-12-14T23:53+01:00",
  "data": {
-  "updated": "2026-12-14T19:19:26Z",
+  "updated": "2026-12-14T19:19:10Z",
   "now": {
    "temp": 1,
    "symbol": "cloudy",
    "icon": "☁️",
    "text": "bewölkt",
-   "wind_kmh": 4
+   "wind_kmh": 5
   },
   "days": [
    {
