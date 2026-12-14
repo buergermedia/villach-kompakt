@@ -121,6 +121,13 @@ sowie Lokale, die ihr Menü nur auf Facebook oder Instagram posten (z. B. Villac
 
 ---
 
+## Als App speichern
+
+- **iPhone:** Seite in Safari öffnen → Teilen → **Zum Home-Bildschirm** (Schalter „Als Web-App öffnen“ an lassen).
+- **Mac:** Seite in Safari öffnen → **Ablage → Zum Dock hinzufügen…**; in Chrome: Installieren-Symbol in der Adressleiste.
+- Name unter dem Icon: **VI kompakt**. Ohne Internet zeigt die App den zuletzt geladenen Stand (Offline-Speicher `site/sw.js`).
+- **Hell / Dunkel / Auto:** Knopf rechts oben. „Auto“ folgt der Einstellung des Geräts; die Wahl wird im Browser gemerkt.
+
 ## Texterkennung und doppelte Einträge
 
 - **Gescannte PDFs** (ohne Textebene) werden automatisch per Texterkennung (Tesseract, Deutsch) gelesen.
