@@ -488,7 +488,7 @@ def parse_youtube(xml: str) -> list[dict]:
         first = clean(desc.strip().split("\n")[0]) if desc else ""
         if first.startswith("#") or len(first) < 15:
             first = ""
-        m = re.match(r"(.{20,170}?[.!?])(\s|$)", first)
+        m = re.match(r"(.{20,170}?(?<!\d)[.!?])(\s|$)", first)  # "am 30." ist kein Satzende
         out.append({
             "title": title,
             "teaser": m.group(1) if m else first[:170],
