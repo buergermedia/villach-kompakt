@@ -674,3 +674,9 @@ def test_youtube_kurztext_datum_kein_satzende():
            '<media:group><media:description>Eröffnet wurde er am 30. Mai 1864 als Südbahnhof. Später mehr.</media:description>'
            '</media:group></entry></feed>')
     assert parse_youtube(xml)[0]["teaser"] == "Eröffnet wurde er am 30. Mai 1864 als Südbahnhof."
+
+
+def test_uncut_links_absolut():
+    from sources.kino import parse_uncut
+    shows = parse_uncut(fx("uncut_filmstudio.html"), "Filmstudio im Stadtkino", "https://www.uncut.at/villach/filmstudio/")
+    assert shows and all(s["url"].startswith("https://www.uncut.at/") for s in shows)
