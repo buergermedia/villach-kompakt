@@ -1,0 +1,124 @@
+[
+{
+"titleCalculated": "Auf der Suche nach der Weihnachtswerkstatt",
+"runTime": 73,
+"genres": [
+"animation"
+],
+"rating": "Youth free",
+"shortURL": "auf-der-suche-nach-der-weihnachtswerkstatt",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/Weihnachtswerkstatt-Poster-A4_online-1-scaled-DATE_kl.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T17:30:00+01:00",
+"screenName": "Hall 1",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000126",
+"shortName": "NSt"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Bruno - Der junge Kreisky",
+"runTime": 116,
+"genres": [
+"Drama",
+"biographie",
+"history"
+],
+"rating": "From 12 years",
+"shortURL": "bruno-der-junge-kreisky",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/Bruno-Poster-A5-RGB-2_712px.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T17:45:00+01:00",
+"screenName": "Hall 2",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000126",
+"shortName": "NSt"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Minotaurus",
+"runTime": 142,
+"genres": [
+"Drama"
+],
+"rating": "ab 16",
+"shortURL": "minotaurus-2026",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/MINOTAURUS_A1_poly-scaled_kl.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T19:00:00+01:00",
+"screenName": "Hall 1",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000126",
+"shortName": "NSt"
+},
+{
+"id": "0000000110",
+"shortName": "OL 1.20€"
+},
+{
+"id": "0000000036",
+"shortName": "OmU"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Teambuilding 2",
+"runTime": 110,
+"genres": [
+"comedy"
+],
+"rating": "ab 16",
+"shortURL": "teambuilding-2",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/Teambuilding2_POSTER_712px.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T20:00:00+01:00",
+"screenName": "Hall 2",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000126",
+"shortName": "NSt"
+},
+{
+"id": "0000000036",
+"shortName": "OmU"
+}
+],
+"status": "green"
+}
+]
+}
+]

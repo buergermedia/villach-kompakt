@@ -1,0 +1,11 @@
+[
+{"name":"Winter Opening 2026","location":[{"name":"Start: Gerlitzen Talstation","address":{"addressLocality":"Treffen am Ossiachersee"}}],"eventSchedule":[{"startDate":"2026-12-14","endDate":"2026-12-14","startTime":"14:00"}]},
+{"name":"Christkindlmarkt Feldkirchen","location":[{"name":"Hauptplatz Feldkirchen","address":{"addressLocality":"Feldkirchen in Kärnten"}}],"eventSchedule":[{"startDate":"2026-12-04","endDate":"2026-12-20","startTime":"18:00"}]},
+{"name":"Die Paldauer - Weihnachtskonzert","location":[{"name":"Congress Center Villach","address":{"addressLocality":"Villach"}}],"eventSchedule":[{"startDate":"2026-12-14","endDate":"2026-12-14","startTime":"20:00"}]},
+{"name":"Kreativ-Workshop mit Lisa Engel","location":[{"name":"Westbahnhoffnung Villach","address":{"addressLocality":"Villach"}}],"eventSchedule":[{"startDate":"2026-12-15","endDate":"2026-12-15","startTime":"10:00"}]},
+{"name":"Mario Oberhofer lädt zum künstlerischen Abschied","location":[{"name":"Haus der künstlerischen Begegnung St. Martin","address":{"addressLocality":"Villach / St. Martin"}}],"eventSchedule":[{"startDate":"2026-12-17","endDate":"2026-12-17","startTime":"18:00"}]},
+{"name":"Sing mit - TATA","location":[{"name":"Café Seerose am Aichwaldsee","address":{"addressLocality":"Unteraichwald"}}],"eventSchedule":[{"startDate":"2026-12-17","endDate":"2026-12-17","startTime":"19:00"}]},
+{"name":"Kino des Lebens: Unbegreiflich ...","location":[{"name":"Filmstudio im Stadtkino","address":{"addressLocality":"Villach"}}],"eventSchedule":[{"startDate":"2026-12-17","endDate":"2026-12-17","startTime":"19:30"}]},
+{"name":"Gaia Banfi | Support: fridolin_schneck","location":[{"name":"Kulturhof:villach","address":{"addressLocality":"Villach"}}],"eventSchedule":[{"startDate":"2026-12-17","endDate":"2026-12-17","startTime":"20:00"}]},
+{"name":"Weihnachtskonzert der MMS Feldkirchen","location":[{"name":"Stadtsaal Feldkirchen","address":{"addressLocality":"Feldkirchen in Kärnten"}}],"eventSchedule":[{"startDate":"2026-12-16","endDate":"2026-12-16","startTime":"18:30"}]}
+]

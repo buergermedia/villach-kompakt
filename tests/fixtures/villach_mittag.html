@@ -1,0 +1,1529 @@
+<!DOCTYPE html><html lang="de-AT" xmlns="http://www.w3.org/1999/xhtml"><head id="head"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+svg.icon { fill: currentcolor; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.top-nav__logo, .mobile-menu__logo img { background-color: transparent; }
+
+header .top-nav__list-item > a, header .top-nav__list-item > a[data-href="search-anchor"].active { padding-top: 85px !important; }
+
+li.breadcrumb__list-item.no-children:first-child { display: none; }
+
+.top-nav__logo img { height: auto; }
+
+.top-nav__list-item > a { padding-bottom: 0px !important; padding-top: 65px !important; }
+
+.top-nav__list-item a[data-href="search-anchor"] { border-left: 0.0625rem solid rgb(229, 229, 229); }
+
+.search { margin-top: 55px; }
+
+.mobile-menu { margin: -10px 0px 0px 10px; border-top: 10px solid rgb(255, 232, 67); }
+
+.js-show-1.js-breadcrumb-fixed { margin: 0px 0px 0px 10px; width: -webkit-fill-available; }
+
+.mobile-nav__logo, .top-nav__logo--yellow, a.mobile-menu__logo, li.top-nav__list-item.top-nav__list-item--yellow.js-top-nav--hidden, a.mobile-menu__search-icon { background-color: transparent; }
+
+form { border-top: 10px solid rgb(255, 232, 79); border-left: 10px solid rgb(255, 232, 79); }
+
+.sticky.is-stuck.is-at-top { border-top: 10px solid rgb(255, 232, 67); }
+
+.off-canvas-wrapper-inner { background-color: rgb(255, 232, 67); }
+
+@media screen and (min-width: 1200px) and (max-width: 1920px) {
+  form { border-top: 30px solid rgb(255, 232, 79); border-left: 30px solid rgb(255, 232, 79); }
+  .sticky.is-stuck.is-at-top { border-top: 30px solid rgb(255, 232, 67); }
+  .js-show-1.js-breadcrumb-fixed { margin: 30px 0px 0px 30px; width: -webkit-fill-available; }
+  .mobile-menu { margin: -30px 0px 0px 30px; border-top: 30px solid rgb(255, 232, 67); }
+}
+
+@media screen and (max-width: 1200px) and (min-width: 768px) {
+  form { border-top: 20px solid rgb(255, 232, 79); border-left: 20px solid rgb(255, 232, 79); }
+  .sticky.is-stuck.is-at-top { border-top: 20px solid rgb(255, 232, 67); }
+  .js-show-1.js-breadcrumb-fixed { margin: 20px 0px 0px 20px; width: -webkit-fill-available; }
+  .mobile-menu { margin: -20px 0px 0px 20px; border-top: 20px solid rgb(255, 232, 67); }
+}
+
+@media screen and (min-width: 1920px) {
+  .search { margin-top: 75px; }
+  form { border-top: 50px solid rgb(255, 232, 79); border-left: 50px solid rgb(255, 232, 79); }
+  .sticky.is-stuck.is-at-top { border-top: 50px solid rgb(255, 232, 67); }
+  .js-show-1.js-breadcrumb-fixed { margin: 50px 0px 0px 50px; width: -webkit-fill-available; }
+  .mobile-menu { margin: -50px 0px 0px 50px; border-top: 50px solid rgb(255, 232, 67); }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+li.breadcrumb__list-item:last-child .breadcrumb-list__circle { background-color: rgb(242, 242, 242); pointer-events: none; cursor: default; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+label[for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_7"] { display: none; }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+.date-VM .control-group-inline { display: flex; align-items: center; }
+
+.date-VM .control-group-inline .form-control { margin-bottom: 0px; }
+
+.item.lunch-item.lunch-backg { border: 22px solid rgb(255, 232, 67); padding-top: 25px; }
+
+.slider { position: relative; cursor: pointer; }
+
+.switch-section { display: flex; justify-content: center; gap: 10px; }
+
+.filter-section { width: 100%; display: flex; justify-content: center; padding-bottom: 25px; }
+
+.switch-section span, .filter-section .center-col { font-weight: 600; }</style><meta http-equiv="origin-trial" content="A7vZI3v+Gz7JfuRolKNM4Aff6zaGuT7X0mf3wtoZTnKv6497cVMnhy03KDqX7kBz/q/iidW7srW31oQbBt4VhgoAAACUeyJvcmlnaW4iOiJodHRwczovL3d3dy5nb29nbGUuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZSwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ=="><meta http-equiv="origin-trial" content="A7vZI3v+Gz7JfuRolKNM4Aff6zaGuT7X0mf3wtoZTnKv6497cVMnhy03KDqX7kBz/q/iidW7srW31oQbBt4VhgoAAACUeyJvcmlnaW4iOiJodHRwczovL3d3dy5nb29nbGUuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZSwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ=="><script type="text/javascript" async="" charset="utf-8" src="https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__de_at.js" crossorigin="anonymous" integrity="sha384-drdKZmG8DPTB8DTHG8pWDqjm/x3WoYhy8VdZebI6XTdCt+2sznAohU6JIp26cd99"></script><script type="text/javascript" async="" charset="utf-8" src="https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js" crossorigin="anonymous" integrity="sha384-BW3PMVtFCFjIkyC+6D7qbrLSvamKr2VD9TBlnwgormGLX1Spn4KuIiTAGmQUOvkt"></script><script async="" src="https://villach.containers.piwik.pro/939b0e95-33ed-4c69-9638-be49aa7da0ae.js"></script><script type="text/javascript">console.log("Piwik PRO script loaded from legalweb");
+(function(window, document, dataLayerName, id) {
+window[dataLayerName]=window[dataLayerName]||[],window[dataLayerName].push({start:(new Date).getTime(),event:"stg.start"});var scripts=document.getElementsByTagName('script')[0],tags=document.createElement('script');
+function stgCreateCookie(a,b,c){var d="";if(c){var e=new Date;e.setTime(e.getTime()+24*c*60*60*1e3),d="; expires="+e.toUTCString()}document.cookie=a+"="+b+d+"; path=/"}
+var isStgDebug=(window.location.href.match("stg_debug")||document.cookie.match("stg_debug"))&&!window.location.href.match("stg_disable_debug");stgCreateCookie("stg_debug",isStgDebug?1:"",isStgDebug?14:-1);
+var qP=[];dataLayerName!=="dataLayer"&&qP.push("data_layer_name="+dataLayerName),isStgDebug&&qP.push("stg_debug");var qPString=qP.length>0?("?"+qP.join("&")):"";
+tags.async=!0,tags.src="https://villach.containers.piwik.pro/"+id+".js"+qPString,scripts.parentNode.insertBefore(tags,scripts);
+!function(a,n,i){a[n]=a[n]||{};for(var c=0;c<i.length;c++)!function(i){a[n][i]=a[n][i]||{},a[n][i].api=a[n][i].api||function(){var a=[].slice.call(arguments,0);"string"==typeof a[0]&&window[dataLayerName].push({event:n+"."+i+":"+a[0],parameters:[].slice.call(arguments,1)})}}(i[c])}(window,"ppms",["tm","cm"]);
+})(window, document, 'dataLayer', '939b0e95-33ed-4c69-9638-be49aa7da0ae');</script><title>
+	Mittagsmenüs | Stadt Villach
+</title> 
+<meta http-equiv="pragma" content="no-cache"> 
+<meta http-equiv="content-style-type" content="text/css"> 
+<meta http-equiv="content-script-type" content="text/javascript"> 
+<link href="https://villach.at/CMSPages/GetResource.ashx?stylesheetname=Site" type="text/css" rel="stylesheet">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link href="https://villach.at/CMSPages/GetResource.ashx?stylesheetfile=/App_Themes/DD/styles/app.min.css?v=1" rel="stylesheet" as="mainstyle">
+<link href="https://villach.at/CMSPages/GetResource.ashx?stylesheetname=ResponsiveTable" type="text/css" rel="stylesheet">
+<link href="https://villach.at/CMSPages/GetResource.ashx?stylesheetname=ValueMaster" type="text/css" rel="stylesheet">
+<link type="text/css" rel="stylesheet" href="https://cdn1.legalweb.io/c02f6f68-546f-4d22-85bd-f5cf2e181008.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="2nkqGQWwz5X4q7p_rGYADABfJ5oQyQBdZYonBp7KKvc">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://villach.at/CMSScripts/Custom/ResponsiveTable.js"></script>
+
+<meta class="foundation-mq"></head><body class="LTR Chrome DEAT ContentBody"><div id="lwb-content"> <div class="sp-dsgvo sp-dsgvo-popup-overlay not-accepted" style="opacity: 1; display: block;"> <div class="sp-dsgvo-privacy-popup using-mouse show" role="dialog" aria-modal="true" tabindex="0" data-lwlang="de" aria-label="Bereich um Einstellungen zum Datenschutz vorzunehmen."> <div class="sp-dsgvo-popup-top"> <div> <div class="sp-dsgvo-logo-wrapper"> <img src="https://villach.at/VillachPortal/media/ContentImages/villach-yellow-logo.jpg" class="sp-dsgvo-popup-logo" alt="Logo des Betreibers der Seite." title="Logo des Betreibers der Seite." aria-label="Logo des Betreibers der Seite."> </div> <div> <div style="display: flex; justify-content: space-between"> <div class="sp-dsgvo-privacy-popup-title"> <div class="sp-dsgvo-privacy-popup-title-general">Datenschutzinformation</div> <div class="sp-dsgvo-privacy-popup-title-details" style="display: none">Details</div> </div> <div style="text-align: right"> <a href="https://villach.at/stadtmarketing/mittagsmenue#" id="sp-dsgvo_popup_close-2" class="sp-dsgvo-popup-close close" aria-label="Link zum Schließen des Popups"> <svg width="10" height="10"> <line x1="0" y1="0" x2="10" y2="10"></line> <line x1="0" y1="10" x2="10" y2="0"></line> </svg><!-- #dsgvo_popup_close --> </a> </div> </div> <div style="display: flex; justify-content: space-between; flex-wrap: wrap;"> <div class="sp-dsgvo-link-wrapper"> <a href="https://villach.at/impressum" tabindex="0" rel="noopener" aria-label="Link zum Impressum" target="_blank" class="align-top">Impressum</a> <span>|</span> <a href="https://villach.at/datenschutz" tabindex="0" rel="noopener" aria-label="Link zur Datenschutzerklärung" target="_blank" class="align-top">Datenschutz</a> </div> <div id="last-action-date-container" style="display: none" title="Zeitpunkt Ihrer letzten Änderung (Zustimmung bzw. Ablehnung)"> Ihre Auswahl vom <span></span> </div> </div> </div> <div class="sp-dsgvo-header-description-text"> Der datenschutzrechtliche Verantwortliche (Stadt Villach, Österreich) würde gerne mit folgenden Diensten Ihre personenbezogenen Daten verarbeiten. Zur Personalisierung können Technologien wie Cookies, LocalStorage usw. verwendet werden. Dies ist für die Nutzung der Website nicht notwendig, ermöglicht aber eine noch engere Interaktion mit Ihnen. Falls gewünscht, können Sie Ihre Einwilligung jederzeit via unserer Datenschutzerklärung anpassen oder widerrufen. </div> </div> <!--header wrapper sm--> </div><!-- .popup-top --> <div class="sp-dsgvo-privacy-content" id="sp-dsgvo-privacy-content"> <div id="sp-dsgvo-privacy-content-category-content" class="sp-dsgvo-privacy-content-category-content" data-simplebar="init"><div class="simplebar-wrapper" style="margin: 0px;"><div class="simplebar-height-auto-observer-wrapper"><div class="simplebar-height-auto-observer"></div></div><div class="simplebar-mask"><div class="simplebar-offset" style="right: 0px; bottom: 0px;"><div class="simplebar-content-wrapper" tabindex="0" role="region" aria-label="scrollable content" style="height: auto; overflow: hidden;"><div class="simplebar-content" style="padding: 0px;"><div class="sp-dsgvo-category-container"><div><div class="sp-dsgvo-category-name"><div>Targeting / Profiling / Werbung <small>(1 Dienst)</small></div></div><div style="display: flex; justify-content: space-between"><div class="sp-dsgvo-category-description">Personalisierte Werbung außerhalb unserer Website</div><div class="sp-dsgvo-category-toggle"><div class="switch switch-green" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-targeting_profiling"><input type="checkbox" class="switch-input switch-input-category" value="1" name="sp-dsgvo-switch-category-targeting_profiling" data-slug="targeting_profiling" id="sp-dsgvo-switch-category-targeting_profiling" aria-hidden="true" aria-labelledby="sl-targeting_profiling"><span class="switch-label" id="sl-targeting_profiling" data-on="ja" data-off="nein" role="switch" aria-checked="false" aria-labelledby="sr-targeting_profiling"></span><span class="switch-handle" role="button" aria-labelledby="sr-targeting_profiling"></span><span class="sr-only" aria-hidden="true" id="sr-targeting_profiling">Switch zum Einwilligen bzw. Ablehnen der Kategorie Targeting / Profiling / Werbung</span></div></div></div></div><hr><div class="sp-dsgvo-category-item"><div><div class="sp-dsgvo-category-item-name">LinkedIn Pixel</div><div class="sp-dsgvo-category-item-company">LinkedIn Ireland Unlimited Company, Irland</div><div class="sp-dsgvo-category-item-description-url d-block d-sm-none"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="profiling_linkedin" data-title="LinkedIn Pixel">Alle Details<span class="sr-only">zu LinkedIn Pixel</span></a></div></div><div class="sp-dsgvo-category-item-actions"><div class="sp-dsgvo-category-item-description-url d-none d-sm-flex"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="profiling_linkedin" data-title="LinkedIn Pixel">Alle Details<span class="sr-only">zu LinkedIn Pixel</span></a></div><div class="sp-dsgvo-category-item-toggle"><div class="switch switch-green float-right" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-profiling_linkedin"><input type="checkbox" class="switch-input sp-dsgvo-switch-integration" value="1" name="sp-dsgvo-switch-integration-profiling_linkedin" data-slug="profiling_linkedin" data-category="targeting_profiling" id="sp-dsgvo-switch-integration-profiling_linkedin" aria-hidden="true" aria-labelledby="sl-profiling_linkedin"><span class="switch-label" id="sl-profiling_linkedin" data-on="ja" data-off="nein"></span><span class="switch-handle" role="button" aria-labelledby="sr-profiling_linkedin"></span><span class="sr-only" aria-hidden="true" id="sr-profiling_linkedin">Switch zum Einwilligen bzw. Ablehnen des Dienstes LinkedIn Pixel</span></div></div></div></div><div class="service-details-text-profiling_linkedin" style="display: none;">Beim Besuch dieser Website werden personenbezogene Daten verarbeitet. Dabei verarbeitete Datenkategorien: Daten über die Nutzung der Website sowie die Protokollierung von Klicks auf einzelne Elemente. Zweck der Verarbeitung: Untersuchung des Nutzungsverhaltens, Analyse der Wirkung von Online-Marketing Maßnahmen und Auswahl von Online-Werbung auf anderen Plattformen, die mittels Real-Time-Bidding anhand des Nutzungsverhaltens automatisch ausgewählt werden. Die Rechtsgrundlage für die Verarbeitung: Ihre Einwilligung nach Art. 6 (1) a DSGVO. Eine Übermittlung von Daten erfolgt: an den selbständigen Verantwortlichen LinkedIn Ireland Unlimited Company, Wilton Place, Dublin, D02 X527, Irland. Die Rechtsgrundlage für die Datenübermittlung an LinkedIn Ireland Unlimited Company ist Ihre Einwilligung nach Art. 6 (1) a DSGVO. Dies kann auch eine Übermittlung von personenbezogenen Daten in ein Land außerhalb der Europäischen Union bedeuten. Die Übermittlung der Daten in die USA erfolgt aufgrund Art. 45 DSGVO iVm der Angemessenheitsentscheidung C(2023) 4745 der Europäischen Kommission, da sich der Datenempfänger zur Einhaltung der Grundsätze der Datenverarbeitung des Data Privacy Frameworks (DPF) verpflichtet hat. Dauer der Verarbeitung: ist variabel und endet mit dem Wegfall des Verarbeitungszwecks. </div></div><div class="sp-dsgvo-category-container"><div><div class="sp-dsgvo-category-name"><div>Sonstige Inhalte <small>(5 Dienste)</small></div></div><div style="display: flex; justify-content: space-between"><div class="sp-dsgvo-category-description">Einbindung zusätzlicher Informationen</div><div class="sp-dsgvo-category-toggle"><div class="switch switch-green" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-contents_embedds"><input type="checkbox" class="switch-input switch-input-category" value="1" name="sp-dsgvo-switch-category-contents_embedds" data-slug="contents_embedds" id="sp-dsgvo-switch-category-contents_embedds" aria-hidden="true" aria-labelledby="sl-contents_embedds"><span class="switch-label" id="sl-contents_embedds" data-on="ja" data-off="nein" role="switch" aria-checked="false" aria-labelledby="sr-contents_embedds"></span><span class="switch-handle" role="button" aria-labelledby="sr-contents_embedds"></span><span class="sr-only" aria-hidden="true" id="sr-contents_embedds">Switch zum Einwilligen bzw. Ablehnen der Kategorie Sonstige Inhalte</span></div></div></div></div><hr><div class="sp-dsgvo-category-item"><div><div class="sp-dsgvo-category-item-name">YouTube</div><div class="sp-dsgvo-category-item-company">Google Ireland Limited, Irland</div><div class="sp-dsgvo-category-item-description-url d-block d-sm-none"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_youtube" data-title="YouTube">Alle Details<span class="sr-only">zu YouTube</span></a></div></div><div class="sp-dsgvo-category-item-actions"><div class="sp-dsgvo-category-item-description-url d-none d-sm-flex"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_youtube" data-title="YouTube">Alle Details<span class="sr-only">zu YouTube</span></a></div><div class="sp-dsgvo-category-item-toggle"><div class="switch switch-green float-right" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-embeddings_youtube"><input type="checkbox" class="switch-input sp-dsgvo-switch-integration" value="1" name="sp-dsgvo-switch-integration-embeddings_youtube" data-slug="embeddings_youtube" data-category="contents_embedds" id="sp-dsgvo-switch-integration-embeddings_youtube" aria-hidden="true" aria-labelledby="sl-embeddings_youtube"><span class="switch-label" id="sl-embeddings_youtube" data-on="ja" data-off="nein"></span><span class="switch-handle" role="button" aria-labelledby="sr-embeddings_youtube"></span><span class="sr-only" aria-hidden="true" id="sr-embeddings_youtube">Switch zum Einwilligen bzw. Ablehnen des Dienstes YouTube</span></div></div></div></div><div class="service-details-text-embeddings_youtube" style="display: none;">Beim Zugriff auf manche Teildienste unserer Website werden zusätzliche personenbezogene Daten verarbeitet. Dabei verarbeitete Datenkategorien: technische Verbindungsdaten des Serverzugriffs (IP-Adresse, Datum, Uhrzeit, abgefragte Seite, Browser-Informationen) und Daten zur Erstellung von Nutzungsstatistiken. Zweck der Verarbeitung: Auslieferung von Inhalten, die von Dritten bereitgestellt werden, Auswahl von Online-Werbung auf anderen Plattformen, die mittels Real-Time-Bidding anhand des Nutzungsverhaltens automatisch ausgewählt werden und Übermittlung und Darstellung von Video-Inhalten. Die Rechtsgrundlage für die Verarbeitung: Ihre Einwilligung nach Art. 6 (1) a DSGVO. Eine Übermittlung von Daten erfolgt: in gemeinsamer Verantwortung an Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dies kann auch eine Übermittlung von personenbezogenen Daten in ein Land außerhalb der Europäischen Union bedeuten. Die Übermittlung der Daten in die USA erfolgt aufgrund Art. 45 DSGVO iVm der Angemessenheitsentscheidung C(2023) 4745 der Europäischen Kommission, da sich der Datenempfänger zur Einhaltung der Grundsätze der Datenverarbeitung des Data Privacy Frameworks (DPF) verpflichtet hat. Dauer der Verarbeitung: ist variabel und endet mit dem Wegfall des Verarbeitungszwecks. </div><div class="sp-dsgvo-category-item"><div><div class="sp-dsgvo-category-item-name">Open Street Map</div><div class="sp-dsgvo-category-item-company">OpenStreetMap Foundation</div><div class="sp-dsgvo-category-item-description-url d-block d-sm-none"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_openstreetmap" data-title="Open Street Map">Alle Details<span class="sr-only">zu Open Street Map</span></a></div></div><div class="sp-dsgvo-category-item-actions"><div class="sp-dsgvo-category-item-description-url d-none d-sm-flex"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_openstreetmap" data-title="Open Street Map">Alle Details<span class="sr-only">zu Open Street Map</span></a></div><div class="sp-dsgvo-category-item-toggle"><div class="switch switch-green float-right" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-embeddings_openstreetmap"><input type="checkbox" class="switch-input sp-dsgvo-switch-integration" value="1" name="sp-dsgvo-switch-integration-embeddings_openstreetmap" data-slug="embeddings_openstreetmap" data-category="contents_embedds" id="sp-dsgvo-switch-integration-embeddings_openstreetmap" aria-hidden="true" aria-labelledby="sl-embeddings_openstreetmap"><span class="switch-label" id="sl-embeddings_openstreetmap" data-on="ja" data-off="nein"></span><span class="switch-handle" role="button" aria-labelledby="sr-embeddings_openstreetmap"></span><span class="sr-only" aria-hidden="true" id="sr-embeddings_openstreetmap">Switch zum Einwilligen bzw. Ablehnen des Dienstes Open Street Map</span></div></div></div></div><div class="service-details-text-embeddings_openstreetmap" style="display: none;">Beim Zugriff auf manche Teildienste unserer Website werden zusätzliche personenbezogene Daten verarbeitet. Dabei verarbeitete Datenkategorien: technische Verbindungsdaten des Serverzugriffs (IP-Adresse, Datum, Uhrzeit, abgefragte Seite, Browser-Informationen) und Daten zur Erstellung von Nutzungsstatistiken. Zweck der Verarbeitung: Auslieferung von Inhalten, die von Dritten bereitgestellt werden, Auswahl von Online-Werbung auf anderen Plattformen, die mittels Real-Time-Bidding anhand des Nutzungsverhaltens automatisch ausgewählt werden und Anzeige interaktiver Karten. Die Rechtsgrundlage für die Verarbeitung: Ihre Einwilligung nach Art. 6 (1) a DSGVO. Eine Übermittlung von Daten erfolgt: in gemeinsamer Verantwortung an OpenStreetMap Foundation, St Johns Innovation Centre, Cowley Road, Cambridge, CB4 0WS. Dies kann auch eine Übermittlung von personenbezogenen Daten in ein Land außerhalb der Europäischen Union bedeuten. Die Übermittlung der Daten in das Vereinigte Königreich erfolgt aufgrund Art. 45 DSGVO iVm der Angemessenheitsentscheidung C(2021) 4800 der Europäischen Kommission. Dauer der Verarbeitung: ist variabel und endet mit dem Wegfall des Verarbeitungszwecks. </div><div class="sp-dsgvo-category-item"><div><div class="sp-dsgvo-category-item-name">Google reCaptcha</div><div class="sp-dsgvo-category-item-company">Google Ireland Limited, Irland</div><div class="sp-dsgvo-category-item-description-url d-block d-sm-none"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_captcha_google" data-title="Google reCaptcha">Alle Details<span class="sr-only">zu Google reCaptcha</span></a></div></div><div class="sp-dsgvo-category-item-actions"><div class="sp-dsgvo-category-item-description-url d-none d-sm-flex"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_captcha_google" data-title="Google reCaptcha">Alle Details<span class="sr-only">zu Google reCaptcha</span></a></div><div class="sp-dsgvo-category-item-toggle"><div class="switch switch-green float-right" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-embeddings_captcha_google"><input type="checkbox" class="switch-input sp-dsgvo-switch-integration" value="1" name="sp-dsgvo-switch-integration-embeddings_captcha_google" data-slug="embeddings_captcha_google" data-category="contents_embedds" id="sp-dsgvo-switch-integration-embeddings_captcha_google" aria-hidden="true" aria-labelledby="sl-embeddings_captcha_google"><span class="switch-label" id="sl-embeddings_captcha_google" data-on="ja" data-off="nein"></span><span class="switch-handle" role="button" aria-labelledby="sr-embeddings_captcha_google"></span><span class="sr-only" aria-hidden="true" id="sr-embeddings_captcha_google">Switch zum Einwilligen bzw. Ablehnen des Dienstes Google reCaptcha</span></div></div></div></div><div class="service-details-text-embeddings_captcha_google" style="display: none;">Beim Zugriff auf manche Teildienste unserer Website werden zusätzliche personenbezogene Daten verarbeitet. Dabei verarbeitete Datenkategorien: technische Verbindungsdaten des Serverzugriffs (IP-Adresse, Datum, Uhrzeit, abgefragte Seite, Browser-Informationen) und Daten zur Erstellung von Nutzungsstatistiken. Zweck der Verarbeitung: Vermeidung nicht menschlicher und automatisierter Eingaben. Die Rechtsgrundlage für die Verarbeitung: Ihre Einwilligung nach Art. 6 (1) a DSGVO. Eine Übermittlung von Daten erfolgt: an den selbständigen Verantwortlichen Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Die Rechtsgrundlage für die Datenübermittlung an Google Ireland Limited ist Ihre Einwilligung nach Art. 6 (1) a DSGVO. Dies kann auch eine Übermittlung von personenbezogenen Daten in ein Land außerhalb der Europäischen Union bedeuten. Die Übermittlung der Daten in die USA erfolgt aufgrund Art. 45 DSGVO iVm der Angemessenheitsentscheidung C(2023) 4745 der Europäischen Kommission, da sich der Datenempfänger zur Einhaltung der Grundsätze der Datenverarbeitung des Data Privacy Frameworks (DPF) verpflichtet hat. Die Datenschutzerklärung von Google Ireland Limited: <a href="https://business.safety.google/privacy/" target="_blank">https://business.safety.google/privacy/</a>. Dauer der Verarbeitung: endet nach spätestens zwei Jahren. </div><div class="sp-dsgvo-category-item"><div><div class="sp-dsgvo-category-item-name">Facebook</div><div class="sp-dsgvo-category-item-company">Meta Platforms Ireland Ltd., Irland</div><div class="sp-dsgvo-category-item-description-url d-block d-sm-none"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_facebook" data-title="Facebook">Alle Details<span class="sr-only">zu Facebook</span></a></div></div><div class="sp-dsgvo-category-item-actions"><div class="sp-dsgvo-category-item-description-url d-none d-sm-flex"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_facebook" data-title="Facebook">Alle Details<span class="sr-only">zu Facebook</span></a></div><div class="sp-dsgvo-category-item-toggle"><div class="switch switch-green float-right" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-embeddings_facebook"><input type="checkbox" class="switch-input sp-dsgvo-switch-integration" value="1" name="sp-dsgvo-switch-integration-embeddings_facebook" data-slug="embeddings_facebook" data-category="contents_embedds" id="sp-dsgvo-switch-integration-embeddings_facebook" aria-hidden="true" aria-labelledby="sl-embeddings_facebook"><span class="switch-label" id="sl-embeddings_facebook" data-on="ja" data-off="nein"></span><span class="switch-handle" role="button" aria-labelledby="sr-embeddings_facebook"></span><span class="sr-only" aria-hidden="true" id="sr-embeddings_facebook">Switch zum Einwilligen bzw. Ablehnen des Dienstes Facebook</span></div></div></div></div><div class="service-details-text-embeddings_facebook" style="display: none;">Beim Zugriff auf manche Teildienste unserer Website werden zusätzliche personenbezogene Daten verarbeitet. Dabei verarbeitete Datenkategorien: technische Verbindungsdaten des Serverzugriffs (IP-Adresse, Datum, Uhrzeit, abgefragte Seite, Browser-Informationen) und Daten über die Nutzung der Website sowie die Protokollierung von Klicks auf einzelne Elemente. Zweck der Verarbeitung: Auswahl von Online-Werbung auf anderen Plattformen, die mittels Real-Time-Bidding anhand des Nutzungsverhaltens automatisch ausgewählt werden und Bereitstellung von Social Media-Diensten. Die Rechtsgrundlage für die Verarbeitung: Ihre Einwilligung nach Art. 6 (1) a DSGVO. Eine Übermittlung von Daten erfolgt: in gemeinsamer Verantwortung an Meta Platforms Ireland Ltd., 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irland. Dies kann auch eine Übermittlung von personenbezogenen Daten in ein Land außerhalb der Europäischen Union bedeuten. Die Übermittlung der Daten in die USA erfolgt aufgrund Art. 45 DSGVO iVm der Angemessenheitsentscheidung C(2023) 4745 der Europäischen Kommission, da sich der Datenempfänger zur Einhaltung der Grundsätze der Datenverarbeitung des Data Privacy Frameworks (DPF) verpflichtet hat. Dauer der Verarbeitung: ist variabel und endet mit dem Wegfall des Verarbeitungszwecks. </div><div class="sp-dsgvo-category-item"><div><div class="sp-dsgvo-category-item-name">Instagram</div><div class="sp-dsgvo-category-item-company">Meta Platforms Ireland Ltd., Irland</div><div class="sp-dsgvo-category-item-description-url d-block d-sm-none"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_instagram" data-title="Instagram">Alle Details<span class="sr-only">zu Instagram</span></a></div></div><div class="sp-dsgvo-category-item-actions"><div class="sp-dsgvo-category-item-description-url d-none d-sm-flex"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="embeddings_instagram" data-title="Instagram">Alle Details<span class="sr-only">zu Instagram</span></a></div><div class="sp-dsgvo-category-item-toggle"><div class="switch switch-green float-right" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-embeddings_instagram"><input type="checkbox" class="switch-input sp-dsgvo-switch-integration" value="1" name="sp-dsgvo-switch-integration-embeddings_instagram" data-slug="embeddings_instagram" data-category="contents_embedds" id="sp-dsgvo-switch-integration-embeddings_instagram" aria-hidden="true" aria-labelledby="sl-embeddings_instagram"><span class="switch-label" id="sl-embeddings_instagram" data-on="ja" data-off="nein"></span><span class="switch-handle" role="button" aria-labelledby="sr-embeddings_instagram"></span><span class="sr-only" aria-hidden="true" id="sr-embeddings_instagram">Switch zum Einwilligen bzw. Ablehnen des Dienstes Instagram</span></div></div></div></div><div class="service-details-text-embeddings_instagram" style="display: none;">Beim Zugriff auf manche Teildienste unserer Website werden zusätzliche personenbezogene Daten verarbeitet. Dabei verarbeitete Datenkategorien: technische Verbindungsdaten des Serverzugriffs (IP-Adresse, Datum, Uhrzeit, abgefragte Seite, Browser-Informationen) und Daten über die Nutzung der Website sowie die Protokollierung von Klicks auf einzelne Elemente. Zweck der Verarbeitung: Auswahl von Online-Werbung auf anderen Plattformen, die mittels Real-Time-Bidding anhand des Nutzungsverhaltens automatisch ausgewählt werden und Bereitstellung von Social Media-Diensten. Die Rechtsgrundlage für die Verarbeitung: Ihre Einwilligung nach Art. 6 (1) a DSGVO. Eine Übermittlung von Daten erfolgt: in gemeinsamer Verantwortung an Meta Platforms Ireland Ltd., 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irland. Dies kann auch eine Übermittlung von personenbezogenen Daten in ein Land außerhalb der Europäischen Union bedeuten. Die Übermittlung der Daten in die USA erfolgt aufgrund Art. 45 DSGVO iVm der Angemessenheitsentscheidung C(2023) 4745 der Europäischen Kommission, da sich der Datenempfänger zur Einhaltung der Grundsätze der Datenverarbeitung des Data Privacy Frameworks (DPF) verpflichtet hat. Dauer der Verarbeitung: ist variabel und endet mit dem Wegfall des Verarbeitungszwecks. </div></div><div class="sp-dsgvo-category-container"><div><div class="sp-dsgvo-category-name"><div>Notwendige Dienste <small>(1 Dienst)</small></div></div><div style="display: flex; justify-content: space-between"><div class="sp-dsgvo-category-description">Unbedingt technisch notwendige Dienste. Keine Einwillingung erforderlich.</div><div class="sp-dsgvo-category-toggle"><div class="switch switch-green" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-necessary_services"><input type="checkbox" class="switch-input switch-input-category" value="1" name="sp-dsgvo-switch-category-necessary_services" data-slug="necessary_services" id="sp-dsgvo-switch-category-necessary_services" aria-hidden="true" aria-labelledby="sl-necessary_services" disabled="disabled" aria-readonly="true"><span class="switch-label" id="sl-necessary_services" data-on="ja" data-off="nein" role="switch" aria-checked="false" aria-labelledby="sr-necessary_services"></span><span class="switch-handle" role="button" aria-labelledby="sr-necessary_services"></span><span class="sr-only" aria-hidden="true" id="sr-necessary_services">Switch zum Einwilligen bzw. Ablehnen der Kategorie Notwendige Dienste</span></div></div></div></div><hr><div class="sp-dsgvo-category-item"><div><div class="sp-dsgvo-category-item-name">Piwik PRO via Agentur <small>(via Piwik TagManager)</small></div><div class="sp-dsgvo-category-item-company"></div><div class="sp-dsgvo-category-item-description-url d-block d-sm-none"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="analyse_piwik_agentur" data-title="Piwik PRO via Agentur <small>(via Piwik TagManager)</small>">Alle Details<span class="sr-only">zu Piwik PRO via Agentur <small>(via Piwik TagManager)</small></span></a></div></div><div class="sp-dsgvo-category-item-actions"><div class="sp-dsgvo-category-item-description-url d-none d-sm-flex"><a href="https://villach.at/stadtmarketing/mittagsmenue#" class="sp-dsgvo-more-information-link" data-slug="analyse_piwik_agentur" data-title="Piwik PRO via Agentur <small>(via Piwik TagManager)</small>">Alle Details<span class="sr-only">zu Piwik PRO via Agentur <small>(via Piwik TagManager)</small></span></a></div><div class="sp-dsgvo-category-item-toggle"><div class="switch switch-green float-right" tabindex="0" role="switch" aria-checked="false" aria-labelledby="sr-analyse_piwik_agentur"><input type="checkbox" class="switch-input sp-dsgvo-switch-integration" value="1" name="sp-dsgvo-switch-integration-analyse_piwik_agentur" data-slug="analyse_piwik_agentur" data-category="necessary_services" id="sp-dsgvo-switch-integration-analyse_piwik_agentur" aria-hidden="true" aria-labelledby="sl-analyse_piwik_agentur" disabled="disabled" aria-readonly="true"><span class="switch-label" id="sl-analyse_piwik_agentur" data-on="ja" data-off="nein"></span><span class="switch-handle" role="button" aria-labelledby="sr-analyse_piwik_agentur"></span><span class="sr-only" aria-hidden="true" id="sr-analyse_piwik_agentur">Switch zum Einwilligen bzw. Ablehnen des Dienstes Piwik PRO via Agentur <small>(via Piwik TagManager)</small></span></div></div></div></div><div class="service-details-text-analyse_piwik_agentur" style="display: none;">Beim Besuch dieser Website werden personenbezogene Daten verarbeitet. Dabei verarbeitete Datenkategorien: Daten über die Nutzung der Website sowie die Protokollierung von Klicks auf einzelne Elemente. Zweck der Verarbeitung: Untersuchung des Nutzungsverhaltens. Die Rechtsgrundlage für die Verarbeitung: ein berechtigtes Interesse, das die Rechte und Freiheiten der betroffenen Personen überwiegt (Art. 6 (1) f DSGVO). Berechtigte Interessen in diesem Zusammenhang: starkes wirtschaftliches Interesse an einem ordentlichen Betrieb der Website. Dauer der Verarbeitung: ist variabel und endet mit dem Wegfall des Verarbeitungszwecks. </div></div></div></div></div></div><div class="simplebar-placeholder" style="width: 1904px; height: 794px;"></div></div><div class="simplebar-track simplebar-horizontal" style="visibility: hidden;"><div class="simplebar-scrollbar simplebar-visible" style="width: 0px; display: none;"></div></div><div class="simplebar-track simplebar-vertical" style="visibility: hidden;"><div class="simplebar-scrollbar simplebar-visible" style="height: 0px; display: none;"></div></div></div> <div class="sp-dsgvo-popup-more-information" id="sp-dsgvo-popup-more-information" style="display: none"> <div class="sp-dsgvo-popup-more-information-top"> <div class="sp-dsgvo-popup-more-information-title" id="sp-dsgvo-popup-more-information-title"></div> <div class="sp-dsgvo-category-item-toggle"> <div class="switch switch-green" id="sp-dsgvo-more-information-switch" tabindex="0" role="switch" aria-checked="false" aria-labelledby="more-information-aria-label"> <input type="checkbox" class="switch-input" value="1" id="sp-dsgvo-more-information-switch-cb" data-slug="" aria-labelledby="sp-dsgvo-popup-more-information-title" aria-hidden="true"> <span class="switch-label" data-on="ja" data-off="nein" role="switch" aria-checked="false" aria-labelledby="more-information-aria-label"></span> <span class="switch-handle" role="button" aria-labelledby="more-information-aria-label"></span> <span class="sr-only" aria-hidden="true" id="more-information-aria-label">Switch zum Einwilligen bzw. Ablehnen des Dienstes</span> </div> </div> </div> <div class="sp-dsgvo-popup-more-information-content" data-simplebar="init"><div class="simplebar-wrapper" style="margin: 0px;"><div class="simplebar-height-auto-observer-wrapper"><div class="simplebar-height-auto-observer"></div></div><div class="simplebar-mask"><div class="simplebar-offset" style="right: 0px; bottom: 0px;"><div class="simplebar-content-wrapper" tabindex="0" role="region" aria-label="scrollable content" style="height: auto; overflow: hidden;"><div class="simplebar-content" style="padding: 0px;"> <div id="sp-dsgvo-popup-more-information-content" class="sp-dsgvo-category-container"> </div> </div></div></div></div><div class="simplebar-placeholder" style="width: 0px; height: 0px;"></div></div><div class="simplebar-track simplebar-horizontal" style="visibility: hidden;"><div class="simplebar-scrollbar simplebar-visible" style="width: 0px; display: none;"></div></div><div class="simplebar-track simplebar-vertical" style="visibility: hidden;"><div class="simplebar-scrollbar simplebar-visible" style="height: 0px; display: none;"></div></div></div> <div class="sp-dsgvo-popup-more-information-footer"> <button type="button" tabindex="0" class="sp-dsgvo-popup-button sp-dsgvo-popup-more-information-close grey" aria-label="Button zum Schließen der Informationen"> Zurück </button> </div> </div> <div id="sp-dsgvo-privacy-footer"> <div class="sp-dsgvo-privacy-bottom"> <button type="button" class="sp-dsgvo-popup-button sp-dsgvo-privacy-btn-accept-nothing grey" tabindex="0"> Nichts akzeptieren </button> <button type="button" class="sp-dsgvo-popup-button sp-dsgvo-privacy-btn-accept-all green" tabindex="0"> Alles akzeptieren </button> <button type="button" class="sp-dsgvo-popup-button sp-dsgvo-privacy-btn-accept-selection blue d-none" tabindex="0"> Auswahl akzeptieren </button> </div> </div> </div> </div> </div> </div><script type="text/javascript" inert=""></script><script type="text/javascript" inert="">
+ var _paq = window._paq = window._paq || [];
+window._paq.push(['enableCookies']);
+window._paq.push(['deanonymizeUser']);
+</script><p style="display:none" id="7777777" inert="">Mittagsmenüs</p>
+
+<script inert="">
+  function showLogInWindow(){
+    debugger;
+    var elem = document.querySelector(".login-page-VM");
+    if (elem)
+    if(elem.classList.contains("visible")){
+        elem.classList.remove("visible")
+      }
+    else{    
+      elem.classList.add("visible");
+      }
+    }
+function closeWindow(){
+  debugger;
+    document.querySelector(".login-page-VM").classList.remove("visible");
+    document.querySelector(".popup-email").value = '';
+    document.querySelector(".popup-password").value = '';
+    document.querySelectorAll(".labelError").forEach(el => {
+        el.style.display = "none";
+    });
+}
+</script> 
+<link href="https://villach.at/App_Themes/Default/Images/favicon.ico" type="image/x-icon" rel="shortcut icon" inert="">
+<link href="https://villach.at/App_Themes/Default/Images/favicon.ico" type="image/x-icon" rel="icon" inert="">
+<link href="https://villach.at/App_Themes/DD/styles/print-content.min.css" rel="stylesheet" inert=""><meta property="og:url" content="https://villach.at/stadtmarketing/Mittagsmenue" inert="">
+<meta property="og:title" content="Mittagsmenüs" inert="">
+<meta property="og:image" content="https://villach.at" inert="">
+<meta property="og:description" content="" inert="">
+<meta property="og:type" content="website" inert="">
+
+<meta name="twitter:card" content="summary" inert="">
+<meta name="twitter:title" content="Mittagsmenüs" inert="">
+<meta name="twitter:description" content="<div style=&quot;text-align: center;    font-size: 20px;
+    line-height: 30px;
+    color: #997225;
+    margin-bottom: 40px;&quot;>Kulinarik.Genuss erleben!</div>
+
+<p style=&quot;text-align: center;font-size: 16px;
+    line-height: 26px;&quot;>Jeden Tag das Gleiche? Auf die Schnelle fällt einem kein geeignetes Lokal für das Mittagessen ein. Dabei bietet die Gastronomie in der Villacher Innenstadt Business-Mittagsmenüs für jeden Geschmack und jede Geldbörse. Guten Appetit!</p>
+" inert="">
+<meta name="twitter:image" content="https://villach.at" inert="">
+<link href="https://villach.at/CMSPages/GetResource.ashx?_webparts=1666" type="text/css" rel="stylesheet" inert="">
+
+
+     <script src="https://cdn1.legalweb.io/c02f6f68-546f-4d22-85bd-f5cf2e181008.js" inert=""></script>
+<script src="https://villach.at/CMSScripts/Custom/legalweb-pop.js.js" inert=""></script>
+<!-- Piwik Pro _start_ -->
+<!--<script type="text/javascript">
+(function(window, document, dataLayerName, id) {
+window[dataLayerName]=window[dataLayerName]||[],window[dataLayerName].push({start:(new Date).getTime(),event:"stg.start"});var scripts=document.getElementsByTagName('script')[0],tags=document.createElement('script');
+function stgCreateCookie(a,b,c){var d="";if(c){var e=new Date;e.setTime(e.getTime()+24*c*60*60*1e3),d="; expires="+e.toUTCString()}document.cookie=a+"="+b+d+"; path=/"}
+var isStgDebug=(window.location.href.match("stg_debug")||document.cookie.match("stg_debug"))&&!window.location.href.match("stg_disable_debug");stgCreateCookie("stg_debug",isStgDebug?1:"",isStgDebug?14:-1);
+var qP=[];dataLayerName!=="dataLayer"&&qP.push("data_layer_name="+dataLayerName),isStgDebug&&qP.push("stg_debug");var qPString=qP.length>0?("?"+qP.join("&")):"";
+tags.async=!0,tags.src="https://villach.containers.piwik.pro/"+id+".js"+qPString,scripts.parentNode.insertBefore(tags,scripts);
+!function(a,n,i){a[n]=a[n]||{};for(var c=0;c<i.length;c++)!function(i){a[n][i]=a[n][i]||{},a[n][i].api=a[n][i].api||function(){var a=[].slice.call(arguments,0);"string"==typeof a[0]&&window[dataLayerName].push({event:n+"."+i+":"+a[0],parameters:[].slice.call(arguments,1)})}}(i[c])}(window,"ppms",["tm","cm"]);
+})(window, document, 'dataLayer', '939b0e95-33ed-4c69-9638-be49aa7da0ae');
+</script><noscript><iframe src="https://villach.containers.piwik.pro/939b0e95-33ed-4c69-9638-be49aa7da0ae/noscript.html" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+-->
+<!-- Piwik Pro _end_ -->
+    <form method="post" action="https://villach.at/stadtmarketing/mittagsmenue" id="form" inert="">
+<div class="aspNetHidden">
+
+
+
+
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form'];
+if (!theForm) {
+    theForm = document.form;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="https://villach.at/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZB1LTv-NrEmTyrzdzAM712Msln6sQVZjBBCzWvaxqevOK2SfhdzkViM9w-7Uyk1yKw2&amp;t=639320119215488789" type="text/javascript"></script>
+
+
+<script src="https://villach.at/CMSPages/GetResource.ashx?scriptfile=%7e%2fCMSScripts%2fWebServiceCall.js" type="text/javascript"></script>
+<script type="text/javascript">
+	//<![CDATA[
+
+function PM_Postback(param) { if (window.top.HideScreenLockWarningAndSync) { window.top.HideScreenLockWarningAndSync(1080); } if(window.CMSContentManager) { CMSContentManager.allowSubmit = true; }; __doPostBack('m$am',param); }
+function PM_Callback(param, callback, ctx) { if (window.top.HideScreenLockWarningAndSync) { window.top.HideScreenLockWarningAndSync(1080); }if (window.CMSContentManager) { CMSContentManager.storeContentChangedStatus(); };WebForm_DoCallback('m$am',param,callback,ctx,null,true); }
+//]]>
+</script>
+<script src="https://villach.at/CMSPages/GetResource.ashx?scriptfile=%7e%2fCMSScripts%2fjquery%2fjquery-core.js" type="text/javascript"></script>
+<script src="https://villach.at/CMSPages/GetResource.ashx?scriptfile=%7e%2fCMSScripts%2fjquery%2fjquery-cmscompatibility.js" type="text/javascript"></script>
+<script src="https://villach.at/CMSPages/GetResource.ashx?scriptfile=%7e%2fCMSWebParts%2fSmartSearch%2fSearchBox_files%2fPredictiveSearch.js" type="text/javascript"></script><script src="https://www.google.com/recaptcha/api.js?onload=RenderRecaptchas&amp;render=explicit&amp;hl=de-at" async="async" defer="defer"></script>
+<script type="text/javascript">
+	//<![CDATA[
+var RenderRecaptchas = function() {
+    var captchas = document.getElementsByClassName('cms-recaptcha-wrap');
+    if (captchas.length > 0 && grecaptcha) {
+        Array.from(captchas).forEach(function(item) {
+            var renderSettings = item.getAttribute('data-rendersettings');
+            if (item.id && renderSettings && item.children.length == 0) {
+                grecaptcha.render(item.id, JSON.parse(renderSettings));
+            };
+        });
+    };
+};
+//]]>
+</script><script type="text/javascript">
+  var onloadCallback = function () {
+    $('.js-recaptcha').each(function () {
+      var id = $(this).attr('id');
+      var btn = $(this).parents('.js-newsletter').find('.js-recaptcha-validate');
+      
+      var index = grecaptcha.render(id, {
+        'sitekey': '6LdOWAgUAAAAAKt0l92CbavqLrvN5nv-7f2AY5nY'
+      });
+      btn.attr('data-recaptchaindex', index);
+      btn.on('click', function(){
+        var $this = $(this);
+        var validationIndex = $this.attr('data-recaptchaindex');
+        var response = grecaptcha.getResponse(validationIndex);
+        var responseTb = $this.parent('.js-response-container').find('.js-recaptcha-response');
+        responseTb.text(response);
+        responseTb.val(response);
+      });
+    });
+  };
+</script>
+<script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&amp;render=explicit">
+</script>
+<script src="https://villach.at/ScriptResource.axd?d=NJmAwtEo3Ipnlaxl6CMhvof7HdKxmolR3hHHDtONQ3xquWdfLO8l7SUqA4uuiOJ6SzepCuimnPfUcGdDJaQ8eUYIvDYlvKC3L5ZuVmH_mwJi138c_BrKPXZGFvd0C-TKsILGvSftX_m86u2PBBTVDveZs8uP2bFcjro9LoIm1YY1&amp;t=ffffffffaac22c18" type="text/javascript"></script>
+<script src="https://villach.at/ScriptResource.axd?d=dwY9oWetJoJoVpgL6Zq8OA2PhejKiiPEY4DSXZPGUEVMptQ-8qGZDGkzIVQekutDzI9U-itRwVJkHFfgGG5ypxU7TUUJvWVvO3KysbVQJaCxwtmH8zsWK9xDqIFD0-OS2wBhZGSuld24XtbNEb2a6s_kRnK0s4Z87faWHJQrOds1&amp;t=ffffffffaac22c18" type="text/javascript"></script>
+<script type="text/javascript">
+	//<![CDATA[
+
+var CMS = CMS || {};
+CMS.Application = {
+  "language": "de",
+  "imagesUrl": "/CMSPages/GetResource.ashx?image=%5bImages.zip%5d%2f",
+  "isDebuggingEnabled": true,
+  "applicationUrl": "/",
+  "isDialog": false,
+  "isRTL": "false"
+};
+
+//]]>
+</script>
+<div class="aspNetHidden">
+
+	
+	
+	
+</div>
+    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('manScript', 'form', ['tctxM',''], [], [], 90, '');
+//]]>
+</script>
+
+    <div id="ctxM">
+
+</div>
+    <span class="hide js-locale-holder">de-AT</span>
+<ul class="a11-list">
+  <li>
+    <a href="https://villach.at/stadtmarketing/mittagsmenue#content" class="a11-list__link" data-anchor="accessible">
+      <span>Zum Inhalt</span>       
+    </a>
+  </li>
+  <li>
+    <a href="https://villach.at/stadtmarketing/mittagsmenue#search" class="a11-list__link" data-anchor="accessible">
+      <span>Zur Suche</span>        
+    </a>
+  </li>
+  <li>
+    <a href="https://villach.at/stadtmarketing/mittagsmenue#footer" class="a11-list__link" data-anchor="accessible">
+      <span>Zum Footer</span>        
+    </a>
+  </li>
+</ul>
+<div class="off-canvas-wrapper">
+  <div class="off-canvas-wrapper-inner" data-off-canvas-wrapper="">
+    <div class="off-canvas position-left" id="offCanvas" data-off-canvas="lhj1mr-off-canvas" aria-hidden="true">
+      
+    </div>    
+    <div class="off-canvas-content" data-off-canvas-content="" data-close="offCanvas" aria-expanded="false" aria-controls="offCanvas">
+      <header>
+        
+           
+          <div data-sticky-container="" class="sticky-container" style="height: 996px;">
+            <div class="sticky" data-sticky="witlr6-sticky" data-options="marginTop:0;" style="width: 100%; max-width: 1854px;" data-resize="x15vfh-sticky" data-events="resize">
+              <div class="top-bar show-for-medium top-nav top-nav--white ">
+                <div class="title-bar-left">
+                  <nav class="top-bar-left top-nav__left clearfix" role="navigation">
+                    <a class="top-nav__logo top-nav__logo--yellow" href="https://villach.at/stadtmarketing">
+  <span class="sr-only">Gehe zur Startseite</span><img id="p_lt_ctl14_EditableImage_ucEditableImage_imgImage" title="villach-logo" src="https://villach.at/VillachPortal/media/ContentImages/abf924ad-5175-4bdf-8b08-9f26b9ffbe1e.jpg" alt="villach-logo">
+
+</a>
+
+<ul class="dropdown menu top-nav__list" data-dropdown-menu="q61bdp-dropdown-menu" data-click-open="true" data-disable-hover="true" data-close-onclick="true" role="menubar">
+  <li class="top-nav__list-item" role="menuitem"></li><li class="top-nav__list-item" role="menuitem">
+<a id="City-marketing" class="js-redirect" href="https://villach.at/stadtmarketing/city-marketing" target="_self" tabindex="0">
+  Über uns
+</a>
+
+
+
+
+</li><li class="top-nav__list-item has-submenu is-dropdown-submenu-parent is-down-arrow" role="menuitem" aria-haspopup="true" aria-selected="false" aria-expanded="false" aria-label="
+  Events
+">
+<a id="Veranstaltungen">
+  Events
+</a>
+
+
+
+<ul class="menu vertical mega-dd highlight  submenu is-dropdown-submenu first-sub" data-submenu="" aria-hidden="true" role="menu">
+  <li role="menuitem" class="is-submenu-item is-dropdown-submenu-item">    
+    
+    
+    <div class="mega-dd__left large-2 columns">      
+      <div class="">
+        <div class="mega-dd__image">     
+           <img alt="" src="https://villach.at/getmedia/03c4e7f7-bcdf-44c2-8a58-045dcf9c9889/Villacher-Osternmarkt-II-Marta-Gillner-36.jpg.aspx?width=5539&amp;height=3693&amp;ext=.jpg&amp;maxsidesize=278">
+        </div>
+      </div>    
+    </div>    
+    
+    <div class="mega-dd__right large-10 columns end">      
+      
+      
+      <div class="large-7 columns float-left">
+  
+<ul class="mega-dd__list" style="width: 95%;"><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;">
+
+
+<a href="https://villach.at/stadtmarketing/veranstaltungen/eventvorschau" title=" Alle Events im Überblick">
+  Alle Events im Überblick
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/veranstaltungen/fruehling-in-villach" title=" Frühling in Villach">
+  Frühling in Villach
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/veranstaltungen/sommer-in-villach" title=" Sommer in Villach">
+  Sommer in Villach
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/veranstaltungen/herbst-in-villach" title=" Herbst in Villach">
+  Herbst in Villach
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/veranstaltungen/winter-in-villach" title=" Winter in Villach">
+  Winter in Villach
+</a>    </li></ul></div>
+      
+        
+      <div class="mega-dd__description large-5 columns">
+        <span class="mega-dd__heading">Events</span>
+        <p class="mega-dd__paragraph">
+          Erlebe das Beste, was Villach zu bieten hat – von mitreißenden Festen bis zu kulturellen Highlights. Hier findest du alle Veranstaltungen auf einen Blick!
+        </p>
+      </div>
+    </div>    
+    
+  </li>
+</ul>
+
+
+
+</li><li class="top-nav__list-item has-submenu is-dropdown-submenu-parent is-down-arrow" role="menuitem" aria-haspopup="true" aria-selected="false" aria-expanded="false" aria-label="
+  Mittagsmenüs
+">
+<a id="Mittagsmenue">
+  Mittagsmenüs
+</a>
+
+
+
+<ul class="menu vertical mega-dd highlight  submenu is-dropdown-submenu first-sub" data-submenu="" aria-hidden="true" role="menu">
+  <li role="menuitem" class="is-submenu-item is-dropdown-submenu-item">    
+    
+    
+    <div class="mega-dd__left large-2 columns">      
+      <div class="hide">
+        <div class="mega-dd__image">     
+           <img alt="" src="https://villach.at/stadtmarketing/mittagsmenue?maxsidesize=278">
+        </div>
+      </div>    
+    </div>    
+    
+    <div class="mega-dd__right large-10 columns end">      
+      
+      
+      <div class="large-7 columns float-left">
+  
+<ul class="mega-dd__list" style="width: 95%;"><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;">
+
+
+<a href="https://villach.at/stadtmarketing/mittagsmenue" title=" Zu den Menüs">
+  Zu den Menüs
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/mittagsmenue/anmledung-mittagsmenueeintragung" title=" Anmeldung Mittagsmenü Eintragung">
+  Anmeldung Mittagsmenü Eintragung
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/mittagsmenue/gastro-partner-login" title=" Gastro partner login">
+  Gastro partner login
+</a>    </li></ul></div>
+      
+        
+      <div class="mega-dd__description large-5 columns">
+        <span class="mega-dd__heading">Mittagsmenüs</span>
+        <p class="mega-dd__paragraph">
+          </p><div style="text-align: center;    font-size: 20px;
+    line-height: 30px;
+    color: #997225;
+    margin-bottom: 40px;">Kulinarik.Genuss erleben!</div>
+
+<p style="text-align: center;font-size: 16px;
+    line-height: 26px;">Jeden Tag das Gleiche? Auf die Schnelle fällt einem kein geeignetes Lokal für das Mittagessen ein. Dabei bietet die Gastronomie in der Villacher Innenstadt Business-Mittagsmenüs für jeden Geschmack und jede Geldbörse. Guten Appetit!</p>
+
+        <p></p>
+      </div>
+    </div>    
+    
+  </li>
+</ul>
+
+
+
+</li><li class="top-nav__list-item has-submenu is-dropdown-submenu-parent is-down-arrow" role="menuitem" aria-haspopup="true" aria-selected="false" aria-expanded="false" aria-label="
+  Unser Service
+">
+<a id="unserservice">
+  Unser Service
+</a>
+
+
+
+<ul class="menu vertical mega-dd highlight  submenu is-dropdown-submenu first-sub" data-submenu="" aria-hidden="true" role="menu">
+  <li role="menuitem" class="is-submenu-item is-dropdown-submenu-item">    
+    
+    
+    <div class="mega-dd__left large-2 columns">      
+      <div class="hide">
+        <div class="mega-dd__image">     
+           <img alt="" src="https://villach.at/stadtmarketing/mittagsmenue?maxsidesize=278">
+        </div>
+      </div>    
+    </div>    
+    
+    <div class="mega-dd__right large-10 columns end">      
+      
+      
+      <div class="large-7 columns float-left">
+  
+<ul class="mega-dd__list" style="width: 95%;"><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;">
+
+
+<a href="https://villach.at/stadtmarketing/unserservice/villach-bonus-app" title=" Villach Bonus App – Deine Innenstadt in einer App">
+  Villach Bonus App – Deine Innenstadt in einer App
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/unserservice/citybonus" title=" City Bonus">
+  City Bonus
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/unserservice/city-partner" title=" City Shops &amp; Gastro">
+  City Shops &amp; Gastro
+</a>    </li></ul></div>
+      
+        
+      <div class="mega-dd__description large-5 columns">
+        <span class="mega-dd__heading">Unser Service</span>
+        <p class="mega-dd__paragraph">
+          <br>
+Mit der <strong>Villach Bonus App</strong>, dem <strong>City Bonus</strong> und dem <strong>Villach Gutschein</strong> wird <strong>dein Einkauf in Villach</strong> noch attraktiver. Außerdem findest du hier teilnehmende <strong>City Partner</strong>, die <strong>Stadtzeitung</strong> und weitere Services des Stadtmarketings Villach.<br>
+&nbsp;
+</p><div class="btn--container"><a href="https://villach.at/stadtmarketing/unserservice/villach-bonus-app" style="font-size: 1rem; display: inline-block; padding: 0.75rem 1rem; line-height: 0.75rem; background-color: rgb(255, 232, 79); transition: background-color 0.4s, box-shadow 0.4s; color: rgb(0, 0, 0) !important; text-decoration: none !important;">Villach Bonus App entdecken</a></div>
+
+        <p></p>
+      </div>
+    </div>    
+    
+  </li>
+</ul>
+
+
+
+</li><li class="top-nav__list-item has-submenu is-dropdown-submenu-parent is-down-arrow" role="menuitem" aria-haspopup="true" aria-selected="false" aria-expanded="false" aria-label="
+  Für Unternehmen
+">
+<a id="fuer-Unternehmen">
+  Für Unternehmen
+</a>
+
+
+
+<ul class="menu vertical mega-dd highlight  submenu is-dropdown-submenu first-sub" data-submenu="" aria-hidden="true" role="menu">
+  <li role="menuitem" class="is-submenu-item is-dropdown-submenu-item">    
+    
+    
+    <div class="mega-dd__left large-2 columns">      
+      <div class="hide">
+        <div class="mega-dd__image">     
+           <img alt="" src="https://villach.at/stadtmarketing/mittagsmenue?maxsidesize=278">
+        </div>
+      </div>    
+    </div>    
+    
+    <div class="mega-dd__right large-10 columns end">      
+      
+      
+      <div class="large-7 columns float-left">
+  
+<ul class="mega-dd__list" style="width: 45%;"><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;">
+
+
+<a href="https://villach.at/stadtmarketing/fuer-unternehmen/city-partnerschaft-(1)" title=" City Partnerschaft">
+  City Partnerschaft
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/fuer-unternehmen/anmeldung_citypartner" title=" Werde City Partner">
+  Werde City Partner
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/fuer-unternehmen/citypartner-leistungsbeitrag" title=" Leistungsbeiträge">
+  Leistungsbeiträge
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/fuer-unternehmen/veranstaltungsverleih" title=" Veranstaltungsverleih">
+  Veranstaltungsverleih
+</a></li><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/fuer-unternehmen/meetingraum-mieten" title=" Meetingraum | Mieten">
+  Meetingraum | Mieten
+</a></li></ul><ul class="mega-dd__list" style="width: 45%;"><li class="mega-dd__list-item is-submenu-item is-dropdown-submenu-item" role="menuitem" style="width: 100%;"><a href="https://villach.at/stadtmarketing/fuer-unternehmen/stadtzeitung-villach" title=" Stadtzeitung Villach">
+  Stadtzeitung Villach
+</a>    </li></ul></div>
+      
+        
+      <div class="mega-dd__description large-5 columns">
+        <span class="mega-dd__heading">Für Unternehmen</span>
+        <p class="mega-dd__paragraph">
+          
+        </p>
+      </div>
+    </div>    
+    
+  </li>
+</ul>
+
+
+
+</li><li class="top-nav__list-item" role="menuitem">
+<a id="Rookie-Musiker-innen" class="js-redirect" href="https://villach.at/rookiemusiker" target="_self">
+  ROOKIE MUSIKER:INNEN
+</a>
+
+
+
+
+</li><li class="top-nav__list-item" role="menuitem">
+<a id="Immobilienservice" class="js-redirect" href="https://villach.at/stadtmarketing/real-estate" target="_blank">
+  Immobilienservice
+</a>
+
+
+
+
+</li><li class="top-nav__list-item" role="menuitem">
+<a id="Immobilienservice-_1_" class="js-redirect" href="https://www.villach-shopping.at/" target="_blank">
+  villach-shopping.at
+</a>
+
+
+
+
+  </li>
+</ul>
+
+                  </nav>
+                </div>
+                <div class="title-bar-right">
+                  <div class="top-bar-right top-nav__right">                  
+                    <ul class="menu top-nav__list top-nav__list--border  top-nav__search--visible" style="transform: translateX(calc(1799px));">
+  <li class="top-nav__list-item top-nav__list-item--yellow js-top-nav--hidden"><a data-href="search-anchor" tabindex="-1">Suche</a></li>
+</ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        
+      </header>
+      <main>
+        <div class="row">
+          <div class="large-12">
+            <div id="search" class="a11__anchor" tabindex="-1"></div>
+
+
+<div class="search__wrapper">
+    <div id="p_lt_ctl04_SmartSearchBoxWithClassFilter_pnlSearch" class="search search--yellow search--not-mp">
+	
+        <div class="search__box" tabindex="0">
+            <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_txtWord" id="p_lt_ctl04_SmartSearchBoxWithClassFilter_lblSearch" style="display:none;">Suchen nach...:</label>
+            <span class="twitter-typeahead" style="position: relative; display: inline-block;"><input type="text" maxlength="1000" class="search__input form-control search__input-hint" title="Suchfeld" aria-label="Suchfeld" autocomplete="off" readonly="" spellcheck="false" tabindex="-1" dir="ltr" style="position: absolute; top: 0px; left: 0px; border-color: transparent; box-shadow: none; opacity: 1; background: none 0% 0% / auto repeat scroll padding-box border-box rgb(255, 255, 255);"><input name="p$lt$ctl04$SmartSearchBoxWithClassFilter$txtWord" type="text" maxlength="1000" id="p_lt_ctl04_SmartSearchBoxWithClassFilter_txtWord" class="search__input form-control Typeahead-input" placeholder="Geben Sie hier bitte einen Suchbegriff ein ..." title="Suchfeld" aria-label="Suchfeld" autocomplete="off" spellcheck="false" dir="auto" style="position: relative; vertical-align: top; background-color: transparent;"><pre aria-hidden="true" style="position: absolute; visibility: hidden; white-space: pre; font-family: Arial; font-size: 13.3333px; font-style: normal; font-variant: normal; font-weight: 400; word-spacing: 0px; letter-spacing: 0px; text-indent: 0px; text-rendering: auto; text-transform: none;"></pre><div class="search__input-menu highlight" style="position: absolute; top: 100%; left: 0px; z-index: 100; display: none;"><div class="tt-dataset tt-dataset-search-autocomplete"></div></div></span>
+            <input type="submit" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$btnSearch" value="Suche" id="p_lt_ctl04_SmartSearchBoxWithClassFilter_btnSearch" class="search__button btn btn-default">
+        </div>
+        <div id="p_lt_ctl04_SmartSearchBoxWithClassFilter_pnlPredictiveResultsHolder" class="predictiveSearchHolder"><div id="results_p_lt_ctl04_SmartSearchBoxWithClassFilter" class="predictiveSearchResults" style="display: none;"></div></div>
+
+        <div class="search__options" tabindex="0">
+            <!-- Tabs -->
+            <div class="tabs-scroll-wrapper"><div class="js-tab-dropdown"><a href="https://villach.at/stadtmarketing/mittagsmenue#">
+                            Filtern nach
+                            Drücken Sie die Leertaste, um auf die Kontrollkästchen zu gelangen.
+                        </a></div>
+                <span class="tabs__arrow tabs__arrow--left" style="display: none;"><i class="icon-arrowthicker"></i></span>
+                <span class="tabs__arrow tabs__arrow--right" style="display: none;"><i class="icon-arrowthicker"></i></span>
+                <ul class="tabs" data-tabs="n5k1yq-tabs" id="search-tabs" tabindex="0" style="left: 0px;">
+                    <li class="tabs-title is-active" tabindex="0" role="presentation">
+                        <a href="https://villach.at/stadtmarketing/mittagsmenue#panel1" aria-selected="true" tabindex="1" role="tab" aria-controls="panel1" id="panel1-label">
+                            <span id="p_lt_ctl04_SmartSearchBoxWithClassFilter_lblTabOneTitle">Filtern nach</span>
+                            <span class="sr-only">Drücken Sie die Leertaste, um auf die Kontrollkästchen zu gelangen.</span>
+                        </a>
+                    </li>
+                    <li class="tabs-title" tabindex="0" style="display:none" role="presentation">
+                        <a href="https://villach.at/stadtmarketing/mittagsmenue#panel2" aria-selected="false" tabindex="2" role="tab" aria-controls="panel2" id="panel2-label">
+                            <span id="p_lt_ctl04_SmartSearchBoxWithClassFilter_lblTabTwoTitle"></span>
+                            <span class="sr-only">Drücken Sie die Leertaste, um auf die Kontrollkästchen zu gelangen.</span>
+                        </a>
+                    </li>
+                    <li class="tabs-title" tabindex="0" style="display:none" role="presentation">
+                        <a href="https://villach.at/stadtmarketing/mittagsmenue#panel3" aria-selected="false" tabindex="3" role="tab" aria-controls="panel3" id="panel3-label">
+                            <span id="p_lt_ctl04_SmartSearchBoxWithClassFilter_lblTabThreeTitle"></span>
+                            <span class="sr-only">Drücken Sie die Leertaste, um auf die Kontrollkästchen zu gelangen.</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Tabs content -->
+            <div id="searchPanels" class="tabs-content tabs-content--top-border" data-tabs-content="search-tabs">
+		
+                <div id="panel1" tabindex="1" class="tabs-panel is-active">
+			
+                    
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_0" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl00$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_0">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    Dienstleistung</label>
+                                
+                            </div>
+                        
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_1" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl01$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_1">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    News</label>
+                                
+                            </div>
+                        
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_2" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl02$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_2">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    Abteilungen</label>
+                                
+                            </div>
+                        
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_3" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl03$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_3">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    Mitarbeiter/-in</label>
+                                
+                            </div>
+                        
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_4" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl04$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_4">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    Mandatare</label>
+                                
+                            </div>
+                        
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_5" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl05$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_5">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    Download</label>
+                                
+                            </div>
+                        
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_6" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl06$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_6">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    FAQ</label>
+                                
+                            </div>
+                        
+                            <div class="checkbox inline-block margin-right-m">
+                                <input id="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_7" type="checkbox" name="p$lt$ctl04$SmartSearchBoxWithClassFilter$checkClassname$ctl07$chkClassName" tabindex="1">
+                                <label for="p_lt_ctl04_SmartSearchBoxWithClassFilter_checkClassname_chkClassName_7">
+                                    <span class="styled">
+                                        <span class="checked"></span>
+                                    </span>
+                                    Vereine</label>
+                                
+                            </div>
+                        
+                
+		</div>
+                <div id="panel2" tabindex="2" class="tabs-panel">
+			
+                    
+                    
+                    
+                
+		</div>
+                <div id="panel3" tabindex="3" class="tabs-panel">
+			
+                    
+                    
+                    
+                
+		</div>
+            
+	</div>
+        </div>
+    
+</div>
+</div>
+
+          </div>
+        </div>
+        <div class="relative">
+	<span id="content" class="a11__anchor" tabindex="-1"></span>
+</div>
+
+<div style="width:100%">
+  <div class="row">
+    <div class="clearfix content content--white highlight">
+	 <!-- Container -->
+	 <div class="breadcrumb__container">
+<div class="breadcrumb">
+    <span class="breadcrumb__arrow breadcrumb__arrow--left" style="display: none;"><i class="icon-arrowthicker"></i></span>
+    <span class="breadcrumb__arrow breadcrumb__arrow--right" style="display: none;"><i class="icon-arrowthicker"></i></span>
+    
+            <ul class="breadcrumb__list" style="left: 0px;">
+                <li class="breadcrumb__list-item no-children">
+                    <a id="p_lt_ctl05_pageplaceholder_p_lt_ctl00_CustomBreadcrumbsControl_mainBreadcrumbs_ctl00_linkHome" href="https://villach.at/">Startseite</a>
+                    <div class="breadcrumb-list__circle breadcrumb-list__circle--gray">
+                        <img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon">
+                    </div>
+                </li>
+        
+            <li class="breadcrumb__list-item">
+
+                <a href="https://villach.at/stadtmarketing" class="breadcrumb__second-item ">Stadtmarketing</a>
+
+
+                
+                <div class="breadcrumb-list__circle breadcrumb-list__circle--yellow ">
+                    <img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon">
+                </div>
+                <div class="breadcrumb-drop__wrapper ">
+                    <div class="breadcrumb-drop highlight">
+                        <div class="breadcrumb-drop--mobile">
+                            <div class="breadcrumb-drop__remove">
+                                <img src="https://villach.at/VillachPortal/media/ContentImages/remove2.png" alt="remove"><p>schließen</p>
+                            </div>
+                            <!--<span class="breadcrumb-drop__arrow">
+                                            <img src="/VillachPortal/media/ContentImages/arrow-icon-l.png" alt="icon-left" />
+                                        </span>-->
+                        </div>
+                        <ul class="breadcrumb-drop__menu" style="height: calc(-920px);">
+                            
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/News-Aktuelles" class="breadcrumb-drop__menu-list-item">News/Aktuelles</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/News-Aktuelles"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/City-marketing" class="breadcrumb-drop__menu-list-item">Über uns</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/City-marketing"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Veranstaltungen" class="breadcrumb-drop__menu-list-item">Events</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/Veranstaltungen"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Mittagsmenue" class="breadcrumb-drop__menu-list-item">Mittagsmenüs</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/Mittagsmenue"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/unserservice" class="breadcrumb-drop__menu-list-item">Unser Service</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/unserservice"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/fuer-Unternehmen" class="breadcrumb-drop__menu-list-item">Für Unternehmen</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/fuer-Unternehmen"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Rookie-Musiker-innen" class="breadcrumb-drop__menu-list-item">ROOKIE MUSIKER:INNEN</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/Rookie-Musiker-innen"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Immobilienservice" class="breadcrumb-drop__menu-list-item">Immobilienservice</a><div class="breadcrumb-list__circle breadcrumb-list__circle--gray"><a href="https://villach.at/stadtmarketing/Immobilienservice"><img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon"></a></div>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Immobilienservice-(1)" class="breadcrumb-drop__menu-list-item">villach-shopping.at</a>
+                                        
+                                    </li>
+                                
+                        </ul>
+                    </div>
+                </div>
+            </li>
+        
+            <li class="breadcrumb__list-item">
+
+                <a href="https://villach.at/stadtmarketing/Mittagsmenue" class="strong">Mittagsmenüs</a>
+
+
+                
+                <div class="breadcrumb-list__circle breadcrumb-list__circle--yellow ">
+                    <img src="https://villach.at/VillachPortal/media/ContentImages/arrow-icon.png" alt="icon">
+                </div>
+                <div class="breadcrumb-drop__wrapper ">
+                    <div class="breadcrumb-drop highlight">
+                        <div class="breadcrumb-drop--mobile">
+                            <div class="breadcrumb-drop__remove">
+                                <img src="https://villach.at/VillachPortal/media/ContentImages/remove2.png" alt="remove"><p>schließen</p>
+                            </div>
+                            <!--<span class="breadcrumb-drop__arrow">
+                                            <img src="/VillachPortal/media/ContentImages/arrow-icon-l.png" alt="icon-left" />
+                                        </span>-->
+                        </div>
+                        <ul class="breadcrumb-drop__menu" style="height: calc(-920px);">
+                            
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Mittagsmenue/Zu-den-Menues" class="breadcrumb-drop__menu-list-item">Zu den Menüs</a>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Mittagsmenue/Anmledung-Mittagsmenueeintragung" class="breadcrumb-drop__menu-list-item">Anmeldung Mittagsmenü Eintragung</a>
+                                        
+                                    </li>
+                                
+                                    <li class="breadcrumb-drop__menu-list">
+                                        <a href="https://villach.at/stadtmarketing/Mittagsmenue/Gastro-partner-login" class="breadcrumb-drop__menu-list-item">Gastro partner login</a>
+                                        
+                                    </li>
+                                
+                        </ul>
+                    </div>
+                </div>
+            </li>
+        
+            </ul>
+        
+</div><div class="breadcrumb__popup"></div>
+</div><div class="row">
+<div class="value-master-carousel main-slider__container swiper-container swiper-container-horizontal" tabindex="0">
+<div class="swiper-wrapper" style="transform: translate3d(-1854px, 0px, 0px); transition-duration: 0ms;"><div id="value-master-carousel-item" class="main-slider__slide swiper-slide swiper-slide-duplicate swiper-slide-prev" tabindex="0" data-swiper-slide-index="0" style="width: 1854px;">
+  <div class="main-slider__background" style="background-image: url(/getmedia/0ba33f31-e6dd-4263-b33b-3e8dd2ebb188/Burger_Cotidiano-11-4-1.jpg.aspx?maxsidesize=1900);background-size: cover; background-position: center;  -moz-box-shadow: inset 0px -100px 100px black;-webkit-box-shadow: inset 0px -100px 100px black;box-shadow: inset 0px -100px 100px black;">  
+    <div class="slider_text_section">
+      <div class="large-12 columns">
+        <div class="main-slider__wrap-slide columns">
+          <div class="main-slider__wrap-text">
+            <h2 class="main-slider__slide-heading">            
+              (c) Cotidiano
+             
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+<div id="value-master-carousel-item" class="main-slider__slide swiper-slide swiper-slide-active" tabindex="0" data-swiper-slide-index="0" style="width: 1854px;">
+  <div class="main-slider__background" style="background-image: url(/getmedia/0ba33f31-e6dd-4263-b33b-3e8dd2ebb188/Burger_Cotidiano-11-4-1.jpg.aspx?maxsidesize=1900);background-size: cover; background-position: center;  -moz-box-shadow: inset 0px -100px 100px black;-webkit-box-shadow: inset 0px -100px 100px black;box-shadow: inset 0px -100px 100px black;">  
+    <div class="slider_text_section">
+      <div class="large-12 columns">
+        <div class="main-slider__wrap-slide columns">
+          <div class="main-slider__wrap-text">
+            <h2 class="main-slider__slide-heading">            
+              (c) Cotidiano
+             
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+
+<div id="value-master-carousel-item" class="main-slider__slide swiper-slide swiper-slide-duplicate swiper-slide-next" tabindex="0" data-swiper-slide-index="0" style="width: 1854px;">
+  <div class="main-slider__background" style="background-image: url(/getmedia/0ba33f31-e6dd-4263-b33b-3e8dd2ebb188/Burger_Cotidiano-11-4-1.jpg.aspx?maxsidesize=1900);background-size: cover; background-position: center;  -moz-box-shadow: inset 0px -100px 100px black;-webkit-box-shadow: inset 0px -100px 100px black;box-shadow: inset 0px -100px 100px black;">  
+    <div class="slider_text_section">
+      <div class="large-12 columns">
+        <div class="main-slider__wrap-slide columns">
+          <div class="main-slider__wrap-text">
+            <h2 class="main-slider__slide-heading">            
+              (c) Cotidiano
+             
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div></div>
+<span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+</div>
+
+
+
+	 <br>
+<div style="text-align: center; font-size: 60px;
+    line-height: 60px;
+    color: #333;
+    margin-bottom: 40px; text-transform: uppercase;">Mittagsmenüs</div>
+<div style="text-align: center;    font-size: 20px;
+    line-height: 30px;
+    color: #997225;
+    margin-bottom: 40px;">Kulinarik.Genuss erleben!</div>
+
+<p style="text-align: center;font-size: 16px;
+    line-height: 26px;">Jeden Tag das Gleiche? Auf die Schnelle fällt einem kein geeignetes Lokal für das Mittagessen ein. Dabei bietet die Gastronomie in der Villacher Innenstadt Business-Mittagsmenüs für jeden Geschmack und jede Geldbörse. Guten Appetit!</p>
+
+
+
+<div class="row">
+    <h5 style="text-align: center; font-size: 32px; color: #997225; line-height: 40px; margin-bottom: 40px;">DAS KOMMT AM „14-12-2026“ IN DER INNENSTADT AUF DEN TISCH</h5>
+    <div class="d-flex">
+        <input type="submit" name="p$lt$ctl05$pageplaceholder$p$lt$ctl01$UserControl$userControlElem$btn_left" value="<" id="p_lt_ctl05_pageplaceholder_p_lt_ctl01_UserControl_userControlElem_btn_left" class="left-VM">
+        <input name="p$lt$ctl05$pageplaceholder$p$lt$ctl01$UserControl$userControlElem$Date" type="text" value="14-12-2026" id="p_lt_ctl05_pageplaceholder_p_lt_ctl01_UserControl_userControlElem_Date" class="date-VM">
+        <input type="submit" name="p$lt$ctl05$pageplaceholder$p$lt$ctl01$UserControl$userControlElem$btn_right" value=">" id="p_lt_ctl05_pageplaceholder_p_lt_ctl01_UserControl_userControlElem_btn_right" class="right-VM">
+    </div>
+    <div class="d-flex">
+        <input type="submit" name="p$lt$ctl05$pageplaceholder$p$lt$ctl01$UserControl$userControlElem$btn_Date_Search" value="AKTUALISIEREN" id="p_lt_ctl05_pageplaceholder_p_lt_ctl01_UserControl_userControlElem_btn_Date_Search" class="btn-VM">
+    </div>
+<div class="filter-section">
+    
+    <div class="filter-button" style="text-align: center;">
+        <div class="center-col">Villacher Innenstadt </div>
+        <div class="switch-section">
+            <span>JA</span>
+            <label class="switch">
+                <input name="ctl00$ContentPlaceHolder1$SchOnOff2" type="checkbox" id="SchOnOff2" class="OnOFFList">
+                <span class="slider"></span>
+            </label>
+            <span>NEIN</span>
+        </div>
+    </div>
+</div>
+
+  
+    <div style="margin: 40px">
+        
+                <div class="row">
+            
+               <div class="item lunch-item medium-12 small-12 columns lunch-backg">
+                    <div class="large-3 medium-6 small-12 columns shopImg lunch-child-item">
+                        <img src="https://villach.at/getmedia/dd862c83-7166-4946-94b2-8d9ace7a83cd/RAINER.png.aspx?width=2150&amp;height=1109&amp;ext=.png" class="mealDealimg">
+                    </div>
+                    <div class="large-3 medium-6 small-12 columns lunch-child-item">
+                        <div><strong>Café Konditorei Restaurant Rainer </strong></div>
+                        <div class="grey-VM">
+                            <div>Oberer Kirchenplatz 5 9500 Villach <br></div>
+                            <div>T +43424224377</div>
+                            <div>E <a href="mailto:konditorei@rainer-villach.at" title="konditorei@rainer-villach.at">konditorei@rainer-villach.at</a></div>
+                            <div>
+                                8:00 - 15:30 Uhr
+                                
+                            </div>
+
+                            <strong>
+                               
+                            <a href="https://villach.at/stadtmarketing/mittagsmenue/details?id=2041&amp;lunch=true" style="text-decoration: underline">Link zu den Tagesmenüs</a>
+                            </strong>
+                        </div>
+                         <div class="lunch-images lunch-info">
+                             <div class="lunch-image-list">
+                                 <img style="border: 2px solid #606060;" src="https://villach.at/VillachPortal/media/ContentImages/Partner.png">
+                                 <img style="border: 2px solid #606060; border-radius: 25px;" src="https://villach.at/VillachPortal/media/ContentImages/VillachGutschein.png">
+                                 
+                             </div>
+                         </div>
+                    </div>
+                    <div class="large-6 medium-6 small-12 columns lunch-third-item grey-VM lunch-child-item">
+                        
+                            <div class="lunch-info-with-price">
+                                <div class="lunch-info">
+                                    <strong>Vorspeise</strong>
+                                    Suppe nach Wahl oder gemischter Salat
+                                </div>
+                                <div class="price">
+                                    
+                                    € 2,50
+                                </div>
+                            </div>
+                        
+                        
+                            <div class="lunch-info-with-price">
+                                <div class="lunch-info">
+                                    <strong>Hauptspeise</strong>
+                                    HÜHNERKEULE im Ofen gegart<br>
+mit Bratensaftl und Erbsenreis
+                                </div>
+                                <div class="price">
+                                    
+                                    € 10,90
+                                </div>
+                            </div>
+                        
+                        
+                        <div class="lunch-images lunch-info-with-price">
+                            <div class="lunch-image-list">
+                                
+                                
+                                
+                                
+                            </div>
+                            <div class="price-section">
+                                <div class="Menulbl">
+                                    <label>Menüpreis</label>
+                                </div>
+                                <div class="MenuPrice">
+                                    <label>€ 10,90</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            
+               <div class="item lunch-item medium-12 small-12 columns lunch-backg">
+                    <div class="large-3 medium-6 small-12 columns shopImg lunch-child-item">
+                        <img src="https://villach.at/getmedia/27690d24-3816-404d-b3bd-cca41985b4ed/Logo-Screensho-2026-09-23-101647_1.png.aspx?width=1146&amp;height=770&amp;ext=.png" class="mealDealimg">
+                    </div>
+                    <div class="large-3 medium-6 small-12 columns lunch-child-item">
+                        <div><strong>SEVEN FOUR EIGHT </strong></div>
+                        <div class="grey-VM">
+                            <div>Europaplatz 2 9500 Villach <br></div>
+                            <div>T +43424222522</div>
+                            <div>E <a href="mailto:info@villach.vocohotels.com" title="info@villach.vocohotels.com">info@villach.vocohotels.com</a></div>
+                            <div>
+                                
+                                
+                            </div>
+
+                            <strong>
+                               
+                            <a href="https://villach.at/stadtmarketing/mittagsmenue/details?id=2040&amp;lunch=true" style="text-decoration: underline">Link zu den Tagesmenüs</a>
+                            </strong>
+                        </div>
+                         <div class="lunch-images lunch-info">
+                             <div class="lunch-image-list">
+                                 <img style="border: 2px solid #606060;" src="https://villach.at/VillachPortal/media/ContentImages/Partner.png">
+                                 <img style="border: 2px solid #606060; border-radius: 25px;" src="https://villach.at/VillachPortal/media/ContentImages/VillachGutschein.png">
+                                 <img style="border: 2px solid #606060; border-radius: 25px;" src="https://villach.at/VillachPortal/media/ContentImages/Bonus.png">
+                             </div>
+                         </div>
+                    </div>
+                    <div class="large-6 medium-6 small-12 columns lunch-third-item grey-VM lunch-child-item">
+                        
+                            <div class="lunch-info-with-price">
+                                <div class="lunch-info">
+                                    <strong>Vorspeise</strong>
+                                    Klare Fischsuppe · Crostini · Gemüse
+                                </div>
+                                <div class="price">
+                                    
+                                    
+                                </div>
+                            </div>
+                        
+                        
+                            <div class="lunch-info-with-price">
+                                <div class="lunch-info">
+                                    <strong>Hauptspeise</strong>
+                                    <p><strong>Rosa Kalbstafelspitz</strong> · Romanesco · zweierlei Erdäpfel</p>
+
+<p></p>
+
+                                </div>
+                                <div class="price">
+                                    
+                                    
+                                </div>
+                            </div>
+                        
+                        
+                            <div class="lunch-info-with-price">
+                                <div class="lunch-info">
+                                    <strong>Nachspeise</strong>
+                                    Ofenfrischer Topfenstrudel · Heidelbeerröster · Honig-Zimt-Eis
+                                </div>
+                                <div class="price">
+                                    
+                                    € 9,00
+                                </div>
+                            </div>
+                        
+                        <div class="lunch-images lunch-info-with-price">
+                            <div class="lunch-image-list">
+                                
+                                
+                                
+                                
+                            </div>
+                            <div class="price-section">
+                                <div class="Menulbl">
+                                    <label>Menüpreis</label>
+                                </div>
+                                <div class="MenuPrice">
+                                    <label>€ 22,00</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            
+                </div>
+            
+    </div>
+</div>
+<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBU9qVcvHSezG799FpEdM64yAAYVTqzzj0&amp;sensor=false"></script>
+<script src="https://villach.at/CMSScripts/Custom/villach_main.js"></script>
+<script src="https://villach.at/CMSScripts/Custom/villach_map.js"></script>
+
+	 <!-- Sharing -->
+      <div class="row">   
+        <div class="sharing small-12 column">      
+             <div class="small-12 medium-8 large-6 column">
+                <div class="row">
+                    <div class="sharing__left">
+                    <a class="sharing__print" value="Print This Page"><span class="icon-print"></span>Seite drucken</a><a id="p_lt_ctl05_pageplaceholder_p_lt_ctl02_DownloadPagePDF_lnkGetPdf" class="sharing__pdf"><span class="icon-createpdf"></span>PDF generieren</a><a class="sharing__mail" href="mailto:?subject=Empfehlung%20von%20stadtmarketing.villach.at&amp;body=Mittagsmen%C3%BCs%20%0D%0A%20%0D%0AFolgender%20Link%20auf%20stadtmarketing.villach.at%20k%C3%B6nnte%20dich%20interessieren:%0D%0Ahttps://villach.at/stadtmarketing/mittagsmenue." title="Share by Email"><span class="icon-sendmail"></span>Seite empfehlen </a>
+                    </div>
+                </div>
+            </div>
+            <div class="small-12 medium-4 large-6 column">
+                <div class="row">
+                    <div class="sharing__right">
+                    <a href="http://www.facebook.com/sharer.php?u=https://villach.at/stadtmarketing/Mittagsmenue" target="_blank">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="67px" id="Layer_1" style="enable-background:new 0 0 67 67;" version="1.1" viewBox="0 0 67 67" width="67px" xml:space="preserve"><path d="M28.765,50.319h6.744V33.998h4.499l0.596-5.624h-5.095  l0.007-2.816c0-1.466,0.14-2.253,2.244-2.253h2.812V17.68h-4.5c-5.405,0-7.307,2.729-7.307,7.317v3.377h-3.369v5.625h3.369V50.319z   M3,4h60v60H3V4z" style="fill-rule:evenodd;clip-rule:evenodd;fill:#3A589B;"></path></svg>
+</a><a href="https://twitter.com/intent/tweet?url=https://villach.at/stadtmarketing/Mittagsmenue" target="_blank"> 
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" height="67px" id="Layer_1" style="enable-background:new 0 0 67 67;" version="1.1" viewBox="0 0 67 67" width="67px" xml:space="preserve"><path d="M37.167,22.283c-2.619,0.953-4.274,3.411-4.086,6.101  l0.063,1.038l-1.048-0.127c-3.813-0.487-7.145-2.139-9.974-4.915l-1.383-1.377l-0.356,1.017c-0.754,2.268-0.272,4.661,1.299,6.271  c0.838,0.89,0.649,1.017-0.796,0.487c-0.503-0.169-0.943-0.296-0.985-0.233c-0.146,0.149,0.356,2.076,0.754,2.839  c0.545,1.06,1.655,2.098,2.871,2.712l1.027,0.487l-1.215,0.021c-1.173,0-1.215,0.021-1.089,0.466  c0.419,1.377,2.074,2.839,3.918,3.475l1.299,0.444l-1.131,0.678c-1.676,0.975-3.646,1.525-5.616,1.568  C19.775,43.256,19,43.341,19,43.404c0,0.212,2.557,1.398,4.044,1.864c4.463,1.377,9.765,0.784,13.746-1.567  c2.829-1.674,5.657-5,6.978-8.22c0.713-1.716,1.425-4.852,1.425-6.355c0-0.975,0.063-1.102,1.236-2.267  c0.692-0.679,1.341-1.419,1.467-1.631c0.21-0.403,0.188-0.403-0.88-0.044c-1.781,0.637-2.033,0.552-1.152-0.401  c0.649-0.678,1.425-1.907,1.425-2.268c0-0.062-0.314,0.042-0.671,0.233c-0.377,0.212-1.215,0.53-1.844,0.72l-1.131,0.361l-1.027-0.7  c-0.566-0.381-1.361-0.805-1.781-0.932C39.766,21.902,38.131,21.944,37.167,22.283z M3,4h60v60H3V4z" style="fill-rule:evenodd;clip-rule:evenodd;fill:#598DCA;"></path></svg>
+</a>
+                    </div>     
+                </div>
+            </div>
+        </div>
+       </div> 
+	 <br>
+&nbsp;
+
+
+
+<section class="footer-section">
+<div>
+<div><strong>Noch Fragen? Bitte gerne!</strong></div>
+
+<div class="pre-footer">
+<div class="footer-title">Stadtmarketing Villach GesmbH</div>
+
+<div class="company-footer-info">
+<div class="footer-address">
+<div class="footer-location"><svg class="feather feather-map-pin" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"> <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path> <circle cx="12" cy="10" r="3"></circle> </svg></div>
+
+<div class="footer-location-info">9500 Villach<br>
+Hans-Gasser-Platz 5</div>
+</div>
+
+<div class="footer-info">
+<div class="footer-phone">
+<div class="footer-phone-img"><svg class="feather feather-smartphone" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"> <rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect> <line x1="12" x2="12.01" y1="18" y2="18"></line> </svg></div>
+<a href="tel:0043424246600" title="0043424246600">0043 4242 46600</a></div>
+
+<div class="footer-mail">
+<div class="footer-mail-img"><svg class="feather feather-mail" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"> <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path> <polyline points="22,6 12,13 2,6"></polyline> </svg></div>
+
+<div><a href="mailto:stadtmarketing@villach.at" title="office@stadtmarketing-villach.at">stadtmarketing@villach.at</a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+ 
+    </div>
+  </div>
+</div>
+
+<div id="p_lt_ctl05_UserControl1_userControlElem_LoginSection" class="login-page-VM">
+    <div class="close"></div>
+    <div class="login-popup">
+        <span id="p_lt_ctl05_UserControl1_userControlElem_ErrorLabel" class="labelError"></span>
+        <input name="p$lt$ctl05$UserControl1$userControlElem$Email" type="text" id="p_lt_ctl05_UserControl1_userControlElem_Email" class="textbox-VM popup-email" placeholder="E-mail">
+        <span id="p_lt_ctl05_UserControl1_userControlElem_EmailError" class="labelError"></span>
+        <input name="p$lt$ctl05$UserControl1$userControlElem$Password" type="password" id="p_lt_ctl05_UserControl1_userControlElem_Password" class="textbox-VM popup-password" placeholder="Password">
+        <span id="p_lt_ctl05_UserControl1_userControlElem_PasswordError" class="labelError"></span>
+        <div class="js-recaptcha g-recaptcha"><div id="p_lt_ctl05_UserControl1_userControlElem_recaptcha_pnlRecaptchaControl">
+	<div id="p_lt_ctl05_UserControl1_userControlElem_recaptcha_pnlCaptchaWrap" class="cms-recaptcha-wrap" data-rendersettings="{
+  &quot;sitekey&quot;: &quot;6LdOWAgUAAAAAKt0l92CbavqLrvN5nv-7f2AY5nY&quot;,
+  &quot;theme&quot;: &quot;light&quot;,
+  &quot;type&quot;: &quot;image&quot;,
+  &quot;size&quot;: &quot;normal&quot;
+}"><div style="width: 304px; height: 78px;"><div><div title="reCAPTCHA" width="304" height="78" role="presentation" name="a-lb7h8dfl5uf1" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=6LdOWAgUAAAAAKt0l92CbavqLrvN5nv-7f2AY5nY&amp;co=aHR0cHM6Ly92aWxsYWNoLmF0OjQ0Mw..&amp;hl=en&amp;type=image&amp;v=iIMlVqyIGPIhVKfa-y7tyNNN&amp;theme=light&amp;size=normal&amp;anchor-ms=20000&amp;execute-ms=30000&amp;ovv=CADq00gF&amp;cb=zecnifex9lnj" data-original-tag="iframe"><!DOCTYPE html><html dir="ltr" lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>reCAPTCHA</title>
+
+<link rel="stylesheet" type="text/css" href="https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/styles__ltr.css">
+<script nonce="" type="text/javascript">window['__recaptcha_api'] = 'https://www.google.com/recaptcha/api2/';</script>
+<script type="text/javascript" src="https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js" nonce="">
+      
+    </script></head>
+<body><div id="rc-anchor-alert" class="rc-anchor-alert"></div>
+
+<script type="text/javascript" nonce="">
+      recaptcha.anchor.Main.init("[\x22ainput\x22,[\x22bgdata\x22,null,null,null,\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\\u003d\\u003d\x22],null,[\x22conf\x22,null,\x226LdOWAgUAAAAAKt0l92CbavqLrvN5nv-7f2AY5nY\x22,0,null,null,null,1,[21,125,63,73,95,87,41,43,42,83,102,105,109,121],[3905227,599],0,null,null,null,null,0,null,0,1,700,1,null,0,\x22Cs4DEg8IwerxFRgAOgZLSWdXSmQSDwjmjuIVGAA6BlFCb29IYxIPCLOKoDgYAToGTFdKNWtiEg8Irp7rNxgAOgZHYmlPUWQSDwjiyqA3GAE6BmdMTkNIYxIPCN6/tzcYAToGZWF6dTZkEg4IuOWUMhgBOgVRQk9EMBIPCMXziDcYADoGYVhvaWFjEg8IzOTvFRgBOgZyNmZqb2MSDwjxqOEVGAA6BlQ5TkI1YhIPCIHs6BUYAToGSHV2UGpmEg8I94jmNxgAOgZvaWxlRGQSDwiQ6fEVGAA6BlBnMVlVYhIPCMbq8RUYADoGT09NaFpjEg8I8M3jFRgBOgZmSVZJaGISDwi3+904GAE6BmpHVHlSYxIPCMmG8xUYADoGcXVvblNjEg8IqO+/OBgAOgZHRlVOY2YSDwi1s6s4GAE6Bm9yWVY2ZBIPCNLblTcYADoGZmZhV0FlEg8IldiUMhgBOgZQcTYwbmQSDwirkco4GAE6BkFaNE5iYhIPCOSsxjsYADoGdTFpUzhlEg8IjcqGMhgBOgZPd040dGYSDgiK/Yg3GAA6BU1mSUk0GiUIAxIhHRj9zYE1GaeKCRmu4KUCGcyVQBnFuUwZ6+4UGdnfmgUZ\x22,0,0,null,null,1,null,null,null,null,null,0,0,\x2213a67465ee1af5fc59729a530e67484ffae7412756785e92718baf39906b4ecc\x22],\x22https://villach.at:443\x22,null,[1,1,1],null,null,null,0,3600,[\x22https://www.google.com/intl/en/policies/privacy/\x22,\x22https://www.google.com/intl/en/policies/terms/\x22],\x22qiyab7qBm5UQR01ng+OZ8XFouV9cbmCjxSVxVoK/IGA\\u003d\x22,0,0,null,1,1797237815313,0,0,[199,254,248,205],null,[52,94],\x22RC-7vl5Zza9R5X4QQ\x22,null,null,null,null,null,\x220dAFcWeA6nhAiGKf7HPTCTkpJLD-Hj9FiEovKXaYi5IbTLQZWrqpVK-HzvgAvVxVJVi83E8GowtXPd56KyxyEIoHe0mL4LULaHgA\x22,1797320615111]");
+    </script><div id="rc-anchor-container" class="rc-anchor rc-anchor-normal rc-anchor-light"><div id="recaptcha-accessible-status" class="rc-anchor-aria-status" aria-hidden="true">Recaptcha requires verification. </div><div class="rc-anchor-error-msg-container" style="display:none"><span class="rc-anchor-error-msg" aria-hidden="true"></span></div><div class="rc-anchor-content"><div class="rc-inline-block"><div class="rc-anchor-center-container"><div class="rc-anchor-center-item rc-anchor-checkbox-holder"><span class="recaptcha-checkbox goog-inline-block recaptcha-checkbox-unchecked rc-anchor-checkbox" role="checkbox" aria-checked="false" id="recaptcha-anchor" tabindex="0" dir="ltr" aria-labelledby="recaptcha-anchor-label"><div class="recaptcha-checkbox-border" role="presentation"></div><div class="recaptcha-checkbox-borderAnimation" role="presentation"></div><div class="recaptcha-checkbox-spinner" role="presentation"><div class="recaptcha-checkbox-spinner-overlay"></div></div><div class="recaptcha-checkbox-checkmark" role="presentation"></div></span></div></div></div><div class="rc-inline-block"><div class="rc-anchor-center-container"><label class="rc-anchor-center-item rc-anchor-checkbox-label" aria-hidden="true" role="presentation" id="recaptcha-anchor-label"><span aria-live="polite" aria-labelledby="recaptcha-accessible-status"></span>I'm not a robot</label></div></div></div><div class="rc-anchor-normal-footer"><div class="rc-anchor-logo-portrait" aria-hidden="true" role="presentation"><div class="rc-anchor-logo-img rc-anchor-logo-img-portrait"></div><div class="rc-anchor-logo-text">reCAPTCHA</div></div><div class="rc-anchor-pt"></div></div></div><div style="display: none;" data-original-tag="iframe"></div></body></html></div></div><textarea id="g-recaptcha-response" name="g-recaptcha-response" class="g-recaptcha-response" style="width: 250px; height: 40px; border: 1px solid rgb(193, 193, 193); margin: 10px 25px; padding: 0px; resize: none; display: none;"></textarea></div><div style="display: none;" data-original-tag="iframe"></div></div><noscript>
+  <div>
+    <div style="width: 302px; height: 422px; position: relative;">
+      <div style="width: 302px; height: 422px; position: absolute;">
+        <iframe src="https://www.google.com/recaptcha/api/fallback?k=6LdOWAgUAAAAAKt0l92CbavqLrvN5nv-7f2AY5nY&hl=de-at"
+                frameborder="0" scrolling="no"
+                style="width: 302px; height:422px; border-style: none;">
+        </iframe>
+      </div>
+    </div>
+    <div style="width: 300px; height: 60px; border-style: none;
+                   bottom: 12px; left: 25px; margin: 0px; padding: 0px; right: 25px;
+                   background: #f9f9f9; border: 1px solid #c1c1c1; border-radius: 3px;">
+      <textarea id="g-recaptcha-response" name="g-recaptcha-response"
+                   class="g-recaptcha-response"
+                   style="width: 250px; height: 40px; border: 1px solid #c1c1c1;
+                          margin: 10px 25px; padding: 0px; resize: none;" >
+      </textarea>
+    </div>
+  </div>
+</noscript>
+</div></div>
+        <span id="p_lt_ctl05_UserControl1_userControlElem_RecaptchaError" class="labelError"></span>
+        <input type="submit" name="p$lt$ctl05$UserControl1$userControlElem$CustomLoginButton" value="Login" id="p_lt_ctl05_UserControl1_userControlElem_CustomLoginButton" class="btn-VM">
+        <a href="https://valuemaster.brain-behind.com/VM_Lost_Password.aspx"><em>Passwort vergessen</em></a>
+    </div>
+</div>
+
+<script src="https://villach.at/CMSScripts/Custom/villach_main.js"></script>
+
+      </main>
+      
+      <footer id="footer">
+        <!-- Footer -->
+        <div class="container footer__wrapper-background--gray">
+          <div class="row margin-bottom-0">
+            <div data-equalizer="footer" class="large-centered middle-centered footer__wrapper" data-resize="footer" data-events="resize">
+              <div class="padding-vertical-m">
+                <div data-equalizer-watch="footer" class="column large-5 medium-5 small-12 footer__menu footer__address relative" style="height: 281px;">
+                  <ul class="list list--no-margin list--white">
+	<li><strong>STADTMARKETING</strong>&nbsp;<strong>VILLACH GMBH</strong><br>
+	Hans-Gasser-Platz 5<br>
+	9500 Villach</li>
+	<li><strong>Mo</strong>: 8 bis 12 Uhr, nachmittags Terminvereinbarung</li>
+	<li><strong>Di</strong>: 8 bis 16 Uhr</li>
+	<li><strong>Mi</strong>: 8 bis 12 Uhr, nachmittags Terminvereinbarung<br>
+	<strong>Do</strong>: 8 bis 12 Uhr, nachmittags Terminvereinbarung<br>
+	<strong>Fr</strong>: 8 bis 12 Uhr</li>
+</ul>
+
+
+
+
+<ul class="list list--no-margin list--white list--top-margin-footer">
+	<li><a><strong>T</strong> +43 4242 / 46600</a></li>
+	<li><a> <strong>E</strong></a> <a href="mailto:stadtmarketing@villach.at" title="office@stadtmarketing-villach.at">stadtmarketing@villach.at</a></li>
+</ul>
+&nbsp;
+
+<ul class="list list--no-margin list--white list--top-margin-footer">
+	<li><a> </a></li>
+</ul>
+
+
+
+
+<div class="footer footer--positioning-top-icon"><img id="p_lt_ctl06_EditableImage2_ucEditableImage_imgImage" src="https://villach.at/getmedia/35909451-23fe-449e-8ab8-a6ee8bdba58c/WAI_Logo.png.aspx?width=99&amp;height=31&amp;ext=.png" alt="">
+
+</div>
+                </div>
+                <div data-equalizer-watch="footer" class="column large-7 medium-7 hide-for-medium-only hide-for-small-only small-12 footer__menu footer__news relative" style="height: 281px;">
+                  <a class="footer__menu-item--yellow footer--positioning" href="https://villach.at/stadtmarketing-master/city-marketing/news-aktuelles"><span>Alle Berichte auf<strong> STADTMARKETING <i>:news</i></strong> lesen</span>
+  <img alt="" role="presentation" src="https://villach.at/VillachPortal/media/ContentImages/arrow-yellow.png">
+</a>
+                </div>
+                <div class="clearfix"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container footer__wrapper-background--white ">
+          <div class="row">
+            <div class="large-centered footer__wrapper footer__copyright--padded">
+              <div class="float-left">
+                <ul class="footer__copyright-menu">
+                  <ul>
+	<li class="footer__copyright-menu-item footer__copyright-menu-item--copyright"><a class="footer__copyright-link"> Copyright © 2026 Stadtmarketing Villach GesmbH&nbsp; </a></li>
+</ul>
+
+<li class="footer__copyright-menu-item">
+  <a class="footer__copyright-link footer__copyright-link--piped" href="https://villach.at/stadtmarketing/meta-elements/footer/bottom/sitemap">
+      Sitemap
+  </a>
+</li><li class="footer__copyright-menu-item">
+  <a class="footer__copyright-link footer__copyright-link--piped" href="https://villach.at/stadtmarketing/meta-elements/footer/bottom/datenschutz">
+      Datenschutz
+  </a>
+</li><li class="footer__copyright-menu-item">
+  <a class="footer__copyright-link footer__copyright-link--piped" href="https://villach.at/stadtmarketing/meta-elements/footer/bottom/kontakt">
+      Kontakt
+  </a>
+</li><li class="footer__copyright-menu-item">
+  <a class="footer__copyright-link footer__copyright-link--piped" href="https://villach.at/stadtmarketing/meta-elements/footer/bottom/impressum">
+      Impressum
+  </a>
+</li>
+
+                </ul>
+              </div>
+              <div class="float-right">
+                <a href="https://villach.at/stadtmarketing"><img id="p_lt_ctl09_EditableImage1_ucEditableImage_imgImage" title="logo-villach" src="https://villach.at/VillachPortal/media/ContentImages/villach-footer-logo.jpg" alt="logo-villach">
+
+</a>
+              </div>
+              <div class="clearfix"></div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    <div class="js-off-canvas-exit"></div></div>
+  </div>
+</div>
+<div class="box-date"></div>
+
+    
+    
+
+<script type="text/javascript">
+	//<![CDATA[
+WebServiceCall('/cmsapi/webanalytics', 'LogHit', '{"NodeAliasPath":"/stadtmarketing/Mittagsmenue","DocumentCultureCode":"de-AT","UrlReferrer":"https://www.google.com/"}')
+//]]>
+</script>
+<script type="text/javascript">
+//<![CDATA[
+
+var callBackFrameUrl='/WebResource.axd?d=beToSAE3vdsL1QUQUxjWdTHC7u7R-P5EEELP2XjnFYilvzpFWDqb9iSqZSgWWN_ibBc4Ep9xH5d9UundDm7RJQ2&t=639320119215488789';
+WebForm_InitCallback();//]]>
+</script>
+
+<script type="text/javascript">
+	//<![CDATA[
+var predictiveSearchObject_p_lt_ctl04_SmartSearchBoxWithClassFilter = new PredictiveSearchExtender('p_lt_ctl04_SmartSearchBoxWithClassFilter', 'p_lt_ctl04_SmartSearchBoxWithClassFilter_txtWord', 'p_lt_ctl04_SmartSearchBoxWithClassFilter_pnlPredictiveResultsHolder', 4, true, 'selectedResult', 'predictiveSearchResults');
+predictiveSearchObject_p_lt_ctl04_SmartSearchBoxWithClassFilter.CallPredictiveSearch = function(arg, context) { WebForm_DoCallback('p$lt$ctl04$SmartSearchBoxWithClassFilter',arg,predictiveSearchObject_p_lt_ctl04_SmartSearchBoxWithClassFilter.RecieveSearchResults,context,null,false); }
+
+//]]>
+</script><script src="https://villach.at/CMSPages/GetResource.ashx?scriptfile=/App_Themes/DD/scripts/app.min.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+
+theForm.oldSubmit = theForm.submit;
+theForm.submit = WebForm_SaveScrollPositionSubmit;
+
+theForm.oldOnSubmit = theForm.onsubmit;
+theForm.onsubmit = WebForm_SaveScrollPositionOnSubmit;
+//]]>
+</script>
+  
+  <script type="text/javascript">
+      //<![CDATA[
+      if (window.WebForm_InitCallback) {
+        __theFormPostData = '';
+        __theFormPostCollection = new Array();
+        window.WebForm_InitCallback();
+      }
+      //]]>
+    </script>
+  </form>
+
+
+<div style="background-color: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); box-shadow: rgba(0, 0, 0, 0.2) 2px 2px 3px; position: absolute; transition: visibility linear 0.3s, opacity 0.3s linear; opacity: 0; visibility: hidden; z-index: 2000000000; left: 0px; top: -10000px;" inert=""><div style="width: 100%; height: 100%; position: fixed; top: 0px; left: 0px; z-index: 2000000000; background-color: rgb(255, 255, 255); opacity: 0.05;"></div><div class="g-recaptcha-bubble-arrow" style="border: 11px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -11px; z-index: 2000000000;"></div><div class="g-recaptcha-bubble-arrow" style="border: 10px solid transparent; width: 0px; height: 0px; position: absolute; pointer-events: none; margin-top: -10px; z-index: 2000000000;"></div><div style="z-index: 2000000000; position: relative;"><div title="recaptcha challenge expires in two minutes" name="c-lb7h8dfl5uf1" frameborder="0" scrolling="no" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation allow-modals allow-popups-to-escape-sandbox allow-storage-access-by-user-activation" src="https://www.google.com/recaptcha/api2/bframe?hl=en&amp;v=iIMlVqyIGPIhVKfa-y7tyNNN&amp;k=6LdOWAgUAAAAAKt0l92CbavqLrvN5nv-7f2AY5nY&amp;bft=0dAFcWeA6nhAiGKf7HPTCTkpJLD-Hj9FiEovKXaYi5IbTLQZWrqpVK-HzvgAvVxVJVi83E8GowtXPd56KyxyEIoHe0mL4LULaHgA" style="width: 100%; height: 100%;" data-original-tag="iframe"><!DOCTYPE html><html dir="ltr" lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style rel="stylesheet" type="text/css">@charset "utf-8";
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2") format("woff2"); unicode-range: U+302-303, U+305, U+307-308, U+310, U+312, U+315, U+31A, U+326-327, U+32C, U+32F-330, U+332-333, U+338, U+33A, U+346, U+34D, U+391-3A1, U+3A3-3A9, U+3B1-3C9, U+3D1, U+3D5-3D6, U+3F0-3F1, U+3F4-3F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2") format("woff2"); unicode-range: U+1-C, U+E-1F, U+7F-9F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Roboto; font-style: normal; font-weight: 900; font-stretch: 100%; src: url("//fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>reCAPTCHA</title>
+
+<link rel="stylesheet" type="text/css" href="https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/styles__ltr.css">
+<script nonce="" type="text/javascript">window['__recaptcha_api'] = 'https://www.google.com/recaptcha/api2/';</script>
+<script type="text/javascript" src="https://www.gstatic.com/recaptcha/releases/iIMlVqyIGPIhVKfa-y7tyNNN/recaptcha__en.js" nonce="">
+      
+    </script></head>
+<body>
+<script type="text/javascript" nonce="">
+      
+        recaptcha.frame.Main.init("[\x22finput\x22,null,[\x22conf\x22,null,\x226LdOWAgUAAAAAKt0l92CbavqLrvN5nv-7f2AY5nY\x22,0,null,null,0.75,null,[21,125,63,73,95,87,41,43,42,83,102,105,109,121]]]");
+      
+    </script><div></div></body></html></div></div></div></body></html>

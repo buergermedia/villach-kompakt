@@ -1,0 +1,308 @@
+[
+{
+"titleCalculated": "Asterix und das Königreich Nubien",
+"runTime": 88,
+"genres": [
+"animation"
+],
+"rating": "Youth free",
+"shortURL": "asterix-und-das-königreich-nubien",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/Asterix_AT_kl.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T17:00:00+01:00",
+"screenName": "Hall 3",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000030",
+"shortName": "sehenswert"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Aufputzt is'",
+"runTime": 99,
+"genres": [
+"comedy"
+],
+"rating": "From 6 years",
+"shortURL": "aufputzt-is",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/AI_Wiederaufnahme_Plakat-kl.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T17:45:00+01:00",
+"screenName": "Hall 2",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000030",
+"shortName": "sehenswert"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Der Kater mit Hut",
+"runTime": 115,
+"genres": [
+"comedy",
+"adventure",
+"animation"
+],
+"rating": "From 6 years",
+"shortURL": "der-kater-mit-hut",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/DE_CATHAT_VERT_MAIN_2764x4096_INTL_A4_712px.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T16:45:00+01:00",
+"screenName": "Hall 4",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000030",
+"shortName": "sehenswert"
+}
+],
+"status": "green"
+},
+{
+"showtime": "2026-12-15T17:45:00+01:00",
+"screenName": "Hall 5",
+"attributes": [
+{
+"id": "0000000001",
+"shortName": "3D"
+},
+{
+"id": "0000000030",
+"shortName": "sehenswert"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Die Tribute von Panem: Sunrise on the Reaping",
+"runTime": 159,
+"genres": [
+"fantasy",
+"Action",
+"adventure"
+],
+"rating": "From 12 years",
+"shortURL": "die-tribute-von-panem-runrise-on-the-reaping",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/DTVP_SOTR_AT_A4_712px.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T16:45:00+01:00",
+"screenName": "Saal1",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000002",
+"shortName": "ATMOS"
+},
+{
+"id": "0000000111",
+"shortName": "OL 1.70€"
+}
+],
+"status": "green"
+},
+{
+"showtime": "2026-12-15T19:15:00+01:00",
+"screenName": "Hall 4",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000111",
+"shortName": "OL 1.70€"
+},
+{
+"id": "0000000035",
+"shortName": "OV"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Dune: Part Three",
+"runTime": 150,
+"genres": [
+"Action",
+"sci-fi",
+"adventure"
+],
+"rating": "o.A.",
+"shortURL": "dune-part-three",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/DE_DUNE3_VERT_TSR_kl.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T19:00:00+01:00",
+"screenName": "Hall 3",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000111",
+"shortName": "OL 1.70€"
+},
+{
+"id": "0000000035",
+"shortName": "OV"
+}
+],
+"status": "green"
+},
+{
+"showtime": "2026-12-15T20:00:00+01:00",
+"screenName": "Saal1",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000002",
+"shortName": "ATMOS"
+},
+{
+"id": "0000000111",
+"shortName": "OL 1.70€"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Ebenezer: Eine Weihnachtsgeschichte",
+"runTime": 116,
+"genres": [
+"fantasy"
+],
+"rating": "From 12 years",
+"shortURL": "ebenezer-a-christmas-carol",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/EBZR_INTL_2480x3512_Online_Teaser1Sht_CandleSmoke_AT_kl.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T19:30:00+01:00",
+"screenName": "Hall 6",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+},
+{
+"id": "0000000031",
+"shortName": "Wertvoll"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Meine Frau, unsere Schwiegertochter und ich",
+"runTime": 106,
+"genres": [
+"comedy"
+],
+"rating": "From 6 years",
+"shortURL": "meine-frau-unsere-schwiegertochter-und-ich",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/Hauptplakat_Watching-You_A4_712px.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T20:15:00+01:00",
+"screenName": "Hall 2",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Violent Night - Eine tödliche Bescherung",
+"runTime": 111,
+"genres": [
+"comedy",
+"Action"
+],
+"rating": "ab 16",
+"shortURL": "violent-night-2",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/ViolentNight-EineToedlicheBescherung-Teaser-A4-RGB_712px_1.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T20:15:00+01:00",
+"screenName": "Hall 5",
+"attributes": [
+{
+"id": "0000000007",
+"shortName": "2D"
+}
+],
+"status": "green"
+}
+]
+},
+{
+"titleCalculated": "Wie verhext",
+"runTime": 110,
+"genres": [
+"comedy",
+"adventure",
+"animation",
+"family"
+],
+"rating": "From 8 years",
+"shortURL": "wie-verhext",
+"posterImage": "https://s3proxygw.cineplexx.at/cms-live/asset/_default_upload_bucket/WIE%20VERHEXT_PAYOFF_POSTER_GERMANY_546px.jpg",
+"sessions": [
+{
+"showtime": "2026-12-15T17:15:00+01:00",
+"screenName": "Hall 6",
+"attributes": [
+{
+"id": "0000000001",
+"shortName": "3D"
+},
+{
+"id": "0000000030",
+"shortName": "sehenswert"
+}
+],
+"status": "green"
+}
+]
+}
+]

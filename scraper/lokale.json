@@ -1,0 +1,42 @@
+{
+  "_info": [
+    "Hier kannst du Angaben zu einzelnen Lokalen von Hand ergänzen oder überschreiben.",
+    "Schlüssel = Name des Lokals, so wie er auf der Seite erscheint (Groß-/Kleinschreibung egal).",
+    "Mögliche Felder:",
+    "  name       anderer Anzeigename",
+    "  address    Adresse (wird angezeigt und für den Karten-Link verwendet)",
+    "  lat, lon   Koordinaten für 'In der Nähe' (in Google Maps: Rechtsklick auf den Ort -> Zahlen anklicken)",
+    "  website    Homepage des Lokals (wird auf der Menükarte verlinkt)",
+    "  hide       true = Lokal nie anzeigen (z. B. Doppelungen)"
+  ],
+  "Cafe Racers": {
+    "address": "Gewerbezeile 2a, 9500 Villach",
+    "website": "https://www.racerscafe.at"
+  },
+  "Fleischerei Fruhmann": {
+    "address": "Triester Straße 1, 9241 Wernberg",
+    "website": "https://www.fruhmann.at"
+  },
+  "Restaurant Jagersberg": {
+    "address": "Ossiacher Straße 75a, 9523 Villach-Landskron",
+    "website": "https://www.jagersberg.at"
+  },
+  "Restaurant Milo": {
+    "address": "Kleinsattelstraße 2/1, 9500 Villach",
+    "website": "https://www.hotel-seven.at"
+  },
+  "Café Konditorei Restaurant Rainer": {
+    "address": "Kirchenplatz 5, 9500 Villach",
+    "lat": 46.61282,
+    "lon": 13.84496,
+    "website": "https://www.konditorei-rainer-restaurant.at"
+  },
+  "INTERSPAR-Restaurant Villach": {
+    "name": "INTERSPAR-Restaurant (Innenstadt & ATRIO)",
+    "address": "Ringmauergasse 9, 9500 Villach",
+    "website": "https://www.interspar.at/restaurant/menueplan"
+  },
+  "INTERSPAR-Restaurant Villach, ATRIO": {
+    "hide": true
+  }
+}

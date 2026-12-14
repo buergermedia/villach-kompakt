@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>EVIS Ungeplante Ereignisse A+S (inkl. Rampen)</title>
+  <updated>2026-12-14T13:42:31Z</updated>
+  <entry>
+    <id>DFcpwQfah3ea0YNgvqVDpA_A10_1</id>
+    <title>A10 Straßensperre</title>
+    <updated>2026-12-14T13:34:47Z</updated>
+    <content>A10 Tauern Autobahn, Salzburg Richtung Villach, zwischen Paß Lueg (km 34.0) und Werfen (km 42.7), Tunnel Zetzenberg gesperrt</content>
+    <author><name>ASFINAG</name></author>
+  </entry>
+  <entry>
+    <id>AQ309JTaxt0JkWo4/Psekw_A10_1</id>
+    <title>A10 Behinderung</title>
+    <updated>2026-12-14T12:47:05Z</updated>
+    <content>A10 Tauern Autobahn, Salzburg Richtung Villach, zwischen Flachauwinkel (km 73.8) und Zederhaus (km 92.2), Tunnel Tauern gesperrt, aufgrund von Teilen auf der Fahrbahn</content>
+    <author><name>ASFINAG</name></author>
+  </entry>
+  <entry>
+    <id>TEST/A02_villach</id>
+    <title>A02 Unfall, Spursperren</title>
+    <updated>2026-12-14T13:10:00Z</updated>
+    <content>A2 Süd Autobahn, Wien Richtung Italien, zwischen Villach-Faaker See (km 362.4) und Knoten Villach (km 365.5), Unfall, erster Fahrstreifen gesperrt</content>
+    <author><name>ASFINAG</name></author>
+  </entry>
+  <entry>
+    <id>mQG1wJDkUYeZLpTuV89Qlg_A23_2</id>
+    <title>A23 Unfall, Spursperren</title>
+    <updated>2026-12-14T12:49:20Z</updated>
+    <content>A23 Autobahn Südosttangente Wien, Inzersdorf Richtung Altmannsdorfer Straße, zwischen Knoten Inzersdorf (km 1.7) und Altmannsdorferstraße (km 0.0), bei km 0.9, Unfall, Pannenstreifen und erster Fahrstreifen gesperrt</content>
+    <author><name>ASFINAG</name></author>
+  </entry>
+</feed>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villach kompakt</title>
+<meta name="claude:search" content="A mobile-first local portal for Villach showing today's restaurant lunch menus with search, favourites and price filter, plus events, traffic notices, news headlines and a stories section. Dark design with a gold accent and tabbed navigation, like a city info app or lunch-menu aggregator.">
+
+<meta name="description" content="Mittagsmenüs, Veranstaltungen, Verkehr und Nachrichten aus Villach – plus Drau G'schichten.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start" aria-label="Zur Startseite">
+    <span class="logo" aria-hidden="true">V</span>
+    <div>
+      <div class="name">Villach kompakt</div>
+      <div class="sub" id="today">Villach heute</div>
+    </div>
+  </a>
+  <nav class="tabs" aria-label="Bereiche">
+    <a href="#start" data-tab="start">Start</a>
+    <a href="#mittag" data-tab="mittag">Mittag</a>
+    <a href="#events" data-tab="events">Events</a>
+    <a href="#kino" data-tab="kino">Kino</a>
+    <a href="#sport" data-tab="sport">Sport</a>
+    <a href="#verkehr" data-tab="verkehr">Verkehr</a>
+    <a href="#news" data-tab="news">News</a>
+    <a href="#gschichten" data-tab="gschichten">Drau G'schichten</a>
+  </nav>
+</header>
+
+<main>
+  <!-- MITTAG -->
+  <!-- START -->
+  <section id="view-start" class="view" hidden>
+    <div class="hello" id="hello"></div>
+    <div class="dash" id="dash"></div>
+  </section>
+
+  <section id="view-mittag" class="view" hidden>
+    <div class="chips scroll day-chips" id="menu-days" role="tablist" aria-label="Tag wählen"></div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Lokal oder Gericht suchen …" autocomplete="off">
+      <div class="chips">
+        <button class="chip" data-filter="fav">★ Favoriten</button>
+        <button class="chip" data-filter="cheap">bis 10 €</button>
+        <button class="chip" id="near">📍 In der Nähe</button>
+      </div>
+    </div>
+    <div id="menu-note" class="note" hidden></div>
+    <div id="menus" class="grid"></div>
+    <details id="closed-wrap" class="closed" hidden>
+      <summary><span id="closed-label">Heute Ruhetag / kein Menü</span> (<span id="closed-count"></span>)</summary>
+      <ul id="closed"></ul>
+    </details>
+    <p class="meta" id="menu-meta"></p>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="view-events" class="view" hidden>
+    <div id="ongoing"></div>
+    <div id="events"></div>
+    <p class="meta">Quellen: <a href="https://villach.at/stadt-erleben/veranstaltungen" target="_blank" rel="noopener">Stadt Villach</a>, <a href="https://www.visitvillach.at/de/events-in-der-region-villach.html" target="_blank" rel="noopener">Region Villach</a>, <a href="https://www.ecvsv.at/spielplan/" target="_blank" rel="noopener">EC VSV</a>, <a href="https://villach.at/eistermine" target="_blank" rel="noopener">Stadthalle</a> · <span id="events-meta"></span></p>
+  </section>
+
+  <!-- SPORT -->
+  <section id="view-sport" class="view" hidden>
+    <div id="sport-pin"></div>
+    <div class="sport-grid">
+      <div class="sport-main">
+        <h2 class="sec">Sport aus Villach</h2>
+        <ul id="sport-news" class="news"></ul>
+      </div>
+      <aside class="sport-side">
+        <h2 class="sec">ICE Hockey League <span id="sport-season"></span></h2>
+        <div id="sport-table"></div>
+        <a class="more" href="https://www.ice.hockey" target="_blank" rel="noopener">Ausführliche Tabelle auf ice.hockey →</a>
+      </aside>
+    </div>
+    <p class="meta">Tabelle &amp; Spielplan: <a href="https://www.ice.hockey" target="_blank" rel="noopener">win2day ICE Hockey League</a> · Vereinsnews: <a href="https://www.ecvsv.at" target="_blank" rel="noopener">EC VSV</a> · <span id="sport-meta"></span></p>
+  </section>
+
+  <!-- KINO -->
+  <section id="view-kino" class="view" hidden>
+    <div class="chips" id="kino-days"></div>
+    <div id="kino"></div>
+    <p class="meta">Quellen: <a href="https://www.cineplexx.at/cinemas/Cineplexx-Villach" target="_blank" rel="noopener">Cineplexx</a>, <a href="https://www.uncut.at/villach/filmstudio/" target="_blank" rel="noopener">uncut.at</a> (Filmstudio) · <span id="kino-meta"></span></p>
+  </section>
+
+  <!-- VERKEHR -->
+  <section id="view-verkehr" class="view" hidden>
+    <div id="traffic"></div>
+    <a class="report" href="https://www.augenaufvillach.at" target="_blank" rel="noopener">
+      <span class="report-i" aria-hidden="true">👁</span>
+      <span><b>Schlagloch, kaputte Laterne, wilder Müll?</b><br>
+      Direkt an die Stadt melden – mit Foto und Standort über <u>Augen auf! Villach</u></span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+    <p class="meta">Villach und Umgebung inkl. A2, A10 und A11 rund um Villach. Daten: Stadt Villach und <a href="https://evis.asfinag.at" target="_blank" rel="noopener">EVIS.AT</a> (ASFINAG, Land Kärnten, ÖAMTC, Polizei). <span id="traffic-meta"></span></p>
+  </section>
+
+  <!-- NEWS -->
+  <section id="view-news" class="view" hidden>
+    <div class="chips scroll" id="news-src"></div>
+    <ul id="news" class="news"></ul>
+    <p class="meta">Schlagzeilen und Kurztext mit Link zum Originalartikel. <span id="news-meta"></span></p>
+  </section>
+
+  <!-- G'SCHICHTEN -->
+  <section id="view-gschichten" class="view" hidden>
+    <div class="hero">
+      <h1>G'schichten von der Drau</h1>
+      <p id="gs-intro">Villach in kurzen Reels – Geschichte, Kurioses und Menschen aus der Stadt.</p>
+      <div class="links">
+        <a class="btn" id="gs-ig" href="https://www.instagram.com/drau.gschichten/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn ghost" id="gs-yt" href="https://www.youtube.com/@drau.geschichten" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div id="stories" class="grid"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Alle Angaben ohne Gewähr – Menüs, Preise und Termine bitte beim Lokal bzw. Veranstalter prüfen.
+  Daten von <a href="https://www.mittag.at" target="_blank" rel="noopener">mittag.at</a>,
+  <a href="https://villach.at" target="_blank" rel="noopener">Stadt Villach</a>,
+  <a href="https://kaernten.orf.at" target="_blank" rel="noopener">ORF Kärnten</a> und
+  <a href="https://www.kleinezeitung.at/orte/villach" target="_blank" rel="noopener">Kleine Zeitung</a>.</p>
+  <p>Mangel im Stadtgebiet entdeckt? <a href="https://www.augenaufvillach.at" target="_blank" rel="noopener">Augen auf! Villach</a> ·
+  <a href="impressum.html">Impressum &amp; Datenschutz</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

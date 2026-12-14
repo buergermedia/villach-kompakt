@@ -1,0 +1,122 @@
+{
+ "menu:mittag_at": {
+  "ok": true,
+  "count": 8,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:villach_stadtmarketing": {
+  "ok": true,
+  "count": 2,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "events": {
+  "ok": true,
+  "count": 34,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "traffic": {
+  "ok": true,
+  "count": 17,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "news": {
+  "ok": true,
+  "count": 50,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:augustin_atrio": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:zauchnerwirt": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:inside": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:frierss": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:stadtschenke": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:748": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:bacherwirt": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:stadtwirt": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:nudelfabrik": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:hanschur": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:stern": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:hopf": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:primavera": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:bellini": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "menu:bacchus": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "kino:teilweise": {
+  "ok": false,
+  "error": "Cineplexx Villach: offline: https://app.cineplexx.at/api/v1/cinemasweb/1018/movies?date=2026-12-14; Stadtkino Villach: offline: https://app.cineplexx.at/api/v1/cinemasweb/1029/movies?date=2026-12-14",
+  "time": "2026-12-14T09:40+01:00"
+ },
+ "kino": {
+  "ok": true,
+  "count": 48,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "sport": {
+  "ok": true,
+  "count": 26,
+  "time": "2026-12-14T17:12+01:00"
+ },
+ "weather": {
+  "ok": true,
+  "count": 4,
+  "time": "2026-12-14T17:12+01:00"
+ }
+}

@@ -1,0 +1,659 @@
+"""Tests mit gespeicherten Original-Seiten (Stand 14.12.2026). Aufruf: python -m pytest -q"""
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scraper"))
+
+from core import find_price  # noqa: E402
+from sources import info, menus  # noqa: E402
+
+FX = Path(__file__).parent / "fixtures"
+TODAY = date(2026, 12, 14)
+
+
+def fx(name):
+    return (FX / name).read_text(encoding="utf-8")
+
+
+def test_price():
+    assert find_price("mit Gran Moravia 9,40€") == "9,40 €"
+    assert find_price("€ 10,90") == "10,90 €"
+    assert find_price("|15,90|") == "15,90 €"
+    assert find_price("ohne Preis") is None
+
+
+def test_mittag_overview():
+    items = menus.parse_mittag_overview(fx("mittag_villach_raw.html"))
+    names = [i["name"] for i in items]
+    assert len(items) == 9
+    assert "INTERSPAR-Restaurant Villach" in names
+    zauchner = next(i for i in items if i["name"] == "Gasthof zum Zauchnerwirt")
+    assert zauchner["status"] == "ruhetag"
+    vin = next(i for i in items if i["name"] == "Pizzeria Vinissimo")
+    assert vin["town"] == "Hermagor" and vin["truncated"]
+    spar = next(i for i in items if i["name"] == "INTERSPAR-Restaurant Villach")
+    dishes = menus._dishes_from_lines(spar["lines"])
+    assert [d["price"] for d in dishes] == [None, "9,40 €", "8,40 €"]
+    assert dishes[1]["lines"][0] == "Spaghetti Bolognese"
+
+
+def test_mittag_detail():
+    det = menus.parse_mittag_detail(fx("mittag_detail_vinissimo.html"), TODAY)
+    assert det["address"].startswith("Egger Straße 9")
+    assert any("Amatricana" in l for l in det["lines"])
+    dishes = menus._dishes_from_lines(det["lines"])
+    assert len(dishes) >= 3  # Suppe/Menü 1/Menü 2 ... getrennt
+    # anderes Datum -> kein Menü
+    assert menus.parse_mittag_detail(fx("mittag_detail_vinissimo.html"), date(2026, 12, 15))["lines"] is None
+
+
+def test_villach():
+    items = menus.parse_villach(fx("villach_mittag.html"), TODAY)
+    assert [i["name"] for i in items] == ["Café Konditorei Restaurant Rainer", "SEVEN FOUR EIGHT"]
+    rainer = items[0]
+    assert rainer["menu_price"] == "10,90 €"
+    assert rainer["dishes"][0]["label"] == "Vorspeise"
+    assert rainer["dishes"][1]["lines"][0].startswith("HÜHNERKEULE")
+    assert rainer["address"].startswith("Oberer Kirchenplatz 5")
+    assert items[1]["menu_price"] == "22,00 €"
+    assert menus.parse_villach(fx("villach_mittag.html"), date(2026, 12, 15)) == []
+
+
+def test_traffic():
+    t = info.parse_traffic(fx("villach_verkehr.html"))
+    assert t["stand"] == "13.12.2026"
+    assert len(t["items"]) == 2
+    assert t["items"][0]["section"] == "Sperren & Umleitungen"
+    assert "A10" in t["items"][0]["text"]
+    assert t["items"][1]["section"] == "Verkehrsbehinderungen"
+
+
+def test_rss():
+    items = info.parse_rss(fx("kleinezeitung_villach.xml"), "Kleine Zeitung")
+    assert len(items) > 10 and items[0]["title"] and items[0]["url"].startswith("https://")
+    some = info.parse_rss(fx("kleinezeitung_villach.xml"), "KZ", "Schutzengel")
+    assert 1 <= len(some) < len(items)
+
+
+def test_event_occurrences():
+    weekly = {"eventSchedule": [{"startDate": "2026-04-17", "repeatFrequency": "P1W",
+                                 "byDay": ["https://schema.org/Friday"],
+                                 "exceptDate": ["2026-12-25T08:00:00+01:00"]}]}
+    occ = info.occurrences(weekly, TODAY, date(2026, 12, 31))
+    assert occ == [date(2026, 12, 18)]  # 25.12. ausgenommen
+    single = {"eventSchedule": [{"startDate": "2026-12-17", "endDate": "2026-12-17", "startTime": "20:00"}]}
+    assert info.occurrences(single, TODAY, date(2026, 12, 24)) == [date(2026, 12, 17)]
+    past = {"eventSchedule": [{"startDate": "2026-09-08", "endDate": "2026-09-08"}]}
+    assert info.occurrences(past, TODAY, date(2026, 12, 24)) == []
+
+
+def test_build_events_groups_ongoing():
+    raw = [
+        {"name": "Villacher Advent 2026", "eventSchedule": [{"startDate": "2026-11-13", "endDate": "2026-12-31",
+                                                             "repeatFrequency": "P1D", "startTime": "18:00"}]},
+        {"name": "Die Paldauer - Weihnachtskonzert", "location": [{"name": "Congress Center Villach"}],
+         "eventSchedule": [{"startDate": "2026-12-14", "endDate": "2026-12-14", "startTime": "20:00"}]},
+        {"name": "SHG Test", "eventSchedule": [{"startDate": "2026-12-15"}]},
+    ]
+    ev = info.build_events(raw, TODAY, 10, ["^SHG "])
+    assert [e["title"] for e in ev["ongoing"]] == ["Villacher Advent 2026"]
+    assert ev["upcoming"][0]["title"].startswith("Die Paldauer")
+    assert ev["upcoming"][0]["time"] == "20:00"
+    assert all(not e["title"].startswith("SHG") for e in ev["upcoming"])
+
+
+def test_biweekly_and_multiple_schedules():
+    ev = {"eventSchedule": [{"startDate": "2026-11-24", "endDate": "2026-12-22", "repeatFrequency": "P2W",
+                             "byDay": ["https://schema.org/Tuesday"], "exceptDate": ["2026-12-08"]}]}
+    assert info.occurrences(ev, TODAY, date(2026, 12, 31)) == [date(2026, 12, 22)]
+    multi = {"eventSchedule": [{"startDate": "2026-09-08", "endDate": "2026-09-08"},
+                               {"startDate": "2026-12-15", "endDate": "2026-12-15"}]}
+    assert info.occurrences(multi, TODAY, date(2026, 12, 24)) == [date(2026, 12, 15)]
+
+
+# ---------------------------------------------------------------- Wochenkarten einzelner Lokale
+import json  # noqa: E402
+
+CFG = {c["id"]: c for c in json.loads((ROOT / "scraper" / "config.json").read_text())["menus"]}
+LX = FX / "lokale"
+
+
+class _F:
+    def __init__(self, name):
+        self.name = name
+
+    def text(self, url):
+        return (LX / f"{self.name}.html").read_text(encoding="utf-8")
+
+    def bytes(self, url):
+        return (LX / f"{self.name}.pdf").read_bytes()
+
+
+def weekly(cid, fname, day):
+    res = menus.fetch_weekly(_F(fname), CFG[cid], day)
+    return res[0] if res else None
+
+
+def test_weekly_html_with_dates():
+    a = weekly("augustin_atrio", "augustin", date(2026, 12, 15))
+    assert a["dishes"][0]["lines"][0] == "Faschiertes Laibchen" and a["dishes"][0]["price"] == "13,90 €"
+    assert weekly("augustin_atrio", "augustin", date(2026, 12, 21)) is None  # nächste Woche -> veraltet
+    z = weekly("zauchnerwirt", "zauchner", TODAY)
+    assert z["status"] == "ruhetag"
+    z = weekly("zauchnerwirt", "zauchner", date(2026, 12, 18))
+    assert "Speck-Käsespätzle" in " ".join(z["dishes"][0]["lines"]) and z["menu_price"] == "10,90 €"
+    i = weekly("inside", "inside", date(2026, 12, 17))
+    assert "Wienerschnitzel" in i["dishes"][0]["lines"][0]
+    s = weekly("748", "748", TODAY)
+    assert [d["label"] for d in s["dishes"]] == ["Vorspeise", "Hauptgang", "Dessert"]
+
+
+def test_weekly_week_checks():
+    f = weekly("frierss", "frierss", date(2026, 12, 16))
+    assert f["dishes"][0]["lines"][0] == "Pulled Pork Burger" and f["dishes"][0]["price"] == "19,90 €"
+    assert weekly("stadtschenke", "stadtschenke", TODAY) is None          # Karte ist KW 50, heute KW 51
+    assert weekly("stadtschenke", "stadtschenke", date(2026, 12, 10))["menu_price"] == "10,90 €"
+
+
+def test_weekly_pdfs():
+    b = weekly("bacherwirt", "bacherwirt", date(2026, 12, 18))
+    assert b["dishes"][-1]["lines"][0].startswith("Tortelloni") and b["dishes"][-1]["price"] == "14,40 €"
+    assert all("A, C" not in l for d in b["dishes"] for l in d["lines"])  # Allergene entfernt
+    assert weekly("stadtwirt", "stadtwirt", TODAY) is None                # PDF vom 13.12.
+    sw = weekly("stadtwirt", "stadtwirt", date(2026, 12, 13))
+    assert len(sw["dishes"]) == 6 and sw["dishes"][0]["price"] == "17,90 €"
+    n = weekly("nudelfabrik", "nudelfabrik", date(2026, 12, 11))
+    assert n["dishes"][0]["lines"][0].startswith("Pennette") and n["dishes"][0]["price"] == "17,90 €"
+    assert weekly("nudelfabrik", "nudelfabrik", date(2026, 12, 16)) is None  # KW 50 != KW 51
+
+
+def test_overrides():
+    import run
+    rs = [{"name": "INTERSPAR-Restaurant Villach", "address": None, "lat": None, "lon": None},
+          {"name": "INTERSPAR-Restaurant Villach, ATRIO", "address": None, "lat": None, "lon": None},
+          {"name": "Restaurant Milo", "address": None, "lat": None, "lon": None}]
+    out = run.apply_overrides(rs, json.loads((ROOT / "scraper" / "lokale.json").read_text()))
+    assert [r["name"] for r in out] == ["INTERSPAR-Restaurant (Innenstadt & ATRIO)", "Restaurant Milo"]
+    assert out[0]["address"].startswith("Ringmauergasse 9")
+
+
+def test_more_restaurants():
+    h = weekly("hanschur", "hanschur", TODAY)
+    assert h["dishes"][1]["price"] == "9,40 / 11,60 €" and h["dishes"][1]["lines"] == ["Fleisch-Nudel mit Sauerkraut"]
+    assert weekly("hanschur", "hanschur", date(2026, 12, 17))["dishes"][0]["lines"][0] == \
+        "Schweinsbraten mit Sauerkraut und Semmelknödel"  # Silbentrennung im PDF
+    s = weekly("stern", "stern", date(2026, 12, 16))
+    assert [d["label"] for d in s["dishes"]] == ["Tagesteller", "Vegan"] and s["menu_price"] == "12,90 €"
+    assert weekly("hopf", "hopf", TODAY) is None  # Montag geschlossen
+    assert weekly("hopf", "hopf", date(2026, 12, 15))["menu_price"] == "10,00 €"
+    p = weekly("primavera", "primavera", date(2026, 12, 10))
+    assert len(p["dishes"]) == 4 and p["dishes"][0]["lines"] == ["Penne mit Pesto Genovese"]
+    assert weekly("primavera", "primavera", date(2026, 12, 8))["status"] == "ruhetag"  # Feiertag
+    assert weekly("primavera", "primavera", TODAY) is None  # Karte der Vorwoche
+    assert weekly("bellini", "bellini", TODAY)["dishes"][0]["price"] == "10,50 €"
+    b = weekly("bacchus", "bacchus", date(2026, 12, 9))
+    assert len(b["dishes"]) == 2 and b["menu_price"] == "14,90 €"   # "oder" trennt die Gerichte
+    assert weekly("bacchus", "bacchus", TODAY) is None
+
+
+# ---------------------------------------------------------------- weitere Event-Quellen
+
+def test_vsv_home_games():
+    g = info.parse_vsv(fx("vsv_spielplan.html"), TODAY, 10)
+    assert [(e["date"], e["time"], e["title"]) for e in g] == [
+        ("2026-12-16", "19:15", "Eishockey: VSV – HC Innsbruck"),
+        ("2026-12-18", "19:15", "Eishockey: VSV – HC Bozen"),
+        ("2026-12-22", "19:15", "Eishockey: VSV – Fehérvár AV19"),
+    ]  # Auswärtsspiel am 20.12. fehlt zu Recht
+    assert info.parse_vsv(fx("vsv_spielplan.html"), date(2026, 12, 30), 3)[0]["date"] == "2027-01-01"  # Jahreswechsel
+
+
+def test_eislauf():
+    e = info.parse_eislauf(fx("stadthalle_eis.html"), TODAY, 10)
+    assert e and e[0]["date"] == "2026-12-16" and e[0]["time"] == "14:00" and e[0]["end_time"] == "16:00"
+
+
+def test_region_filter_and_dedupe():
+    class F:
+        def __init__(self):
+            self.calls = 0
+
+        def post_json(self, url, payload):
+            name = "events_sample.json" if "widgets.villach.at" in url else "region_events_sample.json"
+            return {"@graph": json.loads(fx(name)), "meta": {"pages": 1}}
+
+        def text(self, url):
+            return fx("vsv_spielplan.html") if "ecvsv" in url else fx("stadthalle_eis.html")
+
+    cfg = json.loads((ROOT / "scraper" / "config.json").read_text())["events"]
+    ev = info.fetch_events(F(), cfg, TODAY)
+    titles = [e["title"] for e in ev["upcoming"]]
+    assert titles.count("Die Paldauer - Weihnachtskonzert") == 1             # Stadt + Region -> einmal
+    assert titles.count("Gaia Banfi | Support: fridolin_schneck") == 1
+    assert "Winter Opening 2026" in titles and "Mario Oberhofer lädt zum künstlerischen Abschied" in titles
+    assert not any("Feldkirchen" in t for t in titles)                        # außerhalb des Gebiets
+    wo = next(e for e in ev["upcoming"] if e["title"] == "Winter Opening 2026")
+    assert wo["town"] == "Treffen am Ossiachersee"
+    assert any(e["title"].startswith("Eishockey") for e in ev["upcoming"])
+    assert any(e["title"] == "Publikumseislauf" for e in ev["upcoming"])
+
+
+# ---------------------------------------------------------------- Kino
+from sources import kino  # noqa: E402
+
+
+def test_cineplexx():
+    d = date(2026, 12, 15)
+    cpx = kino.parse_cineplexx(json.loads(fx("cineplexx_1018_2026-12-15.json")), d, "Cineplexx Villach")
+    kater = next(s for s in cpx if s["title"] == "Der Kater mit Hut")
+    assert [t["t"] for t in kater["times"]] == ["16:45", "17:45"]
+    assert kater["times"][0]["tag"] is None and kater["times"][1]["tag"] == "3D"
+    assert all(s["date"] == "2026-12-15" for s in cpx)
+    st = kino.parse_cineplexx(json.loads(fx("cineplexx_1029_2026-12-15.json")), d, "Stadtkino Villach")
+    assert [s["title"] for s in st][0] == "Auf der Suche nach der Weihnachtswerkstatt"
+    assert not any(s["title"].startswith("*") for s in cpx + st)
+
+
+def test_uncut_filmstudio():
+    fs = kino.parse_uncut(fx("uncut_filmstudio.html"), "Filmstudio", "https://www.uncut.at/villach/filmstudio/")
+    tue = [s for s in fs if s["date"] == "2026-12-15"]
+    assert {s["title"] for s in tue} == {"Leica - Ein Jahrhundert in Bildern", "Wildwood"}
+    assert tue[0]["times"][0]["tag"] == "OmU"
+
+
+# ---------------------------------------------------------------- News
+def _news_cfg():
+    import json
+    return json.load(open(ROOT / "scraper" / "config.json", encoding="utf-8"))["news"]
+
+
+def test_news_stadt_villach_feed():
+    from sources.info import parse_rss
+    items = parse_rss((FX / "news" / "stadt_villach.xml").read_text(encoding="utf-8"), "Stadt Villach")
+    t = {i["title"]: i for i in items}
+    it = t["Bildungsmesse: Der eigenen Zukunft auf der Spur"]
+    assert it["date"] == "2026-12-11"            # <date>11.12.2026</date>, nur Tag
+    assert it["url"].startswith("https://villach.at/Stadt-Erleben/News/")
+    assert "Stärken" in it["teaser"] and "&#" not in it["teaser"]
+
+
+def test_news_polizei_ortsfilter():
+    from sources.info import parse_rss
+    c = _news_cfg()
+    pol = next(f for f in c["feeds"] if f["name"] == "Polizei Kärnten")
+    items = parse_rss((FX / "news" / "polizei_ktn.xml").read_text(encoding="utf-8-sig"), "Polizei Kärnten",
+                      c["region"], c["exclude"], pol["link"])
+    titles = [i["title"] for i in items]
+    assert "Schwere Körperverletzung in Villach" in titles
+    assert "Verkehrsunfall im Bezirk Villach Land" in titles
+    # nur „ins LKH Villach gebracht“ bzw. „FF Villach“ -> kein Villach-Ereignis
+    assert "Schiunfall mit Fahrerflucht im Bezirk Hermagor" not in titles
+    assert "Verkehrsunfall mit Personenschaden und Alkoholisierung" not in titles
+    assert all(i["url"] == pol["link"] for i in items)           # Feed hat keine Artikel-Links
+    assert not items[0]["teaser"].startswith(("Aktuelle", "Presseaussendung"))
+
+
+def test_news_meinbezirk_und_krone():
+    from sources.info import parse_rss
+    c = _news_cfg()
+    mb = parse_rss((FX / "news" / "meinbezirk_villach.xml").read_text(encoding="utf-8"), "MeinBezirk Villach")
+    assert mb[0]["title"] == "Wärmelampe setzt Käfig von Schildkröte in Brand"
+    assert mb[0]["date"].startswith("2026-12-14T08:06")
+    kr = parse_rss((FX / "news" / "krone_kaernten.xml").read_text(encoding="utf-8"), "Krone", c["region"], c["exclude"])
+    kt = [i["title"] for i in kr]
+    assert any("Schildkröte" in t for t in kt)
+    assert not any("Klagenfurter Budget" in t for t in kt)
+
+
+def test_fetch_news_dedupe():
+    from datetime import date
+    from sources.info import fetch_news
+    files = {"a": "meinbezirk_villach.xml", "b": "meinbezirk_villach.xml", "c": "stadt_villach.xml"}
+
+    class F:
+        def text(self, url):
+            if url == "x":
+                raise IOError("offline")
+            return (FX / "news" / files[url]).read_text(encoding="utf-8")
+    cfg = {"limit": 100, "max_age_days": 7, "feeds": [{"name": "A", "url": "a"}, {"name": "B", "url": "b"},
+                                                    {"name": "C", "url": "c"}, {"name": "X", "url": "x"}]}
+    out = fetch_news(F(), cfg, date(2026, 12, 14))
+    urls = [i["url"] for i in out["items"]]
+    assert len(urls) == len(set(urls))
+    assert {i["source"] for i in out["items"]} == {"A", "C"}       # B nur Duplikate
+    assert all(i["date"] >= "2026-12-07" for i in out["items"] if i["date"])
+    assert out["errors"] and out["errors"][0].startswith("X:")
+
+
+def test_fetch_news_ersatzlink_kein_duplikat():
+    from datetime import date
+    from sources.info import fetch_news
+    c = _news_cfg()
+    pol = next(f for f in c["feeds"] if f["name"] == "Polizei Kärnten")
+
+    class F:
+        def text(self, url):
+            return (FX / "news" / "polizei_ktn.xml").read_text(encoding="utf-8")
+    out = fetch_news(F(), {**c, "feeds": [pol]}, date(2026, 12, 14))
+    assert len(out["items"]) >= 4
+
+
+
+def test_news_verleger_kurztext_nur_aus_eigenem_feed():
+    from sources.info import parse_rss
+    xml = """<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
+      <item><title>Mit Vorspann</title><link>https://x/1</link><description>Vom Verlag selbst.</description>
+            <content:encoded><![CDATA[<p>Volltext des Artikels</p>]]></content:encoded></item>
+      <item><title>Nur Volltext</title><link>https://x/2</link><description></description>
+            <content:encoded><![CDATA[<p>Volltext des Artikels</p>]]></content:encoded></item>
+    </channel></rss>"""
+    pub = {i["title"]: i["teaser"] for i in parse_rss(xml, "Verlag", publisher=True)}
+    assert pub == {"Mit Vorspann": "Vom Verlag selbst.", "Nur Volltext": None}
+    other = {i["title"]: i["teaser"] for i in parse_rss(xml, "Stadt")}
+    assert other["Nur Volltext"] == "Volltext des Artikels"
+    assert all(i["teaser"] is None for i in parse_rss(xml, "Verlag", publisher=True, teaser=False))
+    c = _news_cfg()
+    assert {f["name"] for f in c["feeds"] if not f.get("publisher")} == {"Stadt Villach", "Polizei Kärnten"}
+
+
+# ---------------------------------------------------------------- Sport
+def test_sport_tabelle():
+    import json
+    from sources.sport import parse_table
+    rows = parse_table(json.loads((FX / "sport" / "icehl_table_2026.json").read_text(encoding="utf-8")))
+    assert len(rows) == 14 and rows[0]["pos"] == 1
+    vsv = next(r for r in rows if r["short"] == "VSV")
+    assert (vsv["pos"], vsv["gp"], vsv["pts"], vsv["diff"], vsv["team"]) == (10, 27, 34, -14, "VSV")
+    # Punkte-Kontrolle 3-2-1: 8*3 + 3*2 + 4*1 = 34
+    assert vsv["w"] * 3 + vsv["wot"] * 2 + vsv["lot"] == vsv["pts"]
+    assert next(r for r in rows if r["short"] == "HCI")["team"] == "Innsbruck"
+
+
+def test_sport_naechstes_heimspiel():
+    import json
+    from datetime import datetime
+    from core import TZ
+    from sources.sport import parse_matches
+    data = json.loads((FX / "sport" / "icehl_matches_2026.json").read_text(encoding="utf-8"))
+    v = parse_matches(data, 1, datetime(2026, 12, 14, 10, 0, tzinfo=TZ))
+    nh = v["next_home"]
+    assert nh["start"] == "2026-12-16T19:15+01:00" and nh["opponent"] == "Innsbruck" and nh["home"]
+    assert nh["arena"] == "Villacher Stadthalle" and "ecvsv.at/tickets" in nh["tickets"]
+    assert v["next_game"] is None                  # nächstes Spiel IST das Heimspiel
+    last = v["last_game"]
+    assert last["opponent_short"] == "PIV" and last["score"] == "6:3" and last["won"]
+    # nach dem 18.12. ist das nächste Spiel auswärts (20.12. in Budapest), Heimspiel erst 22.12.
+    v2 = parse_matches(data, 1, datetime(2026, 12, 19, 9, 0, tzinfo=TZ))
+    assert v2["next_game"]["opponent_short"] == "FTC" and not v2["next_game"]["home"]
+    assert v2["next_home"]["start"].startswith("2026-12-22")
+    # während des Spiels (Status noch BEFORE_MATCH) bleibt es angezeigt
+    v3 = parse_matches(data, 1, datetime(2026, 12, 16, 20, 30, tzinfo=TZ))
+    assert v3["next_home"]["start"].startswith("2026-12-16")
+
+
+def test_sport_season_und_newsfilter():
+    import json, re
+    from datetime import date
+    from sources.sport import season_start, is_sport
+    assert season_start(date(2026, 12, 14)) == 2026 and season_start(date(2027, 2, 1)) == 2026
+    assert season_start(date(2027, 9, 1)) == 2027
+    c = json.load(open(ROOT / "scraper" / "config.json", encoding="utf-8"))["sport"]
+    rx, ux = re.compile(c["news_regex"], re.I), re.compile(c["news_url_regex"], re.I)
+    assert is_sport({"title": "KAC gibt 2:0-Führung her, VSV siegt!"}, rx, ux)
+    assert is_sport({"title": "Erster KEHV-Talk", "url": "https://www.meinbezirk.at/villach/c-sport/x_a1"}, rx, ux)
+    assert not is_sport({"title": "Bildungsmesse: Der eigenen Zukunft auf der Spur"}, rx, ux)
+    assert not is_sport({"title": "Wärmelampe setzt Käfig von Schildkröte in Brand"}, rx, ux)
+
+
+# ---------------------------------------------------------------- Mittag: Vorschau nächste Tage
+def test_next_workdays():
+    import run
+    assert [d.isoformat() for d in run.next_workdays(date(2026, 12, 17))] == \
+        ["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"]          # Do -> Fr, Mo, Di, Mi
+    assert run.next_workdays(date(2026, 12, 13))[0] == date(2026, 12, 14)  # Sonntag -> Montag
+
+
+def test_caching_fetcher_laedt_nur_einmal():
+    import run
+
+    class Count:
+        n = 0
+
+        def text(self, url):
+            Count.n += 1
+            if "tot" in url:
+                raise IOError("offline")
+            return "x"
+    cf = run.CachingFetcher(Count())
+    assert cf.text("a") == cf.text("a") == "x"
+    for _ in range(3):
+        try:
+            cf.text("tot")
+        except IOError:
+            pass
+    assert Count.n == 2
+
+
+def test_menus_for_day_nur_wochenkarten(monkeypatch):
+    import run
+
+    class F:  # Augustin-Karte für die Wochenkarte; alles andere „offline“
+        def text(self, url):
+            if "augustin" in url:
+                return (LX / "augustin.html").read_text(encoding="utf-8")
+            raise IOError("offline")
+
+        def bytes(self, url):
+            raise IOError("offline")
+    cfg = {**run.CFG, "menus": [CFG["augustin_atrio"], CFG["stadtwirt"],
+                                {"id": "mittag_at", "type": "mittag_at", "url": "https://www.mittag.at/a/villach"}]}
+    monkeypatch.setattr(run, "CFG", cfg)
+    di = run.menus_for_day(run.CachingFetcher(F()), date(2026, 12, 15), TODAY)
+    assert [r["name"] for r in di] == [CFG["augustin_atrio"]["name"]]
+    assert di[0]["dishes"][0]["lines"][0] == "Faschiertes Laibchen"
+    assert run.menus_for_day(F(), date(2026, 12, 21), TODAY) == []        # Karte der Vorwoche nicht übernehmen
+
+
+def test_wochenkarte_ohne_datum_nicht_fuer_naechste_woche(monkeypatch):
+    import run
+    src = {"id": "test", "type": "weekly", "name": "Test", "url": "x", "selector": "x", "trust_weekday": True}
+    seen = []
+
+    def fake(fetch, cfg, day):
+        seen.append((day, cfg.get("trust_weekday")))
+        return []
+    monkeypatch.setattr(run, "CFG", {**run.CFG, "menus": [src]})
+    monkeypatch.setitem(run.menus.ADAPTERS, src["type"], fake)
+    run.menus_for_day(None, date(2026, 12, 17), TODAY)                   # gleiche Woche
+    run.menus_for_day(None, date(2026, 12, 21), TODAY)                   # nächste Woche
+    assert seen == [(date(2026, 12, 17), True), (date(2026, 12, 21), False)]
+
+
+def test_alle_lokale_mit_adresse_und_koordinaten():
+    import re
+    for c in CFG.values():
+        if c["type"] != "weekly":
+            continue
+        assert re.search(r"\d{4} ", c.get("address") or ""), f"{c['id']}: Adresse mit PLZ fehlt"
+        assert 46.4 < c["lat"] < 46.8 and 13.6 < c["lon"] < 14.1, f"{c['id']}: Koordinaten fehlen/außerhalb"
+
+
+# ---------------------------------------------------------------- Verkehr: EVIS.AT
+def _traffic_cfg():
+    import json
+    return json.load(open(ROOT / "scraper" / "config.json", encoding="utf-8"))["traffic"]
+
+
+def test_evis_fahrtrichtung_zaehlt_nicht_als_ort():
+    from sources.info import parse_evis
+    c = _traffic_cfg()
+    items = parse_evis((FX / "traffic" / "evis_asf_unplanned.xml").read_text(encoding="utf-8"),
+                       "Aktuelle Störungen", c["region"], c["exclude"], TODAY)
+    texts = [i["text"] for i in items]
+    assert len(items) == 1 and "Knoten Villach (km 365.5)" in texts[0]   # Unfall bei Villach: ja
+    assert not any("Zetzenberg" in t or "Tunnel Tauern" in t for t in texts)  # nur „Richtung Villach“: nein
+
+
+def test_evis_baustellen_kaernten_ort_und_gueltigkeit():
+    from sources.info import parse_evis
+    c = _traffic_cfg()
+    items = parse_evis((FX / "traffic" / "evis_ktn_planned.xml").read_text(encoding="utf-8"),
+                       "Baustellen & Sperren", c["region"], c["exclude"], TODAY)
+    titles = [i["title"] for i in items]
+    assert "Adlerstraße Straßensperre, Bauarbeiten" in titles
+    assert "Gerlitzen Gipfelstraße Straßensperre, Wintersperre" in titles
+    assert not any(t.startswith(("Nockalmstraße", "L4 ")) for t in titles)    # andere Bezirke
+    assert not any(t.startswith("Testgasse") for t in titles)                 # abgelaufen (Oktober)
+    assert next(i for i in items if i["title"].startswith("Adler"))["author"] == "Stadt Villach"
+
+
+def test_evis_autobahn_baustellen_nur_raum_villach_und_naechste_14_tage():
+    from sources.info import parse_evis
+    c = _traffic_cfg()
+    items = parse_evis((FX / "traffic" / "evis_asf_planned.xml").read_text(encoding="utf-8"),
+                       "Baustellen & Sperren", c["region"], c["exclude"], TODAY)
+    texts = " | ".join(i["text"] for i in items)
+    assert "Oswaldiberg" in texts and "Wernberg" in texts
+    assert "Gleisdorf" not in texts and "Steinberg" not in texts and "Lammertal" not in texts
+    assert "15.03.2027" not in texts                                         # beginnt erst in 3 Monaten
+
+
+def test_fetch_traffic_kombiniert_und_ueberlebt_ausfall():
+    from sources.info import fetch_traffic
+    c = _traffic_cfg()
+    files = {c["url"]: None, **{f["url"]: n for f, n in zip(c["evis"], [
+        "evis_asf_unplanned.xml", "evis_ktn_unplanned.xml", "evis_police_ktn.xml",
+        "evis_ktn_planned.xml", "evis_asf_planned.xml"])}}
+
+    class F:
+        def text(self, url):
+            if files[url] is None:
+                raise IOError("Stadtseite offline")
+            return (FX / "traffic" / files[url]).read_text(encoding="utf-8")
+    out = fetch_traffic(F(), c, TODAY)
+    assert out["errors"] == ["Stadt Villach: Stadtseite offline"]
+    secs = [i["section"] for i in out["items"]]
+    assert secs[0] == "Aktuelle Störungen" and secs[-1] == "Baustellen & Sperren"
+    assert len({i["text"] for i in out["items"]}) == len(out["items"])
+
+
+def test_homepage_link():
+    from sources.menus import homepage, parse_mittag_detail
+    assert homepage("https://www.748.at/hungry-thirsty") == "https://www.748.at"
+    assert homepage("http://www.pizzeria-vinissimo.at/?utm_campaign=mittag.at") == "http://www.pizzeria-vinissimo.at"
+    det = parse_mittag_detail((FX / "mittag_detail_vinissimo.html").read_text(encoding="utf-8"), TODAY)
+    assert det["website"] == "http://www.pizzeria-vinissimo.at"          # aus mittag.at, ohne Tracking
+    assert all(c.get("website", "").startswith("https://") for c in CFG.values() if c["type"] == "weekly")
+
+
+# ---------------------------------------------------------------- Wetter
+def test_wetter_metno():
+    import json
+    from sources.weather import parse_metno, describe
+    w = parse_metno(json.loads((FX / "weather" / "metno_villach.json").read_text(encoding="utf-8")), TODAY)
+    assert [d["date"] for d in w["days"]] == ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"]
+    assert all(d["min"] <= d["max"] for d in w["days"])
+    assert w["now"]["temp"] == 8 and w["now"]["text"] == "teils bewölkt"
+    assert w["days"][3]["rain_mm"] == 1.6
+    assert describe("heavyrainandthunder")[1] == "Gewitter" and describe("clearsky_night")[1] == "sonnig"
+
+
+def test_wetter_ohne_user_agent_bricht_ab():
+    import pytest
+    from sources.weather import fetch_weather
+    with pytest.raises(ValueError):
+        fetch_weather(None, {"lat": 1, "lon": 1, "user_agent": "BITTE-ANPASSEN x"}, TODAY)
+
+
+def test_events_mit_adresse():
+    import json
+    from sources.info import build_events
+    raw = json.loads((FX / "events_sample.json").read_text(encoding="utf-8"))
+    res = build_events(raw, TODAY, 10, [])
+    alle = res["upcoming"] + res["ongoing"]
+    ccv = [e for e in alle if e["location"] == "Congress Center Villach"]
+    assert ccv and ccv[0]["address"] == "Europaplatz 1, 9500 Villach"
+    assert all("address" in e for e in alle)
+
+
+# ---------------------------------------------------------------- Texterkennung & Dubletten
+import shutil as _sh
+
+_KARTE = ["Wochenmenü 14.12. - 18.12.2026", "", "Montag", "Gulaschsuppe", "Wiener Schnitzel mit Erdäpfelsalat € 10,90",
+          "", "Dienstag", "Frittatensuppe", "Schweinsbraten mit Knödel € 9,90", "", "Mittwoch", "Spinatknödel € 8,90"]
+
+
+def _karte_als_bild(fmt="PNG") -> bytes:
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    font = None
+    for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/dejavu/DejaVuSans.ttf"):
+        try:
+            font = ImageFont.truetype(f, 34); break
+        except OSError:
+            pass
+    img = Image.new("RGB", (1400, 80 + 52 * len(_KARTE)), "white")
+    d = ImageDraw.Draw(img)
+    for i, line in enumerate(_KARTE):
+        d.text((60, 40 + 52 * i), line, fill="black", font=font or ImageFont.load_default())
+    buf = io.BytesIO(); img.save(buf, fmt, **({"resolution": 150} if fmt == "PDF" else {}))
+    return buf.getvalue()
+
+
+class _BytesFetch:
+    def __init__(self, data): self.data = data
+    def bytes(self, url): return self.data
+    def text(self, url, headers=None): return '<img src="/media/wochenkarte-kw51.jpg">'
+
+
+_OCR = _sh.which("tesseract") and _sh.which("pdftoppm")
+
+
+def _pruefe(res):
+    assert res and res[0]["ocr"] is True and res[0]["status"] == "menu"
+    text = " ".join(" ".join(d["lines"]) for d in res[0]["dishes"])
+    assert "Schnitzel" in text and "Schweinsbraten" not in text   # nur Montag
+    assert any(d.get("price") for d in res[0]["dishes"])
+
+
+def test_ocr_bild_wochenkarte():
+    import pytest
+    if not _OCR: pytest.skip("tesseract fehlt")
+    from sources.menus import fetch_weekly
+    cfg = {"name": "Testwirt", "url": "https://testwirt.at/mittag", "image_link": r"wochenkarte", "mode": "weekly"}
+    _pruefe(fetch_weekly(_BytesFetch(_karte_als_bild()), cfg, TODAY))
+
+
+def test_ocr_gescanntes_pdf():
+    import pytest
+    if not _OCR: pytest.skip("tesseract fehlt")
+    from sources.menus import fetch_weekly
+    cfg = {"name": "Testwirt", "url": "https://testwirt.at/karte.pdf", "pdf": True, "mode": "weekly"}
+    _pruefe(fetch_weekly(_BytesFetch(_karte_als_bild("PDF")), cfg, TODAY))
+
+
+def test_textpdf_ohne_ocr():
+    from sources.menus import _pdf_lines
+    lines, ocr = _pdf_lines((FX / "lokale" / "stadtwirt.pdf").read_bytes())
+    assert ocr is False and len(lines) > 5
+
+
+def test_doppelte_gerichte_werden_gefiltert():
+    from run import merge_restaurants
+    r = {"name": "Testwirt", "status": "menu", "dishes": [
+        {"lines": ["Wiener Schnitzel mit Pommes (A, C, G)"], "price": None, "label": None},
+        {"lines": ["Gulaschsuppe"], "price": None, "label": "Suppe"},
+        {"lines": ["Wiener Schnitzel mit Pommes € 10,90"], "price": "10,90 €", "label": "Menü 1"},
+        {"lines": ["Gulaschsuppe"], "price": None, "label": None},
+        {"lines": ["Wiener Schnitzel vom Schwein"], "price": "11,50 €", "label": None}]}
+    out = merge_restaurants([[r]])[0]["dishes"]
+    assert len(out) == 3
+    assert out[0]["price"] == "10,90 €" and out[0]["label"] == "Menü 1"   # Eintrag mit Preis gewinnt, Position bleibt
+    assert out[1]["label"] == "Suppe"
+
+
+def test_ocr_nachkorrektur():
+    from sources.menus import _ocr_fix
+    assert _ocr_fix("Wochenmenü 14.12. - 18.12.2026\nSchnitzel E 10.90\n| ~ |") [:2] == ["Wochenmenü 14.12. - 18.12.2026", "Schnitzel € 10,90"]

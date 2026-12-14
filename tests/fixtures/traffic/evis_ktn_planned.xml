@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>EVIS Geplante Ereignisse Kärnten</title>
+  <updated>2026-12-11T08:44:37Z</updated>
+  <entry>
+    <id>OEAMTC-EVIS/r_OEAMTC-EVIS/3644_TIC-OEAMTC-EVIS/1</id>
+    <title>Gerlitzen Gipfelstraße Straßensperre, Wintersperre</title>
+    <updated>2026-12-11T08:44:37Z</updated>
+    <content>Gerlitzen Gipfelstraße zwischen Teuchen Landesstraße und Ende der Straße in beiden Richtungen gesperrt, Wintersperre, bis voraussichtlich 08.05.2027</content>
+    <author><name>EVIS.AT</name></author>
+  </entry>
+  <entry>
+    <id>OEAMTC-EVIS/r_OEAMTC-EVIS/3640_TIC-OEAMTC-EVIS/1</id>
+    <title>Nockalmstraße Straßensperre, Wintersperre</title>
+    <updated>2026-12-11T08:02:49Z</updated>
+    <content>Nockalmstraße, Ebene Reichenau - Nockalm zwischen Winkl und Innerkrems in beiden Richtungen gesperrt, Wintersperre, bis voraussichtlich 08.05.2027</content>
+    <author><name>EVIS.AT</name></author>
+  </entry>
+  <entry>
+    <id>EVIS-MC/045c9fda-0c4f-43fc-8ec6-241393ff1ee0</id>
+    <title>Ossiachersee Süduferstraße Bauarbeiten, Allgemeine Information</title>
+    <updated>2026-11-17T11:51:02Z</updated>
+    <content>Ossiachersee Süduferstraße : Im Gemeindegebiet von Villach entlang der Ossiachersee Süduferstraße wegen Baustelle auf Höhe "Gelände Ruderverein" geänderte Verkehrsführung für den motorisierten Verkehr von Dienstag, 17. November 2026, 08.00 Uhr bis Freitag, 18. Dezember 2026, 23.55 Uhr.</content>
+    <author><name>Stadt Villach</name></author>
+  </entry>
+  <entry>
+    <id>EVIS-MC/c7fae3d7-50fb-4497-b843-d1a44140c27b</id>
+    <title>L4 Bauarbeiten, Spursperren</title>
+    <updated>2026-11-10T08:53:09Z</updated>
+    <content>L4 - Fellbacher Straße: Im Gemeindegebiet von Steinfeld in beide Richtungen zwischen Kilometer 3.3 und Kilometer 4.6: Wanderbaustelle, abschnittsweise ist nur ein Fahrstreifen befahrbar von Montag, 16. November 2026 bis Dienstag, 15. Dezember 2026. Sanierung Ortsdurchfahrt Fellbach, Sperre eines Fahrstreifens, Regelung mittels Wartepflicht.</content>
+    <author><name>Land Kärnten</name></author>
+  </entry>
+  <entry>
+    <id>EVIS-MC/fc32fd99-ecd4-4cc7-bdc2-13af1892f2d1</id>
+    <title>Adlerstraße Straßensperre, Bauarbeiten</title>
+    <updated>2026-10-23T10:51:06Z</updated>
+    <content>Adlerstraße : Im Gemeindegebiet von Villach in beide Richtungen Adlerstraße 49 bis Hochfeldstraße 33 wegen Baustelle gesperrt für den motorisierten Verkehr von Dienstag, 27. Oktober 2026, 08.00 Uhr bis Freitag, 18. Dezember 2026, 23.55 Uhr.</content>
+    <author><name>Stadt Villach</name></author>
+  </entry>
+  <entry>
+    <id>EVIS-MC/b0ffe4b9-b67e-435d-b83b-d444681a2c4d</id>
+    <title>Paul-Jobst-Weg Straßensperre, Bauarbeiten</title>
+    <updated>2026-09-21T06:21:16Z</updated>
+    <content>Paul-Jobst-Weg : Im Gemeindegebiet von Villach in beide Richtungen Paul-Jobst-Weg wegen Errichtung einer Wohnanlage gesperrt für den motorisierten Verkehr von Montag, 03. August 2026, 08.00 Uhr bis Dienstag, 31. August 2027, 23.55 Uhr.</content>
+    <author><name>Stadt Villach</name></author>
+  </entry>
+  <entry>
+    <id>TEST/abgelaufen</id>
+    <title>Testgasse Straßensperre, Bauarbeiten</title>
+    <updated>2026-10-01T06:00:00Z</updated>
+    <content>Testgasse : Im Gemeindegebiet von Villach gesperrt von Montag, 05. Oktober 2026 bis Freitag, 30. Oktober 2026, 18.00 Uhr.</content>
+    <author><name>Stadt Villach</name></author>
+  </entry>
+</feed>

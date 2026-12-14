@@ -1,0 +1,16 @@
+[{"groupId":null,"groupName":"","complete":true,"clubs":[
+{"id":10,"name":"Olimpija Ljubljana","shortcut":"OLL","position":1,"points":60,"games":31,"wins":18,"winsOt":3,"lostsOt":0,"losts":10,"score1":120,"score2":84,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":7,"name":"HCB Südtirol Alperia","shortcut":"HCB","position":2,"points":60,"games":28,"wins":17,"winsOt":3,"lostsOt":3,"losts":5,"score1":111,"score2":76,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":13,"name":"Steinbach Black Wings Linz","shortcut":"BWL","position":3,"points":60,"games":29,"wins":17,"winsOt":4,"lostsOt":1,"losts":7,"score1":110,"score2":81,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":5,"name":"HC Falkensteiner Pustertal","shortcut":"HCP","position":4,"points":56,"games":28,"wins":16,"winsOt":3,"lostsOt":2,"losts":7,"score1":90,"score2":68,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":9,"name":"Moser Medical Graz99ers","shortcut":"G99","position":5,"points":56,"games":28,"wins":14,"winsOt":5,"lostsOt":4,"losts":5,"score1":90,"score2":71,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":2,"name":"EC-KAC","shortcut":"KAC","position":6,"points":55,"games":30,"wins":16,"winsOt":2,"lostsOt":3,"losts":9,"score1":102,"score2":78,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":3,"name":"EC Red Bull Salzburg","shortcut":"RBS","position":7,"points":46,"games":29,"wins":13,"winsOt":2,"lostsOt":3,"losts":11,"score1":90,"score2":88,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":4,"name":"FTC-Telekom","shortcut":"FTC","position":8,"points":44,"games":27,"wins":12,"winsOt":3,"lostsOt":2,"losts":10,"score1":106,"score2":94,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":12,"name":"Vienna Capitals","shortcut":"VIC","position":9,"points":35,"games":28,"wins":9,"winsOt":3,"lostsOt":2,"losts":14,"score1":75,"score2":83,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":1,"name":"EC iDM Wärmepumpen VSV","shortcut":"VSV","position":10,"points":34,"games":27,"wins":8,"winsOt":3,"lostsOt":4,"losts":12,"score1":82,"score2":96,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":85,"name":"Milano HC","shortcut":"MHC","position":11,"points":33,"games":28,"wins":8,"winsOt":1,"lostsOt":7,"losts":12,"score1":84,"score2":101,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":8,"name":"Hydro Fehervar AV 19","shortcut":"AVS","position":12,"points":27,"games":28,"wins":6,"winsOt":3,"lostsOt":3,"losts":16,"score1":74,"score2":109,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":6,"name":"HC TIWAG Innsbruck - Die Haie","shortcut":"HCI","position":13,"points":24,"games":28,"wins":5,"winsOt":3,"lostsOt":3,"losts":17,"score1":59,"score2":99,"live":false,"liveGameScore":null,"positionChange":0},
+{"id":11,"name":"Pioneers Vorarlberg","shortcut":"PIV","position":14,"points":7,"games":29,"wins":1,"winsOt":1,"lostsOt":2,"losts":25,"score1":67,"score2":132,"live":false,"liveGameScore":null,"positionChange":0}
+]}]

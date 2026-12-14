@@ -1,0 +1,404 @@
+{
+  "_hinweis": "Hier stellst du ein, woher die Daten kommen. Nach einer Änderung einfach speichern und committen – beim nächsten Lauf gilt die neue Einstellung.",
+  "menus": [
+    {
+      "id": "augustin_atrio",
+      "type": "weekly",
+      "name": "Augustin Atrio",
+      "address": "Atrio, Kärntner Straße 34, 9500 Villach",
+      "lat": 46.59581,
+      "lon": 13.836,
+      "website": "https://gut-essen-trinken.at/das-augustin-atrio-villach/",
+      "url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
+      "selector": ".menucard-list"
+    },
+    {
+      "id": "zauchnerwirt",
+      "type": "weekly",
+      "name": "Gasthof zum Zauchnerwirt",
+      "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
+      "lat": 46.62294,
+      "lon": 13.91033,
+      "website": "https://www.zauchnerwirt.com",
+      "url": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
+      "selector": ".wochenmenue",
+      "stop": "^Menüs$",
+      "menu_price": "Menüpreis:\\s*€?\\s*(\\d+,\\d{2})"
+    },
+    {
+      "id": "inside",
+      "type": "weekly",
+      "name": "Gasthaus Inside",
+      "address": "Ossiacher Zeile 70, 9500 Villach",
+      "lat": 46.61701,
+      "lon": 13.86033,
+      "website": "https://www.cafe-inside.at",
+      "url": "https://www.cafe-inside.at/mittagsmenue",
+      "selector": ".pricelist",
+      "stop": "^(warme Küche|Mittagsmenü von)",
+      "menu_price": "Mittagsmenü von[^€]*€\\s*(\\d+,\\d{2})"
+    },
+    {
+      "id": "frierss",
+      "type": "weekly",
+      "name": "Frierss feines Haus",
+      "address": "Gewerbezeile 2b, 9500 Villach",
+      "lat": 46.60561,
+      "lon": 13.87129,
+      "website": "https://feines-haus.at",
+      "url": "https://feines-haus.at/restaurant/",
+      "link": "https://feines-haus.at/restaurant/#mittagsmenu",
+      "selector": "#mittagsmenu",
+      "stop": "^(der business lunch|empfehlung der woche)"
+    },
+    {
+      "id": "stadtschenke",
+      "type": "weekly",
+      "name": "Stadtschenke",
+      "address": "Nikolaigasse 14, 9500 Villach",
+      "lat": 46.61496,
+      "lon": 13.85145,
+      "website": "https://www.stadtschenke.at",
+      "url": "https://www.stadtschenke.at",
+      "selector": "div:-soup-contains(\"MITTAGSANGEBOT\"):-soup-contains(\"Freitag\")",
+      "stop": "^(Fleischlose Wochenempfehlung|Bei einer Wasser)",
+      "menu_price": "Im Restaurant\\s*(\\d+,\\d{2})"
+    },
+    {
+      "id": "748",
+      "type": "weekly",
+      "name": "SEVEN FOUR EIGHT",
+      "address": "Europaplatz 2, 9500 Villach",
+      "lat": 46.61519,
+      "lon": 13.84994,
+      "website": "https://www.748.at",
+      "url": "https://www.748.at/hungry-thirsty",
+      "selector": "div:-soup-contains(\"Montag\"):-soup-contains(\"Freitag\"):-soup-contains(\"Hauptgang\")"
+    },
+    {
+      "id": "bacherwirt",
+      "type": "weekly",
+      "name": "Bacherwirt",
+      "address": "Vassacher Straße 58, 9500 Villach",
+      "lat": 46.63235,
+      "lon": 13.84519,
+      "website": "https://www.bacherwirt.at",
+      "url": "https://www.bacherwirt.at/files/bacherwirt/pdf/de_restaurant_tagesmenues.pdf",
+      "pdf": true,
+      "stop": "^(Sparkling|Durchgehend)"
+    },
+    {
+      "id": "stadtwirt",
+      "type": "weekly",
+      "mode": "daily",
+      "name": "Der Stadtwirt",
+      "address": "Italiener Straße 14, 9500 Villach",
+      "lat": 46.61076,
+      "lon": 13.84292,
+      "website": "https://www.stadtwirt-villach.at",
+      "url": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+      "pdf_link": "tageskarte/[^\"]+\\.pdf",
+      "skip": "^(Empfehlungen der Küche|V)$",
+      "stop": "(über Allergene|Tageskarte\\s+vom)"
+    },
+    {
+      "id": "nudelfabrik",
+      "type": "weekly",
+      "name": "Nudelfabrik Marktcafé",
+      "address": "Warmbaderstraße 34, 9585 Gödersdorf (Finkenstein)",
+      "lat": 46.57014,
+      "lon": 13.85267,
+      "website": "https://nudelfabrik.at",
+      "town": "Finkenstein",
+      "url": "https://nudelfabrik.at/speisekarte/",
+      "pdf_link": "Speisekarte[^\"]*KW\\d+[^\"]*\\.pdf",
+      "stop": "^(Mehr über uns|Mittagsmenü nur)"
+    },
+    {
+      "id": "hanschur",
+      "type": "weekly",
+      "name": "Hanschur Imbisse",
+      "address": "Hauptplatz 31, 9500 Villach",
+      "lat": 46.61314,
+      "lon": 13.8463,
+      "website": "https://www.hanschur.at",
+      "url": "https://www.hanschur.at/",
+      "pdf_link": "menueplan_\\d+-\\d{4}\\.pdf",
+      "stop": "^(Neu im Angebot|Tagessuppe)"
+    },
+    {
+      "id": "stern",
+      "type": "weekly",
+      "name": "Stern",
+      "address": "Hans-Gasser-Platz 9, 9500 Villach",
+      "lat": 46.61256,
+      "lon": 13.84362,
+      "website": "https://stern-villach.jimdofree.com",
+      "url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
+      "pdf_link": "WO\\d+[^\"]*\\.pdf",
+      "stop": "^(Kulinarischer Wegweiser|LUNCH & COFFEE)",
+      "menu_price": "Tagesteller mit Suppe oder Salat\\s*€\\s*(\\d+,\\d{2})"
+    },
+    {
+      "id": "hopf",
+      "type": "weekly",
+      "name": "Gasthof Hopf",
+      "address": "St. Magdalener Straße 109, 9524 Villach",
+      "lat": 46.61301,
+      "lon": 13.88771,
+      "website": "https://gasthof-hopf.com",
+      "url": "https://gasthof-hopf.com/aktuelles/",
+      "selector": "#hopf-wochenmenue",
+      "stop": "^(Über Allergene|Vegetarisch am)",
+      "menu_price": "Mittagsteller\\s*(\\d+,\\d{2})"
+    },
+    {
+      "id": "primavera",
+      "type": "weekly",
+      "name": "Primavera",
+      "address": "Nikolaigasse 36, 9500 Villach",
+      "lat": 46.61451,
+      "lon": 13.85787,
+      "website": "https://www.pizza-primavera.at",
+      "url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
+      "selector": "div:-soup-contains(\"Mittagsgerichte der Woche\"):-soup-contains(\"Freitag\")",
+      "stop": "(Zu jedem Mittagsmenü|Mittagsangebot:|Primavera Restaurant)"
+    },
+    {
+      "id": "bellini",
+      "type": "weekly",
+      "name": "Cafe Bistro Bellini",
+      "address": "Hauptplatz 7, 9500 Villach",
+      "lat": 46.6144,
+      "lon": 13.8473,
+      "website": "https://www.cafe-bistro-bellini.at",
+      "url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
+      "selector": "table:-soup-contains(\"TAGESANGEBOTE\")"
+    },
+    {
+      "id": "bacchus",
+      "type": "weekly",
+      "name": "Gasthaus Bacchus",
+      "address": "Khevenhüllergasse 13, 9500 Villach",
+      "lat": 46.61265,
+      "lon": 13.84803,
+      "website": "https://gasthaus-bacchus.at",
+      "url": "https://gasthaus-bacchus.at/speisekarte.php",
+      "selector": "div:-soup-contains(\"Wochenkarte.\"):-soup-contains(\"Freitag\")",
+      "stop": "^Kleines Dessert",
+      "menu_price": "Mittagsmenü\\s*€\\s*(\\d+,\\d{2})"
+    },
+    {
+      "id": "mittag_at",
+      "type": "mittag_at",
+      "url": "https://www.mittag.at/a/villach",
+      "max_distance_km": 15,
+      "fetch_details": true
+    },
+    {
+      "id": "villach_stadtmarketing",
+      "type": "villach_stadtmarketing",
+      "url": "https://villach.at/stadtmarketing/mittagsmenue"
+    }
+  ],
+  "_beispiel_eigenes_lokal": {
+    "id": "mein_lokal",
+    "type": "html_selector",
+    "name": "Gasthaus Beispiel",
+    "url": "https://www.beispiel.at/mittagsmenue",
+    "selector": "#tagesmenue",
+    "address": "Hauptplatz 1, 9500 Villach",
+    "_info": "Zum Aktivieren diesen Block (ohne _beispiel) in die Liste 'menus' oben kopieren."
+  },
+  "events": {
+    "days_ahead": 10,
+    "exclude_title_patterns": [],
+    "sources": [
+      {
+        "type": "datacycle",
+        "name": "Stadt Villach",
+        "api": "https://widgets.villach.at/api/endpoints/cd1a0876-e15c-470e-bd41-5af7a25c8813",
+        "max_pages": 6
+      },
+      {
+        "type": "datacycle",
+        "name": "Region Villach",
+        "api": "https://event-widget.region-villach.at/api/endpoints/e7c1b783-c7b0-4aeb-b498-d04f24b6bb77",
+        "max_pages": 8,
+        "localities": "Villach|Landskron|Warmbad|Drobollach|Fellach|St\\. ?Martin|Treffen|Annenheim|Sattendorf|Ossiach|Bodensdorf|Steindorf|Faak|Finkenstein|Ledenitzen|Latschach|Aichwald|Gödersdorf|Fürnitz|Arnoldstein|Wernberg|Gerlitzen|Kanzelhöhe|Bleiberg|Afritz|Feld am See"
+      },
+      {
+        "type": "vsv",
+        "name": "EC VSV",
+        "url": "https://www.ecvsv.at/spielplan/"
+      },
+      {
+        "type": "eislauf",
+        "name": "Stadthalle Eislaufen",
+        "url": "https://villach.at/eistermine"
+      }
+    ]
+  },
+  "kino": {
+    "days": 3,
+    "sources": [
+      {
+        "type": "cineplexx",
+        "id": "1018",
+        "name": "Cineplexx Villach",
+        "phone": "04242 31330",
+        "link": "https://www.cineplexx.at/cinemas/Cineplexx-Villach"
+      },
+      {
+        "type": "cineplexx",
+        "id": "1029",
+        "name": "Stadtkino Villach",
+        "phone": "04242 27000",
+        "link": "https://www.cineplexx.at/cinemas/Stadtkino-Villach"
+      },
+      {
+        "type": "uncut",
+        "name": "Filmstudio im Stadtkino",
+        "url": "https://www.uncut.at/villach/filmstudio/",
+        "link": "https://filmstudiovillach.at/"
+      }
+    ]
+  },
+  "traffic": {
+    "url": "https://villach.at/verkehrsmeldungen",
+    "ahead_days": 14,
+    "region": "\\b(?:Villach\\w*|Knoten Villach|Oswaldiberg|Wernberg|Velden|Paternion|Feistritz an der Drau|Paternion-Feistritz|Arnoldstein|Faaker See|Ossiacher See|Ossiachersee|Ossiach|Rosenbach|Karawanken\\w*|St\\.\\s?Jakob/Rosental|Landskron|Finkenstein|Warmbad|Fürnitz|Gödersdorf|Treffen|Annenheim|Sattendorf|Gerlitzen|Dobratsch|Afritz|Arriach|Bad Bleiberg|Nötsch|Hohenthurn|Rosegg|Drobollach|Weißenstein|Kellerberg|Stockenboi|Ferndorf|Fresach)\\b",
+    "exclude": "\\b(?:ins|im|in das|vom|zum)\\s+(?:LKH|UKH|Klinikum|Krankenhaus)(?:\\s+\\w+)?\\s+Villach|\\b(?:LKH|UKH)\\s+Villach",
+    "section_order": [
+      "Aktuelle Störungen",
+      "Sperren & Umleitungen",
+      "Verkehrsbehinderungen",
+      "Baustellen & Sperren"
+    ],
+    "evis": [
+      {
+        "name": "ASFINAG – Störungen Autobahn",
+        "url": "https://datasupply-evis.asfinag.at/1.0/rss/feed/de/EventsUnplanned/AT-ASF",
+        "section": "Aktuelle Störungen",
+        "home": "https://www.asfinag.at/verkehr/verkehrsmeldungen/"
+      },
+      {
+        "name": "Land Kärnten – Störungen",
+        "url": "https://datasupply-evis.asfinag.at/1.0/rss/feed/de/EventsUnplanned/AT-2",
+        "section": "Aktuelle Störungen",
+        "home": "https://evis.asfinag.at"
+      },
+      {
+        "name": "Polizei – Verkehrsmeldungen Kärnten",
+        "url": "https://datasupply-evis.asfinag.at/1.0/rss/feed/de/PoliceTrafficMessages/AT-2",
+        "section": "Aktuelle Störungen",
+        "home": "https://evis.asfinag.at"
+      },
+      {
+        "name": "Land Kärnten – Baustellen",
+        "url": "https://datasupply-evis.asfinag.at/1.0/rss/feed/de/EventsPlanned/AT-2",
+        "section": "Baustellen & Sperren",
+        "home": "https://evis.asfinag.at"
+      },
+      {
+        "name": "ASFINAG – Baustellen Autobahn",
+        "url": "https://datasupply-evis.asfinag.at/1.0/rss/feed/de/EventsPlanned/AT-ASF",
+        "section": "Baustellen & Sperren",
+        "home": "https://www.asfinag.at/verkehr/baustellen/"
+      }
+    ]
+  },
+  "news": {
+    "limit": 60,
+    "max_age_days": 7,
+    "region": "\\b(?:Villach|VSV|Draustadt|Landskron|Warmbad|Drobollach|Fellach|Annenheim|Sattendorf|Ossiach|Faak|Finkenstein|Ledenitzen|Latschach|Fürnitz|Arnoldstein|Wernberg|Gerlitzen|Dobratsch|Bad Bleiberg|Nötsch|Feistritz an der Drau|Paternion|Weißenstein|Treffen|Rosegg|Velden|St\\. Jakob im Rosental|Afritz|Arriach|Stockenboi|Ferndorf|Fresach|Hohenthurn)",
+    "exclude": "(?:ins|im|in das|in den|vom|aus dem|zum)\\s+(?:LKH|UKH|Klinikum|Krankenhaus|Landeskrankenhaus|Unfallkrankenhaus)(?:\\s+\\w+)?\\s+Villach|\\b(?:LKH|UKH)\\s+Villach|\\b(?:von|aus)\\s+(?:Richtung\\s+)?Villach\\s+kommend|\\b(?:Fahrt)?[Rr]ichtung\\s+Villach|\\baus\\s+(?:dem\\s+Bezirk\\s+)?Villach(?:[-\\s]Land)?\\b|\\b(?:Polizeiinspektion|PI|Bezirkshauptmannschaft|BH|Staatsanwaltschaft)\\s+Villach(?:[-\\s]Land)?|\\b(?:FF|Feuerwehr|Hauptfeuerwache|Berufsfeuerwehr)\\s+Villach(?:[-\\s]Land)?",
+    "skip_titles": "billigsten Tankstellen|Öffnungszeiten und Notdienste der Apotheken",
+    "per_feed": 10,
+    "feeds": [
+      {
+        "name": "Stadt Villach",
+        "url": "https://villach.at/stadt-erleben/news?rssnews=818b02c9-bd32-4a51-bdb3-8d487e4251ae",
+        "home": "https://villach.at/stadt-erleben/news",
+        "max": 8
+      },
+      {
+        "name": "MeinBezirk Villach",
+        "url": "https://www.meinbezirk.at/villach/rss",
+        "home": "https://www.meinbezirk.at/villach",
+        "publisher": true
+      },
+      {
+        "name": "MeinBezirk Villach-Land",
+        "url": "https://www.meinbezirk.at/villach-land/rss",
+        "home": "https://www.meinbezirk.at/villach-land",
+        "max": 8,
+        "publisher": true
+      },
+      {
+        "name": "Kleine Zeitung",
+        "url": "https://www.kleinezeitung.at/rss/kaernten/villach",
+        "home": "https://www.kleinezeitung.at/kaernten/villach",
+        "publisher": true
+      },
+      {
+        "name": "5 Minuten",
+        "url": "https://www.5min.at/feed/",
+        "home": "https://www.5min.at/villach/",
+        "keyword": "region",
+        "publisher": true
+      },
+      {
+        "name": "Krone Kärnten",
+        "url": "https://api.krone.at/v1/rss/rssfeed-google.xml?id=737",
+        "home": "https://www.krone.at/kaernten",
+        "keyword": "region",
+        "publisher": true
+      },
+      {
+        "name": "ORF Kärnten",
+        "url": "https://rss.orf.at/kaernten.xml",
+        "home": "https://kaernten.orf.at",
+        "keyword": "region",
+        "publisher": true
+      },
+      {
+        "name": "Polizei Kärnten",
+        "url": "https://www.bmi.gv.at/rss/ktn_presse.xml",
+        "home": "https://www.polizei.gv.at/ktn/presse/aussendungen/presse.html",
+        "link": "https://www.polizei.gv.at/ktn/presse/aussendungen/presse.html",
+        "keyword": "region",
+        "max": 8
+      }
+    ]
+  },
+  "youtube": {
+    "_info": "Kanal-ID von @drau.geschichten eintragen (beginnt mit UC…), dann erscheinen neue Videos automatisch.",
+    "channel_id": ""
+  },
+  "sport": {
+    "league_id": 1,
+    "team_id": 1,
+    "team": "VSV",
+    "news_limit": 20,
+    "max_age_days": 10,
+    "feeds": [
+      {
+        "name": "EC VSV",
+        "url": "https://www.ecvsv.at/feed/",
+        "max": 6
+      }
+    ],
+    "news_url_regex": "/sport/|/c-sport/|/eishockey|/fussball",
+    "news_regex": "\\b(?:VSV|Adler(?:horst)?|Eishockey|Fußball|Fussball|Kicker|Torjäger|Ski(?:fahr|renn|sprung|-?Weltcup)\\w*|Weltcup|Langlauf|Biathlon|Rodel\\w*|Marathon|Halbmarathon|Volleyball|Handball|Basketball|Tennis|Tischtennis|Turnier|Meisterschaft|Meister(?:titel|in)?|Landesliga|Regionalliga|Kärntner Liga|Unterliga|Derby|Trainer(?:in)?|Athlet(?:in)?|Sportler(?:in)?|Schwimm\\w*|Radrenn\\w*|Triathlon|Eiskunstlauf\\w*|Curling|Stocksport|Eisstock\\w*|Leichtathletik|Judo|Karate|Boxen|Ringen|Klettern|Kletter\\w*|Laufevent|Lauf(?:serie|veranstaltung)|ESV Admira|SK Treibach|ATSV|ATUS|KAC|Rotjacken|ICE Hockey League)\\b"
+  },
+  "weather": {
+    "place": "Villach",
+    "lat": 46.6111,
+    "lon": 13.8558,
+    "altitude": 501,
+    "days": 4,
+    "user_agent": "BITTE-ANPASSEN villach-portal/1.0 (+https://DEIN-NAME.github.io; deine@email.at)",
+    "_info": "MET Norway verlangt einen eindeutigen User-Agent mit Kontakt (Website oder E-Mail). Nutzungsbedingungen vorher lesen: https://api.met.no/doc/TermsOfService"
+  }
+}
