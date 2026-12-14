@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:24+01:00",
+ "updated": "2026-12-14T22:24+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,21 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Other Mommy",
-    "times": [
-     {
-      "t": "20:30",
-      "tag": null
-     }
-    ],
-    "runtime": 94,
-    "genre": "Horror",
-    "rating": "ab 16",
-    "url": "https://www.cineplexx.at/film/other-mommy"
-   },
    {
     "date": "2026-12-15",
     "cinema": "Cineplexx Villach",
@@ -451,7 +436,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "/movies/film.php?movie_id=24400"
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
    },
    {
     "date": "2026-12-14",
@@ -466,7 +451,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "/movies/film.php?movie_id=24397"
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
    },
    {
     "date": "2026-12-15",
@@ -481,7 +466,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "/movies/film.php?movie_id=24400"
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
    },
    {
     "date": "2026-12-15",
@@ -496,7 +481,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "/movies/film.php?movie_id=24397"
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
    },
    {
     "date": "2026-12-16",
@@ -511,7 +496,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "/movies/film.php?movie_id=24400"
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
    },
    {
     "date": "2026-12-16",
@@ -526,7 +511,7 @@
     "runtime": null,
     "genre": null,
     "rating": null,
-    "url": "/movies/film.php?movie_id=24397"
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
    }
   ],
   "errors": []
