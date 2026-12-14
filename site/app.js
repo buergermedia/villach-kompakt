@@ -411,7 +411,8 @@
   async function renderEvents() {
     const j = await load("events");
     if (!j) { $("#events").innerHTML = `<p class="empty">Veranstaltungen konnten nicht geladen werden.</p>`; return; }
-    const { upcoming, ongoing } = j.data;
+    const { upcoming } = j.data;
+    const ongoing = (j.data.ongoing || []).filter((e) => !e.until || e.until >= viennaISO());   // Abgelaufenes weg
     const tomorrow = viennaISO(new Date(nowMs() + 864e5));
     $("#ongoing").innerHTML = ongoing.length ? `<div class="ongoing"><h2>Laufend</h2><ul>${ongoing.map((e) =>
       `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.until ? ` <span class="tag">bis ${fmtDate(e.until, { day: "numeric", month: "numeric" })}</span>` : ""}</li>`).join("")}</ul></div>` : "";
