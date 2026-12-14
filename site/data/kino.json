@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T20:16+01:00",
+ "updated": "2026-12-14T20:24+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,21 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-14",
-    "cinema": "Cineplexx Villach",
-    "title": "Violent Night - Eine tödliche Bescherung",
-    "times": [
-     {
-      "t": "20:15",
-      "tag": null
-     }
-    ],
-    "runtime": 111,
-    "genre": "Komödie, Action",
-    "rating": "ab 16",
-    "url": "https://www.cineplexx.at/film/violent-night-2"
-   },
    {
     "date": "2026-12-14",
     "cinema": "Cineplexx Villach",
