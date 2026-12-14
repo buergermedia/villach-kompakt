@@ -10,12 +10,29 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* privat-Modus */ } },
   };
 
+  // Uhr: aktuelle Zeit vom Server (Kopfzeile „Date“ von GitHub Pages) statt der Geräteuhr,
+  // immer umgerechnet auf Wiener Zeit (= Villach). Ohne Verbindung gilt die Geräteuhr.
+  let clockOffset = 0;
+  const nowMs = () => Date.now() + clockOffset;
+  const now = () => new Date(nowMs());
+  async function syncClock() {
+    try {
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 2500);
+      const t0 = Date.now();
+      const r = await fetch(`manifest.webmanifest?uhr=${t0}`, { method: "HEAD", cache: "no-store", signal: ctrl.signal });
+      const t1 = Date.now(); clearTimeout(timer);
+      const srv = Date.parse(r.headers.get("date") || "");
+      if (!Number.isNaN(srv)) clockOffset = srv + 500 - (t0 + t1) / 2;   // Date ist auf Sekunden gerundet
+    } catch (e) { /* offline: Geräteuhr */ }
+  }
+
   // Heutiges Datum in Wien
-  const viennaISO = (d = new Date()) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Vienna" });
-  const TODAY = viennaISO();
+  const viennaISO = (d = now()) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Vienna" });
+  let TODAY = viennaISO();
   const fmtDate = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString("de-AT", opts);
   const fmtTime = (iso) => iso ? new Date(iso).toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" }) : "";
-  $("#today").textContent = `Villach · ${fmtDate(TODAY, { weekday: "long", day: "numeric", month: "long" })}`;
+  const showToday = () => ($("#today").textContent = `Villach · ${fmtDate(TODAY, { weekday: "long", day: "numeric", month: "long" })}`);
+  showToday();
 
   const load = (name) => fetch(`data/${name}.json?t=${Date.now() / 60000 | 0}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
@@ -32,14 +49,21 @@
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 
   // ------------------------------------------------------------------ Start (Übersicht)
-  const nowHM = () => new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" });
-  // Termine mit Uhrzeit verschwinden 60 Minuten nach Beginn (ganztägige erst am Folgetag)
+  const nowHM = () => now().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" });
+  // Termine verschwinden 60 Minuten nach Beginn – mit Endzeit erst nach dem Ende
+  // (endet ein Termin vor Ablauf der Stunde, bleibt er trotzdem 60 Minuten stehen).
+  // Ganztägige Termine bleiben bis Mitternacht.
   const HIDE_AFTER_MIN = 60;
-  function expired(date, hm) {
-    const today = viennaISO();
-    if (date < today) return true;
-    if (date > today || !hm) return false;
-    return viennaUTC(date, hm).getTime() + HIDE_AFTER_MIN * 6e4 < Date.now();
+  function expired(date, hm, endHm) {
+    if (!hm) return date < viennaISO();
+    const start = viennaUTC(date, hm).getTime();
+    let end = start + HIDE_AFTER_MIN * 6e4;
+    if (endHm) {
+      let e = viennaUTC(date, endHm).getTime();
+      if (e <= start) e += 864e5;                    // endet nach Mitternacht
+      end = Math.max(end, e);
+    }
+    return end < nowMs();
   }
   const tile = (id, icon, title, link, body, more) => `
     <section class="tile" id="t-${id}">
@@ -97,7 +121,7 @@
 
     // Events heute
     if (ev) {
-      const today = (ev.data.upcoming || []).filter((e) => e.date === TODAY && !expired(e.date, e.time));
+      const today = (ev.data.upcoming || []).filter((e) => e.date === TODAY && !expired(e.date, e.time, e.end_time));
       const next = today.length ? today : (ev.data.upcoming || []).filter((e) => e.date > TODAY).slice(0, 4);
       tiles.push(tile("events", "🎭", today.length ? "Heute in Villach" : "Demnächst", "events",
         next.length ? `<ul class="mini">${next.slice(0, 5).map((e) => `<li><b>${e.time ? esc(e.time) : "ganztags"}${e.date !== TODAY ? " · " + fmtDate(e.date, { weekday: "short", day: "numeric", month: "numeric" }) : ""}</b><span>${esc(e.title)}${e.location ? ` · ${esc(e.location)}` : ""}</span></li>`).join("")}</ul>`
@@ -222,13 +246,13 @@
   }
 
   const dayName = (iso, cap = false) => {
-    const tomorrow = viennaISO(new Date(Date.now() + 864e5));
+    const tomorrow = viennaISO(new Date(nowMs() + 864e5));
     if (iso === TODAY) return cap ? "Heute" : "heute";
     if (iso === tomorrow) return cap ? "Morgen" : "morgen";
     return fmtDate(iso, { weekday: "long", day: "numeric", month: "numeric" });
   };
   const chipLabel = (iso) => {
-    const tomorrow = viennaISO(new Date(Date.now() + 864e5));
+    const tomorrow = viennaISO(new Date(nowMs() + 864e5));
     if (iso === TODAY) return "Heute";
     if (iso === tomorrow) return "Morgen";
     return fmtDate(iso, { weekday: "short", day: "numeric", month: "numeric" });
@@ -349,7 +373,7 @@
     const fold = (l) => l.length <= 74 ? l : l.match(/.{1,73}/gu).join("\r\n ");
     const uid = `${c.allDay ? dayStamp(c.date) : utcStamp(c.start)}-${Math.abs([...c.title].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) | 0, 7))}@villach-kompakt`;
     return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Villach kompakt//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
-      `UID:${uid}`, `DTSTAMP:${utcStamp(new Date())}`,
+      `UID:${uid}`, `DTSTAMP:${utcStamp(now())}`,
       ...(c.allDay ? [`DTSTART;VALUE=DATE:${dayStamp(c.date)}`, `DTEND;VALUE=DATE:${dayStamp(addDays(c.date, 1))}`]
                    : [`DTSTART:${utcStamp(c.start)}`, `DTEND:${utcStamp(c.end)}`]),
       `SUMMARY:${x(c.title)}`, c.where ? `LOCATION:${x(c.where)}` : null, `DESCRIPTION:${x(c.desc)}`, `URL:${c.url}`,
@@ -388,11 +412,11 @@
     const j = await load("events");
     if (!j) { $("#events").innerHTML = `<p class="empty">Veranstaltungen konnten nicht geladen werden.</p>`; return; }
     const { upcoming, ongoing } = j.data;
-    const tomorrow = viennaISO(new Date(Date.now() + 864e5));
+    const tomorrow = viennaISO(new Date(nowMs() + 864e5));
     $("#ongoing").innerHTML = ongoing.length ? `<div class="ongoing"><h2>Laufend</h2><ul>${ongoing.map((e) =>
       `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.until ? ` <span class="tag">bis ${fmtDate(e.until, { day: "numeric", month: "numeric" })}</span>` : ""}</li>`).join("")}</ul></div>` : "";
     const byDay = {};
-    upcoming.filter((e) => e.date >= viennaISO() && !expired(e.date, e.time)).forEach((e) => (byDay[e.date] ||= []).push(e));
+    upcoming.filter((e) => !expired(e.date, e.time, e.end_time)).forEach((e) => (byDay[e.date] ||= []).push(e));
     const days = Object.keys(byDay).sort();
     $("#events").innerHTML = days.length ? days.map((d) => {
       const label = d === TODAY ? "Heute" : d === tomorrow ? "Morgen" : fmtDate(d, { weekday: "long", day: "numeric", month: "numeric" });
@@ -427,7 +451,7 @@
   }
   function drawKino() {
     const shows = kinoData.shows.filter((x) => x.date === kinoDay);
-    const nowHM = new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" });
+    const nowHMv = nowHM();
     $("#kino").innerHTML = kinoData.cinemas.map((c) => {
       const films = shows.filter((x) => x.cinema === c.name)
         .map((f) => ({ ...f, times: f.times.filter((t) => !expired(f.date, t.t)) })).filter((f) => f.times.length);
@@ -435,7 +459,7 @@
       return `<div class="cinema"><h2>${esc(c.name)}</h2>${c.phone ? `<div class="ph">Karten: ${esc(c.phone)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Website</a></div>` : ""}
         ${films.map((f) => `<div class="film"><a class="t" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a>
           <div class="info">${esc([f.genre, f.runtime ? f.runtime + " Min." : null, f.rating].filter(Boolean).join(" · "))}</div>
-          <div class="times">${f.times.map((t) => kinoTime(f, t, c, kinoDay === TODAY && t.t < nowHM)).join("")}</div></div>`).join("")}</div>`;
+          <div class="times">${f.times.map((t) => kinoTime(f, t, c, kinoDay === TODAY && t.t < nowHMv)).join("")}</div></div>`).join("")}</div>`;
     }).join("") || `<p class="empty">${kinoDay === viennaISO() ? "Heute keine Vorstellungen mehr." : "Für diesen Tag ist noch kein Programm da."}</p>`;
   }
   async function renderKino() {
@@ -445,7 +469,7 @@
     // Tage mit noch sichtbaren Vorstellungen (heute fällt weg, wenn alles vorbei ist)
     const days = [...new Set(kinoData.shows.filter((x) => x.times.some((t) => !expired(x.date, t.t))).map((x) => x.date))].sort();
     kinoDay = days.includes(TODAY) ? TODAY : days[0];
-    const tomorrow = viennaISO(new Date(Date.now() + 864e5));
+    const tomorrow = viennaISO(new Date(nowMs() + 864e5));
     $("#kino-days").innerHTML = days.map((d) => `<button class="chip ${d === kinoDay ? "on" : ""}" data-day="${d}">${d === TODAY ? "Heute" : d === tomorrow ? "Morgen" : fmtDate(d, { weekday: "short", day: "numeric", month: "numeric" })}</button>`).join("");
     $("#kino-days").onclick = (e) => {
       const b = e.target.closest("[data-day]"); if (!b) return;
@@ -460,7 +484,7 @@
   // ------------------------------------------------------------------ Sport
   const gameWhen = (iso) => {
     const d = iso.slice(0, 10), t = iso.slice(11, 16);
-    const tomorrow = viennaISO(new Date(Date.now() + 864e5));
+    const tomorrow = viennaISO(new Date(nowMs() + 864e5));
     const day = d === TODAY ? "Heute" : d === tomorrow ? "Morgen" : fmtDate(d, { weekday: "short", day: "numeric", month: "numeric" });
     return `${day} · ${t} Uhr`;
   };
@@ -545,10 +569,10 @@
   const ago = (iso) => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {               // nur Datum, keine Uhrzeit
       if (iso === TODAY) return "heute";
-      if (iso === viennaISO(new Date(Date.now() - 864e5))) return "gestern";
+      if (iso === viennaISO(new Date(nowMs() - 864e5))) return "gestern";
       return fmtDate(iso, { day: "numeric", month: "numeric" });
     }
-    const m = (Date.now() - new Date(iso)) / 60000;
+    const m = (nowMs() - new Date(iso)) / 60000;
     if (m < 60) return `vor ${Math.max(1, m | 0)} Min.`;
     if (m < 60 * 24) return `vor ${(m / 60) | 0} Std.`;
     return new Date(iso).toLocaleDateString("de-AT", { day: "numeric", month: "numeric" });
@@ -635,20 +659,20 @@
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 
-  // Ansicht alle 5 Minuten auffrischen, damit Vergangenes auch bei offener Seite verschwindet
-  setInterval(() => {
+  // Ansicht alle 5 Minuten (und beim Zurückkehren in die App) auffrischen,
+  // damit Vergangenes auch bei offener Seite verschwindet
+  async function refreshTime() {
     if (document.hidden) return;
+    await syncClock();
+    if (viennaISO() !== TODAY) { location.reload(); return; }   // neuer Tag
     const tab = location.hash.slice(1) || "start";
     if (tab === "kino" && kinoData) drawKino();
     else if (tab === "events" || tab === "start") RENDER[tab]();
-  }, 5 * 60 * 1000);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) return;
-    const tab = location.hash.slice(1) || "start";
-    if (tab === "kino" && kinoData) drawKino();
-    else if (tab === "events" || tab === "start") RENDER[tab]();
-  });
+  }
+  setInterval(refreshTime, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", refreshTime);
 
   const RENDER = { start: renderStart, mittag: renderMittag, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten };
-  show(location.hash.slice(1) || "start");
+  // erst die Uhr abgleichen, dann anzeigen
+  syncClock().finally(() => { TODAY = viennaISO(); showToday(); show(location.hash.slice(1) || "start"); });
 })();
