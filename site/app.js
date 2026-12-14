@@ -33,6 +33,14 @@
 
   // ------------------------------------------------------------------ Start (Übersicht)
   const nowHM = () => new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" });
+  // Termine mit Uhrzeit verschwinden 60 Minuten nach Beginn (ganztägige erst am Folgetag)
+  const HIDE_AFTER_MIN = 60;
+  function expired(date, hm) {
+    const today = viennaISO();
+    if (date < today) return true;
+    if (date > today || !hm) return false;
+    return viennaUTC(date, hm).getTime() + HIDE_AFTER_MIN * 6e4 < Date.now();
+  }
   const tile = (id, icon, title, link, body, more) => `
     <section class="tile" id="t-${id}">
       <a class="tile-head" href="#${link}"><span>${icon} ${esc(title)}</span><span class="go">›</span></a>
@@ -89,7 +97,7 @@
 
     // Events heute
     if (ev) {
-      const today = (ev.data.upcoming || []).filter((e) => e.date === TODAY);
+      const today = (ev.data.upcoming || []).filter((e) => e.date === TODAY && !expired(e.date, e.time));
       const next = today.length ? today : (ev.data.upcoming || []).filter((e) => e.date > TODAY).slice(0, 4);
       tiles.push(tile("events", "🎭", today.length ? "Heute in Villach" : "Demnächst", "events",
         next.length ? `<ul class="mini">${next.slice(0, 5).map((e) => `<li><b>${e.time ? esc(e.time) : "ganztags"}${e.date !== TODAY ? " · " + fmtDate(e.date, { weekday: "short", day: "numeric", month: "numeric" }) : ""}</b><span>${esc(e.title)}${e.location ? ` · ${esc(e.location)}` : ""}</span></li>`).join("")}</ul>`
@@ -118,9 +126,8 @@
 
     // Kino: nächste Vorstellungen ab jetzt
     if (ki) {
-      const now = nowHM();
       const rest = [];
-      (ki.data.shows || []).filter((x) => x.date === TODAY).forEach((x) => x.times.forEach((t) => { if (t.t >= now) rest.push({ t: t.t, title: x.title, cinema: x.cinema }); }));
+      (ki.data.shows || []).filter((x) => x.date === TODAY).forEach((x) => x.times.forEach((t) => { if (!expired(x.date, t.t)) rest.push({ t: t.t, title: x.title, cinema: x.cinema }); }));
       rest.sort((a, b) => a.t.localeCompare(b.t));
       tiles.push(tile("kino", "🎬", "Heute im Kino", "kino",
         rest.length ? `<ul class="mini">${rest.slice(0, 5).map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.title)} · ${esc(x.cinema.replace(/ Villach$/, ""))}</span></li>`).join("")}</ul>`
@@ -385,7 +392,7 @@
     $("#ongoing").innerHTML = ongoing.length ? `<div class="ongoing"><h2>Laufend</h2><ul>${ongoing.map((e) =>
       `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${e.until ? ` <span class="tag">bis ${fmtDate(e.until, { day: "numeric", month: "numeric" })}</span>` : ""}</li>`).join("")}</ul></div>` : "";
     const byDay = {};
-    upcoming.filter((e) => e.date >= TODAY).forEach((e) => (byDay[e.date] ||= []).push(e));
+    upcoming.filter((e) => e.date >= viennaISO() && !expired(e.date, e.time)).forEach((e) => (byDay[e.date] ||= []).push(e));
     const days = Object.keys(byDay).sort();
     $("#events").innerHTML = days.length ? days.map((d) => {
       const label = d === TODAY ? "Heute" : d === tomorrow ? "Morgen" : fmtDate(d, { weekday: "long", day: "numeric", month: "numeric" });
@@ -422,19 +429,21 @@
     const shows = kinoData.shows.filter((x) => x.date === kinoDay);
     const nowHM = new Date().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" });
     $("#kino").innerHTML = kinoData.cinemas.map((c) => {
-      const films = shows.filter((x) => x.cinema === c.name);
+      const films = shows.filter((x) => x.cinema === c.name)
+        .map((f) => ({ ...f, times: f.times.filter((t) => !expired(f.date, t.t)) })).filter((f) => f.times.length);
       if (!films.length) return "";
       return `<div class="cinema"><h2>${esc(c.name)}</h2>${c.phone ? `<div class="ph">Karten: ${esc(c.phone)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Website</a></div>` : ""}
         ${films.map((f) => `<div class="film"><a class="t" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a>
           <div class="info">${esc([f.genre, f.runtime ? f.runtime + " Min." : null, f.rating].filter(Boolean).join(" · "))}</div>
           <div class="times">${f.times.map((t) => kinoTime(f, t, c, kinoDay === TODAY && t.t < nowHM)).join("")}</div></div>`).join("")}</div>`;
-    }).join("") || `<p class="empty">Für diesen Tag ist noch kein Programm da.</p>`;
+    }).join("") || `<p class="empty">${kinoDay === viennaISO() ? "Heute keine Vorstellungen mehr." : "Für diesen Tag ist noch kein Programm da."}</p>`;
   }
   async function renderKino() {
     kinoData = await load("kino");
     if (!kinoData) { $("#kino").innerHTML = `<p class="empty">Kinoprogramm konnte nicht geladen werden.</p>`; return; }
     kinoData = { ...kinoData.data, updated: kinoData.updated };
-    const days = [...new Set(kinoData.shows.map((x) => x.date))].filter((d) => d >= TODAY).sort();
+    // Tage mit noch sichtbaren Vorstellungen (heute fällt weg, wenn alles vorbei ist)
+    const days = [...new Set(kinoData.shows.filter((x) => x.times.some((t) => !expired(x.date, t.t))).map((x) => x.date))].sort();
     kinoDay = days.includes(TODAY) ? TODAY : days[0];
     const tomorrow = viennaISO(new Date(Date.now() + 864e5));
     $("#kino-days").innerHTML = days.map((d) => `<button class="chip ${d === kinoDay ? "on" : ""}" data-day="${d}">${d === TODAY ? "Heute" : d === tomorrow ? "Morgen" : fmtDate(d, { weekday: "short", day: "numeric", month: "numeric" })}</button>`).join("");
@@ -625,6 +634,20 @@
   if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|claudeusercontent/.test(location.hostname)) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+
+  // Ansicht alle 5 Minuten auffrischen, damit Vergangenes auch bei offener Seite verschwindet
+  setInterval(() => {
+    if (document.hidden) return;
+    const tab = location.hash.slice(1) || "start";
+    if (tab === "kino" && kinoData) drawKino();
+    else if (tab === "events" || tab === "start") RENDER[tab]();
+  }, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    const tab = location.hash.slice(1) || "start";
+    if (tab === "kino" && kinoData) drawKino();
+    else if (tab === "events" || tab === "start") RENDER[tab]();
+  });
 
   const RENDER = { start: renderStart, mittag: renderMittag, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten };
   show(location.hash.slice(1) || "start");
