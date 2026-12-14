@@ -398,7 +398,7 @@
     "lon": 13.8558,
     "altitude": 501,
     "days": 4,
-    "user_agent": "BITTE-ANPASSEN villach-portal/1.0 (+https://DEIN-NAME.github.io; deine@email.at)",
+    "user_agent": "villach-kompakt/1.0 (+https://buergermedia.github.io/villach-kompakt; buergermedia@me.com)",
     "_info": "MET Norway verlangt einen eindeutigen User-Agent mit Kontakt (Website oder E-Mail). Nutzungsbedingungen vorher lesen: https://api.met.no/doc/TermsOfService"
   }
 }
