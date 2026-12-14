@@ -657,3 +657,11 @@ def test_doppelte_gerichte_werden_gefiltert():
 def test_ocr_nachkorrektur():
     from sources.menus import _ocr_fix
     assert _ocr_fix("Wochenmenü 14.12. - 18.12.2026\nSchnitzel E 10.90\n| ~ |") [:2] == ["Wochenmenü 14.12. - 18.12.2026", "Schnitzel € 10,90"]
+
+
+def test_youtube_feed():
+    from sources.info import parse_youtube
+    v = parse_youtube((FX / "youtube" / "drau_gschichten.xml").read_text(encoding="utf-8"))
+    assert v[0]["url"] == "https://www.youtube.com/shorts/WtHubswvhko"
+    assert v[0]["teaser"].startswith("Die Tabula Peutingeriana zeigt") and v[0]["teaser"].endswith("kein Name.")
+    assert v[1]["title"] == "Heute vor 336 Jahren stürzte der Stadtpfarrturm ein." and v[1]["teaser"] == ""
