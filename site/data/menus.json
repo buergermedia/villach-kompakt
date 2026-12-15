@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-15T15:42+01:00",
+ "updated": "2026-12-15T15:52+01:00",
  "restaurants": [
   {
    "name": "Augustin Atrio",
@@ -133,6 +133,48 @@
    "source": "villach.at",
    "source_url": "mittagsmenue/details?id=2041&lunch=true",
    "website": "https://www.konditorei-rainer-restaurant.at"
+  },
+  {
+   "name": "Charles in Villach",
+   "address": "Hauptplatz 26, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61377,
+   "lon": 13.84625,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Putenmedaillons in grüner Pfeffersauce mit Rösti"
+     ],
+     "price": null,
+     "label": null
+    },
+    {
+     "lines": [
+      "Spaghetti Bolognese mit Grana Padano"
+     ],
+     "price": null,
+     "label": null
+    },
+    {
+     "lines": [
+      "Avocado-Garnelen-Bowl mit Reis und Tempura"
+     ],
+     "price": null,
+     "label": null
+    },
+    {
+     "lines": [
+      "Zucchini aus dem Wok mit Glasnudeln"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": "12,90 €",
+   "source": "Website des Lokals",
+   "source_url": "https://www.charlesinvillach.at/kulinarik",
+   "website": "https://www.charlesinvillach.at"
   },
   {
    "name": "FantasTisch Villach",
@@ -405,14 +447,11 @@
   },
   {
    "name": "Restaurant Milo",
+   "address": "Kleinsattelstraße 2/1, 9500 Villach",
+   "town": "Villach",
    "lat": 46.60181,
    "lon": 13.88261,
-   "town": "Villach",
    "status": "menu",
-   "source": "mittag.at",
-   "source_url": "https://www.mittag.at/r/milo",
-   "address": "Kleinsattelstraße 2/1, 9500 Villach",
-   "website": "https://www.hotel-seven.at",
    "dishes": [
     {
      "lines": [
@@ -431,7 +470,10 @@
      "label": null
     }
    ],
-   "menu_price": null
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+   "website": "https://www.hotel-seven.at"
   },
   {
    "name": "Restaurant zum TREFFNER",
@@ -663,6 +705,48 @@
      "website": "https://www.cafe-bistro-bellini.at"
     },
     {
+     "name": "Charles in Villach",
+     "address": "Hauptplatz 26, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61377,
+     "lon": 13.84625,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Knuspriger Schweinsbraten mit Serviettenknödeln, Sauerkraut und Bratensauce"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Klassische Mexico-Burritos mit Joghurt-Minze-Dip und Salat"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Tortellini Tricolore mit Muscheln, Oliven und getrockneten Tomaten"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Gebackene Champignons mit Tartarsauce, Kartoffel-Trüffel-Püree und Salat"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "12,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://www.charlesinvillach.at/kulinarik",
+     "website": "https://www.charlesinvillach.at"
+    },
+    {
      "name": "Frierss feines Haus",
      "address": "Gewerbezeile 2b, 9500 Villach",
      "town": "Villach",
@@ -804,6 +888,35 @@
      "source": "Website des Lokals",
      "source_url": "https://www.hanschur.at/",
      "website": "https://www.hanschur.at"
+    },
+    {
+     "name": "Restaurant Milo",
+     "address": "Kleinsattelstraße 2/1, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60181,
+     "lon": 13.88261,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Frittatensuppe mit Gemüse"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Medaillons vom Schwein",
+        "Rosmarinkartoffel / Karottensalat / Trüffeljus"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+     "website": "https://www.hotel-seven.at"
     },
     {
      "name": "SEVEN FOUR EIGHT",
@@ -967,6 +1080,48 @@
      "website": "https://www.cafe-bistro-bellini.at"
     },
     {
+     "name": "Charles in Villach",
+     "address": "Hauptplatz 26, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61377,
+     "lon": 13.84625,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Pasta Italiana mit Prosciutto, Spinat, Grana Padano, Mascarpone und Kirschtomaten"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Hühnerfilet Spiess mit Grillgemüse und pommes Frites"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Rotbarschfilet im Tempurateig mit Chinakohl und Curry-Reis Gemüse"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Pasta Napolitana mit Salat"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "12,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://www.charlesinvillach.at/kulinarik",
+     "website": "https://www.charlesinvillach.at"
+    },
+    {
      "name": "Frierss feines Haus",
      "address": "Gewerbezeile 2b, 9500 Villach",
      "town": "Villach",
@@ -1109,6 +1264,36 @@
      "source": "Website des Lokals",
      "source_url": "https://www.hanschur.at/",
      "website": "https://www.hanschur.at"
+    },
+    {
+     "name": "Restaurant Milo",
+     "address": "Kleinsattelstraße 2/1, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60181,
+     "lon": 13.88261,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Caprese",
+        "Tomate / Mozzarella / Rucola"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Linsendaal",
+        "Pitabrot / Mungbohnen / Ei"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+     "website": "https://www.hotel-seven.at"
     },
     {
      "name": "SEVEN FOUR EIGHT",
@@ -1272,6 +1457,48 @@
      "website": "https://www.cafe-bistro-bellini.at"
     },
     {
+     "name": "Charles in Villach",
+     "address": "Hauptplatz 26, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61377,
+     "lon": 13.84625,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Schweinefiletmedaillons mit Grill Polenta, Madeirasauce und Blumenkohl"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Tagliatelle mit Hühnerstreifen in Rahmsauce und Getrockneten Tomaten"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Frittierte Calamari mit Kartoffelsalat und Tartarsauce"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Lasagne Quattro Formaggi mit Salat"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "12,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://www.charlesinvillach.at/kulinarik",
+     "website": "https://www.charlesinvillach.at"
+    },
+    {
      "name": "Frierss feines Haus",
      "address": "Gewerbezeile 2b, 9500 Villach",
      "town": "Villach",
@@ -1407,6 +1634,36 @@
      "source": "Website des Lokals",
      "source_url": "https://www.hanschur.at/",
      "website": "https://www.hanschur.at"
+    },
+    {
+     "name": "Restaurant Milo",
+     "address": "Kleinsattelstraße 2/1, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60181,
+     "lon": 13.88261,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Fish and Chips",
+        "Sauce Remoulade / Milo Fries"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Apfel-Mohn Strudel",
+        "Vanille Sauce"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+     "website": "https://www.hotel-seven.at"
     },
     {
      "name": "SEVEN FOUR EIGHT",
