@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-15T11:00+01:00",
+ "updated": "2026-12-15T12:44+01:00",
  "restaurants": [
   {
    "name": "Augustin Atrio",
@@ -55,24 +55,24 @@
   },
   {
    "name": "Cafe Bistro Bellini",
-   "address": "Hauptplatz 7, 9500 Villach",
+   "lat": 46.61447,
+   "lon": 13.84737,
    "town": "Villach",
-   "lat": 46.6144,
-   "lon": 13.8473,
    "status": "menu",
+   "source": "mittag.at",
+   "source_url": "https://www.mittag.at/r/bellini-villach",
+   "address": "Hauptplatz 7, 9500 Villach",
+   "website": "http://www.cafe-bistro-bellini.at",
    "dishes": [
     {
      "lines": [
       "Spaghetti Bolognese"
      ],
-     "price": "10,50 €",
+     "price": null,
      "label": null
     }
    ],
-   "menu_price": null,
-   "source": "Website des Lokals",
-   "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
-   "website": "https://www.cafe-bistro-bellini.at"
+   "menu_price": null
   },
   {
    "name": "Cafe Racers",
@@ -95,6 +95,27 @@
     {
      "lines": [
       "Tiroler Gröstl mit Spiegelei"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null
+  },
+  {
+   "name": "Cafe Restaurant Inside",
+   "lat": 46.61718,
+   "lon": 13.86035,
+   "town": "Villach",
+   "status": "menu",
+   "source": "mittag.at",
+   "source_url": "https://www.mittag.at/r/cafe-restaurant-inside",
+   "address": "Ossiacher Zeile 70, 9500 Villach",
+   "website": "http://www.cafe-inside.at",
+   "dishes": [
+    {
+     "lines": [
+      "Suppe - Spaghetti Bolognese mit Salat"
      ],
      "price": null,
      "label": null
@@ -196,27 +217,6 @@
    "source": "Website des Lokals",
    "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
    "website": "https://feines-haus.at"
-  },
-  {
-   "name": "Gasthaus Inside",
-   "address": "Ossiacher Zeile 70, 9500 Villach",
-   "town": "Villach",
-   "lat": 46.61701,
-   "lon": 13.86033,
-   "status": "menu",
-   "dishes": [
-    {
-     "lines": [
-      "Suppe - Spaghetti Bolognese mit Salat"
-     ],
-     "price": null,
-     "label": null
-    }
-   ],
-   "menu_price": "10,90 €",
-   "source": "Website des Lokals",
-   "source_url": "https://www.cafe-inside.at/mittagsmenue",
-   "website": "https://www.cafe-inside.at"
   },
   {
    "name": "Gasthof Bacher",
@@ -642,27 +642,6 @@
    "source_url": "mittagsmenue/details?id=2043&lunch=true"
   },
   {
-   "name": "Gasthaus Bacchus",
-   "address": "Khevenhüllergasse 13, 9500 Villach",
-   "town": "Villach",
-   "lat": 46.61265,
-   "lon": 13.84803,
-   "status": "ruhetag",
-   "dishes": [
-    {
-     "lines": [
-      "Feiertag – geöffnet von 12:00 bis 20:00 Uhr A-la-carte-Küche"
-     ],
-     "price": null,
-     "label": null
-    }
-   ],
-   "menu_price": null,
-   "source": "Website des Lokals",
-   "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
-   "website": "https://gasthaus-bacchus.at"
-  },
-  {
    "name": "Gasthof zum Zauchnerwirt",
    "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
    "town": "Villach",
@@ -740,27 +719,6 @@
      "website": "https://www.bacherwirt.at"
     },
     {
-     "name": "Cafe Bistro Bellini",
-     "address": "Hauptplatz 7, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.6144,
-     "lon": 13.8473,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "gebratene Hühnerbrust mit Kartoffeln und Gemüse"
-       ],
-       "price": "10,50 €",
-       "label": null
-      }
-     ],
-     "menu_price": null,
-     "source": "Website des Lokals",
-     "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
-     "website": "https://www.cafe-bistro-bellini.at"
-    },
-    {
      "name": "Frierss feines Haus",
      "address": "Gewerbezeile 2b, 9500 Villach",
      "town": "Villach",
@@ -781,55 +739,6 @@
      "source": "Website des Lokals",
      "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
      "website": "https://feines-haus.at"
-    },
-    {
-     "name": "Gasthaus Bacchus",
-     "address": "Khevenhüllergasse 13, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.61265,
-     "lon": 13.84803,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Faschierte Laibchen mit Letschogemüse und Kartoffelpüree"
-       ],
-       "price": null,
-       "label": null
-      },
-      {
-       "lines": [
-        "Tagliatelle in cremiger, getrüffelter Lachssauce"
-       ],
-       "price": null,
-       "label": null
-      }
-     ],
-     "menu_price": "14,90 €",
-     "source": "Website des Lokals",
-     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
-     "website": "https://gasthaus-bacchus.at"
-    },
-    {
-     "name": "Gasthaus Inside",
-     "address": "Ossiacher Zeile 70, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.61701,
-     "lon": 13.86033,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Suppe - Ofenkartoffel auf Salatbett mit gebratenen Speck"
-       ],
-       "price": null,
-       "label": null
-      }
-     ],
-     "menu_price": "10,90 €",
-     "source": "Website des Lokals",
-     "source_url": "https://www.cafe-inside.at/mittagsmenue",
-     "website": "https://www.cafe-inside.at"
     },
     {
      "name": "Gasthof Hopf",
@@ -1044,27 +953,6 @@
      "website": "https://www.bacherwirt.at"
     },
     {
-     "name": "Cafe Bistro Bellini",
-     "address": "Hauptplatz 7, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.6144,
-     "lon": 13.8473,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Faschierte Laibchen mit Püree und Gemüse"
-       ],
-       "price": "10,50 €",
-       "label": null
-      }
-     ],
-     "menu_price": null,
-     "source": "Website des Lokals",
-     "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
-     "website": "https://www.cafe-bistro-bellini.at"
-    },
-    {
      "name": "Frierss feines Haus",
      "address": "Gewerbezeile 2b, 9500 Villach",
      "town": "Villach",
@@ -1086,55 +974,6 @@
      "source": "Website des Lokals",
      "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
      "website": "https://feines-haus.at"
-    },
-    {
-     "name": "Gasthaus Bacchus",
-     "address": "Khevenhüllergasse 13, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.61265,
-     "lon": 13.84803,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Schopfbraten mit Bayrisch Kraut und Bratkartoffeln"
-       ],
-       "price": null,
-       "label": null
-      },
-      {
-       "lines": [
-        "Kartoffelpuffer mit Apfelmus"
-       ],
-       "price": null,
-       "label": null
-      }
-     ],
-     "menu_price": "14,90 €",
-     "source": "Website des Lokals",
-     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
-     "website": "https://gasthaus-bacchus.at"
-    },
-    {
-     "name": "Gasthaus Inside",
-     "address": "Ossiacher Zeile 70, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.61701,
-     "lon": 13.86033,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Suppe oder Salat - Wienerschnitzel mit Erbsenreis"
-       ],
-       "price": null,
-       "label": null
-      }
-     ],
-     "menu_price": "10,90 €",
-     "source": "Website des Lokals",
-     "source_url": "https://www.cafe-inside.at/mittagsmenue",
-     "website": "https://www.cafe-inside.at"
     },
     {
      "name": "Gasthof Hopf",
@@ -1349,27 +1188,6 @@
      "website": "https://www.bacherwirt.at"
     },
     {
-     "name": "Cafe Bistro Bellini",
-     "address": "Hauptplatz 7, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.6144,
-     "lon": 13.8473,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Penne mit Räucherlachs und Blattspinat"
-       ],
-       "price": "10,50 €",
-       "label": null
-      }
-     ],
-     "menu_price": null,
-     "source": "Website des Lokals",
-     "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
-     "website": "https://www.cafe-bistro-bellini.at"
-    },
-    {
      "name": "Frierss feines Haus",
      "address": "Gewerbezeile 2b, 9500 Villach",
      "town": "Villach",
@@ -1391,48 +1209,6 @@
      "source": "Website des Lokals",
      "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
      "website": "https://feines-haus.at"
-    },
-    {
-     "name": "Gasthaus Bacchus",
-     "address": "Khevenhüllergasse 13, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.61265,
-     "lon": 13.84803,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Tagsüber geschlossene Gesellschaft"
-       ],
-       "price": null,
-       "label": null
-      }
-     ],
-     "menu_price": "14,90 €",
-     "source": "Website des Lokals",
-     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
-     "website": "https://gasthaus-bacchus.at"
-    },
-    {
-     "name": "Gasthaus Inside",
-     "address": "Ossiacher Zeile 70, 9500 Villach",
-     "town": "Villach",
-     "lat": 46.61701,
-     "lon": 13.86033,
-     "status": "menu",
-     "dishes": [
-      {
-       "lines": [
-        "Suppe oder Salat - Berner Würstl mit Pommes"
-       ],
-       "price": null,
-       "label": null
-      }
-     ],
-     "menu_price": "10,90 €",
-     "source": "Website des Lokals",
-     "source_url": "https://www.cafe-inside.at/mittagsmenue",
-     "website": "https://www.cafe-inside.at"
     },
     {
      "name": "Gasthof Hopf",
