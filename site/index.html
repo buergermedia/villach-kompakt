@@ -59,7 +59,8 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <input id="q" type="search" placeholder="Lokal oder Gericht suchen …" autocomplete="off">
       <div class="chips">
         <button class="chip" data-filter="fav">★ Favoriten</button>
-        <button class="chip" data-filter="cheap">bis 10 €</button>
+        <button class="chip" data-filter="veg" title="Automatisch erkannt – im Zweifel im Lokal nachfragen">🌱 Vegetarisch</button>
+        <button class="chip" id="price" title="Tippen wechselt die Preisgrenze">💶 Preis</button>
         <button class="chip" id="near">📍 In der Nähe</button>
       </div>
     </div>
