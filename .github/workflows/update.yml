@@ -8,6 +8,7 @@ on:
     - cron: "0 5,14,18 * * *"    # täglich früh, nachmittags, abends: Events, Kino, Verkehr, News, Sport, Apotheke
     - cron: "40 21 * * *"        # täglich ca. 22:40 Uhr: Sport (Tabelle nach den Abendspielen)
     - cron: "0 17 * * 0"         # Sonntag ca. 18 Uhr: Mittagsmenüs der neuen Woche (Vorschau)
+    - cron: "20 5-21/2 * * *"    # alle 2 Stunden ca. 6:20–22:20 Uhr: Spritpreise
   workflow_dispatch: {}          # Knopf "Run workflow" für einen Lauf von Hand
   push:
     branches: [main]
@@ -50,6 +51,8 @@ jobs:
             python scraper/run.py news sport weather
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then
             python scraper/run.py menus
+          elif [ "${{ github.event.schedule }}" = "20 5-21/2 * * *" ]; then
+            python scraper/run.py sprit
           else
             python scraper/run.py
           fi
