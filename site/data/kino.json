@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T22:24+01:00",
+ "updated": "2026-12-15T07:37+01:00",
  "data": {
   "cinemas": [
    {
@@ -319,6 +319,169 @@
     "url": "https://www.cineplexx.at/film/violent-night-2"
    },
    {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Der Kater mit Hut",
+    "times": [
+     {
+      "t": "15:00",
+      "tag": null
+     },
+     {
+      "t": "18:00",
+      "tag": "3D"
+     }
+    ],
+    "runtime": 115,
+    "genre": "Komödie, Abenteuer",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/der-kater-mit-hut"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Dune: Part Three",
+    "times": [
+     {
+      "t": "15:00",
+      "tag": null
+     },
+     {
+      "t": "17:00",
+      "tag": null
+     },
+     {
+      "t": "20:00",
+      "tag": null
+     }
+    ],
+    "runtime": 150,
+    "genre": "Action, Science-Fiction",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/dune-part-three"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Auf der Suche nach der Weihnachtswerkstatt",
+    "times": [
+     {
+      "t": "15:15",
+      "tag": null
+     }
+    ],
+    "runtime": 73,
+    "genre": "Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/auf-der-suche-nach-der-weihnachtswerkstatt"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Avengers: Doomsday",
+    "times": [
+     {
+      "t": "15:15",
+      "tag": null
+     },
+     {
+      "t": "16:30",
+      "tag": "3D"
+     },
+     {
+      "t": "17:30",
+      "tag": "3D OV"
+     },
+     {
+      "t": "19:30",
+      "tag": "3D"
+     },
+     {
+      "t": "20:30",
+      "tag": "3D"
+     }
+    ],
+    "runtime": 152,
+    "genre": "Fantasy, Action",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/avengers-doomsday"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Asterix und das Königreich Nubien",
+    "times": [
+     {
+      "t": "15:30",
+      "tag": null
+     }
+    ],
+    "runtime": 88,
+    "genre": "Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/asterix-und-das-königreich-nubien"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Wie verhext",
+    "times": [
+     {
+      "t": "17:15",
+      "tag": null
+     }
+    ],
+    "runtime": 110,
+    "genre": "Komödie, Abenteuer",
+    "rating": "ab 8",
+    "url": "https://www.cineplexx.at/film/wie-verhext"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Die Tribute von Panem: Sunrise on the Reaping",
+    "times": [
+     {
+      "t": "18:30",
+      "tag": null
+     }
+    ],
+    "runtime": 159,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Meine Frau, unsere Schwiegertochter und ich",
+    "times": [
+     {
+      "t": "19:45",
+      "tag": null
+     }
+    ],
+    "runtime": 106,
+    "genre": "Komödie",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/meine-frau-unsere-schwiegertochter-und-ich"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Cineplexx Villach",
+    "title": "Violent Night - Eine tödliche Bescherung",
+    "times": [
+     {
+      "t": "20:15",
+      "tag": null
+     }
+    ],
+    "runtime": 111,
+    "genre": "Komödie, Action",
+    "rating": "ab 16",
+    "url": "https://www.cineplexx.at/film/violent-night-2"
+   },
+   {
     "date": "2026-12-15",
     "cinema": "Stadtkino Villach",
     "title": "Auf der Suche nach der Weihnachtswerkstatt",
@@ -424,34 +587,64 @@
     "url": "https://www.cineplexx.at/film/2-aile-arasinda"
    },
    {
-    "date": "2026-12-14",
-    "cinema": "Filmstudio im Stadtkino",
-    "title": "Leica - Ein Jahrhundert in Bildern",
+    "date": "2026-12-17",
+    "cinema": "Stadtkino Villach",
+    "title": "Auf der Suche nach der Weihnachtswerkstatt",
     "times": [
      {
-      "t": "20:15",
-      "tag": "OmU"
+      "t": "17:15",
+      "tag": null
      }
     ],
-    "runtime": null,
-    "genre": null,
-    "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
+    "runtime": 73,
+    "genre": "Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/auf-der-suche-nach-der-weihnachtswerkstatt"
    },
    {
-    "date": "2026-12-14",
-    "cinema": "Filmstudio im Stadtkino",
-    "title": "Wildwood",
+    "date": "2026-12-17",
+    "cinema": "Stadtkino Villach",
+    "title": "Die lieben Eltern",
     "times": [
      {
       "t": "17:45",
+      "tag": null
+     }
+    ],
+    "runtime": 87,
+    "genre": "Komödie",
+    "rating": "ab 10",
+    "url": "https://www.cineplexx.at/film/die-lieben-eltern"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Stadtkino Villach",
+    "title": "La Bola Negra",
+    "times": [
+     {
+      "t": "18:45",
       "tag": "OmU"
      }
     ],
-    "runtime": null,
-    "genre": null,
-    "rating": null,
-    "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
+    "runtime": 160,
+    "genre": "Drama",
+    "rating": "ab 16",
+    "url": "https://www.cineplexx.at/film/la-bola-negra"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Stadtkino Villach",
+    "title": "Minotaurus",
+    "times": [
+     {
+      "t": "19:30",
+      "tag": null
+     }
+    ],
+    "runtime": 142,
+    "genre": "Drama",
+    "rating": "ab 16",
+    "url": "https://www.cineplexx.at/film/minotaurus-2026"
    },
    {
     "date": "2026-12-15",
@@ -512,6 +705,36 @@
     "genre": null,
     "rating": null,
     "url": "https://www.uncut.at/movies/film.php?movie_id=24397"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Leica - Ein Jahrhundert in Bildern",
+    "times": [
+     {
+      "t": "17:30",
+      "tag": "OmU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24400"
+   },
+   {
+    "date": "2026-12-17",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Everytime",
+    "times": [
+     {
+      "t": "19:15",
+      "tag": "Kino des Lebens"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=23769"
    }
   ],
   "errors": []

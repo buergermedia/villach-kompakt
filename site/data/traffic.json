@@ -1,17 +1,8 @@
 {
- "updated": "2026-12-14T22:24+01:00",
+ "updated": "2026-12-15T07:37+01:00",
  "data": {
   "stand": "13.12.2026",
   "items": [
-   {
-    "section": "Aktuelle Störungen",
-    "title": "A10 Straßensperre, Folgen Sie der beschilderten Umleitung",
-    "text": "A10 Tauern Autobahn, Villach-West Richtung Knoten Villach, zwischen Villach West (km 173.2) und Knoten Villach (km 183.6), Tunnel Oswaldiberg, im Baustellenbereich, Totalsperre aufgrund von Instandhaltungsarbeiten, Voraussichtliche Dauer: bis circa 05:00 Uhr, Alle werden ab Villach West über U2 zur Auffahrt Villach Warmbad (A2) umgeleitet",
-    "author": "ASFINAG",
-    "updated": "2026-12-14T16:41:14Z",
-    "id": "b2gj1SjzVAVFMoITznkNtQ_A10_1",
-    "origin": "ASFINAG"
-   },
    {
     "section": "Sperren & Umleitungen",
     "text": "Aufgrund eines Fahrbahnschadens auf der A10 Tauernautobahn im Bereich der Baustelle St. Andrä ist eine Sanierungsmaßnahme von Montag, 14. Dezember bis Dienstag, 15. Dezember, erforderlich. Daher kommt es am Montag ab 18 Uhr bis Dienstag, 5 Uhr, in Fahrtrichtung Italien zu einer Sperre des betreffenden Abschnittes. Eine Ableitung von der Autobahn wird es im Bereich Villach West (Abfahrt vor dem Oswaldibergtunnel) geben. Zudem ist die Anschlussstelle Villach-Ossiacher See in Fahrtrichtung Villach im genannten Zeitraum gesperrt.",
@@ -66,15 +57,6 @@
     "updated": "2026-09-21T06:21:16Z",
     "id": "EVIS-MC/b0ffe4b9-b67e-435d-b83b-d444681a2c4d",
     "origin": "Stadt Villach"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A10 Straßensperre, Instandhaltungsarbeiten",
-    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach zwischen Anschlussstelle Villach West und Anschlussstelle Villach-Ossiacher See gesperrt, 14.12.2026 18:00 - 15.12.2026 05:00, Kleinflächensanierung.",
-    "author": "ASFINAG",
-    "updated": "2026-12-14T17:01:25Z",
-    "id": "2394912_1",
-    "origin": "ASFINAG"
    },
    {
     "section": "Baustellen & Sperren",

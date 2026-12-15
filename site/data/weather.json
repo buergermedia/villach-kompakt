@@ -1,27 +1,18 @@
 {
- "updated": "2026-12-14T23:53+01:00",
+ "updated": "2026-12-15T07:37+01:00",
  "data": {
-  "updated": "2026-12-14T19:19:10Z",
+  "updated": "2026-12-15T05:19:46Z",
   "now": {
    "temp": 1,
    "symbol": "cloudy",
    "icon": "☁️",
    "text": "bewölkt",
-   "wind_kmh": 5
+   "wind_kmh": 4
   },
   "days": [
    {
-    "date": "2026-12-14",
-    "min": 1,
-    "max": 1,
-    "symbol": "cloudy",
-    "icon": "☁️",
-    "text": "bewölkt",
-    "rain_mm": 0.0
-   },
-   {
     "date": "2026-12-15",
-    "min": 0,
+    "min": 1,
     "max": 7,
     "symbol": "partlycloudy_day",
     "icon": "⛅",
@@ -32,19 +23,28 @@
     "date": "2026-12-16",
     "min": 0,
     "max": 11,
-    "symbol": "fair_day",
-    "icon": "🌤️",
-    "text": "heiter",
+    "symbol": "clearsky_day",
+    "icon": "☀️",
+    "text": "sonnig",
     "rain_mm": 0.0
    },
    {
     "date": "2026-12-17",
     "min": 0,
-    "max": 6,
+    "max": 7,
     "symbol": "cloudy",
     "icon": "☁️",
     "text": "bewölkt",
-    "rain_mm": 1.6
+    "rain_mm": 0.0
+   },
+   {
+    "date": "2026-12-18",
+    "min": 4,
+    "max": 5,
+    "symbol": "rain",
+    "icon": "🌧️",
+    "text": "Regen",
+    "rain_mm": 10.1
    }
   ],
   "place": "Villach",

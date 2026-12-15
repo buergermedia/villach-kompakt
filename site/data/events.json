@@ -1,69 +1,19 @@
 {
- "updated": "2026-12-14T22:23+01:00",
+ "updated": "2026-12-15T07:36+01:00",
  "data": {
   "upcoming": [
    {
-    "title": "Seniorentreff und Bewegung im Tageszentrum Villach",
-    "location": "Tageszentrum für Senior:innen",
-    "address": "Kassinsteig 4, 9500 Villach",
+    "title": "Deutschkurs B2 Willkommen Nachbarn",
+    "location": "OTELO Villach",
+    "address": "Kaiser Josef Platz 3, 9500 Villach",
     "town": null,
-    "time": "09:30",
-    "end_time": "11:30",
-    "url": "https://villach.at/stadt-erleben/veranstaltungen",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiIxNG5yZDJoYWpkdDFyNW55dnh1d3F6c2Rwczg5IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiQmVpc3BpZWxmb3RvIFNwb3J0LmpwZWdcIjsgZmlsZW5hbWUqPVVURi04JydCZWlzcGllbGZvdG8lMjBTcG9ydC5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--1822780398c5450549df099aca93433ef722b902/Beispielfoto%20Sport.jpeg",
+    "time": "09:00",
+    "end_time": "10:30",
+    "url": "https://willkommen-nachbarn.org/",
+    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiIzOWRyajQzMHYydnM3YndkMG15MWs2OWt5Y2gyIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiVmVyYW5zdGFsdHVuZ19TcHJhY2hrdXJzZV9XSy5qcGVnXCI7IGZpbGVuYW1lKj1VVEYtOCcnVmVyYW5zdGFsdHVuZ19TcHJhY2hrdXJzZV9XSy5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--74737da24badabf74212c71d12102449b1c31451/Veranstaltung_Sprachkurse_WK.jpeg",
     "source": "Stadt Villach",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "recurring": true
-   },
-   {
-    "title": "Lichterweg im Weihnachtsdorf SCHÖNLEITN",
-    "location": "Naturel Dorf SCHÖNLEITN",
-    "address": "Dorfstraße 26, 9582 Oberaichwald",
-    "town": "Oberaichwald",
-    "time": "16:00",
-    "end_time": "21:00",
-    "url": "https://www.dasweihnachtsdorf.at",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJ6ODQ3YThjb2F2cTJjZXMxODBtb29iajU0NmF2IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiTGljaHRlcndlZyBTQ0hPZU5MRUlUTi5wbmdcIjsgZmlsZW5hbWUqPVVURi04JydMaWNodGVyd2VnJTIwU0NIJUMzJTk2TkxFSVROLnBuZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL3BuZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--9d0e314d2245d652132e4e691a1e9e19591e2b3b/Lichterweg%20SCH%C3%96NLEITN.png",
-    "source": "Region Villach",
-    "date": "2026-12-14",
-    "recurring": true
-   },
-   {
-    "title": "SHG Anonyme Alkoholiker:innen Villach",
-    "location": "Evangelisches Gemeindezentrum",
-    "address": "Adalbert-Stifter-Straße 21, 9500 Villach",
-    "town": null,
-    "time": "18:30",
-    "end_time": null,
-    "url": "https://www.selbsthilfe-kaernten.at/selbsthilfegruppen/villach-stadt-und-land",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJtNDYyZGR5NmVsdzE0aDhvOTJqa2ZpdTM3bW42IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiU2VsYnN0aGlsZmVfeHMucG5nXCI7IGZpbGVuYW1lKj1VVEYtOCcnU2VsYnN0aGlsZmVfeHMucG5nIiwiY29udGVudF90eXBlIjoiaW1hZ2UvcG5nIiwic2VydmljZV9uYW1lIjoibG9jYWwifSwicHVyIjoiYmxvYl9rZXkifX0=--2cbaec01bf6ccabe74c821f02d351787f683a5e1/Selbsthilfe_xs.png",
-    "source": "Stadt Villach",
-    "date": "2026-12-14",
-    "recurring": true
-   },
-   {
-    "title": "Die Paldauer - Weihnachtskonzert",
-    "location": "Congress Center Villach",
-    "address": "Europaplatz 1, 9500 Villach",
-    "town": null,
-    "time": "20:00",
-    "end_time": "22:30",
-    "url": "https://www.oeticket.com/artist/die-paldauer/die-paldauer-weihnachtskonzert-1818900/?affiliate=B38",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJidHJvbHlxeHBwejJyeXgza3B4Z283Z251a3BnIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiUGFsZGF1ZXJfMjYuanBlZ1wiOyBmaWxlbmFtZSo9VVRGLTgnJ1BhbGRhdWVyXzI2LmpwZWciLCJjb250ZW50X3R5cGUiOiJpbWFnZS9qcGVnIiwic2VydmljZV9uYW1lIjoibG9jYWwifSwicHVyIjoiYmxvYl9rZXkifX0=--c60b5d785fac4a49e6f71505dd54b32317a7ca0b/Paldauer_26.jpeg",
-    "source": "Stadt Villach",
-    "date": "2026-12-14"
-   },
-   {
-    "title": "Klassik im Advent",
-    "location": "Mountain Resort Feuerberg",
-    "address": "Gerlitzenstraße 87, 9551 Bodensdorf",
-    "town": "Bodensdorf",
-    "time": "21:00",
-    "end_time": "23:00",
-    "url": "https://www.feuerberg.at/de/klassik-im-advent/",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiI5bjRiNTdwNDgweWVmMnIxb2RlYjd2YWV0bzVsIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiJTI4YyUyOSBNb3VudGFpbiBSZXNvcnQgRmV1ZXJiZXJnLmpwZWdcIjsgZmlsZW5hbWUqPVVURi04JyclMjhjJTI5JTIwTW91bnRhaW4lMjBSZXNvcnQlMjBGZXVlcmJlcmcuanBlZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL2pwZWciLCJzZXJ2aWNlX25hbWUiOiJsb2NhbCJ9LCJwdXIiOiJibG9iX2tleSJ9fQ==--a3af6d62c8d7043eab8d4d9b04a2735d82344d06/(c)%20Mountain%20Resort%20Feuerberg.jpeg",
-    "source": "Region Villach",
-    "date": "2026-12-14"
    },
    {
     "title": "IDA - Ich und Du im Austausch",
@@ -74,19 +24,6 @@
     "end_time": "12:00",
     "url": "https://www.diakonie.at/unsere-angebote-und-einrichtungen/ida-ich-und-du-im-austausch-ktn-stmk",
     "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJjZTA2dDJlcTB1dmlqcHBicG51a3VrZ2piaXY1IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiUHJvamVrdCBJREEuanBlZ1wiOyBmaWxlbmFtZSo9VVRGLTgnJ1Byb2pla3QlMjBJREEuanBlZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL2pwZWciLCJzZXJ2aWNlX25hbWUiOiJsb2NhbCJ9LCJwdXIiOiJibG9iX2tleSJ9fQ==--da074dc20dad86f0364f38f3bdea328ef0ba8f6c/Projekt%20IDA.jpeg",
-    "source": "Stadt Villach",
-    "date": "2026-12-15",
-    "recurring": true
-   },
-   {
-    "title": "Deutschkurs B2 Willkommen Nachbarn",
-    "location": "OTELO Villach",
-    "address": "Kaiser Josef Platz 3, 9500 Villach",
-    "town": null,
-    "time": "09:00",
-    "end_time": "10:30",
-    "url": "https://willkommen-nachbarn.org/",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiIzOWRyajQzMHYydnM3YndkMG15MWs2OWt5Y2gyIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiVmVyYW5zdGFsdHVuZ19TcHJhY2hrdXJzZV9XSy5qcGVnXCI7IGZpbGVuYW1lKj1VVEYtOCcnVmVyYW5zdGFsdHVuZ19TcHJhY2hrdXJzZV9XSy5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--74737da24badabf74212c71d12102449b1c31451/Veranstaltung_Sprachkurse_WK.jpeg",
     "source": "Stadt Villach",
     "date": "2026-12-15",
     "recurring": true
@@ -190,6 +127,19 @@
     "url": "https://willkommen-nachbarn.org/",
     "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiIzOWRyajQzMHYydnM3YndkMG15MWs2OWt5Y2gyIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiVmVyYW5zdGFsdHVuZ19TcHJhY2hrdXJzZV9XSy5qcGVnXCI7IGZpbGVuYW1lKj1VVEYtOCcnVmVyYW5zdGFsdHVuZ19TcHJhY2hrdXJzZV9XSy5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--74737da24badabf74212c71d12102449b1c31451/Veranstaltung_Sprachkurse_WK.jpeg",
     "source": "Stadt Villach",
+    "date": "2026-12-15",
+    "recurring": true
+   },
+   {
+    "title": "Lichterweg im Weihnachtsdorf SCHÖNLEITN",
+    "location": "Naturel Dorf SCHÖNLEITN",
+    "address": "Dorfstraße 26, 9582 Oberaichwald",
+    "town": "Oberaichwald",
+    "time": "16:00",
+    "end_time": "21:00",
+    "url": "https://www.dasweihnachtsdorf.at",
+    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJ6ODQ3YThjb2F2cTJjZXMxODBtb29iajU0NmF2IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiTGljaHRlcndlZyBTQ0hPZU5MRUlUTi5wbmdcIjsgZmlsZW5hbWUqPVVURi04JydMaWNodGVyd2VnJTIwU0NIJUMzJTk2TkxFSVROLnBuZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL3BuZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--9d0e314d2245d652132e4e691a1e9e19591e2b3b/Lichterweg%20SCH%C3%96NLEITN.png",
+    "source": "Region Villach",
     "date": "2026-12-15",
     "recurring": true
    },
@@ -898,6 +848,19 @@
     "date": "2026-12-20"
    },
    {
+    "title": "Seniorentreff und Bewegung im Tageszentrum Villach",
+    "location": "Tageszentrum für Senior:innen",
+    "address": "Kassinsteig 4, 9500 Villach",
+    "town": null,
+    "time": "09:30",
+    "end_time": "11:30",
+    "url": "https://villach.at/stadt-erleben/veranstaltungen",
+    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiIxNG5yZDJoYWpkdDFyNW55dnh1d3F6c2Rwczg5IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiQmVpc3BpZWxmb3RvIFNwb3J0LmpwZWdcIjsgZmlsZW5hbWUqPVVURi04JydCZWlzcGllbGZvdG8lMjBTcG9ydC5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--1822780398c5450549df099aca93433ef722b902/Beispielfoto%20Sport.jpeg",
+    "source": "Stadt Villach",
+    "date": "2026-12-21",
+    "recurring": true
+   },
+   {
     "title": "Kreativ Lukas - Weihnachts + Silvesterdeko",
     "location": "Jugendzentrum der Stadt Villach",
     "address": "Gerbergasse 29, 9500 Villach",
@@ -944,6 +907,19 @@
     "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJjbnRqbTNta21kcmNncTl5bmF4ejRka3MwZ290IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiQ2hyaXN0YmF1bXRhdWNoZW5fMjAyNi5wbmdcIjsgZmlsZW5hbWUqPVVURi04JydDaHJpc3RiYXVtdGF1Y2hlbl8yMDI2LnBuZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL3BuZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--ec6e2ee6dc80551659b014928b97379446316899/Christbaumtauchen_2026.png",
     "source": "Stadt Villach",
     "date": "2026-12-21"
+   },
+   {
+    "title": "SHG Anonyme Alkoholiker:innen Villach",
+    "location": "Evangelisches Gemeindezentrum",
+    "address": "Adalbert-Stifter-Straße 21, 9500 Villach",
+    "town": null,
+    "time": "18:30",
+    "end_time": null,
+    "url": "https://www.selbsthilfe-kaernten.at/selbsthilfegruppen/villach-stadt-und-land",
+    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJtNDYyZGR5NmVsdzE0aDhvOTJqa2ZpdTM3bW42IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiU2VsYnN0aGlsZmVfeHMucG5nXCI7IGZpbGVuYW1lKj1VVEYtOCcnU2VsYnN0aGlsZmVfeHMucG5nIiwiY29udGVudF90eXBlIjoiaW1hZ2UvcG5nIiwic2VydmljZV9uYW1lIjoibG9jYWwifSwicHVyIjoiYmxvYl9rZXkifX0=--2cbaec01bf6ccabe74c821f02d351787f683a5e1/Selbsthilfe_xs.png",
+    "source": "Stadt Villach",
+    "date": "2026-12-21",
+    "recurring": true
    },
    {
     "title": "Sängerrunde Fellach-Oberdörfer",
@@ -1066,6 +1042,30 @@
     "source": "Region Villach",
     "date": "2026-12-24",
     "recurring": true
+   },
+   {
+    "title": "Christtagsbrunch im Warmbaderhof",
+    "location": "Warmbaderhof",
+    "address": "Kadischenallee 22-24, 9504 Villach-Warmbad",
+    "town": null,
+    "time": "11:30",
+    "end_time": "14:00",
+    "url": "https://villach.at/stadt-erleben/veranstaltungen",
+    "image": "https://media.region-villach.at/api/v1/media/28921/thumbnail",
+    "source": "Stadt Villach",
+    "date": "2026-12-25"
+   },
+   {
+    "title": "Die Erde tanzt",
+    "location": "Kulturhof Villach",
+    "address": "Lederergasse 15, 9500 Villach",
+    "town": null,
+    "time": "18:00",
+    "end_time": "04:00",
+    "url": "https://www.m4uc.at",
+    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJudjk5d2IxbWc4MHNtMHgzcmxncjJsb2ZrM2k4IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiZGllLUVyZGVfdGFuenQtRmx5ZXIucG5nXCI7IGZpbGVuYW1lKj1VVEYtOCcnZGllLUVyZGVfdGFuenQtRmx5ZXIucG5nIiwiY29udGVudF90eXBlIjoiaW1hZ2UvcG5nIiwic2VydmljZV9uYW1lIjoibG9jYWwifSwicHVyIjoiYmxvYl9rZXkifX0=--9ce8c26c6c060b7b216ee710ed465cbd9111784d/die-Erde_tanzt-Flyer.png",
+    "source": "Stadt Villach",
+    "date": "2026-12-25"
    }
   ],
   "ongoing": [
