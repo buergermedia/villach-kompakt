@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:53+01:00",
+ "updated": "2026-12-15T16:04+01:00",
  "data": {
   "upcoming": [
    {
@@ -53,18 +53,6 @@
     "source": "Stadt Villach",
     "date": "2026-12-15",
     "recurring": true
-   },
-   {
-    "title": "Kochworkshop mit Asma",
-    "location": "Jugendzentrum der Stadt Villach",
-    "address": "Gerbergasse 29, 9500 Villach",
-    "town": null,
-    "time": "14:00",
-    "end_time": "16:00",
-    "url": "https://villach.at/stadt-erleben/veranstaltungen",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJieDBxb3c5cW9ldXZ2aTFtM3hpMnRkZ3BqeWZyIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiQXNtYSBLb2NoZW4uanBlZ1wiOyBmaWxlbmFtZSo9VVRGLTgnJ0FzbWElMjBLb2NoZW4uanBlZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL2pwZWciLCJzZXJ2aWNlX25hbWUiOiJsb2NhbCJ9LCJwdXIiOiJibG9iX2tleSJ9fQ==--f2be69d5ec4226635141fd693b866c60282f3f85/Asma%20Kochen.jpeg",
-    "source": "Stadt Villach",
-    "date": "2026-12-15"
    },
    {
     "title": "Nordic Walking",
