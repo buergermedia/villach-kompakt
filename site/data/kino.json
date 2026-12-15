@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:43+01:00",
+ "updated": "2026-12-15T16:57+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,44 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Der Kater mit Hut",
-    "times": [
-     {
-      "t": "16:45",
-      "tag": null
-     },
-     {
-      "t": "17:45",
-      "tag": "3D"
-     }
-    ],
-    "runtime": 115,
-    "genre": "Komödie, Abenteuer",
-    "rating": "ab 6",
-    "url": "https://www.cineplexx.at/film/der-kater-mit-hut"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Die Tribute von Panem: Sunrise on the Reaping",
-    "times": [
-     {
-      "t": "16:45",
-      "tag": "ATMOS"
-     },
-     {
-      "t": "19:15",
-      "tag": "OV"
-     }
-    ],
-    "runtime": 159,
-    "genre": "Fantasy, Action",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
-   },
    {
     "date": "2026-12-15",
     "cinema": "Cineplexx Villach",
@@ -105,6 +67,21 @@
    {
     "date": "2026-12-15",
     "cinema": "Cineplexx Villach",
+    "title": "Der Kater mit Hut",
+    "times": [
+     {
+      "t": "17:45",
+      "tag": "3D"
+     }
+    ],
+    "runtime": 115,
+    "genre": "Komödie, Abenteuer",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/der-kater-mit-hut"
+   },
+   {
+    "date": "2026-12-15",
+    "cinema": "Cineplexx Villach",
     "title": "Dune: Part Three",
     "times": [
      {
@@ -120,6 +97,21 @@
     "genre": "Action, Science-Fiction",
     "rating": "jugendfrei",
     "url": "https://www.cineplexx.at/film/dune-part-three"
+   },
+   {
+    "date": "2026-12-15",
+    "cinema": "Cineplexx Villach",
+    "title": "Die Tribute von Panem: Sunrise on the Reaping",
+    "times": [
+     {
+      "t": "19:15",
+      "tag": "OV"
+     }
+    ],
+    "runtime": 159,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
    },
    {
     "date": "2026-12-15",
