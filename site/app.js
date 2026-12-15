@@ -760,8 +760,8 @@
     try { await leaflet(); } catch (e) { $("#map-meta").textContent = "Karte konnte nicht geladen werden."; return; }
     const [mn, ap, orte] = await Promise.all(["menus", "apotheke", "orte"].map(load));
     map = L.map("map", { zoomControl: true, attributionControl: true }).setView([46.6143, 13.8463], 15);
-    L.tileLayer("https://maps{s}.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png", {
-      subdomains: "1234", maxZoom: 19, minZoom: 9,
+    L.tileLayer("https://mapsneu.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png", {
+      maxZoom: 19, minZoom: 9,
       attribution: 'Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a>',
     }).addTo(map);
     ["mittag", "apotheke", "markt", "parken"].forEach((k) => (mapLayers[k] = L.layerGroup().addTo(map)));
