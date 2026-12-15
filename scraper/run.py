@@ -3,7 +3,7 @@
 Aufruf:
     python scraper/run.py            # alles
     python scraper/run.py menus      # nur Mittagsmenüs
-    python scraper/run.py events kino news sport traffic youtube
+    python scraper/run.py events kino news sport traffic youtube apotheke
 
 Fällt eine Quelle aus, bleiben ihre letzten guten Daten erhalten; der Fehler steht in status.json.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
-from sources import info, kino, menus, sport, weather  # noqa: E402
+from sources import apotheke, info, kino, menus, sport, weather  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
@@ -252,13 +252,21 @@ def run_simple(name: str, fn, cfg, f, today, status, filename: str):
 
 
 def main(argv: list[str]) -> int:
-    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube"}
+    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube", "apotheke"}
     today = now().date()
     f = Fetcher()
     status_all = read_json(DATA / "status.json", {}) or {}
     status: dict = {}
     if "menus" in parts:
         run_menus(f, today, status)
+        try:  # Story-Bild „Mittag in Villach“ für Instagram (nur mit Menüs von heute)
+            import story
+            if story.make_story(DATA, today):
+                print("Story-Bild erstellt")
+        except Exception:
+            traceback.print_exc()
+    if "apotheke" in parts:
+        run_simple("apotheke", apotheke.fetch_pharmacy, CFG.get("apotheke", {}), f, today, status, "apotheke.json")
     if "events" in parts:
         run_simple("events", info.fetch_events, CFG["events"], f, today, status, "events.json")
     if "kino" in parts:
@@ -278,8 +286,13 @@ def main(argv: list[str]) -> int:
         run_simple("youtube", info.fetch_youtube, CFG["youtube"], f, today, status, "youtube.json")
     stamp = now().isoformat(timespec="minutes")
     for k, v in status.items():
+        prev = status_all.get(k) or {}
         v["time"] = stamp
-        status_all[k] = v
+        # Verlauf für die Ausfall-Warnung (check_sources.py): seit wann Fehler, wann zuletzt Daten
+        v["first_seen"] = prev.get("first_seen") or today.isoformat()
+        v["last_good"] = today.isoformat() if v["ok"] and v.get("count", 0) > 0 else prev.get("last_good")
+        v["fail_since"] = None if v["ok"] else (prev.get("fail_since") or stamp)
+        status_all[k] = {x: y for x, y in v.items() if y is not None}
     write_json(DATA / "status.json", status_all)
     for k, v in status.items():
         print(f"{'OK ' if v['ok'] else 'FEHLER'} {k}: {v.get('count', v.get('error'))}")
