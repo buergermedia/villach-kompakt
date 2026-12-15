@@ -91,7 +91,7 @@
     const h = +nowHM().slice(0, 2);
     const greet = h < 11 ? "Guten Morgen" : h < 14 ? "Mahlzeit" : h < 18 ? "Schönen Nachmittag" : "Guten Abend";
     $("#hello").innerHTML = `<div><h1>${greet}, Villach!</h1><p>${fmtDate(TODAY, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div><div id="wx"></div>`;
-    const [mn, ev, ki, sp, tr, nw, gs, wx] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather"].map(load));
+    const [mn, ev, ki, sp, tr, nw, gs, wx, ap] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather", "apotheke"].map(load));
     drawWeather(wx);
     const tiles = [];
 
@@ -102,7 +102,7 @@
       if (day) {
         const favs = store.get("favs", []);
         const open = day.restaurants.filter((r) => r.status === "menu")
-          .sort((a, b) => (favs.includes(b.name) - favs.includes(a.name)));
+          .sort((a, b) => (favs.includes(b.name.toLowerCase()) - favs.includes(a.name.toLowerCase())));
         const label = day.date === TODAY ? "heute" : dayName(day.date);
         tiles.push(tile("mittag", "🍽", `Mittag ${label}`, "mittag",
           `<p class="tile-lead"><b>${open.length}</b> Lokale mit Mittagsmenü${day.date !== TODAY ? " <span class=\"pre\">Vorschau</span>" : ""}</p>
@@ -112,12 +112,16 @@
                /^(tages)?suppe|^(menü)?salat|^suppe oder/i.test(((x.lines || [])[0] || "").trim());
              const d = ds.find((x) => !starter(x)) || ds[0];
              const line = d ? (d.lines || [])[0] : "";
-             return `<li><b>${favs.includes(r.name) ? "★ " : ""}${esc(r.name)}</b><span>${esc(line || "")}${d && d.price ? ` · ${esc(d.price)}` : ""}</span></li>`;
+             return `<li><b>${favs.includes(r.name.toLowerCase()) ? "★ " : ""}${esc(r.name)}</b><span>${esc(line || "")}${d && d.price ? ` · ${esc(d.price)}` : ""}</span></li>`;
            }).join("")}</ul>`, "Alle Menüs"));
       } else {
         tiles.push(tile("mittag", "🍽", "Mittag", "mittag", `<p class="tile-lead">Heute noch keine Menüs – sie werden ab ca. 9 Uhr geladen.</p>`, "Zu den Menüs"));
       }
     }
+
+    // Apotheken-Bereitschaft: Dienst eines Tages läuft bis 8 Uhr am Folgetag
+    const apo = pharmacyTile(ap);
+    if (apo) tiles.push(apo);
 
     // Events heute
     if (ev) {
@@ -175,6 +179,34 @@
     $("#dash").innerHTML = tiles.join("");
   }
 
+  function pharmacyTile(ap) {
+    const list = (ap && ap.data) || [];
+    if (!list.length) return "";
+    const early = nowHM() < "08:00";
+    const dutyDay = early ? addDays(TODAY, -1) : TODAY;
+    const cur = list.find((x) => x.date === dutyDay);
+    if (!cur) return "";
+    const dow = new Date(dutyDay + "T12:00:00").getDay();
+    const from = dow === 0 ? "8" : dow === 6 ? "12" : "18";
+    const when = early ? "noch bis 8 Uhr früh"
+      : `Bereitschaft ab ${from} Uhr (an Feiertagen ab 8 Uhr) bis morgen 8 Uhr`;
+    const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cur.name + ", " + (cur.address || "Villach"))}`;
+    const next = list.filter((x) => x.date > dutyDay).slice(0, 3)
+      .map((x) => `<li><b>${fmtDate(x.date, { weekday: "short", day: "numeric", month: "numeric" })}</b><span>${esc(x.name)}</span></li>`).join("");
+    return `<section class="tile" id="t-apotheke">
+      <div class="tile-head"><span>💊 Apotheke im Dienst</span></div>
+      <div class="tile-body">
+        <p class="tile-lead"><b>${esc(cur.name)}</b></p>
+        <p class="tile-sub">${cur.address ? `<a href="${maps}" target="_blank" rel="noopener">${esc(cur.address)}</a>` : ""}${cur.phone ? ` · <a href="tel:${esc(cur.phone.replace(/[^+\d]/g, ""))}">${esc(cur.phone)}</a>` : ""}</p>
+        <p class="tile-sub">${when}</p>
+        ${next ? `<ul class="mini">${next}</ul>` : ""}
+        <p class="tile-sub small">Angaben ohne Gewähr · Apothekenruf <a href="tel:1455">1455</a> ·
+          <a href="https://www.apothekerkammer.at" target="_blank" rel="noopener">Apothekerkammer</a> ·
+          Quelle: <a href="https://www.perauapotheke.at/apothekenbereitschaft" target="_blank" rel="noopener">Bereitschaftskalender</a></p>
+      </div>
+    </section>`;
+  }
+
   // ------------------------------------------------------------------ Mittag
   const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   let menus = null;        // Rohdaten aus menus.json
@@ -197,6 +229,20 @@
     return 2 * R * Math.asin(Math.sqrt(h));
   };
   const keyOf = (r) => r.name.toLowerCase();
+  // Vegetarisch automatisch erkennen: ausdrücklich markiert ODER kein Fleisch-/Fischwort im Gericht.
+  // Suppen & Vorspeisen zählen nicht – ein Lokal gilt als „vegetarisch möglich“, wenn ein Hauptgericht passt.
+  const VEG_YES = /vegetar|vegan|veggie|fleischlos/i;
+  const MEAT = /fleisch|schnitzel|h[uü]hn|hendl|chicken|pute|truthahn|rind|beef|schwein|pork|kalb|\blamm|speck|schinken|prosciutto|wurst|würst|salami|braten|gulasch|gulyas|leber|faschiert|[cć]evap|burger|bolognese|carbonara|rag[uù]|ragout|fisch|lachs|forelle|dorsch|zander|thunfisch|tuna|garnel|shrimp|scampi|calamar|tintenfisch|muschel|scholle|rotbarsch|saibling|sardell|sardin|\bente\b|enten|\bgans|gänse|wildschwein|wildbret|hirsch|\breh|kotelett|cordon|geschnetzel|stelze|ripperl|spare ?rib|polpett|matrosen|frankfurter|krainer|leberkäse|kebab|döner|gyros|steak|medaillon|grammel|selch|kassler|lungenbraten|tafelspitz|backhendl|nuggets|bacon|pancetta|chorizo|krabben|hummer|oktopus|meeresfr|gröstl|köttbullar|gefüllte paprika|paprika gefüllt|lasagne(?!.*(gemüse|spinat|kürbis|vegetar|veggie))|moussaka|chili con|tacos|kebap|cevapcici|hascheé|haschee|fleckerl(?!.*(kraut|vegetar))/i;
+  const isStarter = (d) => /vorspeise|suppe|salat|dessert|nachspeise|nachtisch/i.test(d.label || "") ||
+    /^(tages)?suppe|suppe$|^(menü)?salat|^suppe oder|^dessert/i.test(((d.lines || [])[0] || "").trim()) ||
+    /suppe|salat/i.test(((d.lines || [])[0] || "").split(/\s+mit\s+/i)[0]);   // „Lauch-Cremesuppe oder Salat“, aber nicht „Knödel mit Salat“
+  const isVeg = (d) => {
+    const t = `${d.label || ""} ${(d.lines || []).join(" ")}`;
+    return VEG_YES.test(t) || !MEAT.test(t);
+  };
+  const vegMains = (r) => r.dishes.filter((d) => !isStarter(d) && isVeg(d));
+  const PRICE_STEPS = [null, 10, 12, 15];
+  let priceMax = null;
   const hl = (text, q) => {
     const t = esc(text);
     if (!q) return t;
@@ -209,7 +255,8 @@
     const dist = here && r.lat ? `<span class="dist">${km(here, [r.lat, r.lon]).toFixed(1).replace(".", ",")} km</span>` : "";
     const dishes = r.dishes.map((d) => {
       const [first, ...rest] = d.lines;
-      return `<li><div>${d.label ? `<span class="lbl">${esc(d.label)}</span>` : ""}<span class="t1">${hl(first, q)}</span>${rest.length ? `<div class="t2">${hl(rest.join(" · "), q)}</div>` : ""}</div>${d.price ? `<span class="price">${esc(d.price)}</span>` : ""}</li>`;
+      const veg = !isStarter(d) && isVeg(d) ? `<span class="veg" title="vermutlich vegetarisch (automatisch erkannt)">🌱</span>` : "";
+      return `<li><div>${d.label ? `<span class="lbl">${esc(d.label)}</span>` : ""}<span class="t1">${veg}${hl(first, q)}</span>${rest.length ? `<div class="t2">${hl(rest.join(" · "), q)}</div>` : ""}</div>${d.price ? `<span class="price">${esc(d.price)}</span>` : ""}</li>`;
     }).join("");
     return `<article class="card">
       <div class="head"><div><h3>${hl(r.name, q)}</h3>
@@ -230,7 +277,8 @@
     const closed = list.filter((r) => r.status !== "menu");
     if (ql) open = open.filter((r) => (r.name + " " + r.dishes.map((d) => d.lines.join(" ")).join(" ")).toLowerCase().includes(ql));
     if (filters.has("fav")) open = open.filter((r) => favs.has(keyOf(r)));
-    if (filters.has("cheap")) open = open.filter((r) => { const p = minPrice(r); return p !== null && p <= 10; });
+    if (filters.has("veg")) open = open.filter((r) => vegMains(r).length);
+    if (priceMax) open = open.filter((r) => { const p = minPrice(r); return p !== null && p <= priceMax; });
     open.sort((a, b) => {
       const fa = favs.has(keyOf(a)) ? 0 : 1, fb = favs.has(keyOf(b)) ? 0 : 1;
       if (fa !== fb) return fa - fb;
@@ -238,7 +286,7 @@
       return a.name.localeCompare(b.name, "de");
     });
     $("#menus").innerHTML = open.length ? open.map((r) => menuCard(r, q)).join("")
-      : `<p class="empty">${filters.size || q ? "Nichts gefunden – Filter lockern?" : menuDay === TODAY ? "Für heute sind noch keine Menüs da." : `Für ${dayName(menuDay)} sind noch keine Menüs veröffentlicht.`}</p>`;
+      : `<p class="empty">${filters.size || priceMax || q ? "Nichts gefunden – Filter lockern?" : menuDay === TODAY ? "Für heute sind noch keine Menüs da." : `Für ${dayName(menuDay)} sind noch keine Menüs veröffentlicht.`}</p>`;
     $("#closed-label").textContent = `${menuDay === TODAY ? "Heute" : dayName(menuDay, true)} Ruhetag / kein Menü`;
     $("#closed-wrap").hidden = !closed.length;
     $("#closed-count").textContent = closed.length;
@@ -312,6 +360,12 @@
     c.classList.toggle("on", filters.has(f));
     menus && drawMenus();
   }));
+  $("#price").addEventListener("click", (e) => {
+    priceMax = PRICE_STEPS[(PRICE_STEPS.indexOf(priceMax) + 1) % PRICE_STEPS.length];
+    e.currentTarget.textContent = priceMax ? `💶 bis ${priceMax} €` : "💶 Preis";
+    e.currentTarget.classList.toggle("on", !!priceMax);
+    menus && drawMenus();
+  });
   $("#near").addEventListener("click", (e) => {
     const btn = e.currentTarget;
     if (here) { here = null; btn.classList.remove("on"); drawMenus(); return; }
