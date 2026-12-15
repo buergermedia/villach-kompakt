@@ -498,5 +498,10 @@
     "days": 4,
     "user_agent": "villach-kompakt/1.0 (+https://buergermedia.github.io/villach-kompakt; buergermedia@me.com)",
     "_info": "MET Norway verlangt einen eindeutigen User-Agent mit Kontakt (Website oder E-Mail). Nutzungsbedingungen vorher lesen: https://api.met.no/doc/TermsOfService"
+  },
+  "apotheke": {
+    "url": "https://www.perauapotheke.at/apothekenbereitschaft",
+    "days": 7,
+    "_info": "Bereitschaftskalender aller Villacher Apotheken (veröffentlicht von der Perau Apotheke). Dienst jeweils bis 8 Uhr am Folgetag."
   }
 }
