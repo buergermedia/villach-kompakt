@@ -182,6 +182,12 @@ Wörter eintragen, z. B. `["^SHG ", "Deutschkurs"]`.
 - Reiter **Actions**: Ein roter Lauf zeigt, wo es hakt. Ein einzelner Quellen-Ausfall stoppt die Seite nicht –
   es bleiben dann die zuletzt geholten Daten stehen.
 - Die Datei `site/data/status.json` zeigt pro Quelle `ok: true/false` und die Fehlermeldung.
+  Sie liegt – wie alle automatisch geholten Daten – im Zweig **data** (oben links Zweig „main“ auf „data“ umstellen).
+
+**Wo liegen die Daten?** Der Roboter speichert alles, was er holt (Menüs, Events, Spritpreise, Story-Bild …), im
+Zweig **data**, und zwar immer nur den neuesten Stand als einen einzigen Commit. Im Zweig **main** bleiben nur das
+Programm und die von Hand gepflegten Dateien `site/data/orte.json` und `site/data/geschichten.json`. Vor jedem
+Veröffentlichen werden beide zusammengeführt.
 - Ändert ein Anbieter seine Website, muss der passende Teil in `scraper/sources/` angepasst werden.
   Schick mir dann einfach die Fehlermeldung.
 

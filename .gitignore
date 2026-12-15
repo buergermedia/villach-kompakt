@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.tmp
+
+# Automatisch erzeugte Daten liegen im Zweig „data“ (siehe .github/workflows/update.yml).
+# Neue, von Hand gepflegte Datei in site/data? Hier mit ! freigeben UND im Workflow bei MANUELL eintragen.
+site/data/*
+!site/data/orte.json
+!site/data/geschichten.json
