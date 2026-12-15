@@ -736,3 +736,13 @@ def test_bilder_im_reiter_und_feiertag():
     assert menus._images_in(page, "https://x.at/", '[data-tab-id="2"]') == ["https://x.at/w1.jpg", "https://x.at/w2.jpg"]
     lines = ["Mittagsmenü 07.12.2026-11.12.2026", "Dienstag", "Schönen Feiertag !", "Mittwoch", "Suppe"]
     assert menus.parse_weekly(lines, date(2026, 12, 8), {"name": "M"})["status"] == "ruhetag"
+
+
+def test_kurze_tagesnamen_mehrere_kw_und_datumszeilen():
+    assert menus._week_ok("A4_Plakat_Wochenplan_Mittagsmenue_KW_50_51_Intranet.pdf", date(2026, 12, 15)) is True
+    assert menus._week_ok("Mittagsmenü KW 49", date(2026, 12, 15)) is False
+    assert "14.12.2026 - 18.12.2026" in menus._ocr_fix("14.12.2026 – 18.12.2026")
+    lines = ["Mo 14.12.", "Wienerschnitzel", "Di 15,12", "Zwiebelrahm-Geschnetzeltes", "Mi 16.12.", "Grillspieß"]
+    r = menus.parse_weekly(lines, date(2026, 12, 15), {"name": "J", "short_days": True})
+    assert r["status"] == "menu" and r["dishes"][0]["lines"] == ["Zwiebelrahm-Geschnetzeltes"]
+    assert menus.parse_weekly(lines, date(2026, 12, 15), {"name": "J"})["status"] is None  # ohne Schalter nicht
