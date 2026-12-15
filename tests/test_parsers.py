@@ -753,6 +753,7 @@ def test_apotheken_bereitschaft():
     cal = apotheke.parse_calendar(fx("apotheke_kalender.html"))
     assert cal[date(2026, 12, 15)]["name"] == "Obere Apotheke"
     assert cal[date(2026, 12, 31)]["name"] == "Lind-Apotheke"
+    assert cal[date(2026, 12, 15)]["url"] == "https://www.perauapotheke.at/events/obere-apotheke.345"  # relativ -> absolut
     det = apotheke.parse_detail(fx("apotheke_detail.html"))
     assert det == {"address": "10. Oktober-Straße 4, 9500 Villach", "phone": "+43 4242 241280"}
 
