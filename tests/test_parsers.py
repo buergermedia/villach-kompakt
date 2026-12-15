@@ -680,3 +680,31 @@ def test_uncut_links_absolut():
     from sources.kino import parse_uncut
     shows = parse_uncut(fx("uncut_filmstudio.html"), "Filmstudio im Stadtkino", "https://www.uncut.at/villach/filmstudio/")
     assert shows and all(s["url"].startswith("https://www.uncut.at/") for s in shows)
+
+
+def test_lokale_gleiche_adresse_werden_zusammengefuehrt():
+    from run import merge_restaurants, apply_overrides
+    def r(name, addr, dishes, src):
+        return {"name": name, "address": addr, "status": "menu", "source": src,
+                "dishes": [{"lines": [d], "price": None, "label": None} for d in dishes]}
+    out = merge_restaurants([
+        [r("Gasthof Bacher", "Vassacher Straße 58, 9500 Villach", ["Pariser Schnitzel"], "mittag.at"),
+         r("Imbisse Hanschur", "Hauptplatz 31, 9500 Villach", ["Spinatknödel"], "mittag.at"),
+         r("INTERSPAR-Restaurant Villach", "Ringmauergasse 9, 9500 Villach", ["Huhn", "Quiche", "Suppe"], "mittag.at"),
+         r("Augustin Atrio", "Atrio, Kärntner Straße 34, 9500 Villach", ["Bolognese"], "Website")],
+        [r("Bacherwirt", "Vassacher Straße 58, 9500 Villach", ["Pariser Schnitzel"], "Website"),
+         r("Hanschur Imbisse", "Hauptplatz 31, 9500 Villach", ["Spinatknödel"], "Website"),
+         r("INTERSPAR Restaurant", "Ringmauergasse 9 9500 Villach", ["Huhn", "Suppe"], "villach.at"),
+         r("Stern", "Hans-Gasser-Platz 9, 9500 Villach", ["Köttbullar"], "Website"),
+         r("STERN Restaurant - Frühstück", "Hans-Gasser-Platz 9, 9500 Villach", ["Köttbullar"], "villach.at"),
+         # anderes Lokal an derselben Adresse (ATRIO) darf NICHT verschmelzen
+         r("Wok Asia ATRIO", "Kärntner Straße 34, 9500 Villach", ["Nudeln"], "villach.at")],
+    ])
+    names = sorted(x["name"] for x in out)
+    assert names == ["Augustin Atrio", "Bacherwirt", "INTERSPAR-Restaurant Villach", "Imbisse Hanschur", "Stern", "Wok Asia ATRIO"]
+    inter = next(x for x in out if x["name"].startswith("INTERSPAR"))
+    assert len(inter["dishes"]) == 3 and inter["aliases"] == ["INTERSPAR Restaurant"]
+    # Handeingabe greift auch über den Zweitnamen
+    out = apply_overrides(out, {"INTERSPAR-Restaurant Villach": {"name": "INTERSPAR-Restaurant (Innenstadt & ATRIO)"}})
+    assert any(x["name"] == "INTERSPAR-Restaurant (Innenstadt & ATRIO)" for x in out)
+
