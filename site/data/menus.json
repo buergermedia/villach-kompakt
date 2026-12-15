@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-15T16:03+01:00",
+ "updated": "2026-12-15T16:13+01:00",
  "restaurants": [
   {
    "name": "Augustin Atrio",
@@ -57,6 +57,36 @@
    ]
   },
   {
+   "name": "BILLA PLUS Marktküche",
+   "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.6035,
+   "lon": 13.85915,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Gebackene Champignons",
+      "mit Petersilerdäpfeln & Dipsauce"
+     ],
+     "price": null,
+     "label": "Menü 1"
+    },
+    {
+     "lines": [
+      "Lasagne »Al forno«",
+      "mit fruchtiger Paradeisersauce"
+     ],
+     "price": null,
+     "label": "Menü 2"
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+   "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
+  },
+  {
    "name": "Cafe Bistro Bellini",
    "address": "Hauptplatz 7, 9500 Villach",
    "town": "Villach",
@@ -104,6 +134,29 @@
     }
    ],
    "menu_price": null
+  },
+  {
+   "name": "Cafe-Restaurant M&W",
+   "address": "Badstubenweg 70, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.63141,
+   "lon": 13.82722,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Tomaten-Basilikumsuppe",
+      "Cordon Bleu mit Kartoffelsalat"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.m-w-villach.at/",
+   "website": "https://www.m-w-villach.at",
+   "ocr": true
   },
   {
    "name": "Café Konditorei Restaurant Rainer",
@@ -378,6 +431,30 @@
    "aliases": [
     "INTERSPAR Restaurant"
    ]
+  },
+  {
+   "name": "Josef Villach",
+   "address": "Treffner Straße 100, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.63289,
+   "lon": 13.85645,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Zwiebelrahm",
+      "Geschnetzeltes, Ratatouille Gemüse",
+      "Butterreis (4,6,U)"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+   "website": "https://josef-villach.at",
+   "ocr": true
   },
   {
    "name": "Moser's Nudelküche",
@@ -684,6 +761,36 @@
      "website": "https://www.bacherwirt.at"
     },
     {
+     "name": "BILLA PLUS Marktküche",
+     "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6035,
+     "lon": 13.85915,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Gemüseteller",
+        "mit Petersilerdäpfeln & Spiegelei"
+       ],
+       "price": null,
+       "label": "Menü 1"
+      },
+      {
+       "lines": [
+        "Gebackene Schinkenröllchen",
+        "mit Pommes frites & Dipsauce"
+       ],
+       "price": null,
+       "label": "Menü 2"
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
+    },
+    {
      "name": "Cafe Bistro Bellini",
      "address": "Hauptplatz 7, 9500 Villach",
      "town": "Villach",
@@ -703,6 +810,29 @@
      "source": "Website des Lokals",
      "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
      "website": "https://www.cafe-bistro-bellini.at"
+    },
+    {
+     "name": "Cafe-Restaurant M&W",
+     "address": "Badstubenweg 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63141,
+     "lon": 13.82722,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Zwiebelsuppe",
+        "Spaghetti Provencale mit Feta Käse, Oliven, Kapern und Rucola"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.m-w-villach.at/",
+     "website": "https://www.m-w-villach.at",
+     "ocr": true
     },
     {
      "name": "Charles in Villach",
@@ -890,6 +1020,30 @@
      "website": "https://www.hanschur.at"
     },
     {
+     "name": "Josef Villach",
+     "address": "Treffner Straße 100, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63289,
+     "lon": 13.85645,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Pikanter Grillspieß",
+        "Kräuterbutter Bauernkartoffeln",
+        "BBQ) Sauce ıc)"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+     "website": "https://josef-villach.at",
+     "ocr": true
+    },
+    {
      "name": "Restaurant Milo",
      "address": "Kleinsattelstraße 2/1, 9500 Villach",
      "town": "Villach",
@@ -1059,6 +1213,36 @@
      "website": "https://www.bacherwirt.at"
     },
     {
+     "name": "BILLA PLUS Marktküche",
+     "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6035,
+     "lon": 13.85915,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Pasta »Carbonara«",
+        "mit frisch geriebenem Parmesan"
+       ],
+       "price": null,
+       "label": "Menü 1"
+      },
+      {
+       "lines": [
+        "Rindsgulasch",
+        "mit flaumigen Butternockerln"
+       ],
+       "price": null,
+       "label": "Menü 2"
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
+    },
+    {
      "name": "Cafe Bistro Bellini",
      "address": "Hauptplatz 7, 9500 Villach",
      "town": "Villach",
@@ -1078,6 +1262,29 @@
      "source": "Website des Lokals",
      "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
      "website": "https://www.cafe-bistro-bellini.at"
+    },
+    {
+     "name": "Cafe-Restaurant M&W",
+     "address": "Badstubenweg 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63141,
+     "lon": 13.82722,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Kräuterrahmsuppe",
+        "Putensteak mit Letscho und Bratkartoffeln"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.m-w-villach.at/",
+     "website": "https://www.m-w-villach.at",
+     "ocr": true
     },
     {
      "name": "Charles in Villach",
@@ -1266,6 +1473,29 @@
      "website": "https://www.hanschur.at"
     },
     {
+     "name": "Josef Villach",
+     "address": "Treffner Straße 100, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63289,
+     "lon": 13.85645,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "\"Josef Cordon\"",
+        "gefüllt mit Speck, Zwiebel & Goudakäse, dazu Wedges (A,C,G)"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+     "website": "https://josef-villach.at",
+     "ocr": true
+    },
+    {
      "name": "Restaurant Milo",
      "address": "Kleinsattelstraße 2/1, 9500 Villach",
      "town": "Villach",
@@ -1436,6 +1666,36 @@
      "website": "https://www.bacherwirt.at"
     },
     {
+     "name": "BILLA PLUS Marktküche",
+     "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6035,
+     "lon": 13.85915,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Kärntner Kasnudeln",
+        "mit Butter & Schnittlauch, dazu Salatbouquet"
+       ],
+       "price": null,
+       "label": "Menü 1"
+      },
+      {
+       "lines": [
+        "Polardorsch gebacken",
+        "mit Erdäpfel-Mayonnaisesalat"
+       ],
+       "price": null,
+       "label": "Menü 2"
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
+    },
+    {
      "name": "Cafe Bistro Bellini",
      "address": "Hauptplatz 7, 9500 Villach",
      "town": "Villach",
@@ -1455,6 +1715,29 @@
      "source": "Website des Lokals",
      "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
      "website": "https://www.cafe-bistro-bellini.at"
+    },
+    {
+     "name": "Cafe-Restaurant M&W",
+     "address": "Badstubenweg 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63141,
+     "lon": 13.82722,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Grießknödelsuppe",
+        "Fisch Variation mit Zitronenbutter und Rahmpolenta"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.m-w-villach.at/",
+     "website": "https://www.m-w-villach.at",
+     "ocr": true
     },
     {
      "name": "Charles in Villach",
@@ -1634,6 +1917,30 @@
      "source": "Website des Lokals",
      "source_url": "https://www.hanschur.at/",
      "website": "https://www.hanschur.at"
+    },
+    {
+     "name": "Josef Villach",
+     "address": "Treffner Straße 100, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63289,
+     "lon": 13.85645,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Gebackenes Dorschfilet",
+        "liebt hausgemachten",
+        "Kartoffelmayonnaisesalat (A,c,D)"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+     "website": "https://josef-villach.at",
+     "ocr": true
     },
     {
      "name": "Restaurant Milo",

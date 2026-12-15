@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-15T16:04+01:00",
+ "updated": "2026-12-15T16:13+01:00",
  "data": {
-  "updated": "2026-12-15T13:16:58Z",
+  "updated": "2026-12-15T13:17:16Z",
   "now": {
-   "temp": 6,
-   "symbol": "partlycloudy_day",
+   "temp": 3,
+   "symbol": "partlycloudy_night",
    "icon": "⛅",
    "text": "teils bewölkt",
-   "wind_kmh": 3
+   "wind_kmh": 2
   },
   "days": [
    {
     "date": "2026-12-15",
     "min": 1,
-    "max": 6,
+    "max": 3,
     "symbol": "fair_night",
     "icon": "🌤️",
     "text": "heiter",

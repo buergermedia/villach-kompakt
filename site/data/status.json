@@ -2,102 +2,102 @@
  "menu:mittag_at": {
   "ok": true,
   "count": 15,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:villach_stadtmarketing": {
   "ok": true,
   "count": 7,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "events": {
   "ok": true,
   "count": 90,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "traffic": {
   "ok": true,
-  "count": 15,
-  "time": "2026-12-15T16:04+01:00"
+  "count": 16,
+  "time": "2026-12-15T16:14+01:00"
  },
  "news": {
   "ok": true,
   "count": 45,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:augustin_atrio": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:zauchnerwirt": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:inside": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:frierss": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:stadtschenke": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:748": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:bacherwirt": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:stadtwirt": {
   "ok": true,
   "count": 0,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:nudelfabrik": {
   "ok": false,
   "error": "PDF-Link nicht gefunden",
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:hanschur": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:stern": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:hopf": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:primavera": {
   "ok": true,
   "count": 0,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:bellini": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:bacchus": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "kino:teilweise": {
   "ok": false,
@@ -107,22 +107,22 @@
  "kino": {
   "ok": true,
   "count": 46,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "sport": {
   "ok": true,
   "count": 23,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "weather": {
   "ok": true,
   "count": 4,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "youtube": {
   "ok": true,
   "count": 13,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "events:teilweise": {
   "ok": false,
@@ -136,32 +136,32 @@
  },
  "menu:josef": {
   "ok": true,
-  "count": 0,
-  "time": "2026-12-15T16:04+01:00"
+  "count": 1,
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:mw": {
   "ok": true,
-  "count": 0,
-  "time": "2026-12-15T16:04+01:00"
+  "count": 1,
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:milo": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:charles": {
   "ok": true,
   "count": 1,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:gasser": {
   "ok": true,
   "count": 0,
-  "time": "2026-12-15T16:04+01:00"
+  "time": "2026-12-15T16:14+01:00"
  },
  "menu:billa_plus": {
   "ok": true,
-  "count": 0,
-  "time": "2026-12-15T16:04+01:00"
+  "count": 1,
+  "time": "2026-12-15T16:14+01:00"
  }
 }
