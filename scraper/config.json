@@ -196,8 +196,8 @@
       "lat": 46.63289,
       "lon": 13.85645,
       "website": "https://josef-villach.at",
-      "url": "https://josef-villach.at/index.php/mittagsmenue/",
-      "image_link": "Mittagsmenue",
+      "url": "https://josef-villach.at/wp-content/uploads/2024/07/Mittagsmenue.jpg",
+      "image": true,
       "_info": "Menü steht nur als Bild auf der Website -> Texterkennung. Wird nur gezeigt, wenn das Bild zur aktuellen Woche passt."
     },
     {
