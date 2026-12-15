@@ -780,3 +780,24 @@ def test_quellen_warnung_regeln():
     cfg = {"menus": [{"id": "a", "name": "Lokal A"}, {"id": "b", "name": "Lokal B"}]}
     got = {p["key"] for p in c.problems(st, cfg, date(2026, 12, 15), datetime(2026, 12, 15, 16, tzinfo=TZ))}
     assert got == {"menu:a", "news"}   # b ist neu, kino erst seit heute früh
+
+
+def test_spritpreise():
+    import json
+    from sources import sprit
+    items = json.loads(fx("sprit_villach.json"))
+    st = sprit.parse_stations(items, "DIE")
+    assert [s["id"] for s in st] == [7752, 1354685]          # BP ohne Preis fällt weg
+    assert st[0]["price"] == 1.829 and st[0]["hours"]["SO"] == ["00:00", "00:00"]
+    assert st[1]["name"] == "Jet Tankstelle" and st[1]["address"] == "Karawankenweg 18, 9500 Villach"
+    assert sprit.parse_stations(items, "SUP") == []
+
+    class F:
+        calls = []
+        def text(self, url):
+            self.calls.append(url)
+            return fx("sprit_villach.json")
+    f = F()
+    out = sprit.fetch_fuel(f, {"points": [[46.61, 13.84], [46.63, 13.88]], "fuels": ["DIE"], "top": 5}, date(2026, 12, 15))
+    assert len(f.calls) == 2 and "fuelType=DIE" in f.calls[0]
+    assert [s["price"] for s in out["DIE"]] == [1.829, 1.859]   # doppelte Tankstellen nur einmal
