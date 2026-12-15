@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:48+01:00",
+ "updated": "2026-12-15T15:38+01:00",
  "data": {
   "season": "2026/27",
   "team": "VSV",
@@ -338,11 +338,46 @@
   },
   "news": [
    {
+    "title": "Heimspiel: VSV peilt gegen Innsbruck nächsten Erfolg an",
+    "url": "https://www.5min.at/villach/5202612151519/heimspiel-vsv-peilt-gegen-innsbruck-naechsten-erfolg-an/",
+    "date": "2026-12-15T15:19:27+01:00",
+    "source": "5 Minuten",
+    "teaser": "Der EC VSV empfängt am Mittwoch, dem 16. Dezember 2026, den HC Innsbruck in der Villacher Stadthalle. Die Adler wollen nach dem letzten Erfolg den nächsten Sieg einfahren."
+   },
+   {
+    "title": "Absolut Villach setzt starkes Zeichen",
+    "url": "https://www.meinbezirk.at/villach/c-sport/absolut-villach-setzt-starkes-zeichen_a9073891",
+    "date": "2026-12-15T14:27:11+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Ein starkes Zeichen der blau-weißen Solidarität: Der Fanclub Absolut Villach 2007 hat mit einer T-Shirt-Aktion eine Spendensumme von 10.000 Euro für den Villacher Traditionsverein gesammelt. VILLACH. …"
+   },
+   {
+    "title": "Blau-Weiß will gegen Innsbruck nächsten Heimsieg einfahren!",
+    "url": "https://www.ecvsv.at/adler-wollen-gegen-innsbruck-naechsten-heimsieg-einfahren/",
+    "date": "2026-12-15T08:50:28+01:00",
+    "source": "EC VSV",
+    "teaser": "Nach dem Heimerfolg gegen die Pioneers Vorarlberg steht für den EC iDM Wärmepumpen VSV am morgigen Mittwoch bereits das nächste Heimspiel auf dem Programm. Mit dem HC Innsbruck gastiert der …"
+   },
+   {
+    "title": "Adler feiern 6:3-Heimsieg gegen die Pioneers – Teasdale glänzt mit Doppelpack!",
+    "url": "https://www.ecvsv.at/adler-feiern-63-heimsieg-gegen-die-pioneers-teasdale-glaenzt-mit-doppelpack/",
+    "date": "2026-12-13T21:19:08+01:00",
+    "source": "EC VSV",
+    "teaser": "Der EC iDM Wärmepumpen VSV feierte am Sonntagabend im Heimspiel gegen die Pioneers Vorarlberg einen 6:3-Erfolg und sicherte sich damit drei wichtige Punkte im Kampf um die Pre-Playoff-Plätze. Die …"
+   },
+   {
     "title": "KAC gibt 2:0-Führung her, VSV siegt! Vier Punkte bleiben in Kärnten",
     "url": "https://www.kleinezeitung.at/artikel/41546191/jetzt-im-liveticker-vsv-und-kac-beenden-die-woche-mit-heimspielen",
     "date": "2026-12-13T19:51:29+01:00",
     "source": "Kleine Zeitung",
     "teaser": "Der KAC führte gegen Linz schon 2:0, verlor in der Verlängerung noch 3:4. Villach mühte sich gegen Schlusslicht Vorarlberg lange, siegte aber doch mit 6:3."
+   },
+   {
+    "title": "Adler empfangen Schlusslicht Pioneers Vorarlberg im Adlerhorst!",
+    "url": "https://www.ecvsv.at/adler-empfangen-schlusslicht-pioneers-vorarlberg-im-adlerhorst/",
+    "date": "2026-12-12T10:13:28+01:00",
+    "source": "EC VSV",
+    "teaser": "Nach dem spektakulären 6:5-Heimerfolg nach Verlängerung gegen den EC Red Bull Salzburg geht es für den EC iDM Wärmepumpen VSV nach einer einwöchigen Spielpause am morgigen Sonntag mit einem weiteren …"
    },
    {
     "title": "Aus Schmäh wurde Ernst und Freude",
@@ -357,10 +392,15 @@
     "date": "2026-12-11T15:40:13+01:00",
     "source": "MeinBezirk Villach-Land",
     "teaser": "Die vierzehnjährigen Lena Schrammel und Aino Loibnegger sind begeisterte Fußballerinnen. Die beiden Lavanttalerinnen kicken in der erstmals aufgestellten U16-Mannschaft der KFV-Mädchenakademie. Der …"
+   },
+   {
+    "title": "Wilde Partie in Villach – Adler feiern 6:5-Erfolg nach Verlängerung gegen Salzburg!",
+    "url": "https://www.ecvsv.at/wilde-partie-in-villach-adler-feiern-65-erfolg-nach-verlaengerung-gegen-salzburg/",
+    "date": "2026-12-06T21:30:41+01:00",
+    "source": "EC VSV",
+    "teaser": "Der EC iDM Wärmepumpen VSV feierte am Sonntagabend im Heimspiel gegen den EC Red Bull Salzburg einen 6:5-Erfolg nach Verlängerung. Die Blau-Weißen drehten einen frühen Rückstand mit fünf Treffern in …"
    }
   ],
-  "errors": [
-   "EC VSV: HTTPSConnectionPool(host='www.ecvsv.at', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ecvsv.at', port=443) at 0x77ace663cc20>, 'Connection to www.ecvsv.at timed out. (connect timeout=25)'))"
-  ]
+  "errors": []
  }
 }

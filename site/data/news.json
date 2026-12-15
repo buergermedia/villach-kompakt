@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-15T12:47+01:00",
+ "updated": "2026-12-15T15:38+01:00",
  "data": {
   "items": [
+   {
+    "title": "Heimspiel: VSV peilt gegen Innsbruck nächsten Erfolg an",
+    "url": "https://www.5min.at/villach/5202612151519/heimspiel-vsv-peilt-gegen-innsbruck-naechsten-erfolg-an/",
+    "date": "2026-12-15T15:19:27+01:00",
+    "source": "5 Minuten",
+    "teaser": "Der EC VSV empfängt am Mittwoch, dem 16. Dezember 2026, den HC Innsbruck in der Villacher Stadthalle. Die Adler wollen nach dem letzten Erfolg den nächsten Sieg einfahren."
+   },
+   {
+    "title": "Vom Millionenverlust zum Millionengewinn: Infineon schafft die Wende",
+    "url": "https://www.5min.at/villach/5202612151433/vom-millionenverlust-zum-millionengewinn-infineon-schafft-die-wende/",
+    "date": "2026-12-15T14:33:14+01:00",
+    "source": "5 Minuten",
+    "teaser": "14 Milliarden Chips wurden im vergangenen Geschäftsjahr allein am Infineon-Standort Villach produziert. Die Nachfrage nach Halbleitern zieht wieder an – und das macht sich auch in der Kärntner …"
+   },
+   {
+    "title": "Absolut Villach setzt starkes Zeichen",
+    "url": "https://www.meinbezirk.at/villach/c-sport/absolut-villach-setzt-starkes-zeichen_a9073891",
+    "date": "2026-12-15T14:27:11+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": "Ein starkes Zeichen der blau-weißen Solidarität: Der Fanclub Absolut Villach 2007 hat mit einer T-Shirt-Aktion eine Spendensumme von 10.000 Euro für den Villacher Traditionsverein gesammelt. VILLACH. …"
+   },
    {
     "title": "Infineon wieder in Gewinnzone",
     "url": "https://kaernten.orf.at/stories/3383766/",
@@ -94,6 +115,13 @@
     "teaser": "In Folge 15 des ersten deutschsprachigen Weihnachtsverticals erlebt Steffi eine böse Überraschung. Gedreht wurde die Serie in Kärnten."
    },
    {
+    "title": "Weihnachtstiertafel am 19. Dezember",
+    "url": "https://villach.at/Stadt-Erleben/News/Tiertafel-(1)",
+    "date": "2026-12-15",
+    "source": "Stadt Villach",
+    "teaser": "Die „Tiertafel Kärnten“ unterstützt das ganze Jahr über Menschen und Tiere in schwierigen Lebenssituationen, wo sie kann. Doppelte Weihnachtstafel am Samstag, 19. Dezember."
+   },
+   {
     "title": "Fahrplanwechsel bringt Änderungen für BUS:SI-Verkehr",
     "url": "https://villach.at/Stadt-Erleben/News/Fahrplanwechsel-bringt-Aenderungen-fuer-BUS-SI-Ver",
     "date": "2026-12-15",
@@ -127,13 +155,6 @@
     "date": "2026-12-14T16:00:00+01:00",
     "source": "Kleine Zeitung",
     "teaser": "Seit 13. Dezember gelten in Villach neue Busfahrpläne. Änderungen gibt es bei mehreren Linien, auch das Angebot der Mikro-Bus:sis wird ausgeweitet."
-   },
-   {
-    "title": "Neue APP holt den Villacher Mikro-Bus fast vor die Haustür",
-    "url": "https://www.meinbezirk.at/villach/c-lokales/neue-app-holt-den-villacher-mikro-bus-fast-vor-die-haustuer_a9070523",
-    "date": "2026-12-14T14:50:12+01:00",
-    "source": "MeinBezirk Villach",
-    "teaser": "Im Zuge des Fahrplanwechsels (13. Dezember 2026) wurde auch eine große Neuerung für den Villacher Mikro-ÖV eingeführt. Website und APP ergänzen die telefonische Buchung der barrierefreien Mini-Busse. …"
    },
    {
     "title": "Nach 18 Jahren: Kommunisten starten in Villach in den Wahlkampf",
@@ -302,20 +323,6 @@
     "date": "2026-12-11",
     "source": "Stadt Villach",
     "teaser": "Die aktuelle Ausgabe (Nr. 11/2026) unserer Villach :stadtzeitung ist ab sofort als E-Paper und/oder zum Download in unserem Online-Archiv verfügbar. Das Redaktionsteam wünscht viel Freude beim Lesen!"
-   },
-   {
-    "title": "Westbahnhoffnung sammelt wieder Packerln",
-    "url": "https://villach.at/Stadt-Erleben/News/westbahnhoffnung-(2)",
-    "date": "2026-12-10",
-    "source": "Stadt Villach",
-    "teaser": "Die Westbahnhoffnung in Villach sammelt Weihnachts-Packerln für Menschen, denen es nicht so gut geht. Stadtrat Sascha Jabali Adeh hat dem Verein wie jedes Jahr zur Weihnachtszeit den Großteil seines …"
-   },
-   {
-    "title": "MS Auen mit neuem pädagogischen Schwerpunkt",
-    "url": "https://villach.at/Stadt-Erleben/News/MS-Auen-mit-neuem-paedagogischen-Schwerpunkt",
-    "date": "2026-12-09",
-    "source": "Stadt Villach",
-    "teaser": "Die Schule als Kompass für das Leben. Die MS Auen setzt ab dem Schuljahr 2027/28 einen neuen pädagogischen Schwerpunkt. Herzstück ist die Projektwerkstatt, die die Schüler:innen über alle vier …"
    }
   ],
   "sources": [

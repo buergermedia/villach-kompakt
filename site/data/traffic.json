@@ -1,15 +1,24 @@
 {
- "updated": "2026-12-15T12:46+01:00",
+ "updated": "2026-12-15T15:38+01:00",
  "data": {
   "stand": "12.12.2026",
   "items": [
    {
     "section": "Aktuelle Störungen",
-    "title": "A10 Instandhaltungsarbeiten",
-    "text": "A10 Tauern Autobahn, Salzburg Richtung Knoten Villach, zwischen Paternion-Feistritz (km 159.6) und Villach-Ossiacher See (km 179.1), Tunnel Oswaldiberg, Verkehrsbehinderung aufgrund notwendiger Brückeninstandhaltungsarbeiten",
+    "title": "A10 Stau",
+    "text": "A10 Tauern Autobahn, Salzburg Richtung Villach, zwischen Paternion-Feistritz (km 159.6) und Villach West (km 173.2), 3.6 km Stau",
     "author": "ASFINAG",
-    "updated": "2026-12-15T07:01:47Z",
-    "id": "MH2u2vpgq01wP2ps3KBgcg_A10_1",
+    "updated": "2026-12-15T14:37:01Z",
+    "id": "xpTpaWGxYrZeOA4BWhpwgQ_A10_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A10 Instandhaltungsarbeiten",
+    "text": "A10 Tauern Autobahn, Villach-West Richtung Knoten Villach, zwischen Villach West (km 173.2) und Villach-Ossiacher See (km 179.1), Tunnel Oswaldiberg gesperrt, aufgrund von Brückeninstandhaltungsarbeiten",
+    "author": "ASFINAG",
+    "updated": "2026-12-15T14:07:59Z",
+    "id": "XnIOP6mBrA0aGA4kNRRFyw_A10_1",
     "origin": "ASFINAG"
    },
    {
@@ -66,42 +75,6 @@
     "updated": "2026-09-21T06:21:16Z",
     "id": "EVIS-MC/b0ffe4b9-b67e-435d-b83b-d444681a2c4d",
     "origin": "Stadt Villach"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A02 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
-    "text": "A2 Süd Autobahn: In Fahrtrichtung von Wien nach Udine (I) bei Anschlussstelle Arnoldstein ist der rechte Fahrstreifen gesperrt, 15.12.2026 08:30 - 15.12.2026 15:30, Sonstige Arbeiten.",
-    "author": "ASFINAG",
-    "updated": "2026-12-15T08:51:26Z",
-    "id": "2395306_1",
-    "origin": "ASFINAG"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A02 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
-    "text": "A2 Süd Autobahn: In Fahrtrichtung von Arnoldstein nach Klagenfurt bei Anschlussstelle Velden Ost ist der rechte Fahrstreifen gesperrt, 15.12.2026 09:00 - 15.12.2026 15:30, Sonstige Arbeiten.",
-    "author": "ASFINAG",
-    "updated": "2026-12-15T08:15:26Z",
-    "id": "2395297_2",
-    "origin": "ASFINAG"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A10 Reparaturarbeiten, Geschwindigkeitslimits beachten",
-    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach bei Anschlussstelle Paternion-Feistritz ist der linke Fahrstreifen gesperrt, 15.12.2026 08:30 - 15.12.2026 15:00, Entwässerungsarbeiten.",
-    "author": "ASFINAG",
-    "updated": "2026-12-15T08:01:26Z",
-    "id": "2395285_1",
-    "origin": "ASFINAG"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A10 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
-    "text": "A10 Tauern Autobahn: Bei Tunnel 'Oswaldiberg' in Fahrtrichtung Knoten Villach zwischen Anschlussstelle Villach West und Anschlussstelle Villach-Ossiacher See ist der linke Fahrstreifen gesperrt, 15.12.2026 08:00 - 15.12.2026 15:30, Sonstige Arbeiten.",
-    "author": "ASFINAG",
-    "updated": "2026-12-15T07:01:26Z",
-    "id": "2395037_1",
-    "origin": "ASFINAG"
    },
    {
     "section": "Baustellen & Sperren",
