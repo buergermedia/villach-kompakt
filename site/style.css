@@ -399,3 +399,16 @@ html[data-theme="dark"] #map .leaflet-tile-pane { filter: invert(1) hue-rotate(1
 .fuel-col .tile-lead { margin-bottom: 4px; }
 .fuel-col .mini li.closed { opacity: .5; }
 .fuel-col .mini a { color: inherit; }
+
+/* Mein Gericht */
+.dishes li.hit { background: var(--note-bg); border-radius: 8px; margin: 0 -6px; padding: 4px 6px; }
+.dishes .bell { margin-right: 4px; }
+#t-alert { border-left: 4px solid var(--gold); }
+.alert-bar { font-size: 14px; color: var(--muted); margin: -4px 0 12px; }
+.alert-bar b { color: inherit; font-weight: 700; }
+.linkbtn { background: none; border: 0; color: var(--gold); text-decoration: underline; cursor: pointer; font: inherit; padding: 0 4px; }
+.alert-form { display: grid; gap: 6px; margin: -4px 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; }
+.alert-form div { display: flex; gap: 8px; }
+.alert-form input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: inherit; }
+.alert-form small { color: var(--muted); }
+.alert-form[hidden], .alert-bar[hidden] { display: none; }

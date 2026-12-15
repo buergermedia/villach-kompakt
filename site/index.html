@@ -61,10 +61,17 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <div class="chips">
         <button class="chip" data-filter="fav">★ Favoriten</button>
         <button class="chip" data-filter="veg" title="Automatisch erkannt – im Zweifel im Lokal nachfragen">🌱 Vegetarisch</button>
+        <button class="chip" data-filter="alert">🔔 Mein Gericht</button>
         <button class="chip" id="price" title="Tippen wechselt die Preisgrenze">💶 Preis</button>
         <button class="chip" id="near">📍 In der Nähe</button>
       </div>
     </div>
+    <div id="alert-bar" class="alert-bar" hidden>🔔 Mein Gericht: <b id="alert-words"></b> <button type="button" class="linkbtn" id="alert-edit">ändern</button></div>
+    <form id="alert-form" class="alert-form" hidden>
+      <label for="alert-input">🔔 Mein Gericht – Stichwörter, mit Beistrich getrennt</label>
+      <div><input id="alert-input" type="text" placeholder="z. B. Schnitzel, Kasnudeln, Gulasch" autocomplete="off"><button class="chip on" type="submit">Speichern</button></div>
+      <small>Passende Gerichte werden markiert, nach oben gereiht und auf der Startseite angezeigt. Gespeichert nur auf diesem Gerät.</small>
+    </form>
     <div id="menu-note" class="note" hidden></div>
     <div id="menus" class="grid"></div>
     <details id="closed-wrap" class="closed" hidden>

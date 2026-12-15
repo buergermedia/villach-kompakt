@@ -10,6 +10,12 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* privat-Modus */ } },
   };
 
+  // „Mein Gericht“: eigene Stichwörter (nur auf diesem Gerät gespeichert); passende Gerichte werden markiert
+  let alertWords = store.get("dishAlerts", []);
+  const fold = (s) => (s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  const dishHit = (d) => alertWords.length > 0 && alertWords.some((w) => fold((d.lines || []).join(" ")).includes(fold(w)));
+  const alertHits = (r) => (r.dishes || []).filter(dishHit);
+
   // Uhr: aktuelle Zeit vom Server (Kopfzeile „Date“ von GitHub Pages) statt der Geräteuhr,
   // immer umgerechnet auf Wiener Zeit (= Villach). Ohne Verbindung gilt die Geräteuhr.
   let clockOffset = 0;
@@ -105,6 +111,12 @@
         const open = day.restaurants.filter((r) => r.status === "menu")
           .sort((a, b) => (favs.includes(b.name.toLowerCase()) - favs.includes(a.name.toLowerCase())));
         const label = day.date === TODAY ? "heute" : dayName(day.date);
+        const hits = open.flatMap((r) => alertHits(r).map((d) => ({ r, d })));
+        if (hits.length) {
+          tiles.push(tile("alert", "🔔", `Dein Gericht ${label}`, "mittag",
+            `<ul class="mini">${hits.slice(0, 6).map(({ r, d }) => `<li><b>${esc(r.name)}</b><span>${esc((d.lines || [])[0] || "")}${d.price ? ` · ${esc(d.price)}` : ""}</span></li>`).join("")}</ul>`,
+            hits.length > 6 ? `Alle ${hits.length} Treffer` : "Zu den Menüs"));
+        }
         tiles.push(tile("mittag", "🍽", `Mittag ${label}`, "mittag",
           `<p class="tile-lead"><b>${open.length}</b> Lokale mit Mittagsmenü${day.date !== TODAY ? " <span class=\"pre\">Vorschau</span>" : ""}</p>
            <ul class="mini menu-mini">${open.slice(0, 8).map((r) => {
@@ -296,7 +308,8 @@
     const dishes = r.dishes.map((d) => {
       const [first, ...rest] = d.lines;
       const veg = !isStarter(d) && isVeg(d) ? `<span class="veg" title="vermutlich vegetarisch (automatisch erkannt)">🌱</span>` : "";
-      return `<li><div>${d.label ? `<span class="lbl">${esc(d.label)}</span>` : ""}<span class="t1">${veg}${hl(first, q)}</span>${rest.length ? `<div class="t2">${hl(rest.join(" · "), q)}</div>` : ""}</div>${d.price ? `<span class="price">${esc(d.price)}</span>` : ""}</li>`;
+      const hit = dishHit(d);
+      return `<li${hit ? ' class="hit"' : ""}><div>${d.label ? `<span class="lbl">${esc(d.label)}</span>` : ""}<span class="t1">${hit ? `<span class="bell" title="Mein Gericht">🔔</span>` : ""}${veg}${hl(first, q)}</span>${rest.length ? `<div class="t2">${hl(rest.join(" · "), q)}</div>` : ""}</div>${d.price ? `<span class="price">${esc(d.price)}</span>` : ""}</li>`;
     }).join("");
     return `<article class="card">
       <div class="head"><div><h3>${hl(r.name, q)}</h3>
@@ -318,10 +331,13 @@
     if (ql) open = open.filter((r) => (r.name + " " + r.dishes.map((d) => d.lines.join(" ")).join(" ")).toLowerCase().includes(ql));
     if (filters.has("fav")) open = open.filter((r) => favs.has(keyOf(r)));
     if (filters.has("veg")) open = open.filter((r) => vegMains(r).length);
+    if (filters.has("alert")) open = open.filter((r) => alertHits(r).length);
     if (priceMax) open = open.filter((r) => { const p = minPrice(r); return p !== null && p <= priceMax; });
     open.sort((a, b) => {
       const fa = favs.has(keyOf(a)) ? 0 : 1, fb = favs.has(keyOf(b)) ? 0 : 1;
       if (fa !== fb) return fa - fb;
+      const ha = alertHits(a).length ? 0 : 1, hb = alertHits(b).length ? 0 : 1;
+      if (ha !== hb) return ha - hb;
       if (here) return (a.lat ? km(here, [a.lat, a.lon]) : 99) - (b.lat ? km(here, [b.lat, b.lon]) : 99);
       return a.name.localeCompare(b.name, "de");
     });
@@ -396,10 +412,33 @@
   $("#q").addEventListener("input", () => menus && drawMenus());
   $$(".chip[data-filter]").forEach((c) => c.addEventListener("click", () => {
     const f = c.dataset.filter;
+    if (f === "alert" && !alertWords.length) { openAlertEdit(); return; }
     filters.has(f) ? filters.delete(f) : filters.add(f);
     c.classList.toggle("on", filters.has(f));
     menus && drawMenus();
   }));
+  function drawAlertBar() {
+    $("#alert-bar").hidden = !alertWords.length;
+    $("#alert-words").textContent = alertWords.join(", ");
+    $('.chip[data-filter="alert"]').title = alertWords.length ? "Nur Lokale mit deinem Gericht zeigen" : "Stichwörter festlegen";
+  }
+  function openAlertEdit() {
+    $("#alert-form").hidden = false;
+    $("#alert-input").value = alertWords.join(", ");
+    $("#alert-input").focus();
+  }
+  $("#alert-edit").addEventListener("click", openAlertEdit);
+  $("#alert-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    alertWords = [...new Set($("#alert-input").value.split(/[,;\n]/).map((w) => w.trim()).filter((w) => w.length >= 3))].slice(0, 12);
+    store.set("dishAlerts", alertWords);
+    $("#alert-form").hidden = true;
+    if (!alertWords.length) { filters.delete("alert"); $('.chip[data-filter="alert"]').classList.remove("on"); }
+    drawAlertBar();
+    loaded.start = false;            // Startseite beim nächsten Öffnen mit den neuen Stichwörtern
+    menus && drawMenus();
+  });
+  drawAlertBar();
   $("#price").addEventListener("click", (e) => {
     priceMax = PRICE_STEPS[(PRICE_STEPS.indexOf(priceMax) + 1) % PRICE_STEPS.length];
     e.currentTarget.textContent = priceMax ? `💶 bis ${priceMax} €` : "💶 Preis";
