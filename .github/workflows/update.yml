@@ -5,7 +5,7 @@ name: Daten aktualisieren & veröffentlichen
 on:
   schedule:
     - cron: "5 8,9,10 * * 1-5"   # Mo–Fr ca. 9:05, 10:05, 11:05 Uhr: alles inkl. Mittagsmenüs
-    - cron: "0 5,14,18 * * *"    # täglich früh, nachmittags, abends: Events, Kino, Verkehr, News, Sport
+    - cron: "0 5,14,18 * * *"    # täglich früh, nachmittags, abends: Events, Kino, Verkehr, News, Sport, Apotheke
     - cron: "40 21 * * *"        # täglich ca. 22:40 Uhr: Sport (Tabelle nach den Abendspielen)
     - cron: "0 17 * * 0"         # Sonntag ca. 18 Uhr: Mittagsmenüs der neuen Woche (Vorschau)
   workflow_dispatch: {}          # Knopf "Run workflow" für einen Lauf von Hand
@@ -17,6 +17,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write                  # Quellen-Warnung als GitHub-Meldung
 
 concurrency:
   group: update
@@ -37,14 +38,14 @@ jobs:
           cache: pip
 
       - name: Texterkennung installieren (für Menü-Bilder und gescannte PDFs)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-deu poppler-utils >/dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-deu poppler-utils fonts-dejavu-core >/dev/null
       - run: pip install -r requirements.txt
 
       - name: Daten holen
         if: github.event_name != 'push'
         run: |
           if [ "${{ github.event.schedule }}" = "0 5,14,18 * * *" ]; then
-            python scraper/run.py events kino traffic news sport weather youtube
+            python scraper/run.py events kino traffic news sport weather youtube apotheke
           elif [ "${{ github.event.schedule }}" = "40 21 * * *" ]; then
             python scraper/run.py news sport weather
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then
@@ -52,6 +53,12 @@ jobs:
           else
             python scraper/run.py
           fi
+
+      - name: Ausgefallene Quellen melden
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scraper/check_sources.py --github
 
       - name: Neue Daten speichern
         if: github.event_name != 'push'
