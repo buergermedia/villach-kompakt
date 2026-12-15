@@ -1,0 +1,73 @@
+[
+ {
+  "id": 7752,
+  "name": "Magistrat Stadt Villach",
+  "location": {
+   "address": "St. Johanner Straße 20",
+   "postalCode": "9500",
+   "city": "Villach",
+   "latitude": 46.6113273,
+   "longitude": 13.8330066
+  },
+  "openingHours": [
+   {
+    "day": "MO",
+    "from": "07:00",
+    "to": "19:00"
+   },
+   {
+    "day": "SO",
+    "from": "00:00",
+    "to": "00:00"
+   }
+  ],
+  "open": true,
+  "prices": [
+   {
+    "fuelType": "DIE",
+    "amount": 1.829,
+    "label": "Diesel"
+   }
+  ]
+ },
+ {
+  "id": 1354685,
+  "name": "JET TANKSTELLE",
+  "location": {
+   "address": "KARAWANKENWEG 18",
+   "postalCode": "9500",
+   "city": "VILLACH",
+   "latitude": 46.59817,
+   "longitude": 13.848953
+  },
+  "openingHours": [
+   {
+    "day": "MO",
+    "from": "05:30",
+    "to": "22:30"
+   }
+  ],
+  "open": true,
+  "prices": [
+   {
+    "fuelType": "DIE",
+    "amount": 1.859,
+    "label": "Diesel"
+   }
+  ]
+ },
+ {
+  "id": 35600,
+  "name": "BP",
+  "location": {
+   "address": "Ossiacherzeile 50 A ",
+   "postalCode": "9500",
+   "city": "Villach",
+   "latitude": 46.6115786,
+   "longitude": 13.8562822
+  },
+  "openingHours": [],
+  "open": true,
+  "prices": []
+ }
+]
