@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:37+01:00",
+ "updated": "2026-12-15T11:01+01:00",
  "data": {
   "season": "2026/27",
   "team": "VSV",
@@ -338,6 +338,13 @@
   },
   "news": [
    {
+    "title": "Blau-Weiß will gegen Innsbruck nächsten Heimsieg einfahren!",
+    "url": "https://www.ecvsv.at/adler-wollen-gegen-innsbruck-naechsten-heimsieg-einfahren/",
+    "date": "2026-12-15T08:50:28+01:00",
+    "source": "EC VSV",
+    "teaser": "Nach dem Heimerfolg gegen die Pioneers Vorarlberg steht für den EC iDM Wärmepumpen VSV am morgigen Mittwoch bereits das nächste Heimspiel auf dem Programm. Mit dem HC Innsbruck gastiert der …"
+   },
+   {
     "title": "Adler feiern 6:3-Heimsieg gegen die Pioneers – Teasdale glänzt mit Doppelpack!",
     "url": "https://www.ecvsv.at/adler-feiern-63-heimsieg-gegen-die-pioneers-teasdale-glaenzt-mit-doppelpack/",
     "date": "2026-12-13T21:19:08+01:00",
@@ -378,13 +385,6 @@
     "date": "2026-12-06T21:30:41+01:00",
     "source": "EC VSV",
     "teaser": "Der EC iDM Wärmepumpen VSV feierte am Sonntagabend im Heimspiel gegen den EC Red Bull Salzburg einen 6:5-Erfolg nach Verlängerung. Die Blau-Weißen drehten einen frühen Rückstand mit fünf Treffern in …"
-   },
-   {
-    "title": "Blau-Weiß empfängt die roten Bullen im Adlerhorst!",
-    "url": "https://www.ecvsv.at/blau-weiss-empfaengt-die-roten-bullen-im-adlerhorst/",
-    "date": "2026-12-05T10:00:00+01:00",
-    "source": "EC VSV",
-    "teaser": "Nach der 1:4-Auswärtsniederlage bei den Moser Medical Graz99ers geht es für den EC iDM Wärmepumpen VSV bereits morgen, Sonntag, mit dem Heimspiel gegen den EC Red Bull Salzburg weiter. Vor heimischer …"
    }
   ],
   "errors": []

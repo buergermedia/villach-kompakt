@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:36+01:00",
+ "updated": "2026-12-15T11:01+01:00",
  "data": {
   "upcoming": [
    {
@@ -27,18 +27,6 @@
     "source": "Stadt Villach",
     "date": "2026-12-15",
     "recurring": true
-   },
-   {
-    "title": "Kreativ-Workshop mit Lisa Engel",
-    "location": "Westbahnhoffnung Villach",
-    "address": "Steinwenderstraße 2, 9500 Villach",
-    "town": null,
-    "time": "10:00",
-    "end_time": "10:00",
-    "url": "https://postwerk.at/2026/12/02/kreativ-workshop-mit-lisa-engel/",
-    "image": "https://resc.deskline.net/images/KTN/1/677384e8-e5a7-4f71-9994-bc2a9ec00497/99/image.jpg",
-    "source": "Region Villach",
-    "date": "2026-12-15"
    },
    {
     "title": "Deutschkurs B1 Willkommen Nachbarn",
@@ -897,18 +885,6 @@
     "date": "2026-12-21"
    },
    {
-    "title": "Christbaumtauchen der Einsatzorganisationen",
-    "location": "Silbersee",
-    "address": "Silberseestraße, 9500 Villach",
-    "town": null,
-    "time": "18:30",
-    "end_time": "20:30",
-    "url": "https://villach.at/stadt-erleben/veranstaltungen",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJjbnRqbTNta21kcmNncTl5bmF4ejRka3MwZ290IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiQ2hyaXN0YmF1bXRhdWNoZW5fMjAyNi5wbmdcIjsgZmlsZW5hbWUqPVVURi04JydDaHJpc3RiYXVtdGF1Y2hlbl8yMDI2LnBuZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL3BuZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--ec6e2ee6dc80551659b014928b97379446316899/Christbaumtauchen_2026.png",
-    "source": "Stadt Villach",
-    "date": "2026-12-21"
-   },
-   {
     "title": "SHG Anonyme Alkoholiker:innen Villach",
     "location": "Evangelisches Gemeindezentrum",
     "address": "Adalbert-Stifter-Straße 21, 9500 Villach",
@@ -920,6 +896,18 @@
     "source": "Stadt Villach",
     "date": "2026-12-21",
     "recurring": true
+   },
+   {
+    "title": "Christbaumtauchen der Einsatzorganisationen",
+    "location": "Silbersee",
+    "address": "Silberseestraße, 9500 Villach",
+    "town": null,
+    "time": "18:30",
+    "end_time": "20:30",
+    "url": "https://villach.at/stadt-erleben/veranstaltungen",
+    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJjbnRqbTNta21kcmNncTl5bmF4ejRka3MwZ290IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiQ2hyaXN0YmF1bXRhdWNoZW5fMjAyNi5wbmdcIjsgZmlsZW5hbWUqPVVURi04JydDaHJpc3RiYXVtdGF1Y2hlbl8yMDI2LnBuZyIsImNvbnRlbnRfdHlwZSI6ImltYWdlL3BuZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--ec6e2ee6dc80551659b014928b97379446316899/Christbaumtauchen_2026.png",
+    "source": "Stadt Villach",
+    "date": "2026-12-21"
    },
    {
     "title": "Sängerrunde Fellach-Oberdörfer",

@@ -1,11 +1,20 @@
 {
- "updated": "2026-12-15T07:37+01:00",
+ "updated": "2026-12-15T11:01+01:00",
  "data": {
-  "stand": "13.12.2026",
+  "stand": "12.12.2026",
   "items": [
    {
+    "section": "Aktuelle Störungen",
+    "title": "A10 Instandhaltungsarbeiten",
+    "text": "A10 Tauern Autobahn, Salzburg Richtung Knoten Villach, zwischen Paternion-Feistritz (km 159.6) und Villach-Ossiacher See (km 179.1), Tunnel Oswaldiberg, Verkehrsbehinderung aufgrund notwendiger Brückeninstandhaltungsarbeiten",
+    "author": "ASFINAG",
+    "updated": "2026-12-15T07:01:47Z",
+    "id": "MH2u2vpgq01wP2ps3KBgcg_A10_1",
+    "origin": "ASFINAG"
+   },
+   {
     "section": "Sperren & Umleitungen",
-    "text": "Aufgrund eines Fahrbahnschadens auf der A10 Tauernautobahn im Bereich der Baustelle St. Andrä ist eine Sanierungsmaßnahme von Montag, 14. Dezember bis Dienstag, 15. Dezember, erforderlich. Daher kommt es am Montag ab 18 Uhr bis Dienstag, 5 Uhr, in Fahrtrichtung Italien zu einer Sperre des betreffenden Abschnittes. Eine Ableitung von der Autobahn wird es im Bereich Villach West (Abfahrt vor dem Oswaldibergtunnel) geben. Zudem ist die Anschlussstelle Villach-Ossiacher See in Fahrtrichtung Villach im genannten Zeitraum gesperrt.",
+    "text": "Derzeit keine Sperren gemeldet.",
     "origin": "Stadt Villach"
    },
    {
@@ -60,6 +69,42 @@
    },
    {
     "section": "Baustellen & Sperren",
+    "title": "A02 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
+    "text": "A2 Süd Autobahn: In Fahrtrichtung von Wien nach Udine (I) bei Anschlussstelle Arnoldstein ist der rechte Fahrstreifen gesperrt, 15.12.2026 08:30 - 15.12.2026 15:30, Sonstige Arbeiten.",
+    "author": "ASFINAG",
+    "updated": "2026-12-15T08:51:26Z",
+    "id": "2395306_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A02 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
+    "text": "A2 Süd Autobahn: In Fahrtrichtung von Arnoldstein nach Klagenfurt bei Anschlussstelle Velden Ost ist der rechte Fahrstreifen gesperrt, 15.12.2026 09:00 - 15.12.2026 15:30, Sonstige Arbeiten.",
+    "author": "ASFINAG",
+    "updated": "2026-12-15T08:15:26Z",
+    "id": "2395297_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Reparaturarbeiten, Geschwindigkeitslimits beachten",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach bei Anschlussstelle Paternion-Feistritz ist der linke Fahrstreifen gesperrt, 15.12.2026 08:30 - 15.12.2026 15:00, Entwässerungsarbeiten.",
+    "author": "ASFINAG",
+    "updated": "2026-12-15T08:01:26Z",
+    "id": "2395285_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
+    "text": "A10 Tauern Autobahn: Bei Tunnel 'Oswaldiberg' in Fahrtrichtung Knoten Villach zwischen Anschlussstelle Villach West und Anschlussstelle Villach-Ossiacher See ist der linke Fahrstreifen gesperrt, 15.12.2026 08:00 - 15.12.2026 15:30, Sonstige Arbeiten.",
+    "author": "ASFINAG",
+    "updated": "2026-12-15T07:01:26Z",
+    "id": "2395037_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
     "title": "A10 Instandhaltungsarbeiten, Geschwindigkeitslimits beachten",
     "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach bei Anschlussstelle Paternion-Feistritz ist der rechte Fahrstreifen gesperrt, 14.12.2026 08:30 - 17.12.2026 15:30, Kleinflächensanierung.",
     "author": "ASFINAG",
@@ -83,15 +128,6 @@
     "author": "ASFINAG",
     "updated": "2026-12-11T08:09:21Z",
     "id": "2395043_2",
-    "origin": "ASFINAG"
-   },
-   {
-    "section": "Baustellen & Sperren",
-    "title": "A10 Erhaltungsmaßnahmen, Geschwindigkeitslimits beachten",
-    "text": "A10 Tauern Autobahn: Bei Tunnel 'Oswaldiberg' in Fahrtrichtung Knoten Villach zwischen Anschlussstelle Villach West und Anschlussstelle Villach-Ossiacher See ist der linke Fahrstreifen gesperrt, 15.12.2026 08:00 - 15.12.2026 15:30, Sonstige Arbeiten.",
-    "author": "ASFINAG",
-    "updated": "2026-12-11T08:03:21Z",
-    "id": "2395037_1",
     "origin": "ASFINAG"
    },
    {
