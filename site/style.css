@@ -412,3 +412,26 @@ html[data-theme="dark"] #map .leaflet-tile-pane { filter: invert(1) hue-rotate(1
 .alert-form input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: inherit; }
 .alert-form small { color: var(--muted); }
 .alert-form[hidden], .alert-bar[hidden] { display: none; }
+
+/* Zusatzgerichte (z. B. Tagesempfehlungen) – eingeklappt unter dem Menü */
+.extras { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.extras summary { cursor: pointer; color: var(--gold-ink); font-weight: 600; font-size: 14px; list-style: none; }
+.extras summary::-webkit-details-marker { display: none; }
+.extras[open] summary { margin-bottom: 8px; }
+
+/* Wetterwarnung (nur sichtbar, wenn GeoSphere Austria warnt) */
+.tile.wide { grid-column: 1 / -1; }
+.warn-tile { border-left: 6px solid #f2c200; background: color-mix(in srgb, #f2c200 10%, var(--card, #fff)); }
+.warn-tile.w-orange { border-left-color: #f08a00; background: color-mix(in srgb, #f08a00 12%, var(--card, #fff)); }
+.warn-tile.w-rot { border-left-color: #d42020; background: color-mix(in srgb, #d42020 12%, var(--card, #fff)); }
+.warn-tile .tile-head { cursor: default; }
+.warn-list li { display: block; }
+.warn-list li > b { display: block; }
+.warn-list details { margin-top: 4px; font-size: .9em; }
+.warn-list details p { margin: 4px 0; }
+.warn-list summary { cursor: pointer; color: var(--muted, #666); }
+
+/* Ärztlicher Wochenenddienst */
+#t-arzt { border-left: 4px solid #2a8f5c; }
+#t-arzt .tile-head { cursor: default; }
+#t-arzt .tile-lead + .mini { margin-bottom: 8px; }

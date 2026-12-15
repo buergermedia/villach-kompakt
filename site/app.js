@@ -14,7 +14,8 @@
   let alertWords = store.get("dishAlerts", []);
   const fold = (s) => (s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
   const dishHit = (d) => alertWords.length > 0 && alertWords.some((w) => fold((d.lines || []).join(" ")).includes(fold(w)));
-  const alertHits = (r) => (r.dishes || []).filter(dishHit);
+  const extrasOf = (r) => (r.extras && r.extras.dishes) || [];    // Zusatzgerichte (z. B. Augustin „Tagesempfehlungen“)
+  const alertHits = (r) => [...(r.dishes || []), ...extrasOf(r)].filter(dishHit);
 
   // Uhr: aktuelle Zeit vom Server (Kopfzeile „Date“ von GitHub Pages) statt der Geräteuhr,
   // immer umgerechnet auf Wiener Zeit (= Villach). Ohne Verbindung gilt die Geräteuhr.
@@ -98,9 +99,13 @@
     const h = +nowHM().slice(0, 2);
     const greet = h < 11 ? "Guten Morgen" : h < 14 ? "Mahlzeit" : h < 18 ? "Schönen Nachmittag" : "Guten Abend";
     $("#hello").innerHTML = `<div><h1>${greet}, Villach!</h1><p>${fmtDate(TODAY, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div><div id="wx"></div>`;
-    const [mn, ev, ki, sp, tr, nw, gs, wx, ap, fu] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather", "apotheke", "sprit"].map(load));
+    const [mn, ev, ki, sp, tr, nw, gs, wx, ap, fu, wn, nd] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather", "apotheke", "sprit", "warnungen", "notdienst"].map(load));
     drawWeather(wx);
     const tiles = [];
+
+    // Amtliche Wetterwarnungen – nur sichtbar, wenn es welche gibt
+    const warn = warningTile(wn);
+    if (warn) tiles.push(warn);
 
     // Mittag: heute, sonst nächster Werktag aus der Vorschau
     if (mn) {
@@ -135,6 +140,10 @@
     // Apotheken-Bereitschaft: Dienst eines Tages läuft bis 8 Uhr am Folgetag
     const apo = pharmacyTile(ap);
     if (apo) tiles.push(apo);
+
+    // Ärztlicher Wochenend- und Feiertagsdienst – nur rund um Wochenende/Feiertag
+    const doc = doctorTile(nd);
+    if (doc) tiles.push(doc);
 
     // Spritpreise (E-Control): günstigste Tankstellen für Diesel und Super
     const fuel = fuelTile(fu);
@@ -224,6 +233,57 @@
     </section>`;
   }
 
+  // Wetterwarnungen (GeoSphere Austria): laufende und angekündigte, höchste Stufe bestimmt die Farbe
+  function warningTile(wn) {
+    const nowIso = new Date().toISOString();
+    const list = ((wn && wn.data && wn.data.warnings) || []).filter((w) => !w.end || new Date(w.end).toISOString() > nowIso);
+    if (!list.length) return "";
+    const t = (iso) => {
+      const d = new Date(iso), day = iso.slice(0, 10);
+      const dd = day === TODAY ? "heute" : day === addDays(TODAY, 1) ? "morgen" : fmtDate(day, { weekday: "short", day: "numeric", month: "numeric" });
+      return `${dd} ${d.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" })}`;
+    };
+    const top = Math.max(...list.map((w) => w.level || 1));
+    const color = ["gelb", "gelb", "orange", "rot"][top] || "gelb";
+    const rows = list.map((w) => {
+      const active = !w.start || new Date(w.start).toISOString() <= nowIso;
+      const more = [w.impacts && `<p><b>Mögliche Auswirkungen:</b> ${esc(w.impacts)}</p>`, w.advice && `<p><b>Empfehlungen:</b> ${esc(w.advice)}</p>`].filter(Boolean).join("");
+      return `<li class="w-${esc(w.color || "gelb")}"><b>${w.icon || "⚠️"} ${esc(w.type)} · Stufe ${esc(w.color || "gelb")}</b>
+        <span>${active ? "jetzt" : "ab " + t(w.start)}${w.end ? " bis " + t(w.end) : ""}</span>
+        ${w.text || more ? `<details><summary>Details</summary>${w.text ? `<p>${esc(w.text)}</p>` : ""}${more}</details>` : ""}</li>`;
+    }).join("");
+    return `<section class="tile wide warn-tile w-${color}" id="t-warnung">
+      <div class="tile-head"><span>⚠️ Wetterwarnung für Villach</span></div>
+      <div class="tile-body">
+        <ul class="mini warn-list">${rows}</ul>
+        <p class="tile-sub small">Quelle: <a href="https://warnungen.zamg.at/" target="_blank" rel="noopener">GeoSphere Austria</a> · CC BY 4.0</p>
+      </div>
+    </section>`;
+  }
+
+  // Ärztlicher Bereitschaftsdienst (Ärztekammer Kärnten): heute oder in den nächsten 2 Tagen
+  function doctorTile(nd) {
+    const days = ((nd && nd.data && nd.data.days) || []).filter((d) => d.date >= TODAY);
+    const now = nowHM();
+    const shown = days.filter((d) => d.date <= addDays(TODAY, 2))
+      .filter((d) => d.date > TODAY || d.doctors.some((x) => now < String(x.to).padStart(2, "0") + ":00"))
+      .slice(0, 2);
+    if (!shown.length) return "";
+    const label = (date) => date === TODAY ? "Heute" : date === addDays(TODAY, 1) ? "Morgen" : fmtDate(date, { weekday: "long" });
+    const block = (d) => `<p class="tile-lead">${label(d.date)}, ${fmtDate(d.date, { day: "numeric", month: "numeric" })}</p>
+      <ul class="mini">${d.doctors.map((x) => `<li><b>${esc(x.area.replace(/ \/ Wernberg$/, ""))}</b><span>${x.name
+        ? `${esc(x.name)} · ${x.from}–${x.to} Uhr${x.phone ? ` · <a href="tel:${esc(x.phone)}">${esc(x.phone.replace(/^(0\d{3})(\d+)$/, "$1 $2"))}</a>` : ""}`
+        : `nicht besetzt – bitte <a href="tel:141">141</a>`}</span></li>`).join("")}</ul>`;
+    return `<section class="tile" id="t-arzt">
+      <div class="tile-head"><span>🩺 Ärztlicher Wochenenddienst</span></div>
+      <div class="tile-body">
+        ${shown.map(block).join("")}
+        <p class="tile-sub small">Ärztenotdienst <a href="tel:141">141</a> · Gesundheitsberatung <a href="tel:1450">1450</a> · Notruf <a href="tel:144">144</a><br>
+          Angaben ohne Gewähr · Quelle: <a href="https://www.aekktn.at/taetigkeit/bereitschaftsdienst/diensteinteilung" target="_blank" rel="noopener">Ärztekammer für Kärnten</a></p>
+      </div>
+    </section>`;
+  }
+
   // Spritpreise: je Sorte die günstigsten Tankstellen, mit „jetzt offen“ nach den Öffnungszeiten
   function stationOpen(s) {
     const day = ["SO", "MO", "DI", "MI", "DO", "FR", "SA"][new Date(TODAY + "T12:00:00").getDay()];
@@ -305,17 +365,25 @@
     const fav = favs.has(keyOf(r));
     const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name + ", " + (r.address || r.town + " Villach"))}`;
     const dist = here && r.lat ? `<span class="dist">${km(here, [r.lat, r.lon]).toFixed(1).replace(".", ",")} km</span>` : "";
-    const dishes = r.dishes.map((d) => {
+    const dishLi = (d, label = d.label) => {
       const [first, ...rest] = d.lines;
       const veg = !isStarter(d) && isVeg(d) ? `<span class="veg" title="vermutlich vegetarisch (automatisch erkannt)">🌱</span>` : "";
       const hit = dishHit(d);
-      return `<li${hit ? ' class="hit"' : ""}><div>${d.label ? `<span class="lbl">${esc(d.label)}</span>` : ""}<span class="t1">${hit ? `<span class="bell" title="Mein Gericht">🔔</span>` : ""}${veg}${hl(first, q)}</span>${rest.length ? `<div class="t2">${hl(rest.join(" · "), q)}</div>` : ""}</div>${d.price ? `<span class="price">${esc(d.price)}</span>` : ""}</li>`;
-    }).join("");
+      return `<li${hit ? ' class="hit"' : ""}><div>${label ? `<span class="lbl">${esc(label)}</span>` : ""}<span class="t1">${hit ? `<span class="bell" title="Mein Gericht">🔔</span>` : ""}${veg}${hl(first, q)}</span>${rest.length ? `<div class="t2">${hl(rest.join(" · "), q)}</div>` : ""}</div>${d.price ? `<span class="price">${esc(d.price)}</span>` : ""}</li>`;
+    };
+    const dishes = r.dishes.map((d) => dishLi(d)).join("");
+    // Zusatzgerichte eingeklappt anhängen; offen, wenn „Mein Gericht“ oder die Suche darin etwas findet
+    const ex = extrasOf(r);
+    const exOpen = ex.some(dishHit) || (q && ex.some((d) => d.lines.join(" ").toLowerCase().includes(q.toLowerCase())));
+    const extras = ex.length ? `<details class="extras"${exOpen ? " open" : ""}>
+        <summary>＋ ${ex.length} ${esc(r.extras.title || "weitere Tagesgerichte")}${ex.some(dishHit) ? " · 🔔" : ""}</summary>
+        <ul class="dishes">${ex.map((d, i) => dishLi(d, d.label !== (ex[i - 1] || {}).label ? d.label : null)).join("")}</ul>
+      </details>` : "";
     return `<article class="card">
       <div class="head"><div><h3>${hl(r.name, q)}</h3>
         <div class="where"><a href="${maps}" target="_blank" rel="noopener">${esc(r.address || r.town)}</a> ${dist}</div></div>
         <button class="fav ${fav ? "on" : ""}" data-fav="${esc(keyOf(r))}" aria-label="Favorit">${fav ? "★" : "☆"}</button></div>
-      <ul class="dishes">${dishes}</ul>
+      <ul class="dishes">${dishes}</ul>${extras}
       <div class="foot">${r.website
         ? `<a class="home" href="${esc(r.website)}" target="_blank" rel="noopener">🌐 ${esc(hostOf(r.website))}</a>`
         : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.lat ? `<a class="maplink" href="#karte" data-map="${esc(r.name)}">🗺 Karte</a>` : ""}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}</div>
@@ -328,7 +396,7 @@
     const list = dayRestaurants();
     let open = list.filter((r) => r.status === "menu");
     const closed = list.filter((r) => r.status !== "menu");
-    if (ql) open = open.filter((r) => (r.name + " " + r.dishes.map((d) => d.lines.join(" ")).join(" ")).toLowerCase().includes(ql));
+    if (ql) open = open.filter((r) => (r.name + " " + [...r.dishes, ...extrasOf(r)].map((d) => d.lines.join(" ")).join(" ")).toLowerCase().includes(ql));
     if (filters.has("fav")) open = open.filter((r) => favs.has(keyOf(r)));
     if (filters.has("veg")) open = open.filter((r) => vegMains(r).length);
     if (filters.has("alert")) open = open.filter((r) => alertHits(r).length);
