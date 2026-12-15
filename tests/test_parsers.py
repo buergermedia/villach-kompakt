@@ -746,3 +746,36 @@ def test_kurze_tagesnamen_mehrere_kw_und_datumszeilen():
     r = menus.parse_weekly(lines, date(2026, 12, 15), {"name": "J", "short_days": True})
     assert r["status"] == "menu" and r["dishes"][0]["lines"] == ["Zwiebelrahm-Geschnetzeltes"]
     assert menus.parse_weekly(lines, date(2026, 12, 15), {"name": "J"})["status"] is None  # ohne Schalter nicht
+
+
+def test_apotheken_bereitschaft():
+    from sources import apotheke
+    cal = apotheke.parse_calendar(fx("apotheke_kalender.html"))
+    assert cal[date(2026, 12, 15)]["name"] == "Obere Apotheke"
+    assert cal[date(2026, 12, 31)]["name"] == "Lind-Apotheke"
+    det = apotheke.parse_detail(fx("apotheke_detail.html"))
+    assert det == {"address": "10. Oktober-Straße 4, 9500 Villach", "phone": "+43 4242 241280"}
+
+
+def test_story_auswahl_hauptgericht():
+    import story
+    r = {"name": "A", "status": "menu", "dishes": [
+        {"lines": ["Frittatensuppe"], "label": None, "price": None},
+        {"lines": ["Wiener Schnitzel"], "label": None, "price": "12,90 €"}]}
+    assert story.main_dish(r)["lines"] == ["Wiener Schnitzel"]
+    picks = story.pick([r, {**r, "name": "B"}, {"name": "C", "status": "ruhetag", "dishes": []}], date(2026, 12, 15))
+    assert {p[0]["name"] for p in picks} == {"A", "B"}
+
+
+def test_quellen_warnung_regeln():
+    import check_sources as c
+    from core import TZ
+    from datetime import datetime
+    st = {"menu:a": {"ok": True, "count": 0, "time": "2026-12-15T10:05+01:00", "first_seen": "2026-12-01",
+                     "last_good": "2026-12-07"},
+          "menu:b": {"ok": True, "count": 0, "time": "2026-12-15T10:05+01:00", "first_seen": "2026-12-15"},
+          "news": {"ok": False, "time": "2026-12-15T10:05+01:00", "fail_since": "2026-12-14T09:00+01:00"},
+          "kino": {"ok": False, "time": "2026-12-15T10:05+01:00", "fail_since": "2026-12-15T09:00+01:00"}}
+    cfg = {"menus": [{"id": "a", "name": "Lokal A"}, {"id": "b", "name": "Lokal B"}]}
+    got = {p["key"] for p in c.problems(st, cfg, date(2026, 12, 15), datetime(2026, 12, 15, 16, tzinfo=TZ))}
+    assert got == {"menu:a", "news"}   # b ist neu, kino erst seit heute früh
