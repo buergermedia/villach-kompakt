@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-15T15:37+01:00",
+ "updated": "2026-12-15T15:42+01:00",
  "restaurants": [
   {
    "name": "Augustin Atrio",
@@ -544,6 +544,27 @@
    ]
   },
   {
+   "name": "Gasthaus Bacchus",
+   "address": "Khevenhüllergasse 13, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61265,
+   "lon": 13.84803,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "Feiertag – geöffnet von 12:00 bis 20:00 Uhr A-la-carte-Küche"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+   "website": "https://gasthaus-bacchus.at"
+  },
+  {
    "name": "Gasthof zum Zauchnerwirt",
    "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
    "town": "Villach",
@@ -662,6 +683,34 @@
      "source": "Website des Lokals",
      "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
      "website": "https://feines-haus.at"
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Faschierte Laibchen mit Letschogemüse und Kartoffelpüree"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Tagliatelle in cremiger, getrüffelter Lachssauce"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "14,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "website": "https://gasthaus-bacchus.at"
     },
     {
      "name": "Gasthaus Inside",
@@ -941,6 +990,34 @@
      "website": "https://feines-haus.at"
     },
     {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Schopfbraten mit Bayrisch Kraut und Bratkartoffeln"
+       ],
+       "price": null,
+       "label": null
+      },
+      {
+       "lines": [
+        "Kartoffelpuffer mit Apfelmus"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "14,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "website": "https://gasthaus-bacchus.at"
+    },
+    {
      "name": "Gasthaus Inside",
      "address": "Ossiacher Zeile 70, 9500 Villach",
      "town": "Villach",
@@ -1216,6 +1293,27 @@
      "source": "Website des Lokals",
      "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
      "website": "https://feines-haus.at"
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Tagsüber geschlossene Gesellschaft"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": "14,90 €",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "website": "https://gasthaus-bacchus.at"
     },
     {
      "name": "Gasthaus Inside",
