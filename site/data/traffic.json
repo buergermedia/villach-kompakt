@@ -1,26 +1,8 @@
 {
- "updated": "2026-12-15T16:13+01:00",
+ "updated": "2026-12-15T16:43+01:00",
  "data": {
   "stand": "12.12.2026",
   "items": [
-   {
-    "section": "Aktuelle Störungen",
-    "title": "A10 Stau",
-    "text": "A10 Tauern Autobahn, Villach-West Richtung Knoten Villach, zwischen Villach West (km 173.2) und Knoten Villach (km 183.6), Unterflurtrasse St. Andrä, 3.6 km Stau",
-    "author": "ASFINAG",
-    "updated": "2026-12-15T15:09:01Z",
-    "id": "7E1BGcvaWc5uF5GeUv/Zuw_A10_1",
-    "origin": "ASFINAG"
-   },
-   {
-    "section": "Aktuelle Störungen",
-    "title": "A10 Instandhaltungsarbeiten",
-    "text": "A10 Tauern Autobahn, Villach-West Richtung Knoten Villach, zwischen Villach West (km 173.2) und Villach-Ossiacher See (km 179.1), Tunnel Oswaldiberg gesperrt, aufgrund von Brückeninstandhaltungsarbeiten",
-    "author": "ASFINAG",
-    "updated": "2026-12-15T14:07:59Z",
-    "id": "XnIOP6mBrA0aGA4kNRRFyw_A10_1",
-    "origin": "ASFINAG"
-   },
    {
     "section": "Sperren & Umleitungen",
     "text": "Derzeit keine Sperren gemeldet.",
