@@ -565,6 +565,8 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
                 break
         ok, hint, lines = next((c for c in cands if c[0] is True), None) or \
             next((c for c in cands if c[0] is None), cands[0])
+        if ok is None and any(c[0] is False for c in cands):  # die anderen Bilder sind sicher alte Wochen
+            cfg = {**cfg, "trust_weekday": True}
         ocr = True
     elif cfg.get("image") or cfg.get("image_link"):
         img_url = cfg["url"]
@@ -592,6 +594,8 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
     res = parse_weekly(lines, today, cfg, hint)
     if not res.get("status"):
         print(f"  {cfg['name']}: {res.get('reason')}")
+        if ocr or cfg.get("pdf_layout"):  # gelesener Text ins Protokoll, damit man Lesefehler sieht
+            print("    | " + " / ".join(l for l in lines[:45] if l)[:1800])
         return []
     return [{
         "name": cfg["name"], "address": cfg.get("address"), "town": cfg.get("town", "Villach"),
