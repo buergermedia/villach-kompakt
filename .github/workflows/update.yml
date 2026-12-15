@@ -33,6 +33,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Letzte Daten aus dem Zweig „data“ holen
+        run: |
+          if git fetch --depth=1 -q origin data; then
+            git checkout FETCH_HEAD -- site/data
+            git reset -q            # nur in die Arbeitskopie, nichts für main vormerken
+          else
+            echo "Noch kein Zweig data – es gelten die Dateien aus main"
+          fi
+
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -63,14 +72,33 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scraper/check_sources.py --github
 
-      - name: Neue Daten speichern
+      - name: Neue Daten im Zweig „data“ speichern
         if: github.event_name != 'push'
         run: |
           git config user.name "villach-kompakt-bot"
           git config user.email "villach-kompakt-bot@users.noreply.github.com"
-          git add site/data
-          git diff --cached --quiet || git commit -m "Daten $(TZ=Europe/Vienna date '+%d.%m. %H:%M')"
-          git push
+          # Der Zweig „data“ enthält immer nur EINEN Commit mit dem neuesten Stand – so bleibt main frei von Daten-Commits.
+          # Von Hand gepflegte Dateien in site/data bleiben in main: hier UND in .gitignore eintragen.
+          MANUELL="orte.json geschichten.json"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/data-index"
+          git read-tree --empty
+          for f in site/data/*; do
+            case " $MANUELL " in *" $(basename "$f") "*) continue ;; esac
+            git add -f "$f"
+          done
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Daten $(TZ=Europe/Vienna date '+%d.%m. %H:%M')")
+          git push -f -q origin "$commit:refs/heads/data"
+          unset GIT_INDEX_FILE
+          # Erzeugte Dateien, die noch in main liegen, dort austragen (passiert nur einmal)
+          for f in $(git ls-files site/data); do
+            case " $MANUELL " in *" $(basename "$f") "*) continue ;; esac
+            git rm -q --cached "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Erzeugte Daten aus main entfernt (liegen jetzt im Zweig data)"
+            git push -q origin HEAD:main || echo "main wurde inzwischen geändert – Aufräumen beim nächsten Lauf"
+          fi
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
