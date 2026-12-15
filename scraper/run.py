@@ -60,20 +60,85 @@ def dedupe_dishes(r: dict) -> dict:
     return r
 
 
+_STOP = {"restaurant", "gasthof", "gasthaus", "wirtshaus", "imbiss", "imbisse", "cafe", "caffe", "bistro", "konditorei",
+         "pizzeria", "zum", "zur", "der", "die", "das", "villach", "fruehstueck", "and", "und", "the"}
+
+
+def _tokens(name: str) -> set[str]:
+    s = name.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("é", "e")):
+        s = s.replace(a, b)
+    return {t for t in re.split(r"[^a-z0-9]+", s) if len(t) >= 3 and t not in _STOP}
+
+
+def _addr_key(addr: str | None) -> str:
+    """'Hauptplatz 31, 9500 Villach' -> 'hauptplatz31' (Straße + Hausnummer, ohne PLZ/Ort)."""
+    if not addr:
+        return ""
+    a = addr.lower()
+    for x, y in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss"), ("strasse", "str"), ("straße", "str")):
+        a = a.replace(x, y)
+    a = re.sub(r"\b\d{4}\b.*$", "", a)                         # ab der Postleitzahl abschneiden
+    m = re.search(r"([a-z][a-z.\- ]*?)\s*(\d+\s*[a-z]?)\b", a)
+    return (re.sub(r"[^a-z]", "", m.group(1)) + re.sub(r"\s", "", m.group(2))) if m else ""
+
+
+def _same_place(a: dict, b: dict) -> bool:
+    """Gleiche Adresse UND ähnlicher Name (z. B. 'Gasthof Bacher' / 'Bacherwirt').
+    Nur die Adresse reicht nicht: im ATRIO teilen sich mehrere Lokale eine Anschrift."""
+    ka, kb = _addr_key(a.get("address")), _addr_key(b.get("address"))
+    if not ka or ka != kb:
+        return False
+    # Namensteile, die auch in der Adresse stehen (z. B. „Atrio“), zählen nicht als Ähnlichkeit
+    place = _tokens(a.get("address") or "") | _tokens(b.get("address") or "")
+    ta, tb = _tokens(a["name"]) - place, _tokens(b["name"]) - place
+    return any(x.startswith(y) or y.startswith(x) for x in ta for y in tb if min(len(x), len(y)) >= 4)
+
+
+def _better(a: dict, b: dict) -> bool:
+    """Ist b der bessere Eintrag als a? Menü schlägt keins, sonst mehr Gerichte."""
+    if (a["status"] == "menu") != (b["status"] == "menu"):
+        return b["status"] == "menu"
+    return len(b.get("dishes") or []) > len(a.get("dishes") or [])
+
+
 def merge_restaurants(lists: list[list[dict]]) -> list[dict]:
-    """Gleiche Lokale aus mehreren Quellen zusammenführen (erste Quelle mit Menü gewinnt)."""
+    """Gleiche Lokale aus mehreren Quellen zusammenführen – erst nach Namen, dann nach Adresse
+    (gleiche Anschrift + ähnlicher Name). Der Eintrag mit Menü bzw. mehr Gerichten gewinnt,
+    fehlende Angaben werden aus dem anderen ergänzt; alle Namen landen in 'aliases'."""
     by_key: dict[str, dict] = {}
     for lst in lists:
         for r in lst:
-            k = norm_name(r["name"])
+            k = "".join(sorted(_tokens(r["name"]))) or norm_name(r["name"])
             old = by_key.get(k)
             if old is None or (old["status"] != "menu" and r["status"] == "menu"):
                 if old:
                     _fill(r, old)
+                    r["aliases"] = sorted(set(old.get("aliases", [])) | {old["name"]})
                 by_key[k] = r
             else:
                 _fill(old, r)
-    return sorted((dedupe_dishes(r) for r in by_key.values()), key=lambda r: (r["status"] != "menu", r["name"].lower()))
+                old["aliases"] = sorted(set(old.get("aliases", [])) | {r["name"]})
+    merged: list[dict] = []
+    for r in by_key.values():
+        twin = next((m for m in merged if _same_place(m, r)), None)
+        if twin is None:
+            merged.append(r)
+            continue
+        win, lose = (r, twin) if _better(twin, r) else (twin, r)
+        _fill(win, lose)
+        win["aliases"] = sorted((set(win.get("aliases", [])) | set(lose.get("aliases", [])) | {lose["name"]}) - {win["name"]})
+        if len(lose["name"]) < len(win["name"]) and not _tokens(lose["name"]) >= {"fruehstueck"}:
+            win["aliases"] = sorted(set(win["aliases"]) | {win["name"]} - {lose["name"]})
+            win["name"] = lose["name"]                       # kürzeren, schlichteren Namen zeigen
+        merged[merged.index(twin)] = win
+    for r in merged:
+        al = sorted(set(r.get("aliases", [])) - {r["name"]})
+        if al:
+            r["aliases"] = al
+        else:
+            r.pop("aliases", None)
+    return sorted((dedupe_dishes(r) for r in merged), key=lambda r: (r["status"] != "menu", r["name"].lower()))
 
 
 def apply_overrides(restaurants: list[dict], overrides: dict) -> list[dict]:
@@ -81,7 +146,7 @@ def apply_overrides(restaurants: list[dict], overrides: dict) -> list[dict]:
     ov = {norm_name(k): v for k, v in (overrides or {}).items() if not k.startswith("_")}
     out = []
     for r in restaurants:
-        o = ov.get(norm_name(r["name"]))
+        o = next((ov[k] for k in [norm_name(n) for n in [r["name"], *r.get("aliases", [])]] if k in ov), None)
         if o:
             if o.get("hide"):
                 continue
