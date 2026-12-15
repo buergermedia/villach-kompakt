@@ -5,10 +5,10 @@ name: Daten aktualisieren & veröffentlichen
 on:
   schedule:
     - cron: "5 8,9,10 * * 1-5"   # Mo–Fr ca. 9:05, 10:05, 11:05 Uhr: alles inkl. Mittagsmenüs
-    - cron: "0 5,14,18 * * *"    # täglich früh, nachmittags, abends: Events, Kino, Verkehr, News, Sport, Apotheke
+    - cron: "0 5,14,18 * * *"    # täglich früh, nachmittags, abends: Events, Kino, Verkehr, News, Sport, Apotheke, Ärztedienst
     - cron: "40 21 * * *"        # täglich ca. 22:40 Uhr: Sport (Tabelle nach den Abendspielen)
     - cron: "0 17 * * 0"         # Sonntag ca. 18 Uhr: Mittagsmenüs der neuen Woche (Vorschau)
-    - cron: "20 5-21/2 * * *"    # alle 2 Stunden ca. 6:20–22:20 Uhr: Spritpreise
+    - cron: "20 5-21/2 * * *"    # alle 2 Stunden ca. 6:20–22:20 Uhr: Spritpreise und Wetterwarnungen
   workflow_dispatch: {}          # Knopf "Run workflow" für einen Lauf von Hand
   push:
     branches: [main]
@@ -55,13 +55,13 @@ jobs:
         if: github.event_name != 'push'
         run: |
           if [ "${{ github.event.schedule }}" = "0 5,14,18 * * *" ]; then
-            python scraper/run.py events kino traffic news sport weather youtube apotheke
+            python scraper/run.py events kino traffic news sport weather youtube apotheke warnungen notdienst
           elif [ "${{ github.event.schedule }}" = "40 21 * * *" ]; then
-            python scraper/run.py news sport weather
+            python scraper/run.py news sport weather warnungen
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then
             python scraper/run.py menus
           elif [ "${{ github.event.schedule }}" = "20 5-21/2 * * *" ]; then
-            python scraper/run.py sprit
+            python scraper/run.py sprit warnungen
           else
             python scraper/run.py
           fi
