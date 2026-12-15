@@ -97,7 +97,7 @@ WD = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "son
 HEADER_RE = re.compile(
     r"^(?:mo|di|mi|do|fr|sa|so)?(" + "|".join(WD) + r")(?![a-zäöü])[\s,:(]*"
     r"(?:(\d{1,2})(?:\.\s*|\s+)(?:(\d{1,2})(?![\d,])\.?(?:\s*\d{2,4}(?![\d,]))?|([a-zäöü]+)))?\)?\s*[.:]?\s*(.*)$", re.I)
-CLOSED_RE = re.compile(r"^[-–\s]*(ruhetag|geschlossen|feiertag.*|betriebsurlaub.*|urlaub.*|kein mittagsmenü.*)[-–\s]*$", re.I)
+CLOSED_RE = re.compile(r"^[-–\s]*(ruhetag|geschlossen|(?:schönen\s+)?feiertag.*|betriebsurlaub.*|urlaub.*|kein mittagsmenü.*)[-–\s]*$", re.I)
 
 
 def _unspace(l: str) -> str:
@@ -163,9 +163,14 @@ def parse_weekly(lines: list[str], today: date, cfg: dict, hint: str = "") -> di
         menu_price = f"{m.group(1)} €" if m else None
 
     if cfg.get("mode") == "daily":
-        if _week_ok(hint + "\n" + full, today) is not True:
+        ok = _week_ok(hint + "\n" + full, today)
+        if ok is None:
+            ok = _is_today("\n".join(lines[:12]), today)
+        if ok is not True:
             return {"status": None, "reason": "Tageskarte ist nicht von heute"}
         body = []
+        if cfg.get("drop_head") and "***" in lines:  # Titel und Datum vor dem ersten *** sind kein Gericht
+            lines = lines[lines.index("***") + 1:]
         for l in lines:
             if stop and l and stop.search(l):
                 break
@@ -283,6 +288,253 @@ def _html_container_lines(html: str, selector: str) -> list[str]:
     return [l.replace("​", "").strip() for l in html_lines(el)]
 
 
+# --------------------------------------------------------------------------- PDFs mit grafischem Layout
+# Manche Karten sind gestaltete Plakate: Tageskürzel stehen links, die Gerichte daneben (teils in zwei
+# Spalten "Menü 1 / Menü 2"). Der normale Textauszug wirft das durcheinander, deshalb wird hier nach
+# Position gelesen (pdftotext aus poppler-utils) und daraus wieder eine lesbare Wochenkarte gebaut.
+
+DAY_TOKENS = {"mo": 0, "di": 1, "mi": 2, "do": 3, "fr": 4, "sa": 5, "so": 6,
+              **{w: i for i, w in enumerate(WD)}}
+_DATE_TOKEN = re.compile(r"^\d{1,2}\.\d{1,2}\.\d{2,4}$")
+_DESC_START = re.compile(r"^(mit|dazu|in|auf|vom|von|und|an|im|aus)\b")
+
+
+def _pdf_words(data: bytes) -> list[dict]:
+    """Seiten mit ihren Textzeilen und Wörtern samt Koordinaten."""
+    import html as _html
+    import os
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "karte.pdf"), os.path.join(d, "karte.html")
+        with open(src, "wb") as fh:
+            fh.write(data)
+        _run(["pdftotext", "-bbox-layout", src, out])
+        with open(out, encoding="utf-8") as fh:
+            doc = fh.read()
+    pages = []
+    for p in doc.split("<page ")[1:]:
+        width = float(re.search(r'width="([\d.]+)"', p).group(1))
+        lines = []
+        for lm in re.finditer(r"<line [^>]*>(.*?)</line>", p, re.S):
+            words = [{"t": _html.unescape(w.group(5)), "x0": float(w.group(1)), "y0": float(w.group(2)),
+                      "x1": float(w.group(3)), "y1": float(w.group(4))}
+                     for w in re.finditer(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">'
+                                          r"([^<]*)</word>", lm.group(1))]
+            if words:
+                lines.append(words)
+        pages.append({"width": width, "lines": lines})
+    return pages
+
+
+GRID_NOISE = {"veggie", "vegan", "*"}
+_SMALL = {"mit", "und", "oder", "in", "im", "vom", "von", "aus", "auf", "an", "am", "der", "die", "das", "dem",
+          "den", "des", "zu", "zum", "zur", "nach", "dazu", "a", "la", "al", "alla"}
+
+
+def _fix_caps(t: str) -> str:
+    """'WIENERSCHNITZEL VOM PREMIUM SCHWEINSKARREE' -> 'Wienerschnitzel vom Premium Schweinskarree'."""
+    if sum(c.isupper() for c in t) < 0.7 * sum(c.isalpha() for c in t):
+        return t
+    src, words = t.split(), []
+    for i, w in enumerate(src):
+        lw = w.lower()
+        nxt = src[i + 1].lower() if i + 1 < len(src) else None
+        adjective = (i and src[i - 1].lower() in _SMALL and nxt and nxt.strip(",") not in _SMALL
+                     and re.search(r"(en|er|es|em)$", lw))  # "mit GEBRATENEN Nudeln"
+        if i and (lw.strip(",") in _SMALL or adjective):
+            words.append(lw)
+        else:
+            words.append("-".join(p[:1].upper() + p[1:] for p in lw.split("-")))
+    return " ".join(words)
+
+
+def _grid_dish(lines: list[str]) -> list[str]:
+    """Zeilen eines Gerichts: Name (fett, oft umbrochen) + Beschreibung ("mit …")."""
+    name, desc = [], []
+    for l in lines:
+        (desc if desc or _DESC_START.match(l) else name).append(l)
+    out = [" ".join(name)] if name else []
+    if desc:
+        out.append(" ".join(desc))
+    return out
+
+
+def pdf_grid_lines(data: bytes, today: date, cfg: dict) -> list[str]:
+    """Wochenplakat nach Position lesen. cfg: grid_columns (1|2), grid_stop (Regex: ab hier nichts mehr)."""
+    stop = re.compile(cfg["grid_stop"], re.I) if cfg.get("grid_stop") else None
+    skip = re.compile(cfg.get("grid_skip", r"^(veggie|vegan|\*.*)$"), re.I)
+    cols = int(cfg.get("grid_columns", 1))
+    best, best_ok = None, None
+    for page in _pdf_words(data):
+        w = page["width"]
+        labels, dates, rows, head = [], [], [], []
+        stop_y = None
+        for words in page["lines"]:
+            txt = " ".join(x["t"] for x in words)
+            ymid = sum((x["y0"] + x["y1"]) / 2 for x in words) / len(words)
+            if stop and stop.search(txt) and (stop_y is None or ymid < stop_y):
+                stop_y = ymid
+            rest = []
+            for x in words:
+                tok = x["t"].lower().strip(":")  # "Mo." (in "Mo. – Fr. von 11 Uhr") ist kein Tageskürzel
+                if x["t"] in GRID_NOISE:
+                    continue
+                if x["x1"] < w * 0.2 and tok in DAY_TOKENS:
+                    labels.append({"day": DAY_TOKENS[tok], "top": x["y0"], "mid": (x["y0"] + x["y1"]) / 2})
+                elif x["x1"] < w * 0.3 and _DATE_TOKEN.match(x["t"]):
+                    dates.append({"t": x["t"], "mid": (x["y0"] + x["y1"]) / 2})
+                else:
+                    rest.append(x)
+            if rest:
+                rows.append({"words": rest, "y": sum((x["y0"] + x["y1"]) / 2 for x in rest) / len(rest)})
+        if not labels:
+            continue
+        labels.sort(key=lambda l: l["top"])
+        first = labels[0]["top"] - 6
+        for r in rows:
+            if r["y"] < first:
+                head.append(" ".join(x["t"] for x in r["words"]))
+        # "Gültig von 14. 12. bis 19. 12. 2026" -> "14.12. bis 19.12.2026" (für die Wochenprüfung)
+        head = [re.sub(r"(\d{1,2})\.\s+(?=\d)", r"\1.", h) for h in head]
+        out = list(head)
+        for i, lab in enumerate(labels):
+            lo = lab["top"] - 6
+            hi = labels[i + 1]["top"] - 6 if i + 1 < len(labels) else (stop_y or 1e9)
+            hi = min(hi, stop_y or 1e9)
+            near = [d for d in dates if lo <= d["mid"] < hi]
+            date_txt = min(near, key=lambda d: abs(d["mid"] - lab["mid"]))["t"] if near else ""
+            out += ["", f"{WD[lab['day']].capitalize()} {date_txt}".strip()]
+            for c in range(cols):
+                parts = []
+                for r in sorted(rows, key=lambda r: r["y"]):
+                    if not lo <= r["y"] < hi:
+                        continue
+                    ws = [x for x in r["words"] if cols == 1 or ((x["x0"] < w * 0.53) == (c == 0))]
+                    t = " ".join(x["t"] for x in ws).strip()
+                    if t and not skip.match(t):
+                        parts.append(_fix_caps(t) if cfg.get("fix_caps") else t)
+                if not parts:
+                    continue
+                if cols > 1:
+                    out.append("***")
+                    dish = _grid_dish(parts)
+                    out += [f"Menü {c + 1}: {dish[0]}", *dish[1:]]
+                else:  # eine Spalte: jede Zeile ein Gericht, umbrochene Zeilen ("… MIT" + "…") zusammenfügen
+                    merged = []
+                    for t in parts:
+                        if merged and (re.search(r"(\b(?:und|mit|in|an)|,|&)$", merged[-1], re.I)
+                                       or len(t.split()) <= 2):  # "… GETROCKNETEN" + "TOMATEN"
+                            merged[-1] += " " + t
+                        else:
+                            merged.append(t)
+                    for t in merged:
+                        out += ["***", t]
+        ok = _week_ok("\n".join(head), today)
+        if ok is True:
+            return out
+        if best is None or (best_ok is False and ok is None):
+            best, best_ok = out, ok
+    if best is None:
+        raise ValueError("keine Tageskürzel im PDF gefunden – Layout geändert?")
+    return best
+
+
+def pdf_column_lines(data: bytes, cfg: dict) -> list[str]:
+    """Zweispaltige Tageskarte: erst die linke, dann die rechte Spalte (pdftotext -layout)."""
+    import os
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "karte.pdf"), os.path.join(d, "karte.txt")
+        with open(src, "wb") as fh:
+            fh.write(data)
+        _run(["pdftotext", "-layout", "-l", "1", src, out])
+        with open(out, encoding="utf-8") as fh:
+            text = fh.read()
+    raw = [l.rstrip() for l in text.replace("\f", "\n").split("\n")]
+    width = max((len(l) for l in raw), default=80)
+    split = int(cfg.get("column_split", 0.45) * width)
+    left, right, head = [], [], []
+    started = False
+    for l in raw:
+        segs = [(m.start(), m.group(0).strip()) for m in re.finditer(r"\S+(?: {1,3}\S+)*", l)]
+        if not segs:
+            continue
+        both = any(p < split for p, _ in segs) and any(p >= split for p, _ in segs)
+        if both:
+            started = True
+        if not started:  # Kopf (Titel, Datum) steht mittig über beiden Spalten
+            head.append(" ".join(s for _, s in segs))
+            continue
+        if cfg.get("stop") and re.search(cfg["stop"], l.strip(), re.I) and not both:
+            break
+        for p, s in segs:
+            (left if p < split else right).append(s)
+    return [clean(l) for l in head + ["***"] + left + ["***"] + right]
+
+
+_LONG_DATE = re.compile(r"(\d{1,2})\.\s*(" + "|".join(MONTHS) + r")\s*(\d{4})", re.I)
+
+
+def _is_today(text: str, today: date) -> bool | None:
+    """Datum wie "Montag, 14. Dezember 2026" oder "14.12.2026" im Kopf einer Tageskarte."""
+    m = _LONG_DATE.search(text)
+    if m:
+        return date(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1))) == today
+    m = re.search(r"(?<!\d)(\d{1,2})\.(\d{1,2})\.(\d{4})(?!\d)", text)
+    if m:
+        return date(int(m.group(3)), int(m.group(2)), int(m.group(1))) == today
+    return None
+
+
+def _find_link(page: str, base: str, pattern: str | None, label: str | None, what: str) -> str:
+    """Link auf der Seite finden: über den Dateinamen (pattern) oder über die Beschriftung (label)."""
+    import html as _html
+    from urllib.parse import urljoin
+
+    if label:
+        for m in re.finditer(r"<a\b([^>]*)>(.*?)</a>", page, re.S | re.I):
+            href = re.search(r'href="([^"]+)"', m.group(1))
+            text = _html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)) + " " + m.group(1))
+            if href and re.search(label, text, re.I):
+                return urljoin(base, _html.unescape(href.group(1)))
+    if pattern:
+        m = re.search(r'href="([^"]*' + pattern + r'[^"]*)"', page, re.I)
+        if m:
+            return urljoin(base, m.group(1).replace("&amp;", "&"))
+    raise ValueError(f"{what} nicht gefunden")
+
+
+def _images_in(page: str, base: str, selector: str) -> list[str]:
+    """Alle Bilder in einem Seitenbereich (z. B. Reiter "Wochenmenü")."""
+    from urllib.parse import urljoin
+
+    soup = BeautifulSoup(page, "lxml")
+    els = soup.select(selector)
+    if not els:
+        raise ValueError(f"Bereich {selector!r} nicht gefunden – Seite geändert?")
+    urls = []
+    for el in els:
+        for img in el.find_all("img"):
+            src = img.get("data-src") or img.get("src")
+            if src and not src.startswith("data:"):
+                u = urljoin(base, src)
+                if u not in urls:
+                    urls.append(u)
+    if not urls:
+        raise ValueError("Bild der Karte nicht gefunden")
+    return urls
+
+
+def _read_pdf(data: bytes, cfg: dict, today: date) -> tuple[list[str], bool]:
+    if cfg.get("pdf_layout") == "grid":
+        return pdf_grid_lines(data, today, cfg), False
+    if cfg.get("pdf_layout") == "columns":
+        return pdf_column_lines(data, cfg), False
+    return _pdf_lines(data)
+
+
 def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
     """Eigene Website eines Lokals: Wochen- oder Tageskarte als HTML oder PDF.
 
@@ -290,39 +542,51 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
       selector   CSS-Selektor des Bereichs mit der Karte (HTML)
       pdf        true, wenn url direkt ein PDF ist
       pdf_link   Regex für den PDF-Link auf der Seite url (z. B. wechselnde Dateinamen)
+      pdf_label  Regex für die Beschriftung des PDF-Links (wenn der Dateiname nichts verrät)
       image      true, wenn url direkt ein Bild der Karte ist (wird per Texterkennung gelesen)
       image_link Regex für das Bild der Karte auf der Seite url (Texterkennung)
+      image_in   CSS-Selektor eines Bereichs, dessen Bilder die Karte sind (das zur Woche passende zählt)
     PDFs ohne Text (Scans) werden automatisch per Texterkennung gelesen.
     optional: mode ("weekly"|"daily"), stop (Regex fürs Ende eines Tages), menu_price (Regex mit Gruppe),
-              trust_weekday (true = auch ohne Datum/KW-Angabe übernehmen), address, town
+              trust_weekday (true = auch ohne Datum/KW-Angabe übernehmen), address, town,
+              link (Seite, die verlinkt wird, wenn url direkt eine Datei ist),
+              pdf_layout ("grid" = Plakat mit Tageskürzeln links, grid_columns 1|2, grid_stop;
+                          "columns" = zweispaltige Tageskarte)
     """
     hint, ocr = cfg["url"], False
-    if cfg.get("image") or cfg.get("image_link"):
-        from urllib.parse import urljoin
-
+    if cfg.get("image_in"):
+        page = fetch.text(cfg["url"])
+        cands = []
+        for u in _images_in(page, cfg["url"], cfg["image_in"])[:4]:
+            ls = _ocr_fix(ocr_image_text(fetch.bytes(u)))
+            ok = _week_ok("\n".join(ls), today)
+            cands.append((ok, u, ls))
+            if ok is True:
+                break
+        ok, hint, lines = next((c for c in cands if c[0] is True), None) or \
+            next((c for c in cands if c[0] is None), cands[0])
+        ocr = True
+    elif cfg.get("image") or cfg.get("image_link"):
         img_url = cfg["url"]
         if cfg.get("image_link"):
             page = fetch.text(cfg["url"])
             m = re.search(r'(?:src|href|data-src)="([^"]*' + cfg["image_link"] + r'[^"]*)"', page, re.I)
             if not m:
                 raise ValueError("Bild der Karte nicht gefunden")
+            from urllib.parse import urljoin
+
             img_url = urljoin(cfg["url"], m.group(1).replace("&amp;", "&"))
             hint = img_url
         lines, ocr = _ocr_fix(ocr_image_text(fetch.bytes(img_url))), True
-    elif cfg.get("pdf_link"):
-        from urllib.parse import urljoin
-
-        page = fetch.text(cfg["url"])
-        m = re.search(r'href="([^"]*' + cfg["pdf_link"] + r'[^"]*)"', page, re.I)
-        if not m:
-            raise ValueError("PDF-Link nicht gefunden")
-        pdf_url = urljoin(cfg["url"], m.group(1).replace("&amp;", "&"))
+    elif cfg.get("pdf_link") or cfg.get("pdf_label"):
         from urllib.parse import unquote
 
+        pdf_url = _find_link(fetch.text(cfg["url"]), cfg["url"], cfg.get("pdf_link"), cfg.get("pdf_label"),
+                             "PDF-Link")
         hint = unquote(pdf_url)
-        lines, ocr = _pdf_lines(fetch.bytes(pdf_url))
+        lines, ocr = _read_pdf(fetch.bytes(pdf_url), cfg, today)
     elif cfg.get("pdf"):
-        lines, ocr = _pdf_lines(fetch.bytes(cfg["url"]))
+        lines, ocr = _read_pdf(fetch.bytes(cfg["url"]), cfg, today)
     else:
         lines = _html_container_lines(fetch.text(cfg["url"]), cfg["selector"])
     res = parse_weekly(lines, today, cfg, hint)
