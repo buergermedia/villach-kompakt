@@ -11,6 +11,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+import urllib3.util.connection
+
+# GitHub-Server haben kein IPv6. Manche Lokal-/Apotheken-Websites melden aber auch eine IPv6-Adresse,
+# die dann zuerst probiert wird und mit „Network is unreachable“ scheitert -> immer IPv4 verwenden.
+urllib3.util.connection.HAS_IPV6 = False
 
 TZ = ZoneInfo("Europe/Vienna")
 USER_AGENT = (
