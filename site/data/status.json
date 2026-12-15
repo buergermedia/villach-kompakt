@@ -15,22 +15,22 @@
  },
  "events": {
   "ok": true,
-  "count": 90,
-  "time": "2026-12-15T18:46+01:00",
+  "count": 87,
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },
  "traffic": {
   "ok": true,
   "count": 14,
-  "time": "2026-12-15T18:46+01:00",
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },
  "news": {
   "ok": true,
-  "count": 39,
-  "time": "2026-12-15T18:46+01:00",
+  "count": 42,
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },
@@ -145,41 +145,45 @@
  },
  "kino": {
   "ok": true,
-  "count": 40,
-  "time": "2026-12-15T18:46+01:00",
+  "count": 35,
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },
  "sport": {
   "ok": true,
-  "count": 22,
-  "time": "2026-12-15T18:46+01:00",
+  "count": 18,
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },
  "weather": {
   "ok": true,
   "count": 4,
-  "time": "2026-12-15T18:46+01:00",
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },
  "youtube": {
   "ok": true,
   "count": 14,
-  "time": "2026-12-15T18:46+01:00",
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },
  "events:teilweise": {
   "ok": false,
-  "error": "EC VSV: HTTPSConnectionPool(host='www.ecvsv.at', port=443): Max retries exceeded with url: /spielplan/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ecvsv.at', port=443) at 0x77ace684c440>, 'Connection to www.ecvsv.at timed out. (connect timeout=25)'))",
-  "time": "2026-12-15T12:48+01:00"
+  "error": "EC VSV: HTTPSConnectionPool(host='www.ecvsv.at', port=443): Max retries exceeded with url: /spielplan/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ecvsv.at', port=443) at 0x7484c719cce0>, 'Connection to www.ecvsv.at timed out. (connect timeout=25)'))",
+  "time": "2026-12-15T20:23+01:00",
+  "first_seen": "2026-12-15",
+  "fail_since": "2026-12-15T20:23+01:00"
  },
  "sport:teilweise": {
   "ok": false,
-  "error": "EC VSV: HTTPSConnectionPool(host='www.ecvsv.at', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ecvsv.at', port=443) at 0x77ace663cc20>, 'Connection to www.ecvsv.at timed out. (connect timeout=25)'))",
-  "time": "2026-12-15T12:48+01:00"
+  "error": "EC VSV: HTTPSConnectionPool(host='www.ecvsv.at', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ecvsv.at', port=443) at 0x7484c6ef75f0>, 'Connection to www.ecvsv.at timed out. (connect timeout=25)'))",
+  "time": "2026-12-15T20:23+01:00",
+  "first_seen": "2026-12-15",
+  "fail_since": "2026-12-15T20:23+01:00"
  },
  "menu:josef": {
   "ok": true,
@@ -226,7 +230,7 @@
  "apotheke": {
   "ok": true,
   "count": 8,
-  "time": "2026-12-15T18:46+01:00",
+  "time": "2026-12-15T20:23+01:00",
   "first_seen": "2026-12-15",
   "last_good": "2026-12-15"
  },

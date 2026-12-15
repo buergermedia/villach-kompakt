@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:46+01:00",
+ "updated": "2026-12-15T20:21+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,55 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Dune: Part Three",
-    "times": [
-     {
-      "t": "19:00",
-      "tag": "OV"
-     },
-     {
-      "t": "20:00",
-      "tag": "ATMOS"
-     }
-    ],
-    "runtime": 150,
-    "genre": "Action, Science-Fiction",
-    "rating": "jugendfrei",
-    "url": "https://www.cineplexx.at/film/dune-part-three"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Die Tribute von Panem: Sunrise on the Reaping",
-    "times": [
-     {
-      "t": "19:15",
-      "tag": "OV"
-     }
-    ],
-    "runtime": 159,
-    "genre": "Fantasy, Action",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Ebenezer: Eine Weihnachtsgeschichte",
-    "times": [
-     {
-      "t": "19:30",
-      "tag": null
-     }
-    ],
-    "runtime": 116,
-    "genre": "Fantasy",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/ebenezer-a-christmas-carol"
-   },
    {
     "date": "2026-12-15",
     "cinema": "Cineplexx Villach",
@@ -116,9 +67,9 @@
       "tag": null
      }
     ],
-    "runtime": 150,
+    "runtime": 151,
     "genre": "Action, Science-Fiction",
-    "rating": "jugendfrei",
+    "rating": "ab 14",
     "url": "https://www.cineplexx.at/film/dune-part-three"
    },
    {
@@ -168,7 +119,7 @@
     ],
     "runtime": 152,
     "genre": "Fantasy, Action",
-    "rating": "jugendfrei",
+    "rating": "ab 12",
     "url": "https://www.cineplexx.at/film/avengers-doomsday"
    },
    {
@@ -287,9 +238,9 @@
       "tag": null
      }
     ],
-    "runtime": 150,
+    "runtime": 151,
     "genre": "Action, Science-Fiction",
-    "rating": "jugendfrei",
+    "rating": "ab 14",
     "url": "https://www.cineplexx.at/film/dune-part-three"
    },
    {
@@ -335,7 +286,7 @@
     ],
     "runtime": 152,
     "genre": "Fantasy, Action",
-    "rating": "jugendfrei",
+    "rating": "ab 12",
     "url": "https://www.cineplexx.at/film/avengers-doomsday"
    },
    {
@@ -412,36 +363,6 @@
     "genre": "Komödie, Action",
     "rating": "ab 16",
     "url": "https://www.cineplexx.at/film/violent-night-2"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Stadtkino Villach",
-    "title": "Minotaurus",
-    "times": [
-     {
-      "t": "19:00",
-      "tag": "OmU"
-     }
-    ],
-    "runtime": 142,
-    "genre": "Drama",
-    "rating": "ab 16",
-    "url": "https://www.cineplexx.at/film/minotaurus-2026"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Stadtkino Villach",
-    "title": "Teambuilding 2",
-    "times": [
-     {
-      "t": "20:00",
-      "tag": "OmU"
-     }
-    ],
-    "runtime": 110,
-    "genre": "Komödie",
-    "rating": "ab 16",
-    "url": "https://www.cineplexx.at/film/teambuilding-2"
    },
    {
     "date": "2026-12-16",
