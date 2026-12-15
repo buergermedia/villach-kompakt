@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:16+01:00",
+ "updated": "2026-12-15T18:46+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,51 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Wie verhext",
-    "times": [
-     {
-      "t": "17:15",
-      "tag": "3D"
-     }
-    ],
-    "runtime": 110,
-    "genre": "Komödie, Abenteuer",
-    "rating": "ab 8",
-    "url": "https://www.cineplexx.at/film/wie-verhext"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Aufputzt is'",
-    "times": [
-     {
-      "t": "17:45",
-      "tag": null
-     }
-    ],
-    "runtime": 99,
-    "genre": "Komödie",
-    "rating": "ab 6",
-    "url": "https://www.cineplexx.at/film/aufputzt-is"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Der Kater mit Hut",
-    "times": [
-     {
-      "t": "17:45",
-      "tag": "3D"
-     }
-    ],
-    "runtime": 115,
-    "genre": "Komödie, Abenteuer",
-    "rating": "ab 6",
-    "url": "https://www.cineplexx.at/film/der-kater-mit-hut"
-   },
    {
     "date": "2026-12-15",
     "cinema": "Cineplexx Villach",
@@ -457,36 +412,6 @@
     "genre": "Komödie, Action",
     "rating": "ab 16",
     "url": "https://www.cineplexx.at/film/violent-night-2"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Stadtkino Villach",
-    "title": "Auf der Suche nach der Weihnachtswerkstatt",
-    "times": [
-     {
-      "t": "17:30",
-      "tag": null
-     }
-    ],
-    "runtime": 73,
-    "genre": "Animation/Zeichentrick",
-    "rating": "jugendfrei",
-    "url": "https://www.cineplexx.at/film/auf-der-suche-nach-der-weihnachtswerkstatt"
-   },
-   {
-    "date": "2026-12-15",
-    "cinema": "Stadtkino Villach",
-    "title": "Bruno - Der junge Kreisky",
-    "times": [
-     {
-      "t": "17:45",
-      "tag": null
-     }
-    ],
-    "runtime": 116,
-    "genre": "Drama, Biografie",
-    "rating": "ab 12",
-    "url": "https://www.cineplexx.at/film/bruno-der-junge-kreisky"
    },
    {
     "date": "2026-12-15",
