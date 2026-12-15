@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
-from sources import apotheke, info, kino, menus, sport, weather  # noqa: E402
+from sources import apotheke, info, kino, menus, sport, sprit, weather  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
@@ -252,7 +252,7 @@ def run_simple(name: str, fn, cfg, f, today, status, filename: str):
 
 
 def main(argv: list[str]) -> int:
-    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube", "apotheke"}
+    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube", "apotheke", "sprit"}
     today = now().date()
     f = Fetcher()
     status_all = read_json(DATA / "status.json", {}) or {}
@@ -267,6 +267,8 @@ def main(argv: list[str]) -> int:
             traceback.print_exc()
     if "apotheke" in parts:
         run_simple("apotheke", apotheke.fetch_pharmacy, CFG.get("apotheke", {}), f, today, status, "apotheke.json")
+    if "sprit" in parts:
+        run_simple("sprit", sprit.fetch_fuel, CFG.get("sprit", {}), f, today, status, "sprit.json")
     if "events" in parts:
         run_simple("events", info.fetch_events, CFG["events"], f, today, status, "events.json")
     if "kino" in parts:

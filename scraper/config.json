@@ -499,6 +499,13 @@
     "user_agent": "villach-kompakt/1.0 (+https://buergermedia.github.io/villach-kompakt; buergermedia@me.com)",
     "_info": "MET Norway verlangt einen eindeutigen User-Agent mit Kontakt (Website oder E-Mail). Nutzungsbedingungen vorher lesen: https://api.met.no/doc/TermsOfService"
   },
+  "sprit": {
+    "_info": "Spritpreise (E-Control Spritpreisrechner). points = Abfragepunkte [Breite, Länge]: Innenstadt, Landskron, Süd/Warmbad, West, Ost.",
+    "points": [[46.6143, 13.8463], [46.6354, 13.8834], [46.5985, 13.844], [46.62, 13.815], [46.61, 13.87]],
+    "fuels": ["DIE", "SUP"],
+    "top": 5,
+    "radius_km": 8
+  },
   "apotheke": {
     "url": "https://www.perauapotheke.at/apothekenbereitschaft",
     "days": 7,
