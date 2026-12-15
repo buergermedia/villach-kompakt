@@ -814,3 +814,41 @@ def test_augustin_tagesempfehlungen():
     assert ex[-1]["lines"][0] == "Hirschragout" and ex[-1]["price"] == "23,90 €"
     assert menus.parse_menucard_extras(html, date(2026, 12, 16)) is None     # alte Karte nicht zeigen
     assert menus.parse_menucard_extras("<html></html>", date(2026, 12, 15)) is None
+
+
+def test_wetterwarnungen():
+    """Aufbau wie warnungen.zamg.at/wsapp/api/getWarningsForCoords (Beispiel nachgebaut, Felder wie im Original)."""
+    import json
+    from datetime import datetime
+    from core import TZ
+    from sources import warnungen
+    data = json.loads(fx("warnungen_villach.json"))
+    out = warnungen.parse_warnings(data, datetime(2026, 12, 16, 9, 0, tzinfo=TZ))
+    assert out["place"] == "Villach"
+    ws = out["warnings"]
+    assert [w["id"] for w in ws] == [4711, 4712]                 # abgelaufene Warnung fällt weg
+    assert ws[0]["type"] == "Glatteis" and ws[0]["color"] == "gelb" and ws[0]["start"].startswith("2026-12-16T")
+    assert ws[0]["advice"].startswith("Vorsichtig")
+    assert ws[1]["type"] == "Schnee" and ws[1]["color"] == "orange"
+    leer = warnungen.parse_warnings({"properties": {"location": {"properties": {"name": "Villach"}}, "warnings": []}})
+    assert leer == {"place": "Villach", "warnings": []}
+
+
+def test_aerztenotdienst():
+    from sources import notdienst
+    sued = notdienst.parse_roster(fx("aek_villach_sued.html"))
+    nord = notdienst.parse_roster(fx("aek_villach_nord.html"))
+    assert sued[date(2026, 12, 19)] == "Helga Truschner" and sued[date(2026, 12, 24)] is None
+    assert nord[date(2026, 12, 20)] == "Violeta Lorenz"          # erste Spalte = Villach Nord / Wernberg
+    assert nord[date(2026, 12, 13)] == "Martina Maria Putz"
+    text = fx("aek_bereitschaftsdienst.txt")            # Text der PDF-Liste (pypdf), Stand 15.12.2026
+    lst = notdienst.parse_list(text)
+    assert lst["Villach Süd"][0] == {"date": "2026-12-12", "from": 8, "to": 18, "phone": "066488941600", "name": "Dr. Mörtl Toria"}
+    assert lst["Bleiberg, Nötsch, Arnoldstein"][0]["name"] is None   # „nicht besetzt“
+    days = notdienst.build({"Villach Süd": sued, "Villach Nord / Wernberg": nord}, lst, date(2026, 12, 12), 14)
+    first = days[0]
+    assert first["date"] == "2026-12-12"
+    assert first["doctors"][0] == {"area": "Villach Süd", "name": "Toria Mörtl", "phone": "066488941600", "from": 8, "to": 18}
+    assert first["doctors"][1]["phone"] == "06649264417"           # Gosch Grazyna, Name umgedreht
+    assert [d["date"] for d in days][:5] == ["2026-12-12", "2026-12-13", "2026-12-19", "2026-12-20", "2026-12-24"]
+    assert days[2]["doctors"][0]["phone"] is None                   # Telefonliste kennt nur das nächste Wochenende
