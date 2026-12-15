@@ -36,6 +36,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   <nav class="tabs" aria-label="Bereiche">
     <a href="#start" data-tab="start">Start</a>
     <a href="#mittag" data-tab="mittag">Mittag</a>
+    <a href="#karte" data-tab="karte">Karte</a>
     <a href="#events" data-tab="events">Events</a>
     <a href="#kino" data-tab="kino">Kino</a>
     <a href="#sport" data-tab="sport">Sport</a>
@@ -71,6 +72,19 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <ul id="closed"></ul>
     </details>
     <p class="meta" id="menu-meta"></p>
+  </section>
+
+  <!-- KARTE -->
+  <section id="view-karte" class="view" hidden>
+    <div class="chips scroll map-chips" id="map-layers">
+      <button class="chip on" data-layer="mittag">🍽 Mittag</button>
+      <button class="chip on" data-layer="apotheke">💊 Apotheke</button>
+      <button class="chip on" data-layer="markt">🥕 Märkte</button>
+      <button class="chip on" data-layer="parken">🅿️ Parkhäuser</button>
+      <button class="chip" id="map-me">📍 Mein Standort</button>
+    </div>
+    <div id="map" role="application" aria-label="Karte von Villach"></div>
+    <p class="meta" id="map-meta"></p>
   </section>
 
   <!-- EVENTS -->

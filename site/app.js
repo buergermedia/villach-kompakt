@@ -37,13 +37,14 @@
   const load = (name) => fetch(`data/${name}.json?t=${Date.now() / 60000 | 0}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
   // ------------------------------------------------------------------ Tabs
-  const TABS = ["start", "mittag", "events", "kino", "sport", "verkehr", "news", "gschichten"];
+  const TABS = ["start", "mittag", "karte", "events", "kino", "sport", "verkehr", "news", "gschichten"];
   const loaded = {};
   function show(tab) {
     if (!TABS.includes(tab)) tab = "start";
     $$(".view").forEach((v) => (v.hidden = v.id !== `view-${tab}`));
     $$(".tabs a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
     if (!loaded[tab]) { loaded[tab] = true; RENDER[tab](); }
+    else if (tab === "karte") mapShown();
     window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -265,7 +266,7 @@
       <ul class="dishes">${dishes}</ul>
       <div class="foot">${r.website
         ? `<a class="home" href="${esc(r.website)}" target="_blank" rel="noopener">🌐 ${esc(hostOf(r.website))}</a>`
-        : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}</div>
+        : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.lat ? `<a class="maplink" href="#karte" data-map="${esc(r.name)}">🗺 Karte</a>` : ""}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}</div>
     </article>`;
   }
 
@@ -378,6 +379,8 @@
     );
   });
   $("#menus").addEventListener("click", (e) => {
+    const m = e.target.closest("[data-map]");
+    if (m) { mapFocus = m.dataset.map; return; }   // Link führt zu #karte, dort wird das Lokal geöffnet
     const b = e.target.closest("[data-fav]");
     if (!b) return;
     const k = b.dataset.fav;
@@ -727,7 +730,143 @@
   setInterval(refreshTime, 5 * 60 * 1000);
   document.addEventListener("visibilitychange", refreshTime);
 
-  const RENDER = { start: renderStart, mittag: renderMittag, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten };
+  // ------------------------------------------------------------------ Karte (Leaflet + basemap.at)
+  // Leaflet liegt im eigenen Repository (vendor/leaflet) und wird erst beim Öffnen des Reiters geladen.
+  // Grundkarte: basemap.at (Verwaltungsgrundkarte Österreich, frei nutzbar, Namensnennung Pflicht).
+  let map = null, mapFocus = null, meMarker = null;
+  const mapLayers = {};
+  const mapMarkers = {};          // Lokalname -> Marker (für „🗺 Karte“ auf den Menükarten)
+  const loadAsset = (tag, attrs) => new Promise((ok, err) => {
+    const el = document.createElement(tag); Object.assign(el, attrs); el.onload = ok; el.onerror = err; document.head.appendChild(el);
+  });
+  async function leaflet() {
+    if (window.L) return;
+    await Promise.all([loadAsset("link", { rel: "stylesheet", href: "vendor/leaflet/leaflet.css" }),
+      loadAsset("script", { src: "vendor/leaflet/leaflet.js" })]);
+  }
+  const pin = (emoji, cls = "") => L.divIcon({ className: `pin ${cls}`, html: `<span>${emoji}</span>`,
+    iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -14] });
+  const route = (lat, lon) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+  const isoDow = () => { const d = new Date(TODAY + "T12:00:00").getDay(); return d === 0 ? 7 : d; };
+
+  function marketOpen(m) {
+    if (!m.days.includes(isoDow())) return null;
+    const hm = nowHM();
+    return hm < m.from ? "heute ab " + m.from : hm < m.to ? "jetzt geöffnet" : "heute vorbei";
+  }
+
+  async function renderKarte() {
+    $("#map-meta").textContent = "Karte wird geladen …";
+    try { await leaflet(); } catch (e) { $("#map-meta").textContent = "Karte konnte nicht geladen werden."; return; }
+    const [mn, ap, orte] = await Promise.all(["menus", "apotheke", "orte"].map(load));
+    map = L.map("map", { zoomControl: true, attributionControl: true }).setView([46.6143, 13.8463], 15);
+    L.tileLayer("https://maps{s}.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png", {
+      subdomains: "1234", maxZoom: 19, minZoom: 9,
+      attribution: 'Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a>',
+    }).addTo(map);
+    ["mittag", "apotheke", "markt", "parken"].forEach((k) => (mapLayers[k] = L.layerGroup().addTo(map)));
+
+    // Mittag: heute (sonst nächster Tag mit Menüs)
+    let lunchDay = "";
+    if (mn) {
+      const days = [{ date: mn.date, restaurants: mn.restaurants }, ...(mn.next_days || [])].filter((d) => d.date >= TODAY);
+      const day = days.find((d) => d.date === TODAY && d.restaurants.some((r) => r.status === "menu")) || days.find((d) => d.restaurants.some((r) => r.status === "menu"));
+      if (day) {
+        lunchDay = day.date === TODAY ? "heute" : dayName(day.date);
+        const fv = store.get("favs", []);
+        day.restaurants.filter((r) => r.status === "menu" && r.lat).forEach((r) => {
+          const isFav = fv.includes(r.name.toLowerCase());
+          const dishes = r.dishes.slice(0, 4).map((d) => `<li>${esc((d.lines || [])[0] || "")}${d.price ? ` <b>${esc(d.price)}</b>` : ""}</li>`).join("");
+          const m = L.marker([r.lat, r.lon], { icon: pin(isFav ? "★" : "🍽", isFav ? "fav" : "food"), title: r.name })
+            .bindPopup(`<div class="mp"><h4>${esc(r.name)}</h4><p class="mp-sub">${esc(r.address || "")}</p>
+              <ul>${dishes}</ul>${r.menu_price ? `<p class="mp-sub">Menü ${esc(r.menu_price)}</p>` : ""}
+              <p class="mp-links"><a href="#mittag" data-q="${esc(r.name)}">Alle Gerichte</a> ·
+              <a href="${route(r.lat, r.lon)}" target="_blank" rel="noopener">Route</a>
+              ${r.website ? ` · <a href="${esc(r.website)}" target="_blank" rel="noopener">Website</a>` : ""}</p></div>`);
+          m.addTo(mapLayers.mittag);
+          mapMarkers[r.name] = m;
+        });
+      }
+    }
+
+    // Apotheke im Dienst (Dienst läuft bis 8 Uhr früh)
+    let apoName = "";
+    if (ap && orte) {
+      const dutyDay = nowHM() < "08:00" ? addDays(TODAY, -1) : TODAY;
+      const cur = (ap.data || []).find((x) => x.date === dutyDay);
+      const pos = cur && (orte.apotheken || {})[cur.name];
+      if (pos) {
+        apoName = cur.name;
+        L.marker(pos, { icon: pin("💊", "apo"), title: cur.name, zIndexOffset: 500 }).bindPopup(
+          `<div class="mp"><h4>${esc(cur.name)}</h4><p class="mp-sub">Apotheke im Dienst · bis 8 Uhr früh</p>
+           <p>${esc(cur.address || "")}${cur.phone ? `<br><a href="tel:${esc(cur.phone.replace(/[^+\d]/g, ""))}">${esc(cur.phone)}</a>` : ""}</p>
+           <p class="mp-links"><a href="${route(pos[0], pos[1])}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.apotheke);
+      }
+    }
+
+    // Wochenmärkte
+    ((orte && orte.maerkte) || []).forEach((m) => {
+      const st = marketOpen(m);
+      const days = m.days.map((d) => ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][d - 1]).join(" & ");
+      L.marker([m.lat, m.lon], { icon: pin("🥕", st === "jetzt geöffnet" ? "markt on" : "markt"), title: m.name }).bindPopup(
+        `<div class="mp"><h4>${esc(m.name)}</h4><p class="mp-sub">${esc(m.where)}</p>
+         <p>${days}, ${m.from}–${m.to} Uhr${st ? ` · <b>${st}</b>` : ""}</p><p class="mp-sub">${esc(m.note || "")}</p>
+         <p class="mp-links"><a href="${esc(m.url)}" target="_blank" rel="noopener">Infos der Stadt</a> ·
+         <a href="${route(m.lat, m.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.markt);
+    });
+
+    // Parkhäuser (ohne Live-Belegung – dafür gibt es keine offenen Daten)
+    ((orte && orte.parken) || []).forEach((p) => {
+      L.marker([p.lat, p.lon], { icon: pin("P", "park"), title: p.name }).bindPopup(
+        `<div class="mp"><h4>${esc(p.name)}</h4><p class="mp-sub">${esc(p.address)}</p>
+         <p class="mp-links"><a href="${esc(p.url)}" target="_blank" rel="noopener">Tarife & Infos</a> ·
+         <a href="${route(p.lat, p.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.parken);
+    });
+
+    const nLunch = Object.keys(mapMarkers).length;
+    $("#map-meta").innerHTML = `${nLunch} Lokale mit Mittagsmenü${lunchDay ? " " + esc(lunchDay) : ""}${apoName ? ` · Apotheke im Dienst: ${esc(apoName)}` : ""} · Parkhäuser ohne Live-Belegung`;
+    const pts = Object.values(mapMarkers).map((m) => m.getLatLng());
+    if (pts.length > 1) map.fitBounds(L.latLngBounds(pts).pad(0.08), { maxZoom: 16 });
+    mapShown();
+  }
+
+  function mapShown() {
+    if (!map) return;
+    setTimeout(() => {
+      map.invalidateSize();
+      if (mapFocus && mapMarkers[mapFocus]) {
+        map.setView(mapMarkers[mapFocus].getLatLng(), 17);
+        mapMarkers[mapFocus].openPopup();
+      }
+      mapFocus = null;
+    }, 60);
+  }
+
+  $("#map-layers").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-layer]");
+    if (!b || !map) return;
+    const lay = mapLayers[b.dataset.layer];
+    const on = !b.classList.contains("on");
+    b.classList.toggle("on", on);
+    on ? lay.addTo(map) : map.removeLayer(lay);
+  });
+  $("#map-me").addEventListener("click", (e) => {
+    if (!map || !navigator.geolocation) return;
+    const btn = e.currentTarget;
+    btn.textContent = "📍 Suche …";
+    navigator.geolocation.getCurrentPosition((p) => {
+      const ll = [p.coords.latitude, p.coords.longitude];
+      if (meMarker) meMarker.setLatLng(ll); else meMarker = L.circleMarker(ll, { radius: 8, color: "#fff", weight: 3, fillColor: "#2f7cf6", fillOpacity: 1 }).addTo(map);
+      map.setView(ll, 16); btn.textContent = "📍 Mein Standort"; btn.classList.add("on");
+    }, () => { btn.textContent = "📍 Mein Standort"; alert("Standort nicht verfügbar."); }, { timeout: 8000, maximumAge: 300000 });
+  });
+  // „Alle Gerichte“ im Kartenfenster: zum Mittag-Reiter, nach dem Lokal gesucht
+  $("#map").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-q]");
+    if (a) { $("#q").value = a.dataset.q; menus && drawMenus(); }
+  });
+
+  const RENDER = { start: renderStart, mittag: renderMittag, karte: renderKarte, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten };
   // erst die Uhr abgleichen, dann anzeigen
   syncClock().finally(() => { TODAY = viennaISO(); showToday(); show(location.hash.slice(1) || "start"); });
 })();
