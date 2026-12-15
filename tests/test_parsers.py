@@ -801,3 +801,16 @@ def test_spritpreise():
     out = sprit.fetch_fuel(f, {"points": [[46.61, 13.84], [46.63, 13.88]], "fuels": ["DIE"], "top": 5}, date(2026, 12, 15))
     assert len(f.calls) == 2 and "fuelType=DIE" in f.calls[0]
     assert [s["price"] for s in out["DIE"]] == [1.829, 1.859]   # doppelte Tankstellen nur einmal
+
+
+def test_augustin_tagesempfehlungen():
+    from sources import menus
+    html = fx("augustin_tagesempfehlungen.html")
+    ex = menus.parse_menucard_extras(html, date(2026, 12, 15))
+    assert len(ex) == 7
+    assert ex[0] == {"label": "Aus dem Suppentopf", "lines": ["Pastinakencremesuppe"], "price": "7,20 €"}
+    assert ex[1]["label"] == "Heute" and ex[1]["lines"][1].startswith("im Natursaft'l") and ex[1]["price"] == "16,90 €"
+    assert [d["label"] for d in ex[2:4]] == ["Vegetarisch", "Vegetarisch"]
+    assert ex[-1]["lines"][0] == "Hirschragout" and ex[-1]["price"] == "23,90 €"
+    assert menus.parse_menucard_extras(html, date(2026, 12, 16)) is None     # alte Karte nicht zeigen
+    assert menus.parse_menucard_extras("<html></html>", date(2026, 12, 15)) is None
