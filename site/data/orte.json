@@ -1,0 +1,125 @@
+{
+  "_info": [
+    "Feste Orte für die Karte. Von Hand gepflegt – der Scraper ändert diese Datei nicht.",
+    "maerkte: days = Wochentage (1 = Montag … 7 = Sonntag), from/to = Uhrzeit. Fällt auf Feiertage aus.",
+    "apotheken: Koordinaten der Villacher Apotheken; der Name muss wie im Bereitschaftskalender geschrieben sein.",
+    "Koordinaten: Google Maps → Rechtsklick auf den Ort → die Zahlen anklicken (dann sind sie kopiert)."
+  ],
+  "maerkte": [
+    {
+      "name": "Villacher Wochenmarkt",
+      "where": "Burgplatz / Draulände",
+      "lat": 46.616,
+      "lon": 13.84427,
+      "days": [
+        3,
+        6
+      ],
+      "from": "07:00",
+      "to": "13:00",
+      "note": "nicht an Feiertagen und in der Kirchtagswoche",
+      "url": "https://villach.at/stadt-erleben/freizeit/maerkte-in-villach/wochenmarkt"
+    },
+    {
+      "name": "Biobauernmarkt",
+      "where": "Hans-Gasser-Platz",
+      "lat": 46.61235,
+      "lon": 13.8441,
+      "days": [
+        5
+      ],
+      "from": "08:00",
+      "to": "14:30",
+      "note": "nicht an Feiertagen",
+      "url": "https://villach.at/stadt-erleben/freizeit/maerkte-in-villach/biobauernmarkt"
+    }
+  ],
+  "parken": [
+    {
+      "name": "Parkgarage Bahnhofplatz",
+      "address": "Bahnhofplatz 10, 9500 Villach",
+      "lat": 46.61766,
+      "lon": 13.84788,
+      "url": "https://villach.at/parkhaeuser"
+    },
+    {
+      "name": "Altstadtgarage Nikolai (CCV)",
+      "address": "Nikolaigasse 14, 9500 Villach",
+      "lat": 46.61543,
+      "lon": 13.85119,
+      "url": "https://villach.at/parkhaeuser"
+    },
+    {
+      "name": "Parkhaus Zentrum",
+      "address": "Hausergasse 13, 9500 Villach",
+      "lat": 46.61126,
+      "lon": 13.84878,
+      "url": "https://www.contipark.at/de/parken/villach/parkhaus-zentrum/"
+    },
+    {
+      "name": "Interspar-Tiefgarage",
+      "address": "Ringmauergasse 9, 9500 Villach",
+      "lat": 46.61439,
+      "lon": 13.84284,
+      "url": "https://www.contipark.at/de/parken/villach/tiefgarage-interspar-villach/"
+    }
+  ],
+  "apotheken": {
+    "Flora-Apotheke": [
+      46.62978,
+      13.82559
+    ],
+    "Obere Apotheke": [
+      46.6127,
+      13.84577
+    ],
+    "Leonhard-Apotheke": [
+      46.62114,
+      13.86042
+    ],
+    "Lind-Apotheke": [
+      46.62028,
+      13.84308
+    ],
+    "Engel-Apotheke": [
+      46.61755,
+      13.84864
+    ],
+    "Völkendorf-Apotheke": [
+      46.61032,
+      13.83607
+    ],
+    "Drau Apotheke": [
+      46.61216,
+      13.85608
+    ],
+    "Apotheke Landskron": [
+      46.63539,
+      13.88339
+    ],
+    "St. Martin Apotheke": [
+      46.6178,
+      13.83191
+    ],
+    "Marien-Apotheke": [
+      46.60383,
+      13.86837
+    ],
+    "Sonnen Apotheke": [
+      46.59855,
+      13.83897
+    ],
+    "Kreis-Apotheke": [
+      46.61432,
+      13.84725
+    ],
+    "Perau Apotheke": [
+      46.60445,
+      13.84336
+    ],
+    "Wulfenia Apotheke": [
+      46.61212,
+      13.84363
+    ]
+  }
+}
