@@ -199,7 +199,17 @@
       "url": "https://josef-villach.at/wp-content/uploads/2024/07/Mittagsmenue.jpg",
       "image": true,
       "_info": "Menü steht nur als Bild auf der Website -> Texterkennung. Wird nur gezeigt, wenn das Bild zur aktuellen Woche passt.",
-      "link": "https://josef-villach.at/index.php/mittagsmenue/"
+      "link": "https://josef-villach.at/index.php/mittagsmenue/",
+      "ocr_crop": [
+        0,
+        0.1,
+        0.4,
+        1
+      ],
+      "ocr_scale": 3,
+      "short_days": true,
+      "menu_price": "um nur\\s*(\\d{1,2},\\d{1,2})",
+      "skip": "^(Bitte w|Hausgemacht|Grie|oder$|Fritt|Gemischt)"
     },
     {
       "id": "mw",
