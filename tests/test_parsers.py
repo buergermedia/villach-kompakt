@@ -708,3 +708,31 @@ def test_lokale_gleiche_adresse_werden_zusammengefuehrt():
     out = apply_overrides(out, {"INTERSPAR-Restaurant Villach": {"name": "INTERSPAR-Restaurant (Innenstadt & ATRIO)"}})
     assert any(x["name"] == "INTERSPAR-Restaurant (Innenstadt & ATRIO)" for x in out)
 
+
+
+def test_grossbuchstaben_werden_lesbar():
+    assert menus._fix_caps("SZECHUAN-HUHN MIT GEBRATENEN NUDELN") == "Szechuan-Huhn mit gebratenen Nudeln"
+    assert menus._fix_caps("Pasta mit Pesto") == "Pasta mit Pesto"  # normale Schreibung bleibt
+
+
+def test_tageskarte_mit_ausgeschriebenem_datum():
+    lines = ["Tagesempfehlungen", "Montag, 14. Dezember 2026", "***", "Kürbis-Lasagne", "dazu Salat 15,50",
+             "Saisonales", "Blutwurst € 17,20"]
+    cfg = {"name": "G", "mode": "daily", "drop_head": True, "stop": "^Saisonales"}
+    r = menus.parse_weekly(lines, date(2026, 12, 14), cfg)
+    assert r["status"] == "menu" and r["dishes"][0]["price"] == "15,50 €" and len(r["dishes"]) == 1
+    assert menus.parse_weekly(lines, date(2026, 12, 15), cfg)["status"] is None
+
+
+def test_pdf_link_ueber_beschriftung():
+    page = ('<a href="/_files/ugd/abc.pdf" aria-label="SPEISEKARTE ÖFFNEN">x</a>'
+            '<a data-testid="linkElement" href="https://x.at/_files/ugd/def.pdf"><span>AKTUELLES WOCHENMENÜ</span></a>')
+    assert menus._find_link(page, "https://x.at/k", None, "WOCHENMEN", "PDF") == "https://x.at/_files/ugd/def.pdf"
+
+
+def test_bilder_im_reiter_und_feiertag():
+    page = ('<div data-tab-id="1"><img src="/a.jpg"></div>'
+            '<div data-tab-id="2"><img src="/w1.jpg"><img src="https://x.at/w2.jpg"></div>')
+    assert menus._images_in(page, "https://x.at/", '[data-tab-id="2"]') == ["https://x.at/w1.jpg", "https://x.at/w2.jpg"]
+    lines = ["Mittagsmenü 07.12.2026-11.12.2026", "Dienstag", "Schönen Feiertag !", "Mittwoch", "Suppe"]
+    assert menus.parse_weekly(lines, date(2026, 12, 8), {"name": "M"})["status"] == "ruhetag"
