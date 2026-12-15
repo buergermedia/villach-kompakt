@@ -38,5 +38,9 @@
   },
   "INTERSPAR-Restaurant Villach, ATRIO": {
     "hide": true
+  },
+  "Grubers in the City": {
+    "lat": 46.615,
+    "lon": 13.84771
   }
 }
