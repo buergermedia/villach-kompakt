@@ -358,3 +358,9 @@ a.brand { color: inherit; text-decoration: none; display: flex; align-items: cen
 .theme-btn:hover { border-color: var(--gold); }
 .theme-btn .ti { display: inline-flex; line-height: 1; }
 @media (max-width: 340px) { .theme-btn .tl { display: none; } }
+
+/* Vegetarisch-Markierung und Apotheken-Kachel */
+.veg { margin-right: 4px; font-size: .95em; }
+#t-apotheke { border-left: 4px solid var(--ok); }
+#t-apotheke .tile-head { cursor: default; }
+.tile-sub.small { font-size: 12px; opacity: .8; margin-top: 8px; }
