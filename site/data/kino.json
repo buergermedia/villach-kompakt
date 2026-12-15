@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:57+01:00",
+ "updated": "2026-12-15T17:16+01:00",
  "data": {
   "cinemas": [
    {
@@ -19,21 +19,6 @@
    }
   ],
   "shows": [
-   {
-    "date": "2026-12-15",
-    "cinema": "Cineplexx Villach",
-    "title": "Asterix und das Königreich Nubien",
-    "times": [
-     {
-      "t": "17:00",
-      "tag": null
-     }
-    ],
-    "runtime": 88,
-    "genre": "Animation/Zeichentrick",
-    "rating": "jugendfrei",
-    "url": "https://www.cineplexx.at/film/asterix-und-das-königreich-nubien"
-   },
    {
     "date": "2026-12-15",
     "cinema": "Cineplexx Villach",

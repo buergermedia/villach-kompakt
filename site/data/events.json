@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T16:57+01:00",
+ "updated": "2026-12-15T17:16+01:00",
  "data": {
   "upcoming": [
    {
@@ -68,19 +68,6 @@
     "recurring": true
    },
    {
-    "title": "Girls Day im JUZ",
-    "location": "Jugendzentrum der Stadt Villach",
-    "address": "Gerbergasse 29, 9500 Villach",
-    "town": null,
-    "time": "15:00",
-    "end_time": "17:00",
-    "url": "https://villach.at/jugendzentrum",
-    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJhNHg2dHhvcTB0ZWwxOTBvM3RrZDBtcmh3YTJyIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiR2lybHMgRGF5LmpwZWdcIjsgZmlsZW5hbWUqPVVURi04JydHaXJscyUyMERheS5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--b35037fa01ab12bcb83c96b7003888e726eb680d/Girls%20Day.jpeg",
-    "source": "Stadt Villach",
-    "date": "2026-12-15",
-    "recurring": true
-   },
-   {
     "title": "Winterzeit im Café Gl.u.eck",
     "location": "Evangelisches Pfarramt Villach Stadtpark",
     "address": "Wilhelm-Hohenheimstraße 3, UG, 9500 Villach",
@@ -89,6 +76,19 @@
     "end_time": null,
     "url": "https://www.diakonie.at/unsere-angebote-und-einrichtungen/cafe-gl.u.eck",
     "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJtejR4Ym16eGI4Znhod2U5aW00Zjd3dmVsamI1IiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiV2ludGVyY2FmZSAyMDI2LTIwMjcuanBlZ1wiOyBmaWxlbmFtZSo9VVRGLTgnJ1dpbnRlcmNhZiVDMyVBOSUyMDIwMjYtMjAyNy5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--5647175e2e2ddaee3fd4fe8eac8cccb2c36f8ed7/Wintercaf%C3%A9%202026-2027.jpeg",
+    "source": "Stadt Villach",
+    "date": "2026-12-15",
+    "recurring": true
+   },
+   {
+    "title": "Girls Day im JUZ",
+    "location": "Jugendzentrum der Stadt Villach",
+    "address": "Gerbergasse 29, 9500 Villach",
+    "town": null,
+    "time": "15:00",
+    "end_time": "17:00",
+    "url": "https://villach.at/jugendzentrum",
+    "image": "https://data.region-villach.at/rails/active_storage/disk/eyJfcmFpbHMiOnsiZGF0YSI6eyJrZXkiOiJhNHg2dHhvcTB0ZWwxOTBvM3RrZDBtcmh3YTJyIiwiZGlzcG9zaXRpb24iOiJpbmxpbmU7IGZpbGVuYW1lPVwiR2lybHMgRGF5LmpwZWdcIjsgZmlsZW5hbWUqPVVURi04JydHaXJscyUyMERheS5qcGVnIiwiY29udGVudF90eXBlIjoiaW1hZ2UvanBlZyIsInNlcnZpY2VfbmFtZSI6ImxvY2FsIn0sInB1ciI6ImJsb2Jfa2V5In19--b35037fa01ab12bcb83c96b7003888e726eb680d/Girls%20Day.jpeg",
     "source": "Stadt Villach",
     "date": "2026-12-15",
     "recurring": true
