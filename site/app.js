@@ -92,7 +92,7 @@
     const h = +nowHM().slice(0, 2);
     const greet = h < 11 ? "Guten Morgen" : h < 14 ? "Mahlzeit" : h < 18 ? "Schönen Nachmittag" : "Guten Abend";
     $("#hello").innerHTML = `<div><h1>${greet}, Villach!</h1><p>${fmtDate(TODAY, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div><div id="wx"></div>`;
-    const [mn, ev, ki, sp, tr, nw, gs, wx, ap] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather", "apotheke"].map(load));
+    const [mn, ev, ki, sp, tr, nw, gs, wx, ap, fu] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather", "apotheke", "sprit"].map(load));
     drawWeather(wx);
     const tiles = [];
 
@@ -123,6 +123,10 @@
     // Apotheken-Bereitschaft: Dienst eines Tages läuft bis 8 Uhr am Folgetag
     const apo = pharmacyTile(ap);
     if (apo) tiles.push(apo);
+
+    // Spritpreise (E-Control): günstigste Tankstellen für Diesel und Super
+    const fuel = fuelTile(fu);
+    if (fuel) tiles.push(fuel);
 
     // Events heute
     if (ev) {
@@ -204,6 +208,41 @@
         <p class="tile-sub small">Angaben ohne Gewähr · Apothekenruf <a href="tel:1455">1455</a> ·
           <a href="https://www.apothekerkammer.at" target="_blank" rel="noopener">Apothekerkammer</a> ·
           Quelle: <a href="https://www.perauapotheke.at/apothekenbereitschaft" target="_blank" rel="noopener">Bereitschaftskalender</a></p>
+      </div>
+    </section>`;
+  }
+
+  // Spritpreise: je Sorte die günstigsten Tankstellen, mit „jetzt offen“ nach den Öffnungszeiten
+  function stationOpen(s) {
+    const day = ["SO", "MO", "DI", "MI", "DO", "FR", "SA"][new Date(TODAY + "T12:00:00").getDay()];
+    const h = (s.hours || {})[day];
+    if (!h || !h[0] || !h[1]) return null;               // unbekannt
+    const [from, to] = h, now = nowHM();
+    if (from === to) return from === "00:00" && to === "00:00" ? false : true;
+    return to > from ? now >= from && now < to : now >= from || now < to;
+  }
+  function fuelTile(fu) {
+    const d = fu && fu.data;
+    if (!d || !(d.DIE || []).length && !(d.SUP || []).length) return "";
+    const euro = (p) => p.toFixed(3).replace(".", ",") + " €";
+    const col = (key, label) => {
+      const list = d[key] || [];
+      if (!list.length) return "";
+      const rows = list.slice(0, 3).map((s) => {
+        const op = stationOpen(s);
+        const maps = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`;
+        return `<li class="${op === false ? "closed" : ""}"><b>${euro(s.price)}</b>
+          <span><a href="${maps}" target="_blank" rel="noopener">${esc(s.name)}</a> · ${esc(s.address.replace(/, 95\d\d Villach$/i, ""))}${op === false ? " · jetzt zu" : ""}</span></li>`;
+      }).join("");
+      return `<div class="fuel-col"><p class="tile-lead">${label} <b>ab ${euro(list[0].price)}</b></p><ul class="mini">${rows}</ul></div>`;
+    };
+    const at = fu.updated ? new Date(fu.updated).toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" }) : "";
+    return `<section class="tile" id="t-sprit">
+      <div class="tile-head"><span>⛽ Sprit in Villach</span></div>
+      <div class="tile-body">
+        <div class="fuel-cols">${col("DIE", "Diesel")}${col("SUP", "Super 95")}</div>
+        <p class="tile-sub small">${at ? `Stand ${at} Uhr · ` : ""}ohne Gewähr · Quelle:
+          <a href="https://www.spritpreisrechner.at" target="_blank" rel="noopener">E-Control Spritpreisrechner</a></p>
       </div>
     </section>`;
   }

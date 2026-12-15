@@ -390,3 +390,12 @@ html[data-theme="dark"] #map .leaflet-tile-pane { filter: invert(1) hue-rotate(1
 .mp-sub { color: #666; font-size: 12px; }
 .mp-links a { font-weight: 600; }
 .maplink { margin-left: 10px; text-decoration: none; }
+
+/* Spritpreise */
+#t-sprit { border-left: 4px solid var(--gold); }
+#t-sprit .tile-head { cursor: default; }
+.fuel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .fuel-cols { grid-template-columns: 1fr; gap: 4px; } }
+.fuel-col .tile-lead { margin-bottom: 4px; }
+.fuel-col .mini li.closed { opacity: .5; }
+.fuel-col .mini a { color: inherit; }
