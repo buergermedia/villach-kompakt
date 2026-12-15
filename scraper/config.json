@@ -189,6 +189,18 @@
       "menu_price": "Mittagsmenü\\s*€\\s*(\\d+,\\d{2})"
     },
     {
+      "id": "josef",
+      "type": "weekly",
+      "name": "Josef Villach",
+      "address": "Treffner Straße 100, 9500 Villach",
+      "lat": 46.63289,
+      "lon": 13.85645,
+      "website": "https://josef-villach.at",
+      "url": "https://josef-villach.at/index.php/mittagsmenue/",
+      "image_link": "Mittagsmenue",
+      "_info": "Menü steht nur als Bild auf der Website -> Texterkennung. Wird nur gezeigt, wenn das Bild zur aktuellen Woche passt."
+    },
+    {
       "id": "mittag_at",
       "type": "mittag_at",
       "url": "https://www.mittag.at/a/villach",
