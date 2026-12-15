@@ -578,6 +578,8 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
               link (Seite, die verlinkt wird, wenn url direkt eine Datei ist),
               pdf_layout ("grid" = Plakat mit Tageskürzeln links, grid_columns 1|2, grid_stop;
                           "columns" = zweispaltige Tageskarte)
+              extras_url (Seite mit zusätzlichen Tagesgerichten im „menucard“-Format, z. B. Augustin),
+              extras_title (Überschrift dafür, Standard „Tagesempfehlungen“)
     """
     hint, ocr = cfg["url"], False
     if cfg.get("image_in"):
@@ -624,14 +626,52 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
         if ocr or cfg.get("pdf_layout"):  # gelesener Text ins Protokoll, damit man Lesefehler sieht
             print("    | " + " / ".join(l for l in lines[:45] if l)[:1800])
         return []
+    extras = None
+    if cfg.get("extras_url"):            # zusätzliche Tagesgerichte neben dem Menü (eigene Seite)
+        try:
+            ex = parse_menucard_extras(fetch.text(cfg["extras_url"]), today)
+            if ex:
+                extras = {"title": cfg.get("extras_title", "Tagesempfehlungen"), "url": cfg["extras_url"], "dishes": ex}
+        except Exception as e:  # Zusatz darf das Menü nie verhindern
+            print(f"  {cfg['name']}: Zusatzkarte nicht lesbar ({e})")
     return [{
         "name": cfg["name"], "address": cfg.get("address"), "town": cfg.get("town", "Villach"),
         "lat": cfg.get("lat"), "lon": cfg.get("lon"), "status": res["status"],
         "dishes": res["dishes"], "menu_price": res.get("menu_price"),
+        **({"extras": extras} if extras else {}),
         "source": cfg.get("source_label", "Website des Lokals"), "source_url": cfg.get("link", cfg["url"]),
         "website": cfg.get("website") or homepage(cfg["url"]),
         **({"ocr": True} if ocr else {}),
     }]
+
+
+def parse_menucard_extras(html: str, today: date) -> list[dict] | None:
+    """Zusatzkarte im Format „menucard“ (WordPress-Theme, z. B. Augustin „Tagesempfehlungen“).
+
+    Gilt nur, wenn die Überschrift das heutige Datum nennt („… am 15.12.2026“). Kategorien
+    („Aus dem Suppentopf“, „Vegetarisch“ …) werden zum Label der folgenden Gerichte.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    items = soup.select(".menucard-list .menucard-item")
+    if not items:
+        return None
+    dated, group, out = None, None, []
+    for it in items:
+        cls = it.get("class") or []
+        title = clean((it.select_one(".title") or it).get_text(" "))
+        if "category" in cls:
+            m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", title)
+            if m:
+                dated = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                continue
+            group = title or None
+        elif "meal" in cls and title:
+            desc = clean((it.select_one(".description") or BeautifulSoup("", "html.parser")).get_text(" "))
+            price = find_price(clean((it.select_one(".prices") or BeautifulSoup("", "html.parser")).get_text(" ")))
+            out.append({"label": group, "lines": [title, desc] if desc else [title], "price": price})
+    if dated != today:
+        return None                      # alte oder undatierte Karte nicht zeigen
+    return out or None
 
 
 def homepage(url: str | None) -> str | None:
