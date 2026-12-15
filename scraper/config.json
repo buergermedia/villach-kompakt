@@ -10,7 +10,8 @@
       "lon": 13.836,
       "website": "https://gut-essen-trinken.at/das-augustin-atrio-villach/",
       "url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
-      "selector": ".menucard-list"
+      "selector": ".menucard-list",
+      "extras_url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/tagesempfehlungen/"
     },
     {
       "id": "zauchnerwirt",
@@ -505,6 +506,18 @@
     "fuels": ["DIE", "SUP"],
     "top": 5,
     "radius_km": 8
+  },
+  "warnungen": {
+    "_info": "Amtliche Wetterwarnungen von GeoSphere Austria (CC BY 4.0) für die Gemeinde, in der point [Breite, Länge] liegt.",
+    "point": [46.6143, 13.8463]
+  },
+  "notdienst": {
+    "_info": "Hausärztlicher Wochenend- und Feiertagsdienst der Ärztekammer für Kärnten. sprengel id = Nummer der Diensteinteilung (…/einteilung/<id>), column = Spalte bei Sprengeln mit mehreren Gebieten. days = wie weit voraus.",
+    "sprengel": [
+      {"id": 16, "name": "Villach Süd", "column": 0},
+      {"id": 15, "name": "Villach Nord / Wernberg", "column": 0}
+    ],
+    "days": 14
   },
   "apotheke": {
     "url": "https://www.perauapotheke.at/apothekenbereitschaft",

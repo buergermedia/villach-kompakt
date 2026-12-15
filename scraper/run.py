@@ -4,6 +4,7 @@ Aufruf:
     python scraper/run.py            # alles
     python scraper/run.py menus      # nur Mittagsmenüs
     python scraper/run.py events kino news sport traffic youtube apotheke
+    python scraper/run.py sprit warnungen notdienst
 
 Fällt eine Quelle aus, bleiben ihre letzten guten Daten erhalten; der Fehler steht in status.json.
 """
@@ -17,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
-from sources import apotheke, info, kino, menus, sport, sprit, weather  # noqa: E402
+from sources import apotheke, info, kino, menus, notdienst, sport, sprit, warnungen, weather  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
@@ -26,7 +27,7 @@ CFG = read_json(Path(__file__).parent / "config.json")
 
 def _fill(dst: dict, src: dict) -> None:
     """Fehlende Angaben (Koordinaten, Adresse, Menüpreis) aus der zweiten Quelle ergänzen."""
-    for f in ("lat", "lon", "address", "menu_price", "website"):
+    for f in ("lat", "lon", "address", "menu_price", "website", "extras"):
         if not dst.get(f) and src.get(f):
             dst[f] = src[f]
 
@@ -252,7 +253,7 @@ def run_simple(name: str, fn, cfg, f, today, status, filename: str):
 
 
 def main(argv: list[str]) -> int:
-    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube", "apotheke", "sprit"}
+    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube", "apotheke", "sprit", "warnungen", "notdienst"}
     today = now().date()
     f = Fetcher()
     status_all = read_json(DATA / "status.json", {}) or {}
@@ -269,6 +270,10 @@ def main(argv: list[str]) -> int:
         run_simple("apotheke", apotheke.fetch_pharmacy, CFG.get("apotheke", {}), f, today, status, "apotheke.json")
     if "sprit" in parts:
         run_simple("sprit", sprit.fetch_fuel, CFG.get("sprit", {}), f, today, status, "sprit.json")
+    if "warnungen" in parts:
+        run_simple("warnungen", warnungen.fetch_warnings, CFG.get("warnungen", {}), f, today, status, "warnungen.json")
+    if "notdienst" in parts:
+        run_simple("notdienst", notdienst.fetch_doctors, CFG.get("notdienst", {}), f, today, status, "notdienst.json")
     if "events" in parts:
         run_simple("events", info.fetch_events, CFG["events"], f, today, status, "events.json")
     if "kino" in parts:
