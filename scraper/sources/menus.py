@@ -122,9 +122,9 @@ def _header(l: str):
 def _week_ok(text: str, today: date) -> bool | None:
     """Prüft Wochen-Hinweise im Dokument. True/False, oder None wenn es keine gibt."""
     t = text.lower()
-    m = re.search(r"(?<![a-z])kw[\s_-]*(\d{1,2})(?!\d)", t)
-    if m:
-        return int(m.group(1)) == today.isocalendar().week
+    m = re.search(r"(?<![a-z])kw[\s_-]*(\d{1,2}(?:\s*[_/+&,-]\s*\d{1,2})*)(?!\d)", t)
+    if m:  # auch "KW 50/51" bzw. Dateiname "…_KW_50_51_…" (Plan für zwei Wochen)
+        return today.isocalendar().week in [int(x) for x in re.findall(r"\d{1,2}", m.group(1))]
     m = re.search(r"(\d{1,2})[./ ](\d{1,2})[./ ](\d{2,4})\D{0,25}?(?:-|–|bis)\D{0,25}?(\d{1,2})[./ ](\d{1,2})[./ ](\d{2,4})", t)
     if m:
         y1, y2 = (int(m.group(3)), int(m.group(6)))
@@ -155,6 +155,19 @@ def parse_weekly(lines: list[str], today: date, cfg: dict, hint: str = "") -> di
     # Leerzeilen aus dem HTML sind meist nur Layout; Gerichte trennen die Karten mit ***, ~~~ oder Bezeichnungen
     skip = re.compile(cfg["skip"], re.I) if cfg.get("skip") else None
     lines = [_unspace(l) for l in lines if l and not (skip and skip.search(l))]
+    if cfg.get("short_days"):  # "Di 15.12." / OCR "Ds 15,12" -> "Dienstag 15.12." (Wochentag aus dem Datum)
+        def _short(l: str) -> str:
+            m = re.match(r"^[A-Za-z]{0,3}\.?\s*(\d{1,2})\s?[.,]\s?(\d{1,2})\.?(?=\s|$)(.*)$", l)
+            if not m:
+                return l
+            try:
+                d = date(today.year, int(m.group(2)), int(m.group(1)))
+            except ValueError:  # unleserliche Überschrift ("Di 15.17"): beendet trotzdem den Tag davor
+                return "§§" if len(l) < 14 else l
+            if abs((d - today).days) > 180:  # Jahreswechsel
+                d = d.replace(year=today.year + (1 if d < today else -1))
+            return f"{WD[d.weekday()].capitalize()} {d.day}.{d.month}. {m.group(3).strip()}".strip()
+        lines = [_short(l) for l in lines]
     stop = re.compile(cfg["stop"], re.I) if cfg.get("stop") else None
     full = "\n".join(lines)
     menu_price = None
@@ -197,7 +210,7 @@ def parse_weekly(lines: list[str], today: date, cfg: dict, hint: str = "") -> di
             return {"status": None, "reason": "Woche der Karte nicht bestätigt"}
     body = [rest] if rest else []
     for l in lines[start + 1:]:
-        if l and (_header(l) or (stop and stop.search(l))):
+        if l and (_header(l) or l == "§§" or (stop and stop.search(l))):
             break
         body.append(l)
     text = " ".join(l for l in body if l)
@@ -228,14 +241,15 @@ def _ocr_fix(text: str) -> list[str]:
         l = re.sub(r"(?<=\d)[ ]?[,.][ ]?(?=\d{2}\b(?![.\d]))", ",", l)  # "9 . 90" -> "9,90", Datum "14.12." bleibt
         l = re.sub(r"\b(?:EUR|Eur|E)\s*(?=\d+,\d{2}\b)", "€ ", l)     # "E 9,90" -> "€ 9,90"
         l = re.sub(r"\s{2,}", " ", l).strip(" .:-_~*")
-        if len(re.findall(r"[A-Za-zÄÖÜäöüß]", l)) >= 2 or re.search(r"\d+,\d{2}", l):
+        if len(re.findall(r"[A-Za-zÄÖÜäöüß]", l)) >= 2 or re.search(r"\d+,\d{2}|\d{1,2}\.\d{1,2}\.", l):
             out.append(l)
         elif not l:
             out.append("")
     return out
 
 
-def ocr_image_text(data: bytes) -> str:
+def ocr_image_text(data: bytes, crop: list[float] | None = None, scale: float = 1) -> str:
+    """crop = [links, oben, rechts, unten] als Anteile (0..1); scale vergrößert kleine Bilder."""
     import os
     import tempfile
 
@@ -243,6 +257,18 @@ def ocr_image_text(data: bytes) -> str:
         src = os.path.join(d, "bild")
         with open(src, "wb") as fh:
             fh.write(data)
+        if crop or scale != 1:
+            from PIL import Image, ImageOps
+
+            im = Image.open(src)
+            if crop:
+                w, h = im.size
+                im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
+            im = ImageOps.grayscale(im)
+            if scale != 1:
+                im = im.resize((int(im.width * scale), int(im.height * scale)), Image.LANCZOS)
+            src = os.path.join(d, "bild.png")
+            im.save(src)
         _run(["tesseract", src, os.path.join(d, "out"), "-l", "deu", "--psm", "4"])
         with open(os.path.join(d, "out.txt"), encoding="utf-8") as fh:
             return fh.read()
@@ -579,7 +605,8 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
 
             img_url = urljoin(cfg["url"], m.group(1).replace("&amp;", "&"))
             hint = img_url
-        lines, ocr = _ocr_fix(ocr_image_text(fetch.bytes(img_url))), True
+        lines = _ocr_fix(ocr_image_text(fetch.bytes(img_url), cfg.get("ocr_crop"), cfg.get("ocr_scale", 1)))
+        ocr = True
     elif cfg.get("pdf_link") or cfg.get("pdf_label"):
         from urllib.parse import unquote
 
