@@ -4,7 +4,7 @@ name: Daten aktualisieren & veröffentlichen
 
 on:
   schedule:
-    - cron: "5 8,9,10 * * 1-5"   # Mo–Fr ca. 9:05, 10:05, 11:05 Uhr: alles inkl. Mittagsmenüs
+    - cron: "17 6-10 * * 1-5"    # Mo–Fr stündlich ca. 7:17–11:17 Uhr: alles inkl. Mittagsmenüs (nicht zur vollen Stunde, da verspätet GitHub geplante Läufe am stärksten)
     - cron: "0 5,14,18 * * *"    # täglich früh, nachmittags, abends: Events, Kino, Verkehr, News, Sport, Apotheke, Ärztedienst
     - cron: "40 21 * * *"        # täglich ca. 22:40 Uhr: Sport (Tabelle nach den Abendspielen)
     - cron: "0 17 * * 0"         # Sonntag ca. 18 Uhr: Mittagsmenüs der neuen Woche (Vorschau)
