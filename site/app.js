@@ -885,9 +885,9 @@
   setInterval(refreshTime, 5 * 60 * 1000);
   document.addEventListener("visibilitychange", refreshTime);
 
-  // ------------------------------------------------------------------ Karte (Leaflet + basemap.at)
+  // ------------------------------------------------------------------ Karte (Leaflet + OSM/CARTO, Luftbild basemap.at)
   // Leaflet liegt im eigenen Repository (vendor/leaflet) und wird erst beim Öffnen des Reiters geladen.
-  // Grundkarte: basemap.at (Verwaltungsgrundkarte Österreich, frei nutzbar, Namensnennung Pflicht).
+  // Grundkarten mit Umschalter rechts oben; die Wahl wird im Browser gemerkt. Quellenangabe ist jeweils Pflicht.
   let map = null, mapFocus = null, meMarker = null;
   const mapLayers = {};
   const mapMarkers = {};          // Lokalname -> Marker (für „🗺 Karte“ auf den Menükarten)
@@ -915,10 +915,26 @@
     try { await leaflet(); } catch (e) { $("#map-meta").textContent = "Karte konnte nicht geladen werden."; return; }
     const [mn, ap, orte] = await Promise.all(["menus", "apotheke", "orte"].map(load));
     map = L.map("map", { zoomControl: true, attributionControl: true }).setView([46.6143, 13.8463], 15);
-    L.tileLayer("https://mapsneu.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png", {
-      maxZoom: 19, minZoom: 9,
-      attribution: 'Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a>',
-    }).addTo(map);
+    // Grundkarten: CARTO Voyager (OSM-Daten, ruhig; im Dunkelmodus „Dark Matter“), OSM Standard, Luftbild (basemap.at)
+    const OSM = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende';
+    const dark = document.documentElement.dataset.theme === "dark" ||
+      (document.documentElement.dataset.theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const bases = {
+      "Stadtplan": L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/${dark ? "dark_all" : "voyager"}/{z}/{x}/{y}{r}.png`, {
+        maxZoom: 20, minZoom: 9, subdomains: "abcd",
+        attribution: `${OSM} &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>`,
+      }),
+      "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, minZoom: 9, attribution: OSM,
+      }),
+      "Luftbild": L.tileLayer("https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg", {
+        maxZoom: 19, minZoom: 9,
+        attribution: 'Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a>',
+      }),
+    };
+    (bases[store.get("mapBase", "Stadtplan")] || bases.Stadtplan).addTo(map);
+    L.control.layers(bases, null, { position: "topright" }).addTo(map);
+    map.on("baselayerchange", (e) => store.set("mapBase", e.name));
     ["mittag", "apotheke", "markt", "parken"].forEach((k) => (mapLayers[k] = L.layerGroup().addTo(map)));
 
     // Mittag: heute (sonst nächster Tag mit Menüs)
