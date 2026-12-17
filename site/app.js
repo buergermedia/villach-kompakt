@@ -53,6 +53,15 @@
     if (!loaded[tab]) { loaded[tab] = true; RENDER[tab](); }
     else if (tab === "karte") mapShown();
     window.scrollTo({ top: 0 });
+    countView(tab);
+  }
+  // Besucherzählung (GoatCounter, ohne Cookies): jeder Reiter zählt als eigene Seite, z. B. „/mittag“.
+  // Das Skript lädt asynchron – bis es da ist, ein paar Mal kurz warten.
+  function countView(tab, tries = 0) {
+    const gc = window.goatcounter;
+    if (gc && typeof gc.count === "function") {
+      try { gc.count({ path: "/" + tab, title: document.title + " – " + tab }); } catch (e) { /* Zählung darf nie stören */ }
+    } else if (tries < 20) setTimeout(() => countView(tab, tries + 1), 500);
   }
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
 
