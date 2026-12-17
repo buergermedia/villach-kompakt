@@ -369,9 +369,11 @@ a.brand { color: inherit; text-decoration: none; display: flex; align-items: cen
 #map { height: calc(100vh - 210px); min-height: 380px; border-radius: var(--radius); border: 1px solid var(--line);
   overflow: hidden; background: var(--card2); z-index: 0; }
 .map-chips { margin-bottom: 10px; }
-/* Dunkelmodus: eigene dunkle Grundkarte (CARTO Dark Matter) statt Farbumkehr; Umschalter passend einfärben */
+/* Dunkelmodus: Stadtpläne abdunkeln (Luftbild bleibt unverändert); Umschalter passend einfärben */
+html[data-theme="dark"] #map .tiles-dimmable { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
 html[data-theme="dark"] #map .leaflet-control-layers { background: var(--card); color: var(--cream); }
 @media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] #map .tiles-dimmable { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
   html[data-theme="auto"] #map .leaflet-control-layers { background: var(--card); color: var(--cream); }
 }
 .pin { display: grid; place-items: center; }
