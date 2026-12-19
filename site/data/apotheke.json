@@ -1,0 +1,53 @@
+{
+ "updated": "2026-12-19T15:29+01:00",
+ "data": [
+  {
+   "date": "2026-12-18",
+   "name": "Engel-Apotheke",
+   "address": "Bahnhofstraße 17, 9500 Villach",
+   "phone": "+43 4242 24472"
+  },
+  {
+   "date": "2026-12-19",
+   "name": "Völkendorf-Apotheke",
+   "address": "Völkendorfer Straße 23, 9500 Villach",
+   "phone": "+43 4242 55966"
+  },
+  {
+   "date": "2026-12-20",
+   "name": "Drau Apotheke",
+   "address": "Ossiacher Zeile 45, 9500 Villach",
+   "phone": "+43 4242 28464"
+  },
+  {
+   "date": "2026-12-21",
+   "name": "Apotheke Landskron",
+   "address": "Ossiacher Straße 34, 9500 Villach",
+   "phone": "+43 4242 41988"
+  },
+  {
+   "date": "2026-12-22",
+   "name": "St. Martin Apotheke",
+   "address": "St. Martiner Straße 44, 9500 Villach",
+   "phone": "+43 4242 59512"
+  },
+  {
+   "date": "2026-12-23",
+   "name": "Marien-Apotheke",
+   "address": "Maria-Gailer-Straße 36, 9500 Villach",
+   "phone": "+43 4242 31393"
+  },
+  {
+   "date": "2026-12-24",
+   "name": "Sonnen Apotheke",
+   "address": "Kärntner Straße 11, 9500 Villach",
+   "phone": "+43 4242 35350"
+  },
+  {
+   "date": "2026-12-25",
+   "name": "Kreis-Apotheke",
+   "address": "Hauptplatz, 9500 Villach",
+   "phone": "9 04242 / 24118"
+  }
+ ]
+}

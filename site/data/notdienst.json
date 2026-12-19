@@ -1,0 +1,179 @@
+{
+ "updated": "2026-12-19T19:35+01:00",
+ "data": {
+  "days": [
+   {
+    "date": "2026-12-19",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": "Helga Truschner",
+      "phone": "06645049742",
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": "Grazyna Gosch",
+      "phone": "06649264417",
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2026-12-20",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": "Helga Truschner",
+      "phone": "06645049742",
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": "Violeta Lorenz",
+      "phone": "06642144347",
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2026-12-24",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2026-12-25",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2026-12-26",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2026-12-27",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": "Martina Maria Putz",
+      "phone": null,
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": "Eva Maria Woehry-Fiedler",
+      "phone": null,
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2026-12-31",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2027-01-01",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     }
+    ]
+   },
+   {
+    "date": "2027-01-02",
+    "doctors": [
+     {
+      "area": "Villach Süd",
+      "name": null,
+      "phone": null,
+      "from": 8,
+      "to": 18
+     },
+     {
+      "area": "Villach Nord / Wernberg",
+      "name": "Grazyna Gosch",
+      "phone": null,
+      "from": 8,
+      "to": 18
+     }
+    ]
+   }
+  ],
+  "errors": []
+ }
+}

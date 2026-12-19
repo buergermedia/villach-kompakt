@@ -1,0 +1,259 @@
+{
+ "menu:mittag_at": {
+  "ok": true,
+  "count": 17,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:villach_stadtmarketing": {
+  "ok": true,
+  "count": 7,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "events": {
+  "ok": true,
+  "count": 67,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "traffic": {
+  "ok": true,
+  "count": 11,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "news": {
+  "ok": true,
+  "count": 40,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "menu:augustin_atrio": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:zauchnerwirt": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:inside": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:frierss": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:stadtschenke": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:748": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:bacherwirt": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:stadtwirt": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:nudelfabrik": {
+  "ok": false,
+  "error": "PDF-Link nicht gefunden",
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "fail_since": "2026-12-15T16:44+01:00"
+ },
+ "menu:hanschur": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:stern": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:hopf": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:primavera": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15"
+ },
+ "menu:bellini": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:bacchus": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "kino:teilweise": {
+  "ok": false,
+  "error": "Cineplexx Villach: offline: https://app.cineplexx.at/api/v1/cinemasweb/1018/movies?date=2026-12-14; Stadtkino Villach: offline: https://app.cineplexx.at/api/v1/cinemasweb/1029/movies?date=2026-12-14",
+  "time": "2026-12-14T09:40+01:00"
+ },
+ "kino": {
+  "ok": true,
+  "count": 45,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "sport": {
+  "ok": true,
+  "count": 23,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "weather": {
+  "ok": true,
+  "count": 4,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "youtube": {
+  "ok": true,
+  "count": 15,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "events:teilweise": {
+  "ok": false,
+  "error": "EC VSV: HTTPSConnectionPool(host='www.ecvsv.at', port=443): Max retries exceeded with url: /spielplan/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ecvsv.at', port=443) at 0x7fcdefc82e40>, 'Connection to www.ecvsv.at timed out. (connect timeout=25)'))",
+  "time": "2026-12-18T11:07+01:00",
+  "first_seen": "2026-12-15",
+  "fail_since": "2026-12-15T20:23+01:00"
+ },
+ "sport:teilweise": {
+  "ok": false,
+  "error": "EC VSV: HTTPSConnectionPool(host='www.ecvsv.at', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.ecvsv.at', port=443) at 0x7fcdefbef4d0>, 'Connection to www.ecvsv.at timed out. (connect timeout=25)'))",
+  "time": "2026-12-18T11:07+01:00",
+  "first_seen": "2026-12-15",
+  "fail_since": "2026-12-15T20:23+01:00"
+ },
+ "menu:josef": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:mw": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:milo": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:charles": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:gasser": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:billa_plus": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-18T11:59+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "apotheke": {
+  "ok": false,
+  "error": "HTTPSConnectionPool(host='www.perauapotheke.at', port=443): Max retries exceeded with url: /apothekenbereitschaft?month=202612 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.perauapotheke.at', port=443) at 0x7ff15e6771d0>, 'Connection to www.perauapotheke.at timed out. (connect timeout=25",
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19",
+  "fail_since": "2026-12-19T19:36+01:00"
+ },
+ "sprit": {
+  "ok": true,
+  "count": 10,
+  "time": "2026-12-19T18:43+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "warnungen": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ },
+ "notdienst": {
+  "ok": true,
+  "count": 9,
+  "time": "2026-12-19T19:36+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-19"
+ }
+}

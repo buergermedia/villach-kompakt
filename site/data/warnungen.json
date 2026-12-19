@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-19T19:35+01:00",
+ "data": {
+  "place": "Villach",
+  "warnings": [
+   {
+    "id": 4900,
+    "type": "Regen",
+    "icon": "🌧️",
+    "level": 1,
+    "color": "gelb",
+    "start": "2026-12-20T03:00+01:00",
+    "end": "2026-12-20T21:00+01:00",
+    "text": "Gelbe Regenwarnung von So, 20.12.2026 03:00 bis So, 20.12.2026 21:00",
+    "impacts": "*  Kleinräumige Überflutungen von Grün- und Ackerflächen\r\n*  Lokale Beeinträchtigungen im Straßenverkehr",
+    "advice": "*  Passen Sie die Fahrgeschwindigkeit den Straßenverhältnissen an, rechnen Sie mit Aquaplaning!\r\n*  Planen Sie leichte Einschränkungen bzw. Zeitverluste im Straßenverkehr durch erhöhte Unfallgefahr ein!\r\n*  Schließen Sie Fenster, Türen und Dachluken!"
+   }
+  ]
+ }
+}
