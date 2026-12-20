@@ -104,7 +104,6 @@ Dazu kommen diese Lokale direkt von ihrer eigenen Website:
 | SEVEN FOUR EIGHT | Wochenkarte (Website) | auch auf villach.at |
 | Bacherwirt | Wochenkarte (PDF) | |
 | Der Stadtwirt | Tageskarte (PDF, wechselnder Dateiname) | nur wenn das PDF von heute ist |
-| Nudelfabrik Marktcafé | Wochenkarte (PDF) | nur wenn die Kalenderwoche im Dateinamen stimmt |
 | Hanschur Imbisse | Tagesgerichte der Woche (PDF) | |
 | Stern | Mittagskarte der Woche (PDF) | Tagesteller + vegetarisch/vegan |
 | Gasthof Hopf | Wochenmenü (Website) | Di–Fr |
