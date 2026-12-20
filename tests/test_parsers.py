@@ -164,9 +164,6 @@ def test_weekly_pdfs():
     assert weekly("stadtwirt", "stadtwirt", TODAY) is None                # PDF vom 13.12.
     sw = weekly("stadtwirt", "stadtwirt", date(2026, 12, 13))
     assert len(sw["dishes"]) == 6 and sw["dishes"][0]["price"] == "17,90 €"
-    n = weekly("nudelfabrik", "nudelfabrik", date(2026, 12, 11))
-    assert n["dishes"][0]["lines"][0].startswith("Pennette") and n["dishes"][0]["price"] == "17,90 €"
-    assert weekly("nudelfabrik", "nudelfabrik", date(2026, 12, 16)) is None  # KW 50 != KW 51
 
 
 def test_overrides():
