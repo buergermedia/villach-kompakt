@@ -437,3 +437,22 @@ html[data-theme="dark"] #map .leaflet-control-layers { background: var(--card); 
 #t-arzt { border-left: 4px solid #2a8f5c; }
 #t-arzt .tile-head { cursor: default; }
 #t-arzt .tile-lead + .mini { margin-bottom: 8px; }
+
+/* Plätze buchen (Sport) */
+#courts-h { margin-top: 26px; }
+#court-filter { margin: 4px 0 10px; }
+.courts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 700px) { .courts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .courts { grid-template-columns: 1fr 1fr 1fr; } }
+.court { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.court.off { opacity: .72; }
+.court h3 { margin: 2px 0 0; font-size: 16px; }
+.court-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.court-tags { display: flex; gap: 6px; }
+.ctag { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--line); }
+.ctag.tennis { background: #c8e6a0; color: #2d4a0b; }
+.ctag.padel { background: #a8d8f0; color: #0b3a52; }
+.court-sub { margin: 0; font-size: 13px; opacity: .75; }
+.court-info { margin: 2px 0 6px; font-size: 14px; }
+.court-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: auto; }
+.pin.sport span { background: #d6efb5; }

@@ -719,7 +719,44 @@
         ${g.tv ? `<span class="tv">📺 ${esc(g.tv)}</span>` : ""}
       </div>
     </div>`;
+  // Plätze buchen (von Hand gepflegt in orte.json → sportplaetze)
+  const SPORT_LABEL = { tennis: "Tennis", padel: "Padel" };
+  const inSeason = (s) => { if (!s) return true; const md = TODAY.slice(5); return s.from <= s.to ? md >= s.from && md <= s.to : md >= s.from || md <= s.to; };
+  let courtSport = "";
+  async function drawCourts() {
+    const orte = await load("orte");
+    const list = ((orte && orte.sportplaetze) || []).filter((c) => !courtSport || c.sport.includes(courtSport));
+    $("#courts").innerHTML = list.map((c) => {
+      const off = !inSeason(c.saison);
+      const btns = (c.buchen || []).filter((b) => !courtSport || b.label.toLowerCase().includes(courtSport) || c.sport.length === 1)
+        .map((b) => `<a class="btn" href="${esc(b.url)}" target="_blank" rel="noopener" title="Buchung über ${esc(b.via || "Betreiber")}">${esc(b.label)}</a>`).join("");
+      const tel = c.phone ? `<a class="btn ghost" href="tel:${esc(c.phone.replace(/[^+\d]/g, ""))}">📞 ${esc(c.phone)}</a>` : "";
+      return `<div class="court${off ? " off" : ""}">
+        <div class="court-top"><span class="court-tags">${c.sport.map((x) => `<span class="ctag ${x}">${SPORT_LABEL[x] || esc(x)}</span>`).join("")}</span>
+          ${off ? `<span class="gt-badge">Winterpause</span>` : ""}</div>
+        <h3>${esc(c.name)}</h3>
+        <p class="court-sub">${esc(c.ort)} · ${esc(c.address)}</p>
+        <p class="court-info">${esc(c.info || "")}</p>
+        <div class="court-actions">${btns}${tel}
+          <a class="maplink" href="#karte" data-map="${esc(c.name)}">🗺 Karte</a>
+          ${c.website ? `<a class="maplink" href="${esc(c.website)}" target="_blank" rel="noopener">🌐 Website</a>` : ""}</div>
+      </div>`;
+    }).join("") || `<p class="empty">Keine Plätze eingetragen.</p>`;
+  }
+  $("#court-filter").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sport]");
+    if (!b) return;
+    courtSport = b.dataset.sport;
+    $$("#court-filter .chip").forEach((c) => c.classList.toggle("on", c === b));
+    drawCourts();
+  });
+  $("#courts").addEventListener("click", (e) => {
+    const m = e.target.closest("[data-map]");
+    if (m) mapFocus = m.dataset.map;
+  });
+
   async function renderSport() {
+    drawCourts();
     const j = await load("sport");
     if (!j) { $("#sport-pin").innerHTML = `<p class="empty">Sportdaten konnten nicht geladen werden.</p>`; return; }
     const d = j.data, team = d.team || "VSV", v = d.vsv || {};
@@ -889,6 +926,7 @@
   // Leaflet liegt im eigenen Repository (vendor/leaflet) und wird erst beim Öffnen des Reiters geladen.
   // Grundkarten mit Umschalter rechts oben; die Wahl wird im Browser gemerkt. Quellenangabe ist jeweils Pflicht.
   let map = null, mapFocus = null, meMarker = null;
+  const sportMarkers = {};
   const mapLayers = {};
   const mapMarkers = {};          // Lokalname -> Marker (für „🗺 Karte“ auf den Menükarten)
   const loadAsset = (tag, attrs) => new Promise((ok, err) => {
@@ -933,6 +971,7 @@
     L.control.layers(bases, null, { position: "topright" }).addTo(map);
     map.on("baselayerchange", (e) => store.set("mapBase", e.name));
     ["mittag", "apotheke", "markt", "parken"].forEach((k) => (mapLayers[k] = L.layerGroup().addTo(map)));
+    mapLayers.sport = L.layerGroup();   // erst auf Wunsch (Chip oder „Karte“ bei einem Platz)
 
     // Mittag: heute (sonst nächster Tag mit Menüs)
     let lunchDay = "";
@@ -991,6 +1030,17 @@
          <a href="${route(p.lat, p.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.parken);
     });
 
+    // Sportplätze zum Buchen
+    ((orte && orte.sportplaetze) || []).forEach((c) => {
+      const btns = (c.buchen || []).map((b) => `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.label)}</a>`).join(" · ");
+      const m = L.marker([c.lat, c.lon], { icon: pin("🎾", "sport"), title: c.name }).bindPopup(
+        `<div class="mp"><h4>${esc(c.name)}</h4><p class="mp-sub">${esc(c.address)}</p><p>${esc(c.info || "")}${inSeason(c.saison) ? "" : " · <b>Winterpause</b>"}</p>
+         <p class="mp-links">${btns}${c.phone ? `${btns ? " · " : ""}<a href="tel:${esc(c.phone.replace(/[^+\d]/g, ""))}">${esc(c.phone)}</a>` : ""} ·
+         <a href="${route(c.lat, c.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.sport);
+      m.layerKey = "sport";
+      sportMarkers[c.name] = m;
+    });
+
     const nLunch = Object.keys(mapMarkers).length;
     $("#map-meta").innerHTML = `${nLunch} Lokale mit Mittagsmenü${lunchDay ? " " + esc(lunchDay) : ""}${apoName ? ` · Apotheke im Dienst: ${esc(apoName)}` : ""} · Parkhäuser ohne Live-Belegung`;
     const pts = Object.values(mapMarkers).map((m) => m.getLatLng());
@@ -1002,7 +1052,12 @@
     if (!map) return;
     setTimeout(() => {
       map.invalidateSize();
-      if (mapFocus && mapMarkers[mapFocus]) {
+      const sm = mapFocus && sportMarkers[mapFocus];
+      if (sm) {
+        if (!map.hasLayer(mapLayers.sport)) { mapLayers.sport.addTo(map); $("#map-layers [data-layer=sport]").classList.add("on"); }
+        map.setView(sm.getLatLng(), 15);
+        sm.openPopup();
+      } else if (mapFocus && mapMarkers[mapFocus]) {
         map.setView(mapMarkers[mapFocus].getLatLng(), 17);
         mapMarkers[mapFocus].openPopup();
       }
