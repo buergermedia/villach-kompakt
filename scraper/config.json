@@ -103,19 +103,6 @@
       "stop": "(über Allergene|Tageskarte\\s+vom)"
     },
     {
-      "id": "nudelfabrik",
-      "type": "weekly",
-      "name": "Nudelfabrik Marktcafé",
-      "address": "Warmbaderstraße 34, 9585 Gödersdorf (Finkenstein)",
-      "lat": 46.57014,
-      "lon": 13.85267,
-      "website": "https://nudelfabrik.at",
-      "town": "Finkenstein",
-      "url": "https://nudelfabrik.at/speisekarte/",
-      "pdf_link": "Speisekarte[^\"]*KW\\d+[^\"]*\\.pdf",
-      "stop": "^(Mehr über uns|Mittagsmenü nur)"
-    },
-    {
       "id": "hanschur",
       "type": "weekly",
       "name": "Hanschur Imbisse",
