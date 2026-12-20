@@ -3,7 +3,8 @@
     "Feste Orte für die Karte. Von Hand gepflegt – der Scraper ändert diese Datei nicht.",
     "maerkte: days = Wochentage (1 = Montag … 7 = Sonntag), from/to = Uhrzeit. Fällt auf Feiertage aus.",
     "apotheken: Koordinaten der Villacher Apotheken; der Name muss wie im Bereitschaftskalender geschrieben sein.",
-    "Koordinaten: Google Maps → Rechtsklick auf den Ort → die Zahlen anklicken (dann sind sie kopiert)."
+    "Koordinaten: Google Maps → Rechtsklick auf den Ort → die Zahlen anklicken (dann sind sie kopiert).",
+    "sportplaetze: Plätze zum Buchen (Reiter Sport und Karte). sport = tennis/padel, buchen = Liste aus {label, url}; ohne Online-Buchung stattdessen phone. saison = {from, to} als MM-TT (außerhalb wird „Winterpause“ gezeigt)."
   ],
   "maerkte": [
     {
@@ -121,5 +122,143 @@
       46.61212,
       13.84363
     ]
-  }
+  },
+  "sportplaetze": [
+    {
+      "name": "Sportpark Warmbad Villach",
+      "sport": [
+        "tennis"
+      ],
+      "ort": "Villach-Warmbad",
+      "address": "Warmbachweg 16, 9504 Villach",
+      "lat": 46.58629,
+      "lon": 13.82956,
+      "info": "10 Sandplätze im Freien, 3 Hallenplätze (ganzjährig)",
+      "buchen": [
+        {
+          "label": "Tennis buchen",
+          "url": "https://www.eversports.at/s/sportpark-warmbad-villach",
+          "via": "Eversports"
+        }
+      ]
+    },
+    {
+      "name": "TC VSV",
+      "sport": [
+        "tennis"
+      ],
+      "ort": "Villach-Völkendorf",
+      "address": "Bachlerteichweg 10, 9500 Villach",
+      "lat": 46.60529,
+      "lon": 13.82503,
+      "info": "Halle und Freiplätze, Gastspieler willkommen",
+      "buchen": [
+        {
+          "label": "Tennis buchen",
+          "url": "https://www.vsv-tennis.at/reservierung",
+          "via": "eTennis"
+        }
+      ],
+      "website": "https://www.vsv-tennis.at/"
+    },
+    {
+      "name": "VAS Tennis St. Martin",
+      "sport": [
+        "tennis"
+      ],
+      "ort": "Villach-St. Martin",
+      "address": "St. Martiner Straße 13, 9500 Villach",
+      "lat": 46.61575,
+      "lon": 13.83465,
+      "info": "3 Plätze, im Winter Halle · Gäste zahlen vor Spielbeginn in der Gastronomie",
+      "buchen": [
+        {
+          "label": "Tennis buchen",
+          "url": "https://app.tennis04.com/de/vas/buchungsplan",
+          "via": "tennis04"
+        }
+      ],
+      "website": "https://vas-villach.at/tennis/"
+    },
+    {
+      "name": "TC Maria Gail / Tschinowitsch",
+      "sport": [
+        "tennis"
+      ],
+      "ort": "Villach-Maria Gail",
+      "address": "Abstimmungsstraße 80, 9500 Villach",
+      "lat": 46.5981,
+      "lon": 13.87491,
+      "info": "3 Sandplätze im Freien · freie Stunden für Gäste vergibt der Platzwart ab dem Vortag",
+      "phone": "+43 664 9966 2407",
+      "website": "https://www.tennis-maria-gail.at/"
+    },
+    {
+      "name": "Padel Ten Villach",
+      "sport": [
+        "padel"
+      ],
+      "ort": "Villach-Maria Gail",
+      "address": "Maria-Gailer-Straße 30a, 9500 Villach",
+      "lat": 46.60405,
+      "lon": 13.86625,
+      "info": "3 Indoor-Courts, täglich 6–23 Uhr",
+      "buchen": [
+        {
+          "label": "Padel buchen",
+          "url": "https://villach-padel.tennisplatz.info/reservierung",
+          "via": "eTennis"
+        }
+      ],
+      "website": "https://padelten.at/"
+    },
+    {
+      "name": "Tennis Center & Padelbase Annenheim",
+      "sport": [
+        "tennis",
+        "padel"
+      ],
+      "ort": "Annenheim",
+      "address": "Lindenhofweg 6, 9520 Annenheim",
+      "lat": 46.65572,
+      "lon": 13.88968,
+      "info": "Tennis in Halle und im Freien, 4 Padel-Courts im Freien",
+      "buchen": [
+        {
+          "label": "Tennis buchen",
+          "url": "https://www.tenniscenter-annenheim.at/reservierung",
+          "via": "eTennis"
+        },
+        {
+          "label": "Padel buchen",
+          "url": "https://www.buchung-padelbase.at/reservierung?c=4793",
+          "via": "Padelbase"
+        }
+      ],
+      "website": "https://www.tenniscenter-annenheim.at/"
+    },
+    {
+      "name": "Hard Court Tennisplätze Faakersee",
+      "sport": [
+        "tennis"
+      ],
+      "ort": "Drobollach am Faaker See",
+      "address": "Egger Seeuferstraße 85, 9580 Villach",
+      "lat": 46.57818,
+      "lon": 13.93642,
+      "info": "2 Hartplätze im Freien, Leihschläger",
+      "saison": {
+        "from": "03-01",
+        "to": "11-30"
+      },
+      "buchen": [
+        {
+          "label": "Tennis buchen",
+          "url": "https://www.tennis-faakersee.at/reservierung",
+          "via": "eTennis"
+        }
+      ],
+      "website": "https://www.tennis-faakersee.at/"
+    }
+  ]
 }
