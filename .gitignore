@@ -8,3 +8,4 @@ __pycache__/
 site/data/*
 !site/data/orte.json
 !site/data/geschichten.json
+!site/data/quellen.json
