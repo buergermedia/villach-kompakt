@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from core import now, read_json  # noqa: E402
+from feiertage import special_day  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = "⚠️ Quellen-Warnung: Daten fehlen"
@@ -32,11 +33,11 @@ OTHER_DAYS = 2
 
 
 def workdays_between(a: date, b: date) -> int:
-    """Werktage (Mo–Fr) nach a bis einschließlich b."""
+    """Werktage (Mo–Fr ohne Feiertage, Heiligabend und Silvester) nach a bis einschließlich b."""
     n, d = 0, a
     while d < b:
         d += timedelta(days=1)
-        n += d.weekday() < 5
+        n += d.weekday() < 5 and not special_day(d)
     return n
 
 

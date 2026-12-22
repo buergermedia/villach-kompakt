@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from feiertage import check_menus, holiday  # noqa: E402
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
 from sources import apotheke, info, kino, menus, notdienst, sport, sprit, warnungen, weather  # noqa: E402
 
@@ -210,7 +211,8 @@ def menus_for_day(f, day, today) -> list[dict]:
             lists.append(menus.ADAPTERS[src["type"]](f, cfg, day))
         except Exception as e:
             print(f"  Vorschau {day} {src['id']}: {e}")
-    return apply_overrides(merge_restaurants(lists), read_json(Path(__file__).parent / "lokale.json", {}))
+    return apply_overrides(check_menus(merge_restaurants(lists), day, CFG.get("holiday_closed", [])),
+                           read_json(Path(__file__).parent / "lokale.json", {}))
 
 
 def last_good(prev: dict | None, name: str, today) -> dict | None:
@@ -248,7 +250,7 @@ def run_menus(f: Fetcher, today, status: dict):
         except Exception as e:
             traceback.print_exc()
             status[f"menu:{src['id']}"] = {"ok": False, "error": str(e)[:300]}
-            if src["type"] != "weekly" or today.weekday() >= 5:
+            if src["type"] != "weekly" or today.weekday() >= 5 or holiday(today):
                 continue
             # Abruf fehlgeschlagen: gültiges Menü vom letzten Stand behalten, sonst als „nicht abrufbar“ zeigen
             kept = last_good(prev, src["name"], today)
@@ -268,7 +270,7 @@ def run_menus(f: Fetcher, today, status: dict):
     write_json(DATA / "menus.json", {
         "date": today.isoformat(),
         "updated": now().isoformat(timespec="minutes"),
-        "restaurants": apply_overrides(merge_restaurants(lists),
+        "restaurants": apply_overrides(check_menus(merge_restaurants(lists), today, CFG.get("holiday_closed", [])),
                                        read_json(Path(__file__).parent / "lokale.json", {})),
         "next_days": next_days,
         "unavailable": sorted(unavailable, key=lambda r: r["name"].lower()),
@@ -282,7 +284,7 @@ def tag_sport_news(data):
     url_rx = re.compile(cfg.get("news_url_regex", r"$^"), re.I)
     items = data.get("items", []) if isinstance(data, dict) else data
     for it in items:
-        if sport.is_sport(it, rx, url_rx):
+        if sport.is_sport(it, rx, url_rx, cfg):
             it["sport"] = True
         else:
             it.pop("sport", None)
@@ -350,6 +352,12 @@ def main(argv: list[str]) -> int:
         v["last_good"] = today.isoformat() if v["ok"] and v.get("count", 0) > 0 else prev.get("last_good")
         v["fail_since"] = None if v["ok"] else (prev.get("fail_since") or stamp)
         status_all[k] = {x: y for x, y in v.items() if y is not None}
+    # Erledigtes austragen: Teil-Ausfälle, die beim letzten Lauf nicht mehr auftraten, und entfernte Lokale
+    ids = {f"menu:{m['id']}" for m in CFG["menus"]}
+    for k in list(status_all):
+        base = k.removesuffix(":teilweise")
+        if (k != base and k not in status and status.get(base, {}).get("ok")) or (k.startswith("menu:") and k not in ids):
+            del status_all[k]
     write_json(DATA / "status.json", status_all)
     for k, v in status.items():
         print(f"{'OK ' if v['ok'] else 'FEHLER'} {k}: {v.get('count', v.get('error'))}")

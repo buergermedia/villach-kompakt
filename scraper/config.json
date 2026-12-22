@@ -1,5 +1,6 @@
 {
   "_hinweis": "Hier stellst du ein, woher die Daten kommen. Nach einer Änderung einfach speichern und committen – beim nächsten Lauf gilt die neue Einstellung.",
+  "holiday_closed": ["BILLA", "INTERSPAR"],
   "menus": [
     {
       "id": "augustin_atrio",
@@ -61,7 +62,7 @@
       "lon": 13.85145,
       "website": "https://www.stadtschenke.at",
       "url": "https://www.stadtschenke.at",
-      "selector": "div:-soup-contains(\"MITTAGSANGEBOT\"):-soup-contains(\"Freitag\")",
+      "selector": "div:-soup-contains(\"MITTAGSANGEBOT\"):-soup-contains(\"Montag\", \"Dienstag\", \"Mittwoch\", \"Donnerstag\", \"Freitag\")",
       "stop": "^(Fleischlose Wochenempfehlung|Bei einer Wasser)",
       "menu_price": "Im Restaurant\\s*(\\d+,\\d{2})"
     },
@@ -150,7 +151,7 @@
       "lon": 13.85787,
       "website": "https://www.pizza-primavera.at",
       "url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
-      "selector": "div:-soup-contains(\"Mittagsgerichte der Woche\"):-soup-contains(\"Freitag\")",
+      "selector": "div:-soup-contains(\"Mittagsgerichte der Woche\"):-soup-contains(\"Montag\", \"Dienstag\", \"Mittwoch\", \"Donnerstag\", \"Freitag\")",
       "stop": "(Zu jedem Mittagsmenü|Mittagsangebot:|Primavera Restaurant)"
     },
     {
@@ -173,7 +174,7 @@
       "lon": 13.84803,
       "website": "https://gasthaus-bacchus.at",
       "url": "https://gasthaus-bacchus.at/speisekarte.php",
-      "selector": "div:-soup-contains(\"Wochenkarte.\"):-soup-contains(\"Freitag\")",
+      "selector": "div:-soup-contains(\"Wochenkarte.\"):-soup-contains(\"Montag\", \"Dienstag\", \"Mittwoch\", \"Donnerstag\", \"Freitag\")",
       "stop": "^Kleines Dessert",
       "menu_price": "Mittagsmenü\\s*€\\s*(\\d+,\\d{2})"
     },
@@ -470,6 +471,8 @@
         "max": 6
       }
     ],
+    "not_url_regex": "/c-wirtschaft/|/c-politik/",
+    "not_regex": "\\b(?:\\w*lehrling\\w*|juniorSkills|EuroSkills|WorldSkills|Berufsmeister\\w*|Spenden(?:aktion|aufruf|konto)\\w*|Crowdfunding|Existenz(?!kampf)\\w*|Insolven\\w*|Konkurs\\w*|Sanierungsverfahren|Schulden\\w*|Finanz(?:loch|lage|spritze|probleme?|krise|ierung)\\w*|Budgetloch|Rettungs(?:paket|schirm|aktion)\\w*|Subvention\\w*|Steuergeld\\w*|Gemeinderat\\w*|Landesregierung)\\b",
     "news_url_regex": "/sport/|/c-sport/|/eishockey|/fussball",
     "news_regex": "\\b(?:VSV|Adler(?:horst)?|Eishockey|Fußball|Fussball|Kicker|Torjäger|Ski(?:fahr|renn|sprung|-?Weltcup)\\w*|Weltcup|Langlauf|Biathlon|Rodel\\w*|Marathon|Halbmarathon|Volleyball|Handball|Basketball|Tennis|Tischtennis|Turnier|Meisterschaft|Meistertitel|Staatsmeister\\w*|Weltmeister\\w*|Europameister\\w*|Medaille\\w*|Olympi\\w*|WM-\\w+|EM-\\w+|Bundesliga|Champions League|Tabellenführer\\w*|Spieltag|Play-?offs?|Heimsieg|Auswärtssieg|Sensationssieg|Torhüter\\w*|Goalie|Stürmer\\w*|Landesliga|Regionalliga|Kärntner Liga|Unterliga|Derby|Trainer(?:in)?|Athlet(?:in)?|Sportler(?:in)?|Schwimm\\w*|Radrenn\\w*|Radsport\\w*|Radprofi\\w*|Rad-?Talent\\w*|Rad-?Profi\\w*|Vuelta|Giro d\\w*|Tour de France|Mountainbike\\w*|Downhill|Skispring\\w*|Snowboard\\w*|Regatta|Ruder\\w*|Kanu\\w*|Kajak\\w*|Fecht\\w*|Golfturnier|Reitturnier|Triathlon|Eiskunstlauf\\w*|Curling|Stocksport|Eisstock\\w*|Leichtathletik|Judo|Karate|Boxen|Ringen|Klettern|Kletter\\w*|Laufevent|Lauf(?:serie|veranstaltung)|ESV Admira|SK Treibach|ATSV|ATUS|KAC|Rotjacken|ICE Hockey League)\\b"
   },
