@@ -2,8 +2,8 @@
 
 Eine Website (am Handy auch als „App“ nutzbar), die jeden Werktag automatisch zeigt:
 
-- **Start** – kleines Wetter-Widget (jetzt + 3 Tage, MET Norway) und Kacheln aus allen Bereichen: Mittagsmenüs (Favoriten zuerst), Veranstaltungen heute, Verkehrslage, nächstes VSV-Spiel, Kino ab jetzt, Schlagzeilen und die neueste G'schichte
-- **Mittag** – die Mittagsmenüs der Villacher Lokale (von mittag.at und villach.at), mit Suche, Favoriten, Preisfilter und „In der Nähe“
+- **Start – „Villach auf einen Blick“** – Wetter-Widget (jetzt + 3 Tage, MET Norway) und Kacheln, die sich nach Tageszeit, Wochentag und Relevanz selbst ordnen: Wetterwarnungen immer ganz oben; vormittags Verkehr und Nachrichten, mittags die Menüs, abends Veranstaltungen, Kino und die Apotheke im Dienst; an Sonn- und Feiertagen Apotheke und Ärztedienst zuerst; ab Donnerstagnachmittag Wochenendtipps; das VSV-Spiel am Spieltag weit oben (mit Ticket-Link bei Heimspielen). Dazu „Sport & Freizeit“ (Plätze buchen) und unten immer die Schnellzugriffe (Rathaus-Termin, Müllkalender, Formulare, Amtstafel, Stadtbus, Fahrpläne, Parken) samt Notrufnummern. Sind Daten älter als erwartet, steht in der Kachel „⏳ Stand … – evtl. nicht aktuell“.
+- **Mittag** – die Mittagsmenüs der Villacher Lokale (von den Websites der Lokale und von villach.at), mit Suche, Favoriten, Preisfilter und „In der Nähe“
 - **Events** – Veranstaltungen der nächsten 10 Tage: Kalender der Stadt Villach, Veranstaltungskalender der Region Villach – Faaker See – Ossiacher See, VSV-Heimspiele und Publikumseislauf in der Stadthalle; jeder Termin mit „📅 Zum Kalender“ (Apple/Outlook-Datei, Google, Outlook.com, Microsoft 365)
 - **Kino** – Programm für heute und die nächsten 2 Tage: Cineplexx Villach, Stadtkino Villach und Filmstudio
 - **Sport** – oben nächstes VSV-Spiel und nächstes Heimspiel (mit Tickets, TV und letztem Ergebnis), darunter Sportmeldungen mit Villach-Bezug und daneben eine kompakte ICE-Tabelle
@@ -84,22 +84,22 @@ Die Zeiten stehen in `.github/workflows/update.yml` (in UTC, also im Winter 1 St
 
 Über die Tag-Buttons im Mittag-Tab (Heute, Morgen, Mi., …) siehst du eine Vorschau auf die nächsten vier Werktage.
 
-- **Woher die Vorschau kommt:** nur aus den **Wochenkarten** auf den Websites der Lokale. mittag.at und das Stadtmarketing zeigen immer nur den heutigen Tag. Diese Lokale erscheinen deshalb erst am jeweiligen Tag. Darauf weist der Hinweis bei jedem Vorschau-Tag hin.
+- **Woher die Vorschau kommt:** nur aus den **Wochenkarten** auf den Websites der Lokale. Das Stadtmarketing zeigt immer nur den heutigen Tag. Diese Lokale erscheinen deshalb erst am jeweiligen Tag. Darauf weist der Hinweis bei jedem Vorschau-Tag hin.
 - **Wochenkarten ohne Datum oder Kalenderwoche** werden nur für die laufende Woche übernommen. So erscheint am Freitag nicht die alte Montagskarte als „nächster Montag“.
 - **Neue Woche:** Am Sonntag um ca. 18 Uhr läuft ein zusätzlicher Abruf, damit die Karten der neuen Woche (soweit schon veröffentlicht) am Montag früh da sind.
 - **Anzahl der Tage:** `"menu_preview_days"` in `config.json`, Standard 4.
 
 ## Welche Lokale sind dabei?
 
-Automatisch alle Villacher Lokale auf **mittag.at** und auf der **Mittagsmenü-Seite der Stadt** (Lokale im Umkreis von 15 km).
+Automatisch alle Lokale auf der **Mittagsmenü-Seite der Stadt**. mittag.at wird bewusst **nicht** verwendet (die AGB untersagen das automatische Auslesen).
 Dazu kommen diese Lokale direkt von ihrer eigenen Website:
 
 | Lokal | Quelle | Hinweis |
 |---|---|---|
 | Augustin Atrio | Wochenkarte (Website) | |
-| Gasthof zum Zauchnerwirt | Wochenkarte (Website) | auch auf mittag.at |
+| Gasthof zum Zauchnerwirt | Wochenkarte (Website) | |
 | Gasthaus Inside | Wochenkarte (Website) | |
-| Frierss feines Haus | Wochenkarte (Website) | auch auf mittag.at |
+| Frierss feines Haus | Wochenkarte (Website) | |
 | Stadtschenke | Wochenkarte (Website) | wird nur angezeigt, wenn die Kalenderwoche stimmt |
 | SEVEN FOUR EIGHT | Wochenkarte (Website) | auch auf villach.at |
 | Bacherwirt | Wochenkarte (PDF) | |
@@ -114,7 +114,7 @@ Dazu kommen diese Lokale direkt von ihrer eigenen Website:
 Ist eine Karte nicht von dieser Woche bzw. von heute, wird sie **nicht** angezeigt – lieber kein Menü als ein falsches.
 Steht ein Lokal in mehreren Quellen, wird es nur einmal gezeigt (zuerst die eigene Website).
 
-**Nicht automatisch lesbar:** Josef Villach, Fleischerei Fruhmann, FantasTisch (Menü nur als Bild – kommen aber über mittag.at),
+**Nicht automatisch lesbar:** Josef Villach, Fleischerei Fruhmann, FantasTisch (Menü nur auf Facebook),
 GPS-Kantine im Technologiepark (nur Bild), Restaurant Charles (PDF ohne lesbare Tageszuordnung),
 sowie Lokale, die ihr Menü nur auf Facebook oder Instagram posten (z. B. Villacher Brauhof, Café Post Office).
 
@@ -176,6 +176,21 @@ Wörter eintragen, z. B. `["^SHG ", "Deutschkurs"]`.
 
 ---
 
+## Quellen-Verzeichnis (welche Daten dürfen wir verwenden?)
+
+Alle Datenquellen stehen in `site/data/quellen.json` – je Quelle Anbieter, Adresse, Lizenz oder Genehmigung,
+erlaubte Nutzung, vorgeschriebene Quellenangabe, erlaubtes und genutztes Abrufintervall, Datum der letzten Prüfung,
+Wiedervorlage und Kontakt. `status` fasst zusammen: **lizenz** (freie Lizenz), **ungeregelt** (öffentlich, keine
+Regelung gefunden), **konflikt** (Bedingungen untersagen die Nutzung), **link** (nur verlinkt), **eigen**, **dienst**.
+
+- **Neue Quelle?** Erst den Eintrag anlegen. Der Test `tests/test_quellen.py` schlägt fehl, sobald der Scraper eine
+  Adresse abruft, die im Verzeichnis fehlt.
+- **Wiedervorlage:** Ist `pruefung_faellig` erreicht oder steht eine Quelle auf `konflikt`, meldet die automatische
+  Quellen-Warnung das als GitHub-Meldung.
+- **Liegt eine Genehmigung vor?** `status` auf `lizenz` setzen, unter `lizenz` „schriftliche Genehmigung vom …“ und
+  Ansprechperson eintragen, `geprueft` aktualisieren. Die Genehmigung selbst nicht ins (öffentliche) Repository legen.
+- Im Impressum erscheint automatisch eine Liste der Datenanbieter.
+
 ## Wenn etwas nicht stimmt
 
 - Reiter **Actions**: Ein roter Lauf zeigt, wo es hakt. Ein einzelner Quellen-Ausfall stoppt die Seite nicht –
@@ -185,7 +200,7 @@ Wörter eintragen, z. B. `["^SHG ", "Deutschkurs"]`.
 
 **Wo liegen die Daten?** Der Roboter speichert alles, was er holt (Menüs, Events, Spritpreise, Story-Bild …), im
 Zweig **data**, und zwar immer nur den neuesten Stand als einen einzigen Commit. Im Zweig **main** bleiben nur das
-Programm und die von Hand gepflegten Dateien `site/data/orte.json` und `site/data/geschichten.json`. Vor jedem
+Programm und die von Hand gepflegten Dateien `site/data/orte.json`, `site/data/geschichten.json` und `site/data/quellen.json`. Vor jedem
 Veröffentlichen werden beide zusammengeführt.
 - Ändert ein Anbieter seine Website, muss der passende Teil in `scraper/sources/` angepasst werden.
   Schick mir dann einfach die Fehlermeldung.
@@ -249,7 +264,7 @@ Einstellungen in `scraper/config.json` unter `"news"`:
 
 - **`region`**: Ortsnamen, nach denen die Kärnten-weiten Feeds gefiltert werden (Villach und die Gemeinden von Villach-Land).
 - **`exclude`**: Stellen, die *nicht* als Villach-Treffer zählen, z. B. „ins LKH Villach gebracht“, „von Villach kommend“, „Richtung Villach“, „aus dem Bezirk Villach“ oder „FF Villach“. So erscheint ein Unfall im Gailtal nicht nur deshalb, weil der Verletzte nach Villach gebracht wurde.
-- **Homepage-Links auf den Menükarten:** Bei Lokalen mit eigener Website steht die Homepage in `config.json` (`website`). Bei Lokalen von mittag.at liest der Scraper sie automatisch von der Detailseite. Ergänzen oder korrigieren kannst du sie in `lokale.json` (`website`).
+- **Homepage-Links auf den Menükarten:** Bei Lokalen mit eigener Website steht die Homepage in `config.json` (`website`).
 - **`skip_titles`**: Titel, die immer ausgeblendet werden. Derzeit sind das die täglich nach oben geschobenen Dauerartikel von MeinBezirk zu Tankstellen und Apotheken.
 - **`per_feed`** (10) und **`limit`** (60) begrenzen die Meldungen pro Quelle und insgesamt. **`max_age_days`** (7) blendet ältere Meldungen aus.
 
@@ -267,7 +282,7 @@ scraper/
   run.py            Startpunkt: holt alles, schreibt site/data/*.json
   config.json       Quellen und Einstellungen
   core.py           Abruf (höflich, mit Pausen), Text- und Preis-Hilfen
-  sources/menus.py  mittag.at, villach.at, eigene Lokal-Seiten
+  sources/menus.py  villach.at, eigene Lokal-Seiten
   sources/info.py   Events (API der Stadt), Verkehr, RSS-News, YouTube
 site/               die Website (HTML/CSS/JS, ohne Abhängigkeiten)
 tests/              Tests mit gespeicherten Originalseiten:  python -m pytest -q

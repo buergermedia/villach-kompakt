@@ -1,0 +1,74 @@
+# Änderungen
+
+## 2026-12-22 – mittag.at vollständig entfernt
+
+- Kein Abruf und kein Link mehr zu mittag.at (AGB 5.1 untersagt automatisches Auslesen): Quelle, Programmteil, Testdaten
+  und Hinweise im Fußbereich sind gelöscht. Ein Test verhindert, dass die Adresse wieder auftaucht.
+- Es entfallen FantasTisch, Restaurant Jagersberg und Fleischerei Fruhmann (keine eigene lesbare Quelle).
+  INTERSPAR kommt über die Mittagsmenü-Seite der Stadt; interspar.at und Moser's Nudelküche (Texterkennung) folgen.
+- Doppelter Eintrag „Stern“ entfällt damit.
+- Quellen-Verzeichnis: Status „entfernt“ für mittag.at (bleibt zur Nachvollziehbarkeit stehen).
+
+## 2026-12-21 – Quellen-Verzeichnis
+
+- Neu: `site/data/quellen.json` mit 46 Einträgen (alle vom Scraper abgerufenen Quellen, eigene Daten, Dienste, reine Links).
+  Ergebnis der Prüfung: 4 freie Lizenzen (MET Norway, GeoSphere, OpenStreetMap-Kacheln, basemap.at), 35 ohne ausdrückliche
+  Regelung, **2 Konflikte**: mittag.at (AGB 5.1 untersagt automatisches Auslesen) und MeinBezirk (Crawler untersagt,
+  Weiterverwendung nur mit schriftlicher Zustimmung).
+- Test `tests/test_quellen.py`: jede abgerufene Adresse muss im Verzeichnis stehen; Pflichtfelder und Datumsformat.
+- Quellen-Warnung (`check_sources.py`) meldet zusätzlich fällige Prüfungen und Quellen mit Status „konflikt“.
+- Quellenangaben korrigiert: GeoSphere jetzt wie vorgeschrieben „Datenquelle: GeoSphere Austria - https://data.hub.geosphere.at“,
+  MET Norway mit Link zur Lizenz CC BY 4.0.
+- Impressum: Abschnitt „Datenquellen“ mit Liste der Anbieter (aus dem Verzeichnis) und Hinweis auf Entfernung auf Wunsch.
+
+## 2026-12-21 – Nachrichten ohne Sport, „Augen auf!“
+
+- Sportmeldungen erscheinen nur noch im Reiter Sport: der Scraper markiert sie in `news.json` („sport“),
+  die Seite blendet sie bei Nachrichten und auf der Startseite aus (zusätzlich alles, was im Sport-Reiter steht).
+- Sport-Erkennung erweitert (u. a. Radsport/Vuelta, Olympia, Welt-/Europa-/Staatsmeister, Medaillen, Play-offs,
+  Torhüter, Ski-/Snowboard-, Wassersport); „Meisterin“ zählt nicht mehr (Bäckermeisterin u. Ä.).
+- Schnellzugriffe → Stadt-Service: „Augen auf! Mangel melden“.
+
+## 2026-12-21 – Etappe 2: Sport & Freizeit
+
+- Neuer Bereich „🏃 Sport & Freizeit“ im Reiter Sport mit 14 geprüften Angeboten (nur offizielle Seiten):
+  Eiszeit am Rathausplatz, Publikumseislauf Stadthalle (Tarife), KärntenTherme (Online-Ticket), Strandbäder
+  Silbersee, Vassacher See, Magdalensee, Kletterhalle, Boulderwand, Villacher Alpen Arena, Naturpark Dobratsch
+  (Schnee-/Loipenbericht, Webcam, Winterbus), Gerlitzen (geöffnete Lifte & Pisten, Skiticket, Webcams),
+  Radwege, Sportvereine (inkl. Broschüre für Kinder), Hallen- und Turnsaalvermietung.
+- Filter nach Sportart, „Gratis“ und „Für Familien“; Sporttermine (heute / morgen / 7 Tage) automatisch aus den
+  Veranstaltungen (Eishockey, Publikumseislauf, Schwimmen, Yoga, Läufe …).
+- Kartenebene „🎾 Sport“ zeigt jetzt auch diese Orte; „🗺 Karte“ springt direkt hin.
+- Sprungleiste oben im Reiter Sport (VSV & Tabelle · Platz buchen · Sport & Freizeit); Startseiten-Kachel verlinkt
+  zusätzlich „Eis, Baden, Berg …“.
+- Rechtliches: keine Ergebnisse von Flashscore o. ä.; Live-Liftstatus der Gerlitzen wird nicht ausgelesen,
+  sondern direkt verlinkt. Daten von Hand gepflegt in `site/data/orte.json` → `freizeit`.
+
+## 2026-12-21 – Menü-Korrekturen
+
+- Fällt die Website eines Lokals aus, bleibt ein schon gelesenes Menü für heute stehen (aus einem früheren Lauf
+  oder der Vorschau vom Vortag) – mit Hinweis „Stand … Uhr · Original“.
+- Lokale, deren Karte gar nicht lesbar war, verschwinden nicht mehr still: im Reiter Mittag steht ein Hinweis
+  „Menü gerade nicht abrufbar“ mit Link zur Website.
+- Hanschur: Tagesgerichte-PDF wird über die Beschriftung gefunden (auch „weihnacht_26.pdf“); „Montag: 1. …“ ist
+  eine Nummer, kein Datum; Zeitraum „21.12.2026 und 23.12.2025“ (Jahres-Tippfehler) wird erkannt.
+- Silbentrennung: vor Großbuchstaben bleibt der Bindestrich („Erbsen-Reis“).
+- SEVEN FOUR EIGHT: Link „Lunch-Updates per WhatsApp“ auf der Karte (nur https-Links werden angezeigt).
+- Hinweis: 748, M&W, BILLA und Josef waren am 21.12. nur vorübergehend nicht erreichbar und ab 10:20 Uhr wieder da.
+- Tests: 64 (neu: Hanschur-Weihnachtskarte, letzter Stand, nicht abrufbare Lokale).
+
+## 2026-12-21 – Etappe 1: Startseite „Villach auf einen Blick“
+
+- Kacheln ordnen sich nach Tageszeit, Wochentag, Feiertag und Relevanz (österreichische Feiertage werden selbst berechnet).
+- Neu: Wochenendtipps (Do ab 15 Uhr bis Sa), „Sport & Freizeit“ mit Sprung zu „Platz buchen“ (Filter Tennis/Padel), Schnellzugriffe
+  zu offiziellen Seiten der Stadt Villach, Kärntner Linien und ÖBB sowie eine Notrufleiste (112, 144, 122, 133, 140, 141, 1450, 1455).
+- VSV-Kachel: am Spieltag weit oben, bei Heimspielen mit Ticket-Link.
+- Hinweis „⏳ Stand … – evtl. nicht aktuell“, wenn Wetter, Verkehr, Nachrichten, Events, Sport oder Menüs älter als erwartet sind.
+- Desktop: keine Lücken mehr im Kachelraster.
+- Tests: 62 Parser-Tests; Browser-Tests der Startseite zu sechs Zeitpunkten (Werktag früh/mittag/abend, Heiligabend, Christtag,
+  Stefanitag) auf Handy- und Desktop-Breite, ohne JavaScript-Fehler; Sprung „Padel“ → gefilterte Platzliste.
+
+## 2026-12-20
+
+- Sport: Abschnitt „Platz buchen“ (Tennis, Padel; Villach, Annenheim, Faaker See) und Kartenebene 🎾.
+- Nudelfabrik entfernt.
