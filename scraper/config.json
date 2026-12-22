@@ -458,6 +458,7 @@
     "league_id": 1,
     "team_id": 1,
     "team": "VSV",
+    "floorball": true,
     "news_limit": 20,
     "max_age_days": 10,
     "feeds": [
@@ -470,7 +471,7 @@
     "not_url_regex": "/c-wirtschaft/|/c-politik/",
     "not_regex": "\\b(?:\\w*lehrling\\w*|juniorSkills|EuroSkills|WorldSkills|Berufsmeister\\w*|Spenden(?:aktion|aufruf|konto)\\w*|Crowdfunding|Existenz(?!kampf)\\w*|Insolven\\w*|Konkurs\\w*|Sanierungsverfahren|Schulden\\w*|Finanz(?:loch|lage|spritze|probleme?|krise|ierung)\\w*|Budgetloch|Rettungs(?:paket|schirm|aktion)\\w*|Subvention\\w*|Steuergeld\\w*|Gemeinderat\\w*|Landesregierung)\\b",
     "news_url_regex": "/sport/|/c-sport/|/eishockey|/fussball",
-    "news_regex": "\\b(?:VSV|Adler(?:horst)?|Eishockey|Fußball|Fussball|Kicker|Torjäger|Ski(?:fahr|renn|sprung|-?Weltcup)\\w*|Weltcup|Langlauf|Biathlon|Rodel\\w*|Marathon|Halbmarathon|Volleyball|Handball|Basketball|Tennis|Tischtennis|Turnier|Meisterschaft|Meistertitel|Staatsmeister\\w*|Weltmeister\\w*|Europameister\\w*|Medaille\\w*|Olympi\\w*|WM-\\w+|EM-\\w+|Bundesliga|Champions League|Tabellenführer\\w*|Spieltag|Play-?offs?|Heimsieg|Auswärtssieg|Sensationssieg|Torhüter\\w*|Goalie|Stürmer\\w*|Landesliga|Regionalliga|Kärntner Liga|Unterliga|Derby|Trainer(?:in)?|Athlet(?:in)?|Sportler(?:in)?|Schwimm\\w*|Radrenn\\w*|Radsport\\w*|Radprofi\\w*|Rad-?Talent\\w*|Rad-?Profi\\w*|Vuelta|Giro d\\w*|Tour de France|Mountainbike\\w*|Downhill|Skispring\\w*|Snowboard\\w*|Regatta|Ruder\\w*|Kanu\\w*|Kajak\\w*|Fecht\\w*|Golfturnier|Reitturnier|Triathlon|Eiskunstlauf\\w*|Curling|Stocksport|Eisstock\\w*|Leichtathletik|Judo|Karate|Boxen|Ringen|Klettern|Kletter\\w*|Laufevent|Lauf(?:serie|veranstaltung)|ESV Admira|SK Treibach|ATSV|ATUS|KAC|Rotjacken|ICE Hockey League)\\b"
+    "news_regex": "\\b(?:VSV|Adler(?:horst)?|Unihockey|Floorball|Eishockey|Fußball|Fussball|Kicker|Torjäger|Ski(?:fahr|renn|sprung|-?Weltcup)\\w*|Weltcup|Langlauf|Biathlon|Rodel\\w*|Marathon|Halbmarathon|Volleyball|Handball|Basketball|Tennis|Tischtennis|Turnier|Meisterschaft|Meistertitel|Staatsmeister\\w*|Weltmeister\\w*|Europameister\\w*|Medaille\\w*|Olympi\\w*|WM-\\w+|EM-\\w+|Bundesliga|Champions League|Tabellenführer\\w*|Spieltag|Play-?offs?|Heimsieg|Auswärtssieg|Sensationssieg|Torhüter\\w*|Goalie|Stürmer\\w*|Landesliga|Regionalliga|Kärntner Liga|Unterliga|Derby|Trainer(?:in)?|Athlet(?:in)?|Sportler(?:in)?|Schwimm\\w*|Radrenn\\w*|Radsport\\w*|Radprofi\\w*|Rad-?Talent\\w*|Rad-?Profi\\w*|Vuelta|Giro d\\w*|Tour de France|Mountainbike\\w*|Downhill|Skispring\\w*|Snowboard\\w*|Regatta|Ruder\\w*|Kanu\\w*|Kajak\\w*|Fecht\\w*|Golfturnier|Reitturnier|Triathlon|Eiskunstlauf\\w*|Curling|Stocksport|Eisstock\\w*|Leichtathletik|Judo|Karate|Boxen|Ringen|Klettern|Kletter\\w*|Laufevent|Lauf(?:serie|veranstaltung)|ESV Admira|SK Treibach|ATSV|ATUS|KAC|Rotjacken|ICE Hockey League)\\b"
   },
   "weather": {
     "place": "Villach",

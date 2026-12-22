@@ -351,7 +351,8 @@ def main(argv: list[str]) -> int:
         # nutzt die eben geholten (oder zuletzt gespeicherten) Villach-News für die Sportmeldungen
         news = (read_json(DATA / "news.json", {}) or {}).get("data") or {}
         items = news.get("items", []) if isinstance(news, dict) else news
-        run_simple("sport", lambda fe, c, t: sport.fetch_sport(fe, c, t, items), CFG["sport"], f, today, status, "sport.json")
+        prev_sport = (read_json(DATA / "sport.json", {}) or {}).get("data")
+        run_simple("sport", lambda fe, c, t: sport.fetch_sport(fe, c, t, items, prev=prev_sport), CFG["sport"], f, today, status, "sport.json")
     if "youtube" in parts and CFG.get("youtube", {}).get("channel_id"):
         run_simple("youtube", info.fetch_youtube, CFG["youtube"], f, today, status, "youtube.json")
     stamp = now().isoformat(timespec="minutes")
