@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from feiertage import check_menus, holiday  # noqa: E402
+from uebersicht import complete, known_places  # noqa: E402
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
 from sources import apotheke, info, kino, menus, notdienst, sport, sprit, warnungen, weather  # noqa: E402
 
@@ -198,9 +199,14 @@ def next_workdays(today, n: int = 4) -> list:
     return out
 
 
-def menus_for_day(f, day, today) -> list[dict]:
-    """Vorschau für einen künftigen Tag: nur Wochenkarten (das Stadtmarketing kennt nur „heute“)."""
-    lists = []
+def with_overrides(rests: list[dict]) -> list[dict]:
+    return apply_overrides(rests, read_json(Path(__file__).parent / "lokale.json", {}))
+
+
+def menus_for_day(f, day, today, prev: dict | None = None) -> tuple[list[dict], set[str]]:
+    """Vorschau für einen künftigen Tag: nur Wochenkarten (das Stadtmarketing kennt nur „heute“).
+    Fällt eine Website aus, bleibt das zuletzt gelesene Menü dieses Tages. Rückgabe: Lokale, ids der ausgefallenen Quellen."""
+    lists, failed = [], set()
     other_week = day.isocalendar()[:2] != today.isocalendar()[:2]
     for src in CFG["menus"]:
         if src["type"] != "weekly" or src.get("mode") == "daily":
@@ -211,15 +217,19 @@ def menus_for_day(f, day, today) -> list[dict]:
             lists.append(menus.ADAPTERS[src["type"]](f, cfg, day))
         except Exception as e:
             print(f"  Vorschau {day} {src['id']}: {e}")
-    return apply_overrides(check_menus(merge_restaurants(lists), day, CFG.get("holiday_closed", [])),
-                           read_json(Path(__file__).parent / "lokale.json", {}))
+            kept = last_good(prev, src["name"], day)
+            if kept:
+                lists.append([kept])
+            else:
+                failed.add(src["id"])
+    return with_overrides(check_menus(merge_restaurants(lists), day, CFG.get("holiday_closed", []))), failed
 
 
-def last_good(prev: dict | None, name: str, today) -> dict | None:
-    """Heutiges Menü eines Lokals aus dem letzten Stand (früherer Lauf heute oder Vorschau vom Vortag)."""
+def last_good(prev: dict | None, name: str, day_) -> dict | None:
+    """Menü eines Lokals für einen Tag aus dem letzten Stand (früherer Lauf oder Vorschau)."""
     if not prev:
         return None
-    day = today.isoformat()
+    day = day_.isoformat()
     pools = []
     if prev.get("date") == day:
         pools.append((prev.get("restaurants") or [], prev.get("updated")))
@@ -231,15 +241,15 @@ def last_good(prev: dict | None, name: str, today) -> dict | None:
         for r in rs:
             if r.get("source", "").startswith("mittag"):      # Altbestand der entfernten Quelle nie weiterverwenden
                 continue
-            if r.get("status") == "menu" and key in [norm_name(n) for n in [r["name"], *r.get("aliases", [])]]:
-                return {**r, "kept": upd}
+            if r.get("status") in ("menu", "ruhetag") and key in [norm_name(n) for n in [r["name"], *r.get("aliases", [])]]:
+                return {**r, "kept": r.get("kept") or upd}
     return None
 
 
 def run_menus(f: Fetcher, today, status: dict):
     f = CachingFetcher(f)
     prev = read_json(DATA / "menus.json")
-    lists, unavailable = [], []
+    lists, failed = [], set()
     for src in CFG["menus"]:
         try:
             res = menus.ADAPTERS[src["type"]](f, src, today)
@@ -258,22 +268,23 @@ def run_menus(f: Fetcher, today, status: dict):
                 print(f"  {src['name']}: letzter Stand behalten ({kept['kept']})")
                 lists.append([kept])
             else:
-                unavailable.append({"name": src["name"], "address": src.get("address"), "lat": src.get("lat"),
-                                    "lon": src.get("lon"), "website": src.get("website") or menus.homepage(src["url"]),
-                                    "source_url": src.get("link", src["url"])})
+                failed.add(src["id"])
     if not any(lists) and not today.weekday() >= 5:
-        prev = read_json(DATA / "menus.json")
         if prev and prev.get("date") == today.isoformat():
             return  # heute schon gute Daten – nicht mit leerer Liste überschreiben
-    next_days = [{"date": d.isoformat(), "restaurants": menus_for_day(f, d, today)}
-                 for d in next_workdays(today, CFG.get("menu_preview_days", 4))]
+    rests = with_overrides(check_menus(merge_restaurants(lists), today, CFG.get("holiday_closed", [])))
+    known = known_places(CFG, prev, rests, today)
+    full = lambda r, bad, d: complete(r, CFG, known, bad, d, today, _same_place, with_overrides, now().hour < 11)  # noqa: E731
+    next_days = []
+    for d in next_workdays(today, CFG.get("menu_preview_days", 4)):
+        r, bad = menus_for_day(f, d, today, prev)
+        next_days.append({"date": d.isoformat(), "restaurants": full(r, bad, d)})
     write_json(DATA / "menus.json", {
         "date": today.isoformat(),
         "updated": now().isoformat(timespec="minutes"),
-        "restaurants": apply_overrides(check_menus(merge_restaurants(lists), today, CFG.get("holiday_closed", [])),
-                                       read_json(Path(__file__).parent / "lokale.json", {})),
+        "restaurants": full(rests, failed, today),
         "next_days": next_days,
-        "unavailable": sorted(unavailable, key=lambda r: r["name"].lower()),
+        "known": known,
     })
 
 

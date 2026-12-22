@@ -408,12 +408,14 @@
         "name": "MeinBezirk Villach",
         "url": "https://www.meinbezirk.at/villach/rss",
         "home": "https://www.meinbezirk.at/villach",
+        "teaser": false,
         "publisher": true
       },
       {
         "name": "MeinBezirk Villach-Land",
         "url": "https://www.meinbezirk.at/villach-land/rss",
         "home": "https://www.meinbezirk.at/villach-land",
+        "teaser": false,
         "max": 8,
         "publisher": true
       },
@@ -421,13 +423,6 @@
         "name": "Kleine Zeitung",
         "url": "https://www.kleinezeitung.at/rss/kaernten/villach",
         "home": "https://www.kleinezeitung.at/kaernten/villach",
-        "publisher": true
-      },
-      {
-        "name": "5 Minuten",
-        "url": "https://www.5min.at/feed/",
-        "home": "https://www.5min.at/villach/",
-        "keyword": "region",
         "publisher": true
       },
       {
