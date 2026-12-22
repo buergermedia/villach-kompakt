@@ -79,7 +79,7 @@ jobs:
           git config user.email "villach-kompakt-bot@users.noreply.github.com"
           # Der Zweig „data“ enthält immer nur EINEN Commit mit dem neuesten Stand – so bleibt main frei von Daten-Commits.
           # Von Hand gepflegte Dateien in site/data bleiben in main: hier UND in .gitignore eintragen.
-          MANUELL="orte.json geschichten.json"
+          MANUELL="orte.json geschichten.json quellen.json"
           export GIT_INDEX_FILE="$RUNNER_TEMP/data-index"
           git read-tree --empty
           for f in site/data/*; do
