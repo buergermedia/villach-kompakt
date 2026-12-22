@@ -192,6 +192,26 @@
       ]
     },
     {
+      "id": "vsv-unihockey",
+      "anbieter": "VSV Unihockey",
+      "datenquelle": "https://www.vsv-unihockey.at/spielplan und /tabellen",
+      "verwendung": "Floorball: Spiele, Ergebnisse und Tabellen (Herren, Damen)",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe; Impressum schützt eigene Inhalte und Fotos, Spieldaten stammen laut Verein vom Verbandsportal floorballflash.at",
+      "erlaubte_nutzung": "für reine Spieldaten nicht geregelt; robots.txt erlaubt beide Seiten (gesperrt: /api/, /scoreboard)",
+      "quellenangabe": "Seite nennt „VSV Unihockey“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "einige Male täglich mit den Sportdaten",
+      "geprueft": "2026-12-22",
+      "pruefung_faellig": "2027-06-22",
+      "kontakt": "sport@vsv-unihockey.at",
+      "fundstelle": "https://www.vsv-unihockey.at/impressum",
+      "hinweis": "Nur Fakten (Datum, Gegner, Ort, Ergebnis, Tabelle), keine Wappen, Fotos, Texte oder Spielernamen, kein Nachwuchs. Beim Verein noch nicht angefragt.",
+      "hosts": [
+        "vsv-unihockey.at"
+      ]
+    },
+    {
       "id": "icehl-daten",
       "anbieter": "Datenspeicher „icehl.hokejovyzapis.cz“ (App-Dienstleister der ICE Hockey League)",
       "datenquelle": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/",
