@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2026-12-22 – Lokale ohne Menü eingeklappt
+
+- Reiter Mittag: Lokale ohne Mittagsmenü sind standardmäßig eingeklappt und lassen sich oben neben der Anzahl oder unter
+  den Menüs ein- und ausklappen. Bei Suche und Favoriten-Filter werden passende Lokale direkt gezeigt.
+
 ## 2026-12-22 – Produkte von hier
 
 - Neue Seite „Produkte von hier“ mit 18 Herstellern aus Villach und Umgebung: Kurztext, Adresse, Telefon, Website, Karte
