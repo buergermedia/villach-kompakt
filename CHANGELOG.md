@@ -1,5 +1,9 @@
 # Änderungen
 
+## 2026-12-22 – Spritpreise in zwei Spalten
+
+- Diesel und Super 95 stehen auch am Handy nebeneinander; Tankstelle und Adresse in eigenen Zeilen, „jetzt zu“ neben dem Preis.
+
 ## 2026-12-22 – Apotheken-Kachel ruhiger
 
 - Startseite: sichtbar ist nur die Apotheke, die gerade Dienst hat; die nächsten Tage lassen sich ausklappen.
