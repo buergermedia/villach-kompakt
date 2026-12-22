@@ -81,7 +81,7 @@ button, input { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
   padding: calc(10px + env(safe-area-inset-top)) 16px 0;
 }
-.brandrow { display: flex; align-items: center; gap: 12px; max-width: 980px; margin: 0 auto; }
+.brandrow { display: flex; align-items: center; gap: 12px; max-width: 1240px; margin: 0 auto; }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; min-width: 0; }
 .logo {
   width: 38px; height: 38px; border-radius: 10px; background: var(--gold); color: var(--on-gold);
@@ -91,7 +91,7 @@ button, input { font: inherit; color: inherit; }
 .sub { color: var(--muted); font-size: 13px; }
 .tabs {
   display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
-  max-width: 980px; margin: 10px auto 0;
+  max-width: 1240px; margin: 10px auto 0;
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a {
@@ -100,7 +100,7 @@ button, input { font: inherit; color: inherit; }
 }
 .tabs a.active { color: var(--cream); border-color: var(--gold); }
 
-main { max-width: 980px; margin: 0 auto; padding: 16px; min-height: 60vh; }
+main { max-width: 1240px; margin: 0 auto; padding: 16px; min-height: 60vh; }
 .meta { color: var(--muted); font-size: 13px; margin-top: 18px; }
 .note {
   background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-ink);
@@ -202,7 +202,7 @@ mark { background: rgba(244,194,13,.3); color: inherit; border-radius: 3px; }
 .story .in h3 { margin: 0 0 4px; }
 .story .in p { margin: 0; color: var(--muted); font-size: 14px; }
 
-footer { max-width: 980px; margin: 30px auto 0; padding: 18px 16px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+footer { max-width: 1240px; margin: 30px auto 0; padding: 18px 16px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 footer a { color: var(--muted); }
 
 @media (min-width: 700px) {
@@ -266,6 +266,8 @@ footer a { color: var(--muted); }
 .gt-last a { color: var(--muted); }
 .btn { background: var(--gold); color: var(--on-gold); font-weight: 700; text-decoration: none; border-radius: 10px; padding: 6px 14px; font-size: 14px; }
 .tv { color: var(--muted); font-size: 13px; }
+.fb-tables { display: grid; gap: 6px 26px; margin-top: 12px; }
+@media (min-width: 760px) { .fb-tables { grid-template-columns: 1fr 1fr; } }
 .sport-grid { display: grid; grid-template-columns: 1fr; gap: 6px 26px; }
 .sport-side { order: 2; }
 .more { display: inline-block; margin-top: 8px; color: var(--muted); font-size: 13px; }
@@ -303,7 +305,17 @@ a.brand { color: inherit; text-decoration: none; display: flex; align-items: cen
 .hello h1 { font-family: Georgia, serif; font-size: 26px; margin: 4px 0 2px; color: var(--cream); }
 .hello p { margin: 0 0 16px; color: var(--muted); }
 .dash { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 760px) { .dash { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; } .dash > #t-mittag:first-child { grid-row: span 2; } }
+.dash-main, .dash-side, .dash-row { display: grid; gap: 12px; min-width: 0; align-content: start; }
+.fb-line { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+@media (min-width: 760px) {
+  .dash { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .dash > .tile.wide { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .dash { grid-template-columns: minmax(0, 1fr) 350px; }
+  .dash-row.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .dash-row:not(.two) .mini { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; }
+}
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 10px; display: flex; flex-direction: column; min-width: 0; }
 .tile-head { display: flex; justify-content: space-between; align-items: center; color: var(--gold-ink); text-decoration: none;
   font-size: 13px; text-transform: uppercase; letter-spacing: .9px; font-weight: 800; margin-bottom: 8px; }

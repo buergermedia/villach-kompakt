@@ -240,6 +240,42 @@
   }
   $("#prod").addEventListener("click", (e) => { const m = e.target.closest("[data-map]"); if (m) mapFocus = m.dataset.map; });
 
+  // Floorball (VSV Unihockey): nächste Spiele von Herren und Damen, nach Termin
+  const floorballNext = (f) => ((f && f.teams) || []).flatMap((t) => (t.upcoming || []).map((g) => ({ ...g, team: t.name })))
+    .filter((g) => new Date(g.start).getTime() > nowMs() - 9e6).sort((a, b) => a.start.localeCompare(b.start));
+
+  // Computer: links die Inhalte in fester Reihenfolge, rechts die Service-Kacheln nach Relevanz. Am Handy bleibt eine Spalte.
+  const WIDE = window.matchMedia("(min-width: 760px)");
+  const SIDE = ["apotheke", "arzt", "verkehr", "sprit"];
+  const LEFT = [["alert"], ["floorball"], ["sport", "events"], ["mittag"], ["wochenende"], ["news"], ["kino"], ["produkte", "freizeit"], ["gschichten"]];
+  WIDE.addEventListener("change", () => { if (loaded.start) renderStart(); });
+  function layoutTiles(tiles, lunchTime) {
+    const sorted = tiles.slice().sort((a, b) => b.p - a.p || a.i - b.i).map((t) => ({ html: t.html, id: (t.html.match(/id="t-([a-z]+)"/) || [])[1] }));
+    if (!WIDE.matches) return sorted.map((t) => t.html).join("");
+    const by = new Map(sorted.map((t) => [t.id, t.html]));
+    const rows = lunchTime ? [["alert"], ["mittag"], ...LEFT.filter((r) => r[0] !== "alert" && r[0] !== "mittag")] : LEFT;
+    const known = new Set([...rows.flat(), ...SIDE, "warnung"]);
+    const all = [...rows, ...sorted.filter((t) => !known.has(t.id)).map((t) => [t.id])];
+    const left = all.map((r) => r.filter((id) => by.has(id))).filter((r) => r.length)
+      .map((r) => `<div class="dash-row${r.length > 1 ? " two" : ""}">${r.map((id) => by.get(id)).join("")}</div>`).join("");
+    return (by.get("warnung") || "") + `<div class="dash-main">${left}</div><div class="dash-side">${sorted.filter((t) => SIDE.includes(t.id)).map((t) => t.html).join("")}</div>`;
+  }
+
+  // Rechte Spalte deutlich kürzer? Dann wandern „Sport & Freizeit“ und „Produkte von hier“ dorthin
+  function balanceColumns() {
+    const main = $("#dash .dash-main"), side = $("#dash .dash-side");
+    if (!main || !side) return;
+    ["freizeit", "produkte"].forEach((id) => {
+      const t = $("#t-" + id), row = t && t.closest(".dash-row");
+      if (!row) return;
+      const low = side.lastElementChild, gap = main.offsetHeight - (low ? low.offsetTop + low.offsetHeight - side.offsetTop : 0);
+      if (gap < 190) return;
+      side.append(t);
+      row.classList.remove("two");
+      if (!row.children.length) row.remove();
+    });
+  }
+
   async function renderStart() {
     const h = +nowHM().slice(0, 2);
     const greet = h < 11 ? "Guten Morgen" : h < 14 ? "Mahlzeit" : h < 18 ? "Schönen Nachmittag" : "Guten Abend";
@@ -304,8 +340,10 @@
     // Events heute
     if (ev) {
       const today = (ev.data.upcoming || []).filter((e) => e.date === TODAY && !expired(e.date, e.time, e.end_time));
-      const next = today.length ? today : (ev.data.upcoming || []).filter((e) => e.date > TODAY).slice(0, 4);
-      add(today.length ? (evening ? 75 : hm >= "14:00" ? 68 : 52) : 30, tile("events", "🎭", today.length ? "Heute in Villach" : "Demnächst", "events",
+      const later = (ev.data.upcoming || []).filter((e) => e.date > TODAY);
+      // heute nur noch wenig: mit den Terminen von morgen auffüllen
+      const next = !today.length ? later.slice(0, 4) : today.length < 3 ? today.concat(later.filter((e) => e.date === addDays(TODAY, 1)).slice(0, 4 - today.length)) : today;
+      add(today.length ? (evening ? 75 : hm >= "14:00" ? 68 : 52) : 30, tile("events", "🎭", !today.length ? "Demnächst" : next.length > today.length ? "Heute & morgen in Villach" : "Heute in Villach", "events",
         (next.length ? `<ul class="mini">${next.slice(0, 5).map((e) => `<li><b>${e.time ? esc(e.time) : "ganztags"}${e.date !== TODAY ? " · " + fmtDate(e.date, { weekday: "short", day: "numeric", month: "numeric" }) : ""}</b><span>${esc(e.title)}${e.location ? ` · ${esc(e.location)}` : ""}</span></li>`).join("")}</ul>`
           : `<p class="tile-lead">Keine Veranstaltungen gefunden.</p>`) + staleNote(ev, 36), `${(ev.data.upcoming || []).length} Termine ansehen`));
     }
@@ -329,9 +367,14 @@
       const v = sp.data.vsv, g = (v.upcoming || [])[0] || v.next_home, last = v.last_game;
       const row = (sp.data.table || []).find((r) => r.short === (sp.data.team || "VSV"));
       const gameToday = !!(g && g.start && g.start.slice(0, 10) === TODAY);
+      const fb = floorballNext(sp.data.floorball);
+      const fbToday = fb.filter((x) => x.start.slice(0, 10) === TODAY);
+      add(fbToday.length ? 86 : 0, fbToday.length ? tile("floorball", "🏑", "Floorball heute", "sport",
+        `<ul class="mini">${fbToday.map((x) => `<li><b>${esc(x.start.slice(11, 16))} · ${esc(x.team)} ${vs(x)}</b><span>${x.home ? "Heimspiel" : "Auswärts"}${x.arena ? " · " + esc(x.arena) : ""}</span></li>`).join("")}</ul>`, "Spiele & Tabellen") : "");
       add(gameToday ? (hm < "22:30" ? 87 : 40) : g && g.start && g.start.slice(0, 10) === addDays(TODAY, 1) ? 48 : 34, tile("sport", "🏒", gameToday ? "VSV spielt heute" : "VSV", "sport",
         (g ? `<p class="tile-lead"><b>${g.home ? "Heim" : "Auswärts"} ${g.home ? "gegen" : "bei"} ${esc(g.opponent)}</b></p><p class="tile-sub">${gameWhen(g.start)}${g.arena ? " · " + esc(g.arena) : ""}</p>` : "") +
-        `<p class="tile-sub">${row ? `Tabelle: Platz ${row.pos} · ${row.pts} Punkte` : ""}${last ? `${row ? " · " : ""}Zuletzt ${esc(last.score)} ${last.won ? "✓" : "✗"}` : ""}</p>${gameToday && g.home && g.tickets ? `<a class="btn small" href="${esc(g.tickets)}" target="_blank" rel="noopener">🎟 Tickets</a>` : ""}${staleNote(sp, 30)}`, "Sport & Tabelle"));
+        `<p class="tile-sub">${row ? `Tabelle: Platz ${row.pos} · ${row.pts} Punkte` : ""}${last ? `${row ? " · " : ""}Zuletzt ${esc(last.score)} ${last.won ? "✓" : "✗"}` : ""}</p>${gameToday && g.home && g.tickets ? `<a class="btn small" href="${esc(g.tickets)}" target="_blank" rel="noopener">🎟 Tickets</a>` : ""}` +
+        (fb.length && !fbToday.length ? `<p class="tile-sub fb-line">🏑 Floorball ${fmtDate(fb[0].start.slice(0, 10), { weekday: "short", day: "numeric", month: "numeric" })}: ${fb.filter((x) => x.start.slice(0, 10) === fb[0].start.slice(0, 10)).map((x) => `${esc(x.team)} ${vs(x)}, ${esc(x.start.slice(11, 16))}`).join(" · ")}</p>` : "") + staleNote(sp, 30), "Sport & Tabelle"));
     }
 
     // Kino: nächste Vorstellungen ab jetzt
@@ -339,8 +382,12 @@
       const rest = [];
       (ki.data.shows || []).filter((x) => x.date === TODAY).forEach((x) => x.times.forEach((t) => { if (!expired(x.date, t.t)) rest.push({ t: t.t, title: x.title, cinema: x.cinema }); }));
       rest.sort((a, b) => a.t.localeCompare(b.t));
-      add(rest.length ? (hm >= "16:00" ? 60 : 22) : 8, tile("kino", "🎬", "Heute im Kino", "kino",
-        rest.length ? `<ul class="mini">${rest.slice(0, 5).map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.title)} · ${esc(x.cinema.replace(/ Villach$/, ""))}</span></li>`).join("")}</ul>`
+      const tomorrow = [];     // heute alles vorbei: Programm von morgen
+      if (!rest.length) (ki.data.shows || []).filter((x) => x.date === addDays(TODAY, 1)).forEach((x) => { if (x.times.length) tomorrow.push({ t: x.times[0].t, title: x.title, cinema: x.cinema }); });
+      tomorrow.sort((a, b) => a.t.localeCompare(b.t));
+      const shows = rest.length ? rest : tomorrow;
+      add(rest.length ? (hm >= "16:00" ? 60 : 22) : 8, tile("kino", "🎬", rest.length || !tomorrow.length ? "Heute im Kino" : "Morgen im Kino", "kino",
+        shows.length ? `<ul class="mini">${shows.slice(0, 6).map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.title)} · ${esc(x.cinema.replace(/ Villach$/, ""))}</span></li>`).join("")}</ul>`
           : `<p class="tile-lead">Heute keine Vorstellungen mehr.</p>`, "Ganzes Programm"));
     }
 
@@ -361,7 +408,8 @@
     add(20, leisureTile(orte));
     add(19, productsTile(orte));
     const vsvTickets = sp && sp.data.vsv && sp.data.vsv.next_home && sp.data.vsv.next_home.tickets;
-    $("#dash").innerHTML = tiles.sort((a, b) => b.p - a.p || a.i - b.i).map((t) => t.html).join("") + quickTile(vsvTickets);
+    $("#dash").innerHTML = layoutTiles(tiles, lunchTime) + quickTile(vsvTickets);
+    balanceColumns();
   }
 
   const dutiesOf = (ap) => (ap && (Array.isArray(ap.data) ? ap.data : (ap.data || {}).duties)) || [];   // altes und neues Format
@@ -1016,6 +1064,22 @@
     e.preventDefault(); $("#" + a.dataset.jump)?.scrollIntoView({ block: "start", behavior: "smooth" });
   });
 
+  function drawFloorball(f) {
+    const teams = (f && f.teams) || [];
+    $("#floorball-wrap").hidden = !teams.length;
+    $("#floorball-jump").hidden = !teams.length;
+    if (!teams.length) return;
+    $("#floorball-season").textContent = f.season || "";
+    const next = floorballNext(f);
+    $("#floorball-games").innerHTML = teams.map((t) => {
+      const g = next.find((x) => x.team === t.name);
+      return g ? gameTile(g, `${esc(t.name)} · nächstes Spiel`) : `<div class="gtile"><span class="gt-label">${esc(t.name)}</span><div class="gt-when">derzeit kein Spiel angesetzt</div></div>`;
+    }).join("") + `<div class="gt-last">${teams.filter((t) => t.last).map((t) => `${esc(t.name)} zuletzt ${t.last.home ? "daheim" : "auswärts"} ${vs(t.last)}: <b class="${t.last.won ? "win" : "loss"}">${esc(t.last.score)}${t.last.extra ? " " + esc(t.last.extra) : ""}</b> (${fmtDate(t.last.start.slice(0, 10), { day: "numeric", month: "numeric" })})`).join("<br>")}</div>`;
+    $("#floorball-tables").innerHTML = teams.filter((t) => t.table && t.table.rows.length).map((t) => `<div><h3 class="sub">${esc(t.name)} · ${esc(t.table.league || "")}</h3>
+      <table class="tbl"><thead><tr><th>#</th><th class="l">Team</th><th title="Spiele">Sp</th><th title="Tordifferenz">+/−</th><th title="Punkte">Pkt</th></tr></thead>
+      <tbody>${t.table.rows.map((r) => `<tr class="${r.me ? "me" : ""}"><td>${r.pos}</td><td class="l">${esc(r.team)}</td><td>${r.gp}</td><td class="diff">${r.diff > 0 ? "+" : ""}${r.diff}</td><td class="pts">${r.pts}</td></tr>`).join("")}</tbody></table></div>`).join("");
+  }
+
   async function renderSport() {
     drawCourts();
     drawFreizeit();
@@ -1046,6 +1110,7 @@
     $("#sport-news").innerHTML = (d.news || []).map((n) => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>
       ${n.teaser ? `<p class="teaser">${esc(n.teaser)}</p>` : ""}
       <div class="src">${esc(n.source)}${n.date ? " · " + ago(n.date) : ""}</div></li>`).join("") || `<li class="empty">Keine aktuellen Sportmeldungen.</li>`;
+    drawFloorball(d.floorball);
     $("#sport-meta").textContent = `Stand: ${fmtTime(j.updated)} Uhr`;
   }
 

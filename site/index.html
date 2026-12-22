@@ -108,6 +108,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   <section id="view-sport" class="view" hidden>
     <nav class="chips scroll jumpnav" aria-label="Bereiche im Reiter Sport">
       <a class="chip" href="#sport" data-jump="sport-pin">🏒 VSV &amp; Tabelle</a>
+      <a class="chip" href="#sport" data-jump="floorball-wrap" id="floorball-jump" hidden>🏑 Floorball</a>
       <a class="chip" href="#sport" data-jump="courts-h">🎾 Platz buchen</a>
       <a class="chip" href="#sport" data-jump="freizeit-h">🏃 Sport &amp; Freizeit</a>
     </nav>
@@ -122,6 +123,12 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
         <div id="sport-table"></div>
         <a class="more" href="https://www.ice.hockey" target="_blank" rel="noopener">Ausführliche Tabelle auf ice.hockey →</a>
       </aside>
+    </div>
+    <div id="floorball-wrap" hidden>
+      <h2 class="sec">🏑 Floorball: VSV Unihockey <span id="floorball-season"></span></h2>
+      <div id="floorball-games" class="gtiles"></div>
+      <div id="floorball-tables" class="fb-tables"></div>
+      <p class="meta">Quelle: <a href="https://www.vsv-unihockey.at/spielplan" target="_blank" rel="noopener">VSV Unihockey</a> – dort auch Herren II, Nachwuchs und Kalender-Abo.</p>
     </div>
     <h2 class="sec" id="courts-h">🎾 Platz buchen</h2>
     <div class="chips" id="court-filter">
