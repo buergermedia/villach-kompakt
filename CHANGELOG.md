@@ -1,5 +1,13 @@
 # Änderungen
 
+## 2026-12-22 – Weniger und treffendere Quellen-Warnungen
+
+- „Keine Wetterwarnung“ gilt nicht mehr als Ausfall; gemeldet wird nur noch, wenn die Abfrage selbst scheitert.
+- Benachrichtigung nur, wenn eine Quelle neu ausfällt oder alles wieder läuft. Mittagsmenüs werden bei Fehlern erst
+  gemeldet, wenn der letzte gute Stand zwei Werktage alt ist.
+- Primavera: Die Karte auf der Website stammt vom 7.–11. Dezember. Veraltete Karten lösen dort keine Meldung mehr aus;
+  eine neue Karte erscheint weiterhin automatisch.
+
 ## 2026-12-22 – Menükarten aufgeräumt
 
 - Fußzeile der Menükarten: „Website“, „Karte“ und Herkunft („Aus Bild“, „Stand …“) in einer Zeile, Menüpreis oben neben

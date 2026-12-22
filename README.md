@@ -107,7 +107,7 @@ Dazu kommen diese Lokale direkt von ihrer eigenen Website:
 | Hanschur Imbisse | Tagesgerichte der Woche (PDF) | |
 | Stern | Mittagskarte der Woche (PDF) | Tagesteller + vegetarisch/vegan |
 | Gasthof Hopf | Wochenmenü (Website) | Di–Fr |
-| Primavera | Wochenmenü (Website) | |
+| Primavera | Wochenmenü (Website) | Website wird nur unregelmäßig aktualisiert (`leer_ok`: keine Meldung, wenn die Karte veraltet ist) |
 | Cafe Bistro Bellini | Tagesangebote (Website) | auch auf villach.at |
 | Gasthaus Bacchus | Wochenkarte (Website) | |
 
