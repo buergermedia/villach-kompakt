@@ -5,7 +5,7 @@
     "geprueft = Datum der letzten Prüfung der Nutzungsbedingungen (null = noch nicht geprüft). pruefung_faellig: danach meldet check_sources.py eine Wiedervorlage.",
     "Keine Rechtsberatung – das Verzeichnis dokumentiert, was die Anbieter veröffentlichen."
   ],
-  "stand": "2026-12-21",
+  "stand": "2026-12-22",
   "quellen": [
     {
       "id": "met-norway",
@@ -268,10 +268,28 @@
       "pruefung_faellig": "2027-06-21",
       "kontakt": null,
       "fundstelle": null,
-      "hinweis": "Nutzungsbedingungen noch nicht geprüft. Alternative: Apothekerkammer (Apothekenruf 1455).",
+      "hinweis": "Nutzungsbedingungen noch nicht geprüft. Bei Ausfall gilt die berechnete Dienstreihenfolge (siehe apotheken-reihenfolge).",
       "hosts": [
         "perauapotheke.at"
       ]
+    },
+    {
+      "id": "apotheken-reihenfolge",
+      "anbieter": "Dienstreihenfolge der Villacher Apotheken (selbst berechnet)",
+      "datenquelle": "scraper/sources/apotheke.py; Grundlage: gedruckter Nachtdienstkalender Villach 2026",
+      "verwendung": "Apotheke im Dienst: Ersatz bei Ausfall und Gegenprobe",
+      "status": "eigen",
+      "lizenz": "eigene Berechnung aus öffentlich bekannten Diensttagen",
+      "erlaubte_nutzung": "eigene Nutzung",
+      "quellenangabe": "„laut Nachtdienstkalender“",
+      "intervall_erlaubt": "–",
+      "intervall_genutzt": "kein Abruf",
+      "geprueft": "2026-12-22",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": "https://www.floraapotheke.at/nachtdienste",
+      "hinweis": "Verglichen mit dem Kalender der Perau Apotheke: 120 von 120 Tagen (November 2026 bis Februar 2027) gleich.",
+      "hosts": []
     },
     {
       "id": "aerztekammer",
@@ -381,38 +399,36 @@
       "id": "5min",
       "anbieter": "5 Minuten",
       "datenquelle": "https://www.5min.at/feed/",
-      "verwendung": "Schlagzeile, Kurztext aus dem Feed, Link zum Artikel",
-      "status": "ungeregelt",
+      "verwendung": "keine (Quelle am 22.12.2026 entfernt)",
+      "status": "entfernt",
       "lizenz": "öffentlicher RSS-Feed, keine Lizenzangabe gefunden",
       "erlaubte_nutzung": "ungeklärt – Schlagzeile + Link üblich; Kurztexte im Zweifel abschalten („teaser“: false) oder Erlaubnis einholen",
       "quellenangabe": "Quellenname bei jeder Meldung, Link zum Originalartikel",
       "intervall_erlaubt": "keine Vorgabe gefunden",
-      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
-      "geprueft": null,
-      "pruefung_faellig": "2027-06-21",
+      "intervall_genutzt": "–",
+      "geprueft": "2026-12-22",
+      "pruefung_faellig": null,
       "kontakt": null,
       "fundstelle": null,
-      "hinweis": "Leistungsschutzrecht für Presseverleger (§ 76f UrhG) betrifft vor allem Textauszüge. Nutzungsbedingungen noch nicht geprüft.",
-      "hosts": [
-        "5min.at"
-      ]
+      "hinweis": "Der Anbieter lehnt automatische Abrufe technisch ab (HTTP 403). Quelle entfernt.",
+      "hosts": []
     },
     {
       "id": "meinbezirk",
       "anbieter": "RegionalMedien Austria (MeinBezirk)",
       "datenquelle": "https://www.meinbezirk.at/villach/rss, /villach-land/rss",
-      "verwendung": "Schlagzeile, Kurztext, Link",
-      "status": "konflikt",
+      "verwendung": "nur Schlagzeile und Link",
+      "status": "ungeregelt",
       "lizenz": "keine",
       "erlaubte_nutzung": "laut Nutzungsbedingungen: automatisierte Mechanismen/Crawler untersagt (6.6 g), Verwendung der Beiträge in anderen elektronischen Medien nur mit schriftlicher Zustimmung (8.9); Links erlaubt (14.5)",
       "quellenangabe": "Quellenname bei jeder Meldung, Link zum Originalartikel",
       "intervall_erlaubt": "keine Vorgabe gefunden",
       "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
-      "geprueft": "2026-12-21",
+      "geprueft": "2026-12-22",
       "pruefung_faellig": "2027-06-21",
       "kontakt": "regionaut@regionalmedien.at",
       "fundstelle": "https://www.meinbezirk.at/s/agb",
-      "hinweis": "Empfehlung: schriftliche Zustimmung einholen oder Quelle abschalten. Ob die Klauseln auch für den angebotenen RSS-Feed gelten, ist nicht ausdrücklich geregelt.",
+      "hinweis": "Seit 22.12.2026 kein Kurztext mehr, nur Schlagzeile und Link (Links laut AGB 14.5 erlaubt). Offen: ob das Crawler-Verbot (6.6 g) auch für den angebotenen RSS-Feed gilt; schriftliche Zustimmung empfohlen.",
       "hosts": [
         "meinbezirk.at"
       ]
