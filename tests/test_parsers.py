@@ -130,6 +130,10 @@ def test_weekly_week_checks():
     assert f["dishes"][0]["lines"][0] == "Pulled Pork Burger" and f["dishes"][0]["price"] == "19,90 €"
     assert weekly("stadtschenke", "stadtschenke", TODAY) is None          # Karte ist KW 50, heute KW 51
     assert weekly("stadtschenke", "stadtschenke", date(2026, 12, 10))["menu_price"] == "10,90 €"
+    # Feiertagswoche ohne „Freitag“ auf der Karte
+    x = weekly("stadtschenke", "stadtschenke_xmas", date(2026, 12, 23))
+    assert "Fleischnudeln" in str(x["dishes"]) and x["menu_price"] == "10,90 €"
+    assert weekly("stadtschenke", "stadtschenke_xmas", date(2026, 12, 25)) is None
 
 
 def test_weekly_pdfs():
