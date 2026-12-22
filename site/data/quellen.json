@@ -1,0 +1,941 @@
+{
+  "_info": [
+    "Quellen-Verzeichnis von Villach kompakt. Jede Quelle, die der Scraper abruft, braucht hier einen Eintrag (Test: tests/test_quellen.py).",
+    "status: lizenz = freie Lizenz/Bedingungen erfüllt · ungeregelt = öffentlich, keine Regelung gefunden · konflikt = Bedingungen untersagen die aktuelle Nutzung · link = nur verlinkt · eigen = eigene Inhalte · dienst = technischer Dienstleister · entfernt = nicht mehr verwendet (bleibt zur Nachvollziehbarkeit stehen).",
+    "geprueft = Datum der letzten Prüfung der Nutzungsbedingungen (null = noch nicht geprüft). pruefung_faellig: danach meldet check_sources.py eine Wiedervorlage.",
+    "Keine Rechtsberatung – das Verzeichnis dokumentiert, was die Anbieter veröffentlichen."
+  ],
+  "stand": "2026-12-21",
+  "quellen": [
+    {
+      "id": "met-norway",
+      "anbieter": "Meteorologisk institutt (MET Norway)",
+      "datenquelle": "https://api.met.no/weatherapi/locationforecast/2.0/",
+      "verwendung": "Wetter (jetzt + 3 Tage)",
+      "status": "lizenz",
+      "lizenz": "CC BY 4.0 (offene Daten)",
+      "erlaubte_nutzung": "frei, auch kommerziell, mit Namensnennung; Dienst darf nicht wie Yr/NRK/MET aussehen, kein „Yr“ im Namen",
+      "quellenangabe": "„MET Norway“ mit Link zur Lizenz CC BY 4.0",
+      "intervall_erlaubt": "max. 20 Anfragen/s, Expires-Header beachten, eindeutiger User-Agent mit Kontakt Pflicht",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "https://api.met.no/doc/support (api-users-Mailingliste)",
+      "fundstelle": "https://api.met.no/doc/TermsOfService",
+      "hinweis": null,
+      "hosts": [
+        "api.met.no"
+      ]
+    },
+    {
+      "id": "geosphere-warnungen",
+      "anbieter": "GeoSphere Austria",
+      "datenquelle": "https://warnungen.zamg.at/wsapp/api/getWarningsForCoords",
+      "verwendung": "Amtliche Wetterwarnungen",
+      "status": "lizenz",
+      "lizenz": "CC BY 4.0 (Datensatz „warnungen v1“, DOI 10.60669/cnev-wv98)",
+      "erlaubte_nutzung": "frei, auch kommerziell, mit Namensnennung; keine Gewähr für Richtigkeit/Aktualität",
+      "quellenangabe": "„Datenquelle: GeoSphere Austria - https://data.hub.geosphere.at“",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "alle 2 Stunden ca. 6:20–22:20 Uhr",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "GeoSphere Austria, Hohe Warte 38, 1190 Wien",
+      "fundstelle": "https://data.hub.geosphere.at/en/dataset/warnungen-v1 · https://data.hub.geosphere.at/en/legal",
+      "hinweis": null,
+      "hosts": [
+        "warnungen.zamg.at"
+      ]
+    },
+    {
+      "id": "osm-kacheln",
+      "anbieter": "OpenStreetMap Foundation",
+      "datenquelle": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "verwendung": "Kartenbild (Standard)",
+      "status": "lizenz",
+      "lizenz": "Kartendaten ODbL; Kachelserver nach Tile Usage Policy",
+      "erlaubte_nutzung": "interaktive Anzeige nur des sichtbaren Ausschnitts; verboten: Vorabladen, Offline-Speichern, Massenabrufe",
+      "quellenangabe": "sichtbar „© OpenStreetMap-Mitwirkende“ mit Link zu openstreetmap.org/copyright",
+      "intervall_erlaubt": "Cache-Header beachten; korrekter Referer; Kontakt-E-Mail auf der Website veröffentlichen",
+      "intervall_genutzt": "nur bei Aufruf der Karte durch Besucher",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "https://operations.osmfoundation.org",
+      "fundstelle": "https://operations.osmfoundation.org/policies/tiles/",
+      "hinweis": null,
+      "hosts": [
+        "tile.openstreetmap.org"
+      ]
+    },
+    {
+      "id": "basemap-at",
+      "anbieter": "basemap.at (Länder, Städtebund, BEV)",
+      "datenquelle": "https://mapsneu.wien.gv.at/basemap/",
+      "verwendung": "Kartenbild „basemap.at“ und „Luftbild“",
+      "status": "lizenz",
+      "lizenz": "Open Government Data Österreich, CC BY 4.0",
+      "erlaubte_nutzung": "frei, auch kommerziell",
+      "quellenangabe": "„Datenquelle: basemap.at“ mit Link auf basemap.at",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "nur bei Aufruf der Karte durch Besucher",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "über https://basemap.at",
+      "fundstelle": "https://basemap.at/",
+      "hinweis": null,
+      "hosts": [
+        "mapsneu.wien.gv.at"
+      ]
+    },
+    {
+      "id": "econtrol-sprit",
+      "anbieter": "E-Control (Spritpreisrechner)",
+      "datenquelle": "https://api.e-control.at/sprit/1.0/search/gas-stations/by-address",
+      "verwendung": "Spritpreise",
+      "status": "ungeregelt",
+      "lizenz": "öffentlich dokumentierte Schnittstelle (Swagger „public-api“), keine eigenen Nutzungsbedingungen gefunden",
+      "erlaubte_nutzung": "ungeklärt – Anfrage empfohlen",
+      "quellenangabe": "Seite nennt „E-Control Spritpreisrechner“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "alle 2 Stunden ca. 6:20–22:20 Uhr (5 Abfragepunkte × 2 Sorten)",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "support@spritpreisrechner.at, 0810 10 2554 (laut WKO Kärnten)",
+      "fundstelle": "https://api.e-control.at/sprit/1.0/doc/",
+      "hinweis": "Die gefundenen E-Control-Nutzungsbedingungen betreffen den Tarifkalkulator (Strom/Gas), nicht den Spritpreisrechner.",
+      "hosts": [
+        "api.e-control.at"
+      ]
+    },
+    {
+      "id": "evis",
+      "anbieter": "ASFINAG / EVIS.AT",
+      "datenquelle": "https://datasupply-evis.asfinag.at/1.0/rss/feed/de/",
+      "verwendung": "Verkehrsmeldungen (A2/A10/A11, Land Kärnten, Polizei)",
+      "status": "ungeregelt",
+      "lizenz": "öffentliche RSS-Feeds ohne genannte Lizenz; laut EVIS.AT werden die Daten für Dienstanbieter über ASFINAG lizenziert (Registrierung)",
+      "erlaubte_nutzung": "ungeklärt – Registrierung/Anfrage empfohlen",
+      "quellenangabe": "Seite nennt „EVIS.AT (ASFINAG, Land Kärnten, ÖAMTC, Polizei)“",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "Registrierung: https://evis.asfinag.at/UserManagement/Subscribe",
+      "fundstelle": "https://evis.asfinag.at",
+      "hinweis": null,
+      "hosts": [
+        "datasupply-evis.asfinag.at",
+        "evis.asfinag.at",
+        "asfinag.at"
+      ]
+    },
+    {
+      "id": "villach-stadt",
+      "anbieter": "Stadt Villach (Öffentlichkeitsarbeit)",
+      "datenquelle": "villach.at: News-RSS, Veranstaltungs-Schnittstelle widgets.villach.at, Verkehrsmeldungen, Mittagsmenü-Seite Stadtmarketing",
+      "verwendung": "Nachrichten, Veranstaltungen, Verkehr, Mittagsmenüs",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe; Impressum: „Copyright © Stadt Villach“",
+      "erlaubte_nutzung": "ungeklärt – Anfrage empfohlen (öffentliche Stelle, Daten öffentlich angeboten)",
+      "quellenangabe": "Seite nennt „Stadt Villach“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr); Menüs: Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "oeffentlichkeitsarbeit@villach.at, +43 4242 205 1700",
+      "fundstelle": "https://villach.at/impressum",
+      "hinweis": null,
+      "hosts": [
+        "villach.at",
+        "widgets.villach.at"
+      ]
+    },
+    {
+      "id": "region-villach",
+      "anbieter": "Region Villach Tourismus",
+      "datenquelle": "https://event-widget.region-villach.at/api/endpoints/…",
+      "verwendung": "Veranstaltungen der Region",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt",
+      "quellenangabe": "Seite nennt „Region Villach“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "event-widget.region-villach.at",
+        "visitvillach.at"
+      ]
+    },
+    {
+      "id": "ecvsv",
+      "anbieter": "EC VSV",
+      "datenquelle": "https://www.ecvsv.at/feed/ und /spielplan/",
+      "verwendung": "Vereinsnews, Heimspiele/Tickets",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt",
+      "quellenangabe": "Seite nennt „EC VSV“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "ecvsv.at"
+      ]
+    },
+    {
+      "id": "icehl-daten",
+      "anbieter": "Datenspeicher „icehl.hokejovyzapis.cz“ (App-Dienstleister der ICE Hockey League)",
+      "datenquelle": "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz/",
+      "verwendung": "Tabelle und Spielplan ICE Hockey League",
+      "status": "ungeregelt",
+      "lizenz": "keine – inoffizieller, öffentlich lesbarer Speicher",
+      "erlaubte_nutzung": "ungeklärt – Erlaubnis der Liga einholen oder nur verlinken",
+      "quellenangabe": "Seite nennt „win2day ICE Hockey League“ mit Link auf ice.hockey",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr) und ca. 22:40 Uhr",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "ICE Hockey League, über https://www.ice.hockey",
+      "fundstelle": null,
+      "hinweis": "Sportergebnisse selbst sind Fakten, die Datenbank/Schnittstelle gehört aber der Liga bzw. ihrem Dienstleister.",
+      "hosts": [
+        "s3.eu-west-1.amazonaws.com"
+      ]
+    },
+    {
+      "id": "cineplexx",
+      "anbieter": "Cineplexx Kinobetriebe",
+      "datenquelle": "https://app.cineplexx.at/api/v1/cinemasweb/…",
+      "verwendung": "Kinoprogramm Cineplexx Villach und Stadtkino",
+      "status": "ungeregelt",
+      "lizenz": "keine – inoffizielle Schnittstelle der Cineplexx-Website",
+      "erlaubte_nutzung": "ungeklärt – Anfrage empfohlen",
+      "quellenangabe": "Seite nennt „Cineplexx“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "AGB-Seite war nicht lesbar (nur mit JavaScript); Prüfung offen.",
+      "hosts": [
+        "app.cineplexx.at",
+        "cineplexx.at"
+      ]
+    },
+    {
+      "id": "uncut",
+      "anbieter": "uncut.at",
+      "datenquelle": "https://www.uncut.at/villach/filmstudio/",
+      "verwendung": "Programm Filmstudio Villach",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt",
+      "quellenangabe": "Seite nennt „uncut.at“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "uncut.at",
+        "filmstudiovillach.at"
+      ]
+    },
+    {
+      "id": "apotheken",
+      "anbieter": "Perau Apotheke (Bereitschaftskalender aller Villacher Apotheken)",
+      "datenquelle": "https://www.perauapotheke.at/apothekenbereitschaft",
+      "verwendung": "Apotheke im Dienst",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt",
+      "quellenangabe": "Seite nennt „Bereitschaftskalender“ mit Link, Hinweis „ohne Gewähr“",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen noch nicht geprüft. Alternative: Apothekerkammer (Apothekenruf 1455).",
+      "hosts": [
+        "perauapotheke.at"
+      ]
+    },
+    {
+      "id": "aerztekammer",
+      "anbieter": "Ärztekammer für Kärnten",
+      "datenquelle": "https://www.aekktn.at/apps/bereitschaftsdienst/ und https://api.aekktn.at/service/bereitschaftsdienst/",
+      "verwendung": "Ärztlicher Wochenenddienst",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt",
+      "quellenangabe": "Seite nennt „Ärztekammer für Kärnten“ mit Link, Hinweis „ohne Gewähr“",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "aekktn.at",
+        "api.aekktn.at"
+      ]
+    },
+    {
+      "id": "polizei",
+      "anbieter": "Bundesministerium für Inneres / LPD Kärnten",
+      "datenquelle": "https://www.bmi.gv.at/rss/ktn_presse.xml",
+      "verwendung": "Polizeimeldungen (nur Villach & Umgebung)",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe gefunden (öffentliche Presseaussendungen)",
+      "erlaubte_nutzung": "ungeklärt",
+      "quellenangabe": "Seite nennt „Polizei Kärnten“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "bmi.gv.at",
+        "polizei.gv.at"
+      ]
+    },
+    {
+      "id": "orf",
+      "anbieter": "ORF Kärnten",
+      "datenquelle": "https://rss.orf.at/kaernten.xml",
+      "verwendung": "Schlagzeile, Kurztext aus dem Feed, Link zum Artikel",
+      "status": "ungeregelt",
+      "lizenz": "öffentlicher RSS-Feed, keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt – Schlagzeile + Link üblich; Kurztexte im Zweifel abschalten („teaser“: false) oder Erlaubnis einholen",
+      "quellenangabe": "Quellenname bei jeder Meldung, Link zum Originalartikel",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Leistungsschutzrecht für Presseverleger (§ 76f UrhG) betrifft vor allem Textauszüge. Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "rss.orf.at",
+        "kaernten.orf.at"
+      ]
+    },
+    {
+      "id": "kleinezeitung",
+      "anbieter": "Kleine Zeitung (Styria)",
+      "datenquelle": "https://www.kleinezeitung.at/rss/kaernten/villach",
+      "verwendung": "Schlagzeile, Kurztext aus dem Feed, Link zum Artikel",
+      "status": "ungeregelt",
+      "lizenz": "öffentlicher RSS-Feed, keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt – Schlagzeile + Link üblich; Kurztexte im Zweifel abschalten („teaser“: false) oder Erlaubnis einholen",
+      "quellenangabe": "Quellenname bei jeder Meldung, Link zum Originalartikel",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Leistungsschutzrecht für Presseverleger (§ 76f UrhG) betrifft vor allem Textauszüge. Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "kleinezeitung.at"
+      ]
+    },
+    {
+      "id": "krone",
+      "anbieter": "Kronen Zeitung",
+      "datenquelle": "https://api.krone.at/v1/rss/rssfeed-google.xml?id=737",
+      "verwendung": "Schlagzeile, Kurztext aus dem Feed, Link zum Artikel",
+      "status": "ungeregelt",
+      "lizenz": "öffentlicher RSS-Feed, keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt – Schlagzeile + Link üblich; Kurztexte im Zweifel abschalten („teaser“: false) oder Erlaubnis einholen",
+      "quellenangabe": "Quellenname bei jeder Meldung, Link zum Originalartikel",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Leistungsschutzrecht für Presseverleger (§ 76f UrhG) betrifft vor allem Textauszüge. Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "api.krone.at",
+        "krone.at"
+      ]
+    },
+    {
+      "id": "5min",
+      "anbieter": "5 Minuten",
+      "datenquelle": "https://www.5min.at/feed/",
+      "verwendung": "Schlagzeile, Kurztext aus dem Feed, Link zum Artikel",
+      "status": "ungeregelt",
+      "lizenz": "öffentlicher RSS-Feed, keine Lizenzangabe gefunden",
+      "erlaubte_nutzung": "ungeklärt – Schlagzeile + Link üblich; Kurztexte im Zweifel abschalten („teaser“: false) oder Erlaubnis einholen",
+      "quellenangabe": "Quellenname bei jeder Meldung, Link zum Originalartikel",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Leistungsschutzrecht für Presseverleger (§ 76f UrhG) betrifft vor allem Textauszüge. Nutzungsbedingungen noch nicht geprüft.",
+      "hosts": [
+        "5min.at"
+      ]
+    },
+    {
+      "id": "meinbezirk",
+      "anbieter": "RegionalMedien Austria (MeinBezirk)",
+      "datenquelle": "https://www.meinbezirk.at/villach/rss, /villach-land/rss",
+      "verwendung": "Schlagzeile, Kurztext, Link",
+      "status": "konflikt",
+      "lizenz": "keine",
+      "erlaubte_nutzung": "laut Nutzungsbedingungen: automatisierte Mechanismen/Crawler untersagt (6.6 g), Verwendung der Beiträge in anderen elektronischen Medien nur mit schriftlicher Zustimmung (8.9); Links erlaubt (14.5)",
+      "quellenangabe": "Quellenname bei jeder Meldung, Link zum Originalartikel",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": "regionaut@regionalmedien.at",
+      "fundstelle": "https://www.meinbezirk.at/s/agb",
+      "hinweis": "Empfehlung: schriftliche Zustimmung einholen oder Quelle abschalten. Ob die Klauseln auch für den angebotenen RSS-Feed gelten, ist nicht ausdrücklich geregelt.",
+      "hosts": [
+        "meinbezirk.at"
+      ]
+    },
+    {
+      "id": "mittag-at",
+      "anbieter": "Mittagsmarken GmbH (mittag.at)",
+      "datenquelle": "https://www.mittag.at/a/villach",
+      "verwendung": "keine (Quelle am 22.12.2026 entfernt)",
+      "status": "entfernt",
+      "lizenz": "keine",
+      "erlaubte_nutzung": "laut AGB 5.1 untersagt: „Das automatische Auslesen der auf unserer Seite befindlichen Daten“; nach 5.2 kann mittag.at Dritten API-Zugriff gestatten",
+      "quellenangabe": "Seite nennt „mittag.at“ mit Link",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "–",
+      "geprueft": "2026-12-22",
+      "pruefung_faellig": null,
+      "kontakt": "hello@mittag.at, 0720 / 88 38 32, Hauptstraße 72/Top 2, 4040 Linz",
+      "fundstelle": "https://www.mittag.at/agb (Stand 24.05.2022)",
+      "hinweis": "AGB 5.1 untersagt automatisches Auslesen. Entscheidung: keine Zusammenarbeit, Quelle vollständig entfernt (kein Abruf, kein Link). Betroffen: FantasTisch, Restaurant Jagersberg, Fleischerei Fruhmann (keine eigene Quelle); Moser's Nudelküche folgt über die eigene Website.",
+      "hosts": []
+    },
+    {
+      "id": "lokal-augustin_atrio",
+      "anbieter": "Augustin Atrio",
+      "datenquelle": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "gut-essen-trinken.at"
+      ]
+    },
+    {
+      "id": "lokal-zauchnerwirt",
+      "anbieter": "Gasthof zum Zauchnerwirt",
+      "datenquelle": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "zauchnerwirt.com"
+      ]
+    },
+    {
+      "id": "lokal-inside",
+      "anbieter": "Gasthaus Inside",
+      "datenquelle": "https://www.cafe-inside.at/mittagsmenue",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "cafe-inside.at"
+      ]
+    },
+    {
+      "id": "lokal-frierss",
+      "anbieter": "Frierss feines Haus",
+      "datenquelle": "https://feines-haus.at/restaurant/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "feines-haus.at"
+      ]
+    },
+    {
+      "id": "lokal-stadtschenke",
+      "anbieter": "Stadtschenke",
+      "datenquelle": "https://www.stadtschenke.at",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "stadtschenke.at"
+      ]
+    },
+    {
+      "id": "lokal-748",
+      "anbieter": "SEVEN FOUR EIGHT",
+      "datenquelle": "https://www.748.at/hungry-thirsty",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft. WhatsApp-Kanal nur verlinkt.",
+      "hosts": [
+        "748.at"
+      ]
+    },
+    {
+      "id": "lokal-bacherwirt",
+      "anbieter": "Bacherwirt",
+      "datenquelle": "https://www.bacherwirt.at/files/bacherwirt/pdf/de_restaurant_tagesmenues.pdf",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "bacherwirt.at"
+      ]
+    },
+    {
+      "id": "lokal-stadtwirt",
+      "anbieter": "Der Stadtwirt",
+      "datenquelle": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "stadtwirt-villach.at"
+      ]
+    },
+    {
+      "id": "lokal-hanschur",
+      "anbieter": "Hanschur Imbisse",
+      "datenquelle": "https://www.hanschur.at/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "hanschur.at"
+      ]
+    },
+    {
+      "id": "lokal-stern",
+      "anbieter": "Stern",
+      "datenquelle": "https://stern-villach.jimdofree.com/menu-speisekarten/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "stern-villach.jimdofree.com"
+      ]
+    },
+    {
+      "id": "lokal-hopf",
+      "anbieter": "Gasthof Hopf",
+      "datenquelle": "https://gasthof-hopf.com/aktuelles/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "gasthof-hopf.com"
+      ]
+    },
+    {
+      "id": "lokal-primavera",
+      "anbieter": "Primavera",
+      "datenquelle": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "pizza-primavera.at"
+      ]
+    },
+    {
+      "id": "lokal-bellini",
+      "anbieter": "Cafe Bistro Bellini",
+      "datenquelle": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "cafe-bistro-bellini.at"
+      ]
+    },
+    {
+      "id": "lokal-bacchus",
+      "anbieter": "Gasthaus Bacchus",
+      "datenquelle": "https://gasthaus-bacchus.at/speisekarte.php",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "gasthaus-bacchus.at"
+      ]
+    },
+    {
+      "id": "lokal-josef",
+      "anbieter": "Josef Villach",
+      "datenquelle": "https://josef-villach.at/wp-content/uploads/2024/07/Mittagsmenue.jpg",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "josef-villach.at"
+      ]
+    },
+    {
+      "id": "lokal-mw",
+      "anbieter": "Cafe-Restaurant M&W",
+      "datenquelle": "https://www.m-w-villach.at/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "m-w-villach.at"
+      ]
+    },
+    {
+      "id": "lokal-milo",
+      "anbieter": "Restaurant Milo",
+      "datenquelle": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "hotel-seven.at"
+      ]
+    },
+    {
+      "id": "lokal-charles",
+      "anbieter": "Charles in Villach",
+      "datenquelle": "https://www.charlesinvillach.at/kulinarik",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "charlesinvillach.at"
+      ]
+    },
+    {
+      "id": "lokal-gasser",
+      "anbieter": "Gasthof Gasser",
+      "datenquelle": "https://gasthaus-gasser.at/wp-content/uploads/Tagesempfehlungen-aktuell.pdf",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "gasthaus-gasser.at"
+      ]
+    },
+    {
+      "id": "lokal-billa_plus",
+      "anbieter": "BILLA PLUS Marktküche",
+      "datenquelle": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+      "verwendung": "Mittagsmenü",
+      "status": "ungeregelt",
+      "lizenz": "keine Lizenzangabe",
+      "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
+      "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
+      "geprueft": null,
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
+      "hosts": [
+        "billa.at"
+      ]
+    },
+    {
+      "id": "youtube-eigen",
+      "anbieter": "eigener YouTube-Kanal „Drau G'schichten“",
+      "datenquelle": "https://www.youtube.com/feeds/videos.xml?channel_id=…",
+      "verwendung": "eigene Videos",
+      "status": "eigen",
+      "lizenz": "eigene Inhalte; Einbindung über YouTube nach YouTube-Nutzungsbedingungen",
+      "erlaubte_nutzung": "eigene Nutzung",
+      "quellenangabe": "–",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "3× täglich (ca. 6, 15 und 19 Uhr)",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": null,
+      "hosts": [
+        "youtube.com",
+        "i.ytimg.com"
+      ]
+    },
+    {
+      "id": "eigene-daten",
+      "anbieter": "Villach kompakt (selbst gepflegt)",
+      "datenquelle": "site/data/orte.json, geschichten.json, scraper/lokale.json",
+      "verwendung": "Orte, Sportangebote, G'schichten, Korrekturen",
+      "status": "eigen",
+      "lizenz": "eigene Zusammenstellung; Koordinaten aus OpenStreetMap (ODbL)",
+      "erlaubte_nutzung": "eigene Nutzung",
+      "quellenangabe": "Koordinaten: OpenStreetMap-Mitwirkende",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "von Hand",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": null,
+      "hosts": []
+    },
+    {
+      "id": "goatcounter",
+      "anbieter": "GoatCounter (Arp242)",
+      "datenquelle": "https://villach-kompakt.goatcounter.com",
+      "verwendung": "Besucherzählung ohne Cookies",
+      "status": "dienst",
+      "lizenz": "Dienstleister (kein Datenbezug)",
+      "erlaubte_nutzung": "laut eigenem Konto",
+      "quellenangabe": "Datenschutzerklärung im Impressum",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "je Seitenaufruf",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": null,
+      "hosts": [
+        "villach-kompakt.goatcounter.com",
+        "gc.zgo.at"
+      ]
+    },
+    {
+      "id": "github",
+      "anbieter": "GitHub (Microsoft)",
+      "datenquelle": "GitHub Pages, GitHub Actions, GitHub-API (Ausfall-Meldungen)",
+      "verwendung": "Hosting, automatische Abrufe, Meldungen",
+      "status": "dienst",
+      "lizenz": "Dienstleister",
+      "erlaubte_nutzung": "laut GitHub-Nutzungsbedingungen",
+      "quellenangabe": "–",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "siehe .github/workflows/update.yml",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": null,
+      "hosts": [
+        "api.github.com",
+        "github.com",
+        "buergermedia.github.io"
+      ]
+    },
+    {
+      "id": "nur-links",
+      "anbieter": "Direktlinks (keine Datenübernahme)",
+      "datenquelle": "Buchungs- und Infoseiten: Eversports, eTennis, tennis04, Padelbase, Padelradar, KärntenTherme, Gerlitzen, Naturpark Dobratsch, Panomax, Kärntner Linien, ÖBB, Augen auf! Villach, WhatsApp-Kanal 748, Apothekerkammer, Google Maps/Kalender",
+      "verwendung": "nur Verlinkung, Texte von Hand und kurz zusammengefasst",
+      "status": "link",
+      "lizenz": "nicht nötig (reine Links)",
+      "erlaubte_nutzung": "Verlinkung",
+      "quellenangabe": "Ziel ist erkennbar verlinkt",
+      "intervall_erlaubt": "keine Vorgabe gefunden",
+      "intervall_genutzt": "–",
+      "geprueft": "2026-12-21",
+      "pruefung_faellig": "2027-06-21",
+      "kontakt": null,
+      "fundstelle": null,
+      "hinweis": "Bei MeinBezirk behält sich der Betreiber den Widerruf von Links vor.",
+      "hosts": [
+        "chat.whatsapp.com"
+      ]
+    }
+  ]
+}

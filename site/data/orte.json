@@ -4,7 +4,8 @@
     "maerkte: days = Wochentage (1 = Montag … 7 = Sonntag), from/to = Uhrzeit. Fällt auf Feiertage aus.",
     "apotheken: Koordinaten der Villacher Apotheken; der Name muss wie im Bereitschaftskalender geschrieben sein.",
     "Koordinaten: Google Maps → Rechtsklick auf den Ort → die Zahlen anklicken (dann sind sie kopiert).",
-    "sportplaetze: Plätze zum Buchen (Reiter Sport und Karte). sport = tennis/padel, buchen = Liste aus {label, url}; ohne Online-Buchung stattdessen phone. saison = {from, to} als MM-TT (außerhalb wird „Winterpause“ gezeigt)."
+    "sportplaetze: Plätze zum Buchen (Reiter Sport und Karte). sport = tennis/padel, buchen = Liste aus {label, url}; ohne Online-Buchung stattdessen phone. saison = {from, to} als MM-TT (außerhalb wird „Winterpause“ gezeigt).",
+    "freizeit: Sport- und Freizeitangebote (Reiter Sport, Karte). kat = eis|baden|klettern|berg|rad|verein|fitness; gratis = true/false; fuer = Zielgruppen (familie, kinder, jugend, erwachsene); links = Liste aus {label, url, art} mit art = buchen|status|webcam|info. Nur offizielle Seiten verlinken."
   ],
   "maerkte": [
     {
@@ -259,6 +260,344 @@
         }
       ],
       "website": "https://www.tennis-faakersee.at/"
+    }
+  ],
+  "freizeit": [
+    {
+      "name": "Eiszeit am Rathausplatz",
+      "kat": "eis",
+      "gratis": true,
+      "fuer": [
+        "familie",
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "lat": 46.61289,
+      "lon": 13.84628,
+      "address": "Rathausplatz, 9500 Villach",
+      "info": "450 m² Eisfläche, kostenlos; im Winter je nach Witterung täglich 9–19 Uhr",
+      "links": [
+        {
+          "label": "Infos & Zeiten",
+          "url": "https://villach.at/stadt-erleben/sport/stadthalle-villach/eiszeit-am-rathausplatz",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Publikumseislauf Stadthalle",
+      "kat": "eis",
+      "gratis": false,
+      "fuer": [
+        "familie",
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "lat": 46.61366,
+      "lon": 13.83143,
+      "address": "Tiroler Straße 47, 9500 Villach",
+      "info": "Mind. einmal pro Woche 2 Stunden, Eisdisco; Eintritt 6,50 € (Kinder 6–18: 5,00 €, unter 6 frei), Schuhverleih",
+      "links": [
+        {
+          "label": "Tarife",
+          "url": "https://villach.at/stadt-erleben/sport/stadthalle-villach/publikumseislauf",
+          "art": "info"
+        },
+        {
+          "label": "Betriebsplan",
+          "url": "https://villach.at/stadt-erleben/sport/stadthalle-villach/betriebsplan",
+          "art": "status"
+        }
+      ]
+    },
+    {
+      "name": "KärntenTherme Warmbad",
+      "kat": "baden",
+      "gratis": false,
+      "fuer": [
+        "familie",
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "lat": 46.58806,
+      "lon": 13.82746,
+      "address": "Kadischenallee 25, 9504 Villach",
+      "info": "Thermen- und Erlebnisbad mit 25-m-Sportbecken, Rutschen, Sauna, Fitnessstudio; Zutritt garantiert nur mit Online-Ticket",
+      "links": [
+        {
+          "label": "Online-Ticket",
+          "url": "https://shop.kaerntentherme.com/tickets/category/?lang=de",
+          "art": "buchen"
+        },
+        {
+          "label": "Fitnessstudio",
+          "url": "https://www.kaerntentherme.com/fitness-kurse/fitnessstudio/",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "actionbeach Silbersee",
+      "kat": "baden",
+      "gratis": true,
+      "fuer": [
+        "familie",
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "lat": 46.60885,
+      "lon": 13.90539,
+      "address": "Silbersee, Villach",
+      "info": "Städtisches Strandbad mit freiem Eintritt; Beachvolleyball, Tennis, Tischtennis, Boccia",
+      "links": [
+        {
+          "label": "Infos",
+          "url": "https://villach.at/stadt-erleben/freizeit/baeder-badeseen/actionbeach-silbersee",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Vassacher See",
+      "kat": "baden",
+      "gratis": true,
+      "fuer": [
+        "familie",
+        "kinder",
+        "erwachsene"
+      ],
+      "lat": 46.63344,
+      "lon": 13.86021,
+      "address": "Vassacher See, Villach",
+      "info": "Städtisches Strandbad mit freiem Eintritt",
+      "links": [
+        {
+          "label": "Bäder & Badeseen",
+          "url": "https://villach.at/stadt-erleben/freizeit/baeder-badeseen",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "relaxbeach St. Magdalen",
+      "kat": "baden",
+      "gratis": true,
+      "fuer": [
+        "familie",
+        "erwachsene"
+      ],
+      "lat": 46.61746,
+      "lon": 13.89293,
+      "address": "Magdalensee, Villach",
+      "info": "Ehemaliges Zellstoffbad, ganzjährig frei zugänglich – am besten mit dem Rad",
+      "links": [
+        {
+          "label": "Infos",
+          "url": "https://villach.at/relaxbeach",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Kletterhalle Villach",
+      "kat": "klettern",
+      "gratis": false,
+      "fuer": [
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "lat": 46.60533,
+      "lon": 13.84047,
+      "address": "Italiener Straße 54, 9500 Villach",
+      "info": "Rund 2.000 m² Kletterfläche, 4–16,5 m hoch, Seilklettern und Bouldern, ganzjährig",
+      "links": [
+        {
+          "label": "Infos",
+          "url": "https://villach.at/stadt-erleben/sport/kletterhalle-villach",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Boulderwand Draupromenade",
+      "kat": "klettern",
+      "gratis": true,
+      "fuer": [
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "info": "Kostenlose Boulderwand an der Drau für Kinder und Erwachsene",
+      "links": [
+        {
+          "label": "Infos",
+          "url": "https://villach.at/stadt-erleben/news/neue-attraktion-boulderwand-an-draupromenade-eroef",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Villacher Alpen Arena",
+      "kat": "berg",
+      "gratis": true,
+      "fuer": [
+        "familie",
+        "kinder",
+        "erwachsene"
+      ],
+      "lat": 46.60256,
+      "lon": 13.80851,
+      "address": "Neufellach, 9500 Villach",
+      "info": "Winter: Rodelhügel für Kinder gratis, Langlaufloipe (ca. 6 km), Eisklettern voraussichtlich ab Jänner",
+      "links": [
+        {
+          "label": "Wintersaison",
+          "url": "https://villach.at/stadt-erleben/news/alpenarena-wintersaison",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Naturpark Dobratsch",
+      "kat": "berg",
+      "gratis": true,
+      "fuer": [
+        "familie",
+        "kinder",
+        "erwachsene"
+      ],
+      "lat": 46.59284,
+      "lon": 13.7109,
+      "address": "Villacher Alpenstraße, Roßtratte",
+      "info": "Wandern, Winterwandern, Langlauf, geführte Touren; Winterbus ab Villach",
+      "links": [
+        {
+          "label": "Schnee- & Loipenbericht",
+          "url": "https://www.naturpark-dobratsch.at/schnee-und-loipenbericht/",
+          "art": "status"
+        },
+        {
+          "label": "Webcam Roßtratte",
+          "url": "https://villacher-alpenstrasse.panomax.com/",
+          "art": "webcam"
+        },
+        {
+          "label": "Winterprogramm",
+          "url": "https://www.naturpark-dobratsch.at/winterprogramm/",
+          "art": "info"
+        },
+        {
+          "label": "Winterbus",
+          "url": "https://www.naturpark-dobratsch.at/wp-content/uploads/2026/11/naturpark-dobratsch-winterbus-2026_2027.pdf",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Gerlitzen Alpe",
+      "kat": "berg",
+      "gratis": false,
+      "fuer": [
+        "familie",
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "lat": 46.6587,
+      "lon": 13.90052,
+      "address": "Talstation Kanzelbahn, Annenheim",
+      "info": "Skigebiet über dem Ossiacher See: 34 Pisten, 21 Lifte, Winterwandern",
+      "links": [
+        {
+          "label": "Geöffnete Lifte & Pisten",
+          "url": "https://www.gerlitzen.com/de/anlagen-pisten",
+          "art": "status"
+        },
+        {
+          "label": "Skiticket online",
+          "url": "https://gerlitzen.skiperformance.com/de/Winter/store#/de/Winter/buy?skugroup_id=6292",
+          "art": "buchen"
+        },
+        {
+          "label": "Webcams",
+          "url": "https://www.gerlitzen.com/de/webcams",
+          "art": "webcam"
+        },
+        {
+          "label": "Preise",
+          "url": "https://www.gerlitzen.com/de/preise",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Radwege & Radtouren",
+      "kat": "rad",
+      "gratis": true,
+      "fuer": [
+        "familie",
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "info": "Drauradweg R1 und weitere Radwege durch Villach",
+      "links": [
+        {
+          "label": "Radwege der Stadt",
+          "url": "https://villach.at/stadt-service/parken-und-verkehr/radfahren-villach/radwege-und-radtouren",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Sportvereine in Villach",
+      "kat": "verein",
+      "gratis": false,
+      "fuer": [
+        "kinder",
+        "jugend",
+        "erwachsene"
+      ],
+      "info": "Übersicht aller Villacher Sportvereine – von Fußball bis Volleyball",
+      "links": [
+        {
+          "label": "Vereinsliste",
+          "url": "https://villach.at/sportvereine",
+          "art": "info"
+        },
+        {
+          "label": "Vereinssport für Kinder (Broschüre)",
+          "url": "https://villach.at/getmedia/e4f0c1bd-fb32-450a-b512-ed38c3b19c46/Vereinssport_fuer_Kinder.pdf.aspx",
+          "art": "info"
+        }
+      ]
+    },
+    {
+      "name": "Sporthallen & Plätze mieten",
+      "kat": "verein",
+      "gratis": false,
+      "fuer": [
+        "jugend",
+        "erwachsene"
+      ],
+      "info": "Ballspielhalle Lind, Sporthalle St. Martin, Stadion Lind, Kunstrasen Landskron; Turnsäle in Schulen",
+      "links": [
+        {
+          "label": "Sportanlagen",
+          "url": "https://villach.at/stadt-erleben/sport/sportanlagenbenuetzung",
+          "art": "buchen"
+        },
+        {
+          "label": "Turnsäle",
+          "url": "https://villach.at/stadt-erleben/sport/schulraumvermietung",
+          "art": "buchen"
+        }
+      ]
     }
   ]
 }
