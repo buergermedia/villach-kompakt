@@ -84,10 +84,18 @@ def parse_matches(data, team_id: int, now: datetime) -> dict:
 
 
 
-def is_sport(item: dict, rx: re.Pattern, url_rx: re.Pattern) -> bool:
+def is_sport(item: dict, rx: re.Pattern, url_rx: re.Pattern, cfg: dict | None = None) -> bool:
+    """Sportmeldung? Nicht dazu zählen Berufswettbewerbe („Medaillen für Lehrlinge“), Meldungen aus dem Wirtschafts-
+    oder Politikteil und Vereinsthemen ohne Spielbezug (Finanzen, Spenden, Politik) – die bleiben bei den Nachrichten."""
+    cfg = cfg or {}
+    text = f"{item.get('title', '')} {item.get('teaser') or ''}"
+    if cfg.get("not_url_regex") and re.search(cfg["not_url_regex"], item.get("url") or "", re.I):
+        return False
+    if cfg.get("not_regex") and re.search(cfg["not_regex"], text, re.I):
+        return False
     if url_rx.search(item.get("url") or ""):
         return True
-    return bool(rx.search(f"{item.get('title', '')} {item.get('teaser') or ''}"))
+    return bool(rx.search(text))
 
 
 def fetch_sport(fetch, cfg: dict, today: date, news_items: list[dict] | None = None, now: datetime | None = None) -> dict:
@@ -114,7 +122,7 @@ def fetch_sport(fetch, cfg: dict, today: date, news_items: list[dict] | None = N
             errors.append(f"{f['name']}: {e}")
     rx = re.compile(cfg["news_regex"], re.I)
     url_rx = re.compile(cfg.get("news_url_regex", r"$^"), re.I)
-    news += [i for i in (news_items or []) if is_sport(i, rx, url_rx)]
+    news += [i for i in (news_items or []) if is_sport(i, rx, url_rx, cfg)]
     cutoff = (now - timedelta(days=cfg.get("max_age_days", 10))).isoformat()
     final = []
     for i in sorted(news, key=lambda x: x.get("date") or "", reverse=True):
