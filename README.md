@@ -243,6 +243,7 @@ EVIS.AT ist die offizielle Plattform der ASFINAG für Echtzeit-Verkehrsinformati
 ## Sport
 
 - **Tabelle und Spielplan** kommen aus den offenen Datendateien, aus denen die Liga-Website www.ice.hockey selbst lädt. Eine Anmeldung ist nicht nötig. Die Saison wird automatisch bestimmt: Ab Juli gilt die neue Saison.
+- **Floorball (VSV Unihockey):** Spiele, Ergebnisse und Tabellen von Herren und Damen kommen von vsv-unihockey.at (`scraper/sources/floorball.py`). Übernommen werden nur Spieldaten, keine Wappen, Fotos oder Namen. Ist die Seite nicht erreichbar, bleibt der letzte Stand. Abschalten: `config.json` → `sport` → `floorball` auf `false`.
 - **Nächstes Heimspiel:** das nächste Spiel des VSV in der Villacher Stadthalle. Ein Spiel bleibt bis etwa drei Stunden nach Beginn sichtbar. Ist davor noch ein Auswärtsspiel, steht es klein darunter, ebenso das letzte Ergebnis.
 - **Sportmeldungen:** der Feed des EC VSV und alle Villach-Meldungen aus dem News-Bereich, die nach Sport aussehen. Erkannt werden Sportrubriken in der Adresse (z. B. `/c-sport/`) und Schlagwörter wie VSV, Eishockey oder Fußball. Die Liste steht in `config.json` unter `sport` → `news_regex`.
 - **Anderes Team:** In `config.json` → `sport` die `team_id` ändern (KAC = 2) und `team` auf das Kürzel setzen.

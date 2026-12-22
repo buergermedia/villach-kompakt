@@ -1,5 +1,13 @@
 # Änderungen
 
+## 2026-12-22 – Startseite am Computer neu, Floorball
+
+- Startseite ab 760 px Breite: links Sport, Termine, Mittagsmenüs, Nachrichten, Kino, rechts Apotheke, Arzt, Verkehr und Sprit.
+  Zur Mittagszeit stehen die Menüs ganz oben. Kacheln sind nur noch so hoch wie ihr Inhalt; die Seite nutzt bis zu 1240 px.
+- Sind heute kaum noch Termine oder keine Kinovorstellungen übrig, zeigen die Kacheln das Programm von morgen.
+- Neu: Floorball von VSV Unihockey (Herren und Damen) mit nächsten Spielen, letzten Ergebnissen und Ligatabellen im Reiter
+  Sport, dazu eine Zeile in der VSV-Kachel und eine eigene Kachel an Spieltagen. Quelle: vsv-unihockey.at.
+
 ## 2026-12-22 – Spritpreise in zwei Spalten
 
 - Diesel und Super 95 stehen auch am Handy nebeneinander; Tankstelle und Adresse in eigenen Zeilen, „jetzt zu“ neben dem Preis.
