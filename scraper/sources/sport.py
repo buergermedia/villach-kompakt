@@ -1,4 +1,4 @@
-"""Sport: ICE-Tabelle, nächstes VSV-Heimspiel, Sportnachrichten mit Villach-Bezug.
+"""Sport: ICE-Tabelle, nächstes VSV-Heimspiel, Floorball (VSV Unihockey), Sportnachrichten mit Villach-Bezug.
 
 Datenquelle Liga: die offenen JSON-Dateien, aus denen www.ice.hockey selbst Tabelle und Spielplan lädt
 (S3-Bucket „icehl.hokejovyzapis.cz“). Keine Anmeldung nötig.
@@ -10,6 +10,7 @@ import re
 from datetime import date, datetime, timedelta
 
 from core import TZ
+from sources.floorball import fetch_floorball
 from sources.info import ICEHL, parse_rss
 
 BASE = "https://s3.eu-west-1.amazonaws.com/icehl.hokejovyzapis.cz"
@@ -98,7 +99,8 @@ def is_sport(item: dict, rx: re.Pattern, url_rx: re.Pattern, cfg: dict | None = 
     return bool(rx.search(text))
 
 
-def fetch_sport(fetch, cfg: dict, today: date, news_items: list[dict] | None = None, now: datetime | None = None) -> dict:
+def fetch_sport(fetch, cfg: dict, today: date, news_items: list[dict] | None = None, now: datetime | None = None,
+                prev: dict | None = None) -> dict:
     now = now or datetime.now(TZ)
     season, league, team = season_start(today), cfg.get("league_id", 1), cfg.get("team_id", 1)
     errors, out = [], {"season": f"{season}/{str(season + 1)[2:]}", "team": cfg.get("team", "VSV"),
@@ -111,6 +113,12 @@ def fetch_sport(fetch, cfg: dict, today: date, news_items: list[dict] | None = N
         out["vsv"] = parse_matches(json.loads(fetch.text(f"{BASE}/league-matches/{season}/{league}.json")), team, now)
     except Exception as e:
         errors.append(f"Spielplan: {e}")
+    if cfg.get("floorball"):
+        try:
+            out["floorball"] = fetch_floorball(fetch, now)
+        except Exception as e:      # Website nicht erreichbar: letzter Stand bleibt
+            errors.append(f"Floorball: {e}")
+            out["floorball"] = (prev or {}).get("floorball")
 
     # Sportnachrichten: eigener Feed des Vereins + Sportmeldungen aus den bereits gefilterten Villach-News
     news, seen = [], set()
