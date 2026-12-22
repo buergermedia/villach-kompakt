@@ -1,17 +1,19 @@
 """Meldet Quellen, die länger ausfallen – als GitHub-Meldung („Issue“) im Repository.
 
 Regeln (status.json wird von run.py geführt):
-  * Fehler: Quelle wirft seit mehr als ERR_HOURS Stunden einen Fehler.
+  * Fehler: Quelle wirft seit mehr als ERR_HOURS Stunden einen Fehler. Bei Mittagsmenüs muss zusätzlich der letzte
+    gute Stand mindestens MENU_ERR_WORKDAYS Werktage alt sein – einzelne Lokale sind oft nur kurz nicht erreichbar.
   * Leer: Mittagsmenü-Quelle liefert seit MENU_WORKDAYS Werktagen kein einziges Gericht
     (z. B. weil das Lokal seine Website umgebaut hat); andere Quellen seit OTHER_DAYS Tagen nichts.
+    Ausgenommen: Quellen in EMPTY_OK (leer ist dort normal) und Lokale mit "leer_ok": true in config.json.
 
 Aufruf:
     python scraper/check_sources.py            # nur anzeigen
     python scraper/check_sources.py --github   # Meldung anlegen/aktualisieren/schließen (braucht GH_TOKEN)
 
 Es gibt immer höchstens EINE offene Meldung. GitHub schickt eine Benachrichtigung (E-Mail/App),
-wenn sie neu angelegt wird oder sich die Liste der betroffenen Quellen ändert; ist wieder alles
-in Ordnung, wird sie automatisch geschlossen.
+wenn sie neu angelegt wird oder eine weitere Quelle ausfällt – nicht, wenn nur eine wegfällt; ist wieder
+alles in Ordnung, wird sie automatisch geschlossen.
 """
 from __future__ import annotations
 
@@ -29,7 +31,9 @@ ROOT = Path(__file__).resolve().parent.parent
 TITLE = "⚠️ Quellen-Warnung: Daten fehlen"
 ERR_HOURS = 20
 MENU_WORKDAYS = 5
+MENU_ERR_WORKDAYS = 2
 OTHER_DAYS = 2
+EMPTY_OK = {"warnungen"}          # keine Wetterwarnung ist der Normalfall
 
 
 def workdays_between(a: date, b: date) -> int:
@@ -50,6 +54,7 @@ def _d(s: str | None) -> date | None:
 
 def problems(status: dict, cfg: dict, today: date, now_dt: datetime) -> list[dict]:
     menu_ids = {m["id"] for m in cfg.get("menus", [])}
+    empty_ok = EMPTY_OK | {f"menu:{m['id']}" for m in cfg.get("menus", []) if m.get("leer_ok")}
     names = {m["id"]: m.get("name") or m["id"] for m in cfg.get("menus", [])}
     out = []
     for key, v in sorted(status.items()):
@@ -68,9 +73,14 @@ def problems(status: dict, cfg: dict, today: date, now_dt: datetime) -> list[dic
                 hours = (now_dt - datetime.fromisoformat(since)).total_seconds() / 3600
             except (TypeError, ValueError):
                 hours = 0
+            good = _d(v.get("last_good")) or _d(v.get("first_seen"))
+            if kind == "menu" and good and workdays_between(good, today) < MENU_ERR_WORKDAYS:
+                continue
             if hours >= ERR_HOURS:
                 out.append({"key": key, "label": label, "what": "Fehler", "since": since[:10],
                             "detail": (v.get("error") or "")[:200]})
+            continue
+        if key in empty_ok:
             continue
         ref = _d(v.get("last_good")) or _d(v.get("first_seen"))
         if not ref:
@@ -121,7 +131,6 @@ def sync_github(probs: list[dict], stamp: str) -> None:
     h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     issues = requests.get(f"{api}/issues", headers=h, params={"state": "open", "per_page": 100}, timeout=30).json()
     mine = next((i for i in issues if isinstance(i, dict) and i.get("title") == TITLE and "pull_request" not in i), None)
-    keys = ",".join(p["key"] for p in probs)
     if not probs:
         if mine:
             requests.post(f"{api}/issues/{mine['number']}/comments", headers=h, timeout=30,
@@ -138,10 +147,11 @@ def sync_github(probs: list[dict], stamp: str) -> None:
         return
     old_keys = (mine.get("body") or "").rsplit("<!-- keys: ", 1)[-1].split(" -->")[0]
     requests.patch(f"{api}/issues/{mine['number']}", headers=h, json={"body": text}, timeout=30)
-    if old_keys != keys:  # Liste geändert -> Kommentar, damit eine Benachrichtigung kommt
-        names = ", ".join(p["label"] for p in probs)
+    new = [p for p in probs if p["key"] not in old_keys.split(",")]
+    if new:  # weitere Quelle ausgefallen -> Kommentar, damit eine Benachrichtigung kommt
+        names = ", ".join(p["label"] for p in new)
         requests.post(f"{api}/issues/{mine['number']}/comments", headers=h, timeout=30,
-                      json={"body": f"Aktualisiert ({stamp}): betroffen sind jetzt {names}."})
+                      json={"body": f"Neu ausgefallen ({stamp}): {names}. Alle offenen Punkte stehen oben in der Meldung."})
     print(f"Meldung #{mine['number']} aktualisiert")
 
 

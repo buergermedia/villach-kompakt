@@ -152,7 +152,8 @@
       "website": "https://www.pizza-primavera.at",
       "url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
       "selector": "div:-soup-contains(\"Mittagsgerichte der Woche\"):-soup-contains(\"Montag\", \"Dienstag\", \"Mittwoch\", \"Donnerstag\", \"Freitag\")",
-      "stop": "(Zu jedem Mittagsmenü|Mittagsangebot:|Primavera Restaurant)"
+      "stop": "(Zu jedem Mittagsmenü|Mittagsangebot:|Primavera Restaurant)",
+      "leer_ok": true
     },
     {
       "id": "bellini",
