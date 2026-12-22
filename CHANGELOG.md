@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2026-12-22 – Produkte von hier
+
+- Neue Seite „Produkte von hier“ mit 18 Herstellern aus Villach und Umgebung: Kurztext, Adresse, Telefon, Website, Karte
+  und Route, filterbar nach Art. Erreichbar über eine Kachel auf der Startseite, dazu eine Kartenebene; kein eigener Reiter.
+- Daten von Hand in `site/data/orte.json` → `produkte`. Bewusst ohne Öffnungszeiten, Preise, Fotos und Bestellung.
+
 ## 2026-12-22 – Alle Lokale in der Übersicht, Apotheken-Ersatzquelle, Nachrichtenquellen
 
 - Reiter Mittag: jedes bekannte Lokal steht an jedem Werktag in der Liste. Ohne Menü trägt es einen Text, z. B.
