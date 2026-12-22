@@ -465,10 +465,12 @@
       const rows = list.slice(0, 3).map((s) => {
         const op = stationOpen(s);
         const maps = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`;
-        return `<li class="${op === false ? "closed" : ""}"><b>${euro(s.price)}</b>
-          <span><a href="${maps}" target="_blank" rel="noopener">${esc(s.name)}</a> · ${esc(s.address.replace(/, 95\d\d Villach$/i, ""))}${op === false ? " · jetzt zu" : ""}</span></li>`;
+        const name = /stadt villach$/i.test(s.name) ? s.name : s.name.replace(/ villach$/i, "");
+        return `<li class="${op === false ? "closed" : ""}"><b>${euro(s.price)}${op === false ? " <small>jetzt zu</small>" : ""}</b>
+          <a href="${maps}" target="_blank" rel="noopener" title="${esc(s.name)}">${esc(name)}</a>
+          <span>${esc(s.address.replace(/, 95\d\d Villach$/i, "").replace(/([ -])Straße(?= )/, "$1Str."))}</span></li>`;
       }).join("");
-      return `<div class="fuel-col"><p class="tile-lead">${label} <b>ab ${euro(list[0].price)}</b></p><ul class="mini">${rows}</ul></div>`;
+      return `<div class="fuel-col"><p class="tile-lead"><b>${label}</b></p><ul class="mini">${rows}</ul></div>`;
     };
     const at = fu.updated ? new Date(fu.updated).toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" }) : "";
     return `<section class="tile" id="t-sprit">

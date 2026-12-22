@@ -406,10 +406,12 @@ html[data-theme="dark"] #map .leaflet-control-layers { background: var(--card); 
 /* Spritpreise */
 #t-sprit { border-left: 4px solid var(--gold); }
 #t-sprit .tile-head { cursor: default; }
-.fuel-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 420px) { .fuel-cols { grid-template-columns: 1fr; gap: 4px; } }
+.fuel-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 .fuel-col .tile-lead { margin-bottom: 4px; }
 .fuel-col .mini li.closed { opacity: .5; }
+.fuel-col .mini li b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.fuel-col .mini li small { font-size: 12px; font-weight: 400; }
+.fuel-col .mini a, .fuel-col .mini span { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fuel-col .mini a { color: inherit; }
 
 /* Mein Gericht */
