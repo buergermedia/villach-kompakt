@@ -44,7 +44,7 @@
   const load = (name) => fetch(`data/${name}.json?t=${Date.now() / 60000 | 0}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
   // ------------------------------------------------------------------ Tabs
-  const TABS = ["start", "mittag", "karte", "events", "kino", "sport", "verkehr", "news", "gschichten"];
+  const TABS = ["start", "mittag", "karte", "events", "kino", "sport", "verkehr", "news", "gschichten", "produkte"];   // „produkte“ ohne eigenen Reiter (Kachel auf der Startseite)
   const loaded = {};
   function show(tab) {
     if (!TABS.includes(tab)) tab = "start";
@@ -203,6 +203,43 @@
     </section>`;
   }
 
+  // Produkte von hier: Hersteller aus Villach und Umgebung (orte.json → produkte)
+  const PKAT = { kaffee: ["☕", "Kaffee"], getraenke: ["🍺", "Bier, Wein & Säfte"], fleisch: ["🥩", "Fleisch & Wurst"], suess: ["🍰", "Süßes"], handwerk: ["💍", "Handwerk"], abhof: ["🥚", "Ab Hof"] };
+  const webUrl = (u) => /^https?:\/\//.test(u || "") ? u : "";
+  const telLink = (p) => `<a class="maplink" href="tel:${esc(p.replace(/[^+\d]/g, ""))}">📞 ${esc(p)}</a>`;
+  function productsTile(orte) {
+    const c = (orte && orte.produkte) || [];
+    if (!c.length) return "";
+    return `<section class="tile" id="t-produkte">
+      <a class="tile-head" href="#produkte"><span>🧺 Produkte von hier</span><span class="go">›</span></a>
+      <div class="tile-body">
+        <p class="tile-lead"><b>${c.length}</b> Hersteller aus Villach und Umgebung</p>
+        <div class="ql-list">${Object.entries(PKAT).map(([k, [ic, l]]) => `<a class="ql" href="#produkte" data-pkat="${k}">${ic} ${esc(l)}</a>`).join("")}</div>
+      </div>
+    </section>`;
+  }
+  let prodKat = "";
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pkat]"); if (!b) return;
+    prodKat = b.dataset.pkat; if (loaded.produkte) renderProdukte();
+  });
+  async function renderProdukte() {
+    const orte = await load("orte"), all = (orte && orte.produkte) || [];
+    $("#prod-kat").innerHTML = [["", ["", "Alle"]], ...Object.entries(PKAT)].map(([k, [ic, l]]) =>
+      `<button class="chip${k === prodKat ? " on" : ""}" data-pkat="${k}" aria-pressed="${k === prodKat}">${ic} ${esc(l)}</button>`).join("");
+    const list = all.filter((x) => !prodKat || x.kat === prodKat).sort((a, b) => a.name.localeCompare(b.name, "de"));
+    $("#prod").innerHTML = list.map((x) => {
+      const [ic, l] = PKAT[x.kat] || ["🧺", ""], city = /villach\.at\/abhof/.test(x.url || "");
+      return `<div class="court">
+        <div class="court-top"><span class="ctag fz">${ic} ${esc(l)}</span></div>
+        <h3>${esc(x.name)}</h3><p class="court-sub">${esc(x.address)}</p><p class="court-info">${esc(x.info)}</p>
+        <div class="court-actions">${webUrl(x.url) ? `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${city ? "Ab-Hof-Seite der Stadt" : "Website"}</a>` : ""}${x.phone ? telLink(x.phone) : ""}
+          <a class="maplink" href="#karte" data-map="${esc(x.name)}">🗺 Karte</a><a class="maplink" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener">Route</a></div>
+      </div>`;
+    }).join("") || `<p class="empty">Derzeit keine Einträge.</p>`;
+  }
+  $("#prod").addEventListener("click", (e) => { const m = e.target.closest("[data-map]"); if (m) mapFocus = m.dataset.map; });
+
   async function renderStart() {
     const h = +nowHM().slice(0, 2);
     const greet = h < 11 ? "Guten Morgen" : h < 14 ? "Mahlzeit" : h < 18 ? "Schönen Nachmittag" : "Guten Abend";
@@ -322,6 +359,7 @@
          ${st.url ? `<a class="btn small" href="${esc(st.url)}" target="_blank" rel="noopener">▶ Reel ansehen</a>` : ""}`, "Alle G'schichten"));
     }
     add(20, leisureTile(orte));
+    add(19, productsTile(orte));
     const vsvTickets = sp && sp.data.vsv && sp.data.vsv.next_home && sp.data.vsv.next_home.tickets;
     $("#dash").innerHTML = tiles.sort((a, b) => b.p - a.p || a.i - b.i).map((t) => t.html).join("") + quickTile(vsvTickets);
   }
@@ -1165,6 +1203,7 @@
     L.control.layers(bases, null, { position: "topright" }).addTo(map);
     map.on("baselayerchange", (e) => store.set("mapBase", e.name));
     ["mittag", "apotheke", "markt", "parken"].forEach((k) => (mapLayers[k] = L.layerGroup().addTo(map)));
+    mapLayers.produkte = L.layerGroup();
     mapLayers.sport = L.layerGroup();   // erst auf Wunsch (Chip oder „Karte“ bei einem Platz)
 
     // Mittag: heute (sonst nächster Tag mit Menüs)
@@ -1241,6 +1280,14 @@
          <p class="mp-links">${links}${links ? " · " : ""}<a href="${route(x.lat, x.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.sport);
     });
 
+    ((orte && orte.produkte) || []).forEach((x) => {
+      const m = L.marker([x.lat, x.lon], { icon: pin((PKAT[x.kat] || ["🧺"])[0], "prod"), title: x.name }).bindPopup(
+        `<div class="mp"><h4>${esc(x.name)}</h4><p class="mp-sub">${esc(x.address)}</p><p>${esc(x.info)}</p>
+         <p class="mp-links">${webUrl(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Website</a> · ` : ""}${x.phone ? `<a href="tel:${esc(x.phone.replace(/[^+\d]/g, ""))}">${esc(x.phone)}</a> · ` : ""}<a href="${route(x.lat, x.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.produkte);
+      m.layerKey = "produkte";
+      sportMarkers[x.name] = m;
+    });
+
     const nLunch = Object.keys(mapMarkers).length;
     $("#map-meta").innerHTML = `${nLunch} Lokale mit Mittagsmenü${lunchDay ? " " + esc(lunchDay) : ""}${apoName ? ` · Apotheke im Dienst: ${esc(apoName)}` : ""} · Parkhäuser ohne Live-Belegung`;
     const pts = Object.values(mapMarkers).map((m) => m.getLatLng());
@@ -1254,7 +1301,8 @@
       map.invalidateSize();
       const sm = mapFocus && sportMarkers[mapFocus];
       if (sm) {
-        if (!map.hasLayer(mapLayers.sport)) { mapLayers.sport.addTo(map); $("#map-layers [data-layer=sport]").classList.add("on"); }
+        const key = sm.layerKey || "sport";
+        if (!map.hasLayer(mapLayers[key])) { mapLayers[key].addTo(map); $(`#map-layers [data-layer=${key}]`).classList.add("on"); }
         map.setView(sm.getLatLng(), 15);
         sm.openPopup();
       } else if (mapFocus && mapMarkers[mapFocus]) {
@@ -1289,7 +1337,7 @@
     if (a) { $("#q").value = a.dataset.q; menus && drawMenus(); }
   });
 
-  const RENDER = { start: renderStart, mittag: renderMittag, karte: renderKarte, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten };
+  const RENDER = { start: renderStart, mittag: renderMittag, karte: renderKarte, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten, produkte: renderProdukte };
   // erst die Uhr abgleichen, dann anzeigen
   syncClock().finally(() => { TODAY = viennaISO(); showToday(); show(location.hash.slice(1) || "start"); });
 })();

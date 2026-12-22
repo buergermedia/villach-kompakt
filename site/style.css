@@ -462,6 +462,8 @@ html[data-theme="dark"] #map .leaflet-control-layers { background: var(--card); 
 .court-info { margin: 2px 0 6px; font-size: 14px; }
 .court-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: auto; }
 .pin.sport span { background: #d6efb5; }
+.pin.prod span { background: #ead9f5; }
+#prod-kat { margin: 4px 0 12px; }
 
 /* Startseite: Schnellzugriffe, Notruf, Hinweis auf veraltete Daten */
 .stale { margin: 6px 0 0; font-size: 12px; color: var(--warn); }

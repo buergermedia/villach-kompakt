@@ -90,6 +90,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <button class="chip on" data-layer="markt">🥕 Märkte</button>
       <button class="chip on" data-layer="parken">🅿️ Parkhäuser</button>
       <button class="chip" data-layer="sport">🎾 Sport</button>
+      <button class="chip" data-layer="produkte">🧺 Produkte von hier</button>
       <button class="chip" id="map-me">📍 Mein Standort</button>
     </div>
     <div id="map" role="application" aria-label="Karte von Villach"></div>
@@ -175,6 +176,15 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <span class="go" aria-hidden="true">›</span>
     </a>
     <p class="meta">Villach und Umgebung inkl. A2, A10 und A11 rund um Villach. Daten: Stadt Villach und <a href="https://evis.asfinag.at" target="_blank" rel="noopener">EVIS.AT</a> (ASFINAG, Land Kärnten, ÖAMTC, Polizei). <span id="traffic-meta"></span></p>
+  </section>
+
+  <!-- PRODUKTE VON HIER (ohne eigenen Reiter, über die Startseite) -->
+  <section id="view-produkte" class="view" hidden>
+    <h2 class="sec">🧺 Produkte von hier</h2>
+    <p class="meta">Betriebe aus Villach und Umgebung, die selbst herstellen. Einträge sind kostenlos und ohne Reihung.</p>
+    <div class="chips scroll" id="prod-kat" role="group" aria-label="Art der Produkte"></div>
+    <div id="prod" class="courts"></div>
+    <p class="meta">Angaben ohne Gewähr – Öffnungszeiten bitte beim Betrieb erfragen. Fehlt jemand oder stimmt etwas nicht? Kontakt im <a href="impressum.html">Impressum</a>.</p>
   </section>
 
   <!-- NEWS -->
