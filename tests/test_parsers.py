@@ -759,6 +759,45 @@ def test_quellen_warnung_regeln():
     got = {p["key"] for p in c.problems(st, cfg, date(2026, 12, 15), datetime(2026, 12, 15, 16, tzinfo=TZ))}
     assert got == {"menu:a", "news"}   # b ist neu, kino erst seit heute früh
 
+    def keys(st, cfg, d):
+        return {p["key"] for p in c.problems(st, cfg, d, datetime(d.year, d.month, d.day, 21, tzinfo=TZ))}
+    # keine Wetterwarnung ist normal, eine gescheiterte Abfrage nicht
+    w = {"ok": True, "count": 0, "time": "2026-12-22T20:59+01:00", "first_seen": "2026-12-15", "last_good": "2026-12-18"}
+    assert keys({"warnungen": w}, {}, date(2026, 12, 22)) == set()
+    assert keys({"warnungen": {**w, "ok": False, "fail_since": "2026-12-21T08:00+01:00"}}, {}, date(2026, 12, 22)) == {"warnungen"}
+    # leer_ok: veraltete Karte ist kein Ausfall, Fehler schon
+    ok = {"menus": [{"id": "a", "name": "Adlerwirt", "leer_ok": True}]}
+    a = {**st["menu:a"], "time": "2026-12-22T19:27+01:00"}
+    assert keys({"menu:a": a}, ok, date(2026, 12, 22)) == set()
+    assert keys({"menu:a": {**a, "ok": False, "fail_since": "2026-12-21T08:00+01:00"}}, ok, date(2026, 12, 22)) == {"menu:a"}
+    # Lokal gestern noch gelesen: kein Alarm, erst nach zwei Werktagen
+    m = {"ok": False, "time": "2026-12-22T08:35+01:00", "fail_since": "2026-12-21T09:00+01:00", "last_good": "2026-12-21"}
+    assert keys({"menu:b": m}, cfg, date(2026, 12, 22)) == set()
+    assert keys({"menu:b": {**m, "last_good": "2026-12-18"}}, cfg, date(2026, 12, 22)) == {"menu:b"}
+
+
+def test_quellen_warnung_benachrichtigung(monkeypatch):
+    """Kommentar (= E-Mail) nur bei neu ausgefallenen Quellen und beim Schließen."""
+    import check_sources as c
+    import requests
+    p = [{"key": k, "label": k.upper(), "what": "Fehler", "since": "2026-12-20", "detail": ""} for k in ("a", "b", "c")]
+    log = []
+
+    class R:
+        def json(self):
+            return [{"title": c.TITLE, "number": 2, "body": c.body(p[:2], "x")}]
+    monkeypatch.setenv("GH_TOKEN", "x")
+    monkeypatch.setenv("GITHUB_REPOSITORY", "o/r")
+    monkeypatch.setattr(requests, "get", lambda *a, **k: R())
+    monkeypatch.setattr(requests, "post", lambda url, json=None, **k: log.append(("post", json["body"])))
+    monkeypatch.setattr(requests, "patch", lambda url, json=None, **k: log.append(("patch", json.get("state"))))
+    c.sync_github(p[:2], "x"); c.sync_github(p[:1], "x")
+    assert [e for e in log if e[0] == "post"] == []
+    c.sync_github(p, "x")
+    assert "ausgefallen (x): C." in log[-1][1]
+    c.sync_github([], "x")
+    assert log[-1] == ("patch", "closed")
+
 
 def test_spritpreise():
     import json
