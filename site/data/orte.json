@@ -5,7 +5,8 @@
     "apotheken: Koordinaten der Villacher Apotheken; der Name muss wie im Bereitschaftskalender geschrieben sein.",
     "Koordinaten: Google Maps → Rechtsklick auf den Ort → die Zahlen anklicken (dann sind sie kopiert).",
     "sportplaetze: Plätze zum Buchen (Reiter Sport und Karte). sport = tennis/padel, buchen = Liste aus {label, url}; ohne Online-Buchung stattdessen phone. saison = {from, to} als MM-TT (außerhalb wird „Winterpause“ gezeigt).",
-    "freizeit: Sport- und Freizeitangebote (Reiter Sport, Karte). kat = eis|baden|klettern|berg|rad|verein|fitness; gratis = true/false; fuer = Zielgruppen (familie, kinder, jugend, erwachsene); links = Liste aus {label, url, art} mit art = buchen|status|webcam|info. Nur offizielle Seiten verlinken."
+    "freizeit: Sport- und Freizeitangebote (Reiter Sport, Karte). kat = eis|baden|klettern|berg|rad|verein|fitness; gratis = true/false; fuer = Zielgruppen (familie, kinder, jugend, erwachsene); links = Liste aus {label, url, art} mit art = buchen|status|webcam|info. Nur offizielle Seiten verlinken.",
+    "produkte: Hersteller aus Villach und Umgebung (Seite „Produkte von hier“, Karte). kat = kaffee|getraenke|fleisch|suess|handwerk|abhof. Aufnahme nur, wer hier selbst herstellt; kostenlos und ohne Reihung. geprueft = Datum der letzten Prüfung."
   ],
   "maerkte": [
     {
@@ -598,6 +599,205 @@
           "art": "buchen"
         }
       ]
+    }
+  ],
+  "produkte": [
+    {
+      "name": "Kaffeeteria",
+      "kat": "kaffee",
+      "info": "Kaffeerösterei mit Kaffeehaus, Laden und Kaffeeschule",
+      "address": "Italiener Straße 15, 9500 Villach",
+      "lat": 46.61073,
+      "lon": 13.8438,
+      "phone": "+43 676 6854629",
+      "url": "https://www.kaffeeteria.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "La Mattina",
+      "kat": "kaffee",
+      "info": "Kaffeerösterei mit Café und Online-Shop",
+      "address": "Nikolaigasse 29, 9500 Villach",
+      "lat": 46.61501,
+      "lon": 13.85258,
+      "phone": "+43 699 13372060",
+      "url": "https://www.lamattina.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "ELLA Coffee",
+      "kat": "kaffee",
+      "info": "Schaurösterei mit Verkostungsraum und Baristakursen",
+      "address": "Chromstraße 9, 9500 Villach",
+      "lat": 46.60814,
+      "lon": 13.87125,
+      "phone": "+43 4242 44800",
+      "url": "https://www.ellacoffee.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Malle Biermanufaktur",
+      "kat": "getraenke",
+      "info": "Handwerklich gebrautes Craft-Bier und Brauseminare",
+      "address": "Hochpirkachweg 3, 9500 Villach",
+      "lat": 46.64447,
+      "lon": 13.8147,
+      "phone": "+43 660 7624040",
+      "url": "https://www.mallebier.at/de/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Villacher Stadtbrauerei",
+      "kat": "getraenke",
+      "info": "Villacher Bier, Brauereiführungen und Shop",
+      "address": "Brauhausgasse 6, 9500 Villach",
+      "lat": 46.61653,
+      "lon": 13.85086,
+      "url": "https://www.villacher.com/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Sternberg Weingut Egger",
+      "kat": "getraenke",
+      "info": "Bio-Wein vom Sternberg, ausgebaut in Amphoren und Holz",
+      "address": "Feldweg 6, 9241 Wernberg",
+      "lat": 46.62425,
+      "lon": 13.98304,
+      "phone": "+43 664 1601630",
+      "url": "https://www.sternberg-wein.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Edelobstbau Veidlbauer",
+      "kat": "getraenke",
+      "info": "Tafelobst, Apfelsaft, Most und Edelbrände",
+      "address": "Andreas-Hofer-Weg 18, 9523 Villach-Landskron",
+      "lat": 46.62314,
+      "lon": 13.87501,
+      "phone": "+43 699 11314730",
+      "url": "https://villach.at/abhof",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Frierss",
+      "kat": "fleisch",
+      "info": "Kärntner Wurst- und Schinkenspezialitäten, Familienbetrieb seit 1898",
+      "address": "Gewerbezeile 2b, 9500 Villach",
+      "lat": 46.6047,
+      "lon": 13.87024,
+      "phone": "+43 4242 3040",
+      "url": "https://www.frierss.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Fleischerei Fruhmann",
+      "kat": "fleisch",
+      "info": "Landfleischerei mit Gasthaus, seit 1928",
+      "address": "Triester Straße 1, 9241 Wernberg",
+      "lat": 46.62507,
+      "lon": 13.92966,
+      "phone": "+43 664 88130637",
+      "url": "https://www.fruhmann.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Konditorei Bernold",
+      "kat": "suess",
+      "info": "Konditorei mit eigenen Mehlspeisen, Eis und dem Original „Villacher Taler“",
+      "address": "Nikolaiplatz 2, 9500 Villach",
+      "lat": 46.61566,
+      "lon": 13.84886,
+      "phone": "+43 4242 25442",
+      "url": "http://www.bernold.co.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Mit Liebe Handgemachtes",
+      "kat": "handwerk",
+      "info": "Schmuck und Deko aus Aluminium, Leder und Treibholz, Werkstatt Sabine Janach",
+      "address": "Triglavstraße 19, 9500 Villach",
+      "lat": 46.59213,
+      "lon": 13.84115,
+      "phone": "+43 680 1247686",
+      "url": "https://mit-liebe-handgemachtes.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Tschudlhof",
+      "kat": "abhof",
+      "info": "Eier, Rindfleisch und Eierlikör, Abholung in der „Ackerbox“",
+      "address": "Essachweg 14, 9500 Villach-Vassach",
+      "lat": 46.63296,
+      "lon": 13.84759,
+      "phone": "+43 660 1227787",
+      "url": "https://www.tschudlhof.com/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Landskroner Wiesenei",
+      "kat": "abhof",
+      "info": "Eier aus Wiesenhaltung und Kärntner Partnerprodukte",
+      "address": "Max-Lauritsch-Straße 55, 9523 Villach-Landskron",
+      "lat": 46.63962,
+      "lon": 13.89591,
+      "phone": "+43 4242 44442",
+      "url": "https://villach.at/abhof",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Bauernhof Draxl",
+      "kat": "abhof",
+      "info": "Urgetreide, Brot, Eier, Speck und Würste",
+      "address": "Oberwollaniger Straße 25, 9500 Villach-Oberwollanig",
+      "lat": 46.64092,
+      "lon": 13.81524,
+      "phone": "+43 650 2728908",
+      "url": "https://villach.at/abhof",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Thomanbauer",
+      "kat": "abhof",
+      "info": "Joghurt, Topfen, Butter und Jungrindfleisch, bitte vorher anrufen",
+      "address": "Lacknerbichlweg 6, 9500 Villach",
+      "lat": 46.61523,
+      "lon": 13.74988,
+      "phone": "+43 650 2013002",
+      "url": "https://villach.at/abhof",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Litzlhof",
+      "kat": "abhof",
+      "info": "Freilandeier und Rindfleisch auf Vorbestellung",
+      "address": "Bleiberger Straße 297, 9500 Villach",
+      "lat": 46.61711,
+      "lon": 13.75608,
+      "phone": "+43 664 4218413",
+      "url": "https://villach.at/abhof",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Familie Schwarz",
+      "kat": "abhof",
+      "info": "Gemüse aus eigenem Anbau, Hofladen",
+      "address": "Bogenfeldweg 57, 9580 Villach-Drobollach",
+      "lat": 46.5911,
+      "lon": 13.94271,
+      "phone": "+43 650 4147559",
+      "url": "https://www.familieschwarz.at/",
+      "geprueft": "2026-12-22"
+    },
+    {
+      "name": "Fostls Freilandeier",
+      "kat": "abhof",
+      "info": "Freilandeier, Selbstbedienungsladen mit Produkten von Bauern der Region",
+      "address": "St. Johanner Höhenstraße 12, 9500 Villach",
+      "lat": 46.61038,
+      "lon": 13.8255,
+      "phone": "+43 664 4625069",
+      "url": "https://villach.at/abhof",
+      "geprueft": "2026-12-22"
     }
   ]
 }

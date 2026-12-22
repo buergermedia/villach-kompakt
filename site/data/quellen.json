@@ -876,7 +876,7 @@
       "id": "eigene-daten",
       "anbieter": "Villach kompakt (selbst gepflegt)",
       "datenquelle": "site/data/orte.json, geschichten.json, scraper/lokale.json",
-      "verwendung": "Orte, Sportangebote, G'schichten, Korrekturen",
+      "verwendung": "Orte, Sportangebote, lokale Hersteller, G'schichten, Korrekturen",
       "status": "eigen",
       "lizenz": "eigene Zusammenstellung; Koordinaten aus OpenStreetMap (ODbL)",
       "erlaubte_nutzung": "eigene Nutzung",
