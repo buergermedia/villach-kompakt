@@ -291,7 +291,7 @@ a.brand { color: inherit; text-decoration: none; display: flex; align-items: cen
 .hello h1 { font-family: Georgia, serif; font-size: 26px; margin: 4px 0 2px; color: var(--cream); }
 .hello p { margin: 0 0 16px; color: var(--muted); }
 .dash { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 760px) { .dash { grid-template-columns: 1fr 1fr; } #t-mittag { grid-row: span 2; } }
+@media (min-width: 760px) { .dash { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; } .dash > #t-mittag:first-child { grid-row: span 2; } }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 10px; display: flex; flex-direction: column; min-width: 0; }
 .tile-head { display: flex; justify-content: space-between; align-items: center; color: var(--gold-ink); text-decoration: none;
   font-size: 13px; text-transform: uppercase; letter-spacing: .9px; font-weight: 800; margin-bottom: 8px; }
@@ -456,3 +456,36 @@ html[data-theme="dark"] #map .leaflet-control-layers { background: var(--card); 
 .court-info { margin: 2px 0 6px; font-size: 14px; }
 .court-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: auto; }
 .pin.sport span { background: #d6efb5; }
+
+/* Startseite: Schnellzugriffe, Notruf, Hinweis auf veraltete Daten */
+.stale { margin: 6px 0 0; font-size: 12px; color: var(--warn); }
+.quick-grid { display: grid; grid-template-columns: 1fr; gap: 10px 22px; }
+@media (min-width: 700px) { .quick-grid { grid-template-columns: repeat(3, 1fr); } }
+.quick-grid h3 { margin: 2px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ql-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ql { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line);
+  border-radius: 999px; text-decoration: none; color: inherit; font-size: 14px; background: transparent; }
+.ql:hover, .ql:focus-visible { border-color: var(--gold); color: var(--gold-ink); }
+#t-freizeit .ql-list { margin-top: 8px; }
+.notruf { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.notruf > b { color: var(--warn); margin-right: 2px; }
+.notruf a { color: inherit; text-decoration: none; white-space: nowrap; }
+.notruf a b { color: var(--gold-ink); }
+
+/* Mittag: Lokale, deren Karte gerade nicht abrufbar ist */
+.note.na ul { margin: 6px 0 0; padding-left: 18px; }
+.note.na li { margin: 2px 0; }
+
+/* Sport & Freizeit */
+#freizeit-h { margin-top: 30px; }
+#fz-kat, #fz-opt { margin: 4px 0 8px; }
+.fz-dates { margin: 6px 0 14px; }
+.fz-dates h3.sub { margin: 8px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.fz-list { margin-top: 8px; }
+.ctag.fz { background: var(--line); }
+.ctag.free { background: #f6e3a3; color: #5a4300; }
+.jumpnav { margin: 0 0 12px; }
+.jumpnav .chip { text-decoration: none; }
+[id$="-h"], #sport-pin { scroll-margin-top: 110px; }
+.wx-src a { color: inherit; }
+.quellen td { vertical-align: top; font-size: 13px; }

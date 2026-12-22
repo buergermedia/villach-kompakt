@@ -21,6 +21,13 @@
   <p>Mittagsmenüs, Termine, Verkehrsmeldungen und Schlagzeilen werden automatisch von den jeweils verlinkten Quellen übernommen. Alle Angaben ohne Gewähr; maßgeblich sind die Angaben der Lokale
   und Veranstalter. Für Inhalte verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
 
+  <h2>Datenquellen</h2>
+  <p>Diese Seite verwendet Daten folgender Anbieter. Frei lizenzierte Daten werden gemäß Lizenz genannt; alle übrigen
+  Inhalte sind mit der jeweiligen Quelle verlinkt. Anbieter, die eine Übernahme nicht wünschen, erreichen mich unter der
+  oben genannten Adresse – die Quelle wird dann umgehend entfernt.</p>
+  <div class="scroll"><table class="tbl quellen" id="quellen"><thead><tr><th class="l">Anbieter</th><th class="l">Verwendung</th><th class="l">Lizenz / Quellenangabe</th></tr></thead><tbody></tbody></table></div>
+  <p class="meta" id="quellen-stand"></p>
+
   <h2>Datenschutz</h2>
   <p>Diese Seite setzt keine Cookies. Für eine anonyme Besucherstatistik (welche Bereiche wie oft aufgerufen werden)
   wird <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> verwendet: Gezählt werden
@@ -31,5 +38,17 @@
   er wird nicht übertragen. Die Seite wird über GitHub Pages (GitHub Inc.) ausgeliefert; dabei verarbeitet GitHub
   technisch notwendige Verbindungsdaten (z. B. IP-Adresse).</p>
 </main>
+<script>
+(async () => {
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  try {
+    const q = await (await fetch("data/quellen.json", { cache: "no-cache" })).json();
+    const rows = q.quellen.filter((x) => ["lizenz", "ungeregelt", "konflikt"].includes(x.status));
+    document.querySelector("#quellen tbody").innerHTML = rows.map((x) => `<tr><td class="l">${esc(x.anbieter)}</td><td class="l">${esc(x.verwendung || "")}</td>
+      <td class="l">${x.status === "lizenz" ? esc(x.lizenz) + " · " + esc(x.quellenangabe) : "Quelle verlinkt"}</td></tr>`).join("");
+    document.querySelector("#quellen-stand").textContent = `Stand des Quellen-Verzeichnisses: ${new Date(q.stand + "T12:00:00").toLocaleDateString("de-AT")}`;
+  } catch (e) { document.querySelector("#quellen").outerHTML = "<p>Quellenliste konnte nicht geladen werden.</p>"; }
+})();
+</script>
 </body>
 </html>

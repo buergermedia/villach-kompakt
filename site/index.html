@@ -74,6 +74,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
     </form>
     <div id="menu-note" class="note" hidden></div>
     <div id="menus" class="grid"></div>
+    <div id="na-wrap" class="note na" hidden><p>⚠️ Diese Lokale haben normalerweise ein Mittagsmenü, ihre Website war beim letzten Abruf aber nicht lesbar:</p><ul id="na"></ul></div>
     <details id="closed-wrap" class="closed" hidden>
       <summary><span id="closed-label">Heute Ruhetag / kein Menü</span> (<span id="closed-count"></span>)</summary>
       <ul id="closed"></ul>
@@ -104,6 +105,11 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
 
   <!-- SPORT -->
   <section id="view-sport" class="view" hidden>
+    <nav class="chips scroll jumpnav" aria-label="Bereiche im Reiter Sport">
+      <a class="chip" href="#sport" data-jump="sport-pin">🏒 VSV &amp; Tabelle</a>
+      <a class="chip" href="#sport" data-jump="courts-h">🎾 Platz buchen</a>
+      <a class="chip" href="#sport" data-jump="freizeit-h">🏃 Sport &amp; Freizeit</a>
+    </nav>
     <div id="sport-pin"></div>
     <div class="sport-grid">
       <div class="sport-main">
@@ -124,6 +130,31 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
     </div>
     <div id="courts" class="courts"></div>
     <p class="meta">Gebucht wird direkt beim Betreiber. Freie Padel-Courts in ganz Österreich zeigt <a href="https://padelradar.io/at" target="_blank" rel="noopener">Padelradar</a>.</p>
+    <h2 class="sec" id="freizeit-h">🏃 Sport &amp; Freizeit</h2>
+    <div class="chips scroll" id="fz-kat" role="group" aria-label="Sportart">
+      <button class="chip on" data-kat="">Alle</button>
+      <button class="chip" data-kat="eis">⛸ Eis</button>
+      <button class="chip" data-kat="baden">🏊 Baden</button>
+      <button class="chip" data-kat="klettern">🧗 Klettern</button>
+      <button class="chip" data-kat="berg">⛰ Berg &amp; Ski</button>
+      <button class="chip" data-kat="rad">🚲 Rad</button>
+      <button class="chip" data-kat="verein">👥 Vereine &amp; Hallen</button>
+    </div>
+    <div class="chips" id="fz-opt" role="group" aria-label="Weitere Filter">
+      <button class="chip" data-opt="gratis" aria-pressed="false">💶 Gratis</button>
+      <button class="chip" data-opt="familie" aria-pressed="false">👨‍👩‍👧 Für Familien</button>
+    </div>
+    <div class="fz-dates">
+      <h3 class="sub">Sporttermine</h3>
+      <div class="chips" id="fz-when" role="group" aria-label="Zeitraum">
+        <button class="chip" data-when="0">Heute</button>
+        <button class="chip" data-when="1">Morgen</button>
+        <button class="chip on" data-when="7">7 Tage</button>
+      </div>
+      <ul id="fz-termine" class="mini fz-list"></ul>
+    </div>
+    <div id="freizeit" class="courts"></div>
+    <p class="meta">Angaben ohne Gewähr – maßgeblich sind die verlinkten offiziellen Seiten. <a href="https://villach.at/sportveranstaltungen" target="_blank" rel="noopener">Alle Sportveranstaltungen der Stadt</a></p>
     <p class="meta">Tabelle &amp; Spielplan: <a href="https://www.ice.hockey" target="_blank" rel="noopener">win2day ICE Hockey League</a> · Vereinsnews: <a href="https://www.ecvsv.at" target="_blank" rel="noopener">EC VSV</a> · <span id="sport-meta"></span></p>
   </section>
 
@@ -169,8 +200,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
 
 <footer>
   <p>Alle Angaben ohne Gewähr – Menüs, Preise und Termine bitte beim Lokal bzw. Veranstalter prüfen.
-  Daten von <a href="https://www.mittag.at" target="_blank" rel="noopener">mittag.at</a>,
-  <a href="https://villach.at" target="_blank" rel="noopener">Stadt Villach</a>,
+  Daten von <a href="https://villach.at" target="_blank" rel="noopener">Stadt Villach</a>,
   <a href="https://kaernten.orf.at" target="_blank" rel="noopener">ORF Kärnten</a> und
   <a href="https://www.kleinezeitung.at/orte/villach" target="_blank" rel="noopener">Kleine Zeitung</a>.</p>
   <p>Mangel im Stadtgebiet entdeckt? <a href="https://www.augenaufvillach.at" target="_blank" rel="noopener">Augen auf! Villach</a> ·

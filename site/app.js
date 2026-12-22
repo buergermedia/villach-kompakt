@@ -64,6 +64,20 @@
     } else if (tries < 20) setTimeout(() => countView(tab, tries + 1), 500);
   }
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  // Links mit data-goto (z. B. „Platz buchen“): nach dem Reiterwechsel zum Abschnitt scrollen
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-goto]");
+    if (!a) return;
+    const sport = a.dataset.sport || "";
+    setTimeout(() => {
+      if (a.dataset.goto === "freizeit") $("#freizeit-h")?.scrollIntoView({ block: "start" });
+      if (a.dataset.goto === "courts") {
+        const b = $(`#court-filter [data-sport="${sport}"]`);
+        if (b && !b.classList.contains("on")) b.click();
+        $("#courts-h")?.scrollIntoView({ block: "start" });
+      }
+    }, 150);
+  });
 
   // ------------------------------------------------------------------ Start (Übersicht)
   const nowHM = () => now().toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" });
@@ -101,20 +115,112 @@
         <small>${today.max}° / ${today.min}°<br>${esc(w.now.text)}</small></div>
       <div class="wx-days">${next.map((d) => `<div title="${esc(d.text)}"><small>${fmtDate(d.date, { weekday: "short" }).replace(".", "")}</small>
         <span class="wx-i">${d.icon}</span><span>${d.max}°<em>${d.min}°</em></span>${rain(d)}</div>`).join("")}</div>
-      <a class="wx-src" href="${esc(w.credit.url)}" target="_blank" rel="noopener">Wetter: MET Norway · CC BY 4.0</a>`;
+      <span class="wx-src">Wetter: <a href="${esc(w.credit.url)}" target="_blank" rel="noopener">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></span>`;
+  }
+
+  // Gesetzliche Feiertage in Österreich (fixe Tage + von Ostern abhängige)
+  function holidays(y) {
+    const a = y % 19, b = (y / 100) | 0, c = y % 100, d = (b / 4) | 0, e = b % 4, f = ((b + 8) / 25) | 0, g = ((b - f + 1) / 3) | 0;
+    const hh = (19 * a + b - d - g + 15) % 30, i = (c / 4) | 0, k = c % 4, l = (32 + 2 * e + 2 * i - hh - k) % 7, m = ((a + 11 * hh + 22 * l) / 451) | 0;
+    const mon = ((hh + l - 7 * m + 114) / 31) | 0, day = ((hh + l - 7 * m + 114) % 31) + 1;
+    const easter = `${y}-${String(mon).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    return new Set(["01-01", "01-06", "05-01", "08-15", "10-26", "11-01", "12-08", "12-25", "12-26"].map((x) => `${y}-${x}`)
+      .concat([1, 39, 50, 60].map((n) => addDays(easter, n))));          // Ostermontag, Christi Himmelfahrt, Pfingstmontag, Fronleichnam
+  }
+  const isHoliday = (iso) => holidays(+iso.slice(0, 4)).has(iso);
+  // Hinweis, wenn Daten älter sind als erwartet (z. B. wenn eine Quelle ausfällt)
+  function staleNote(j, hours) {
+    if (!j || !j.updated) return "";
+    const age = (nowMs() - Date.parse(j.updated)) / 36e5;
+    if (!(age > hours)) return "";
+    const d = j.updated.slice(0, 10);
+    return `<p class="stale" role="note">⏳ Stand ${d === TODAY ? "heute" : fmtDate(d, { day: "numeric", month: "numeric" })}, ${fmtTime(j.updated)} Uhr – evtl. nicht aktuell</p>`;
+  }
+
+  // Schnellzugriffe: nur offizielle Seiten bzw. direkte Buchungsseiten
+  const QUICK = [
+    ["Buchen & Termine", [
+      ["🎾", "Tennis & Padel buchen", "#sport", "courts"],
+      ["🗓", "Termin im Rathaus", "https://villach.at/Stadt-Service/Online-Termine"],
+      ["🎟", "VSV-Tickets", "VSV_TICKETS"],
+    ]],
+    ["Stadt-Service", [
+      ["🗑", "Müllkalender", "https://villach.at/stadt-service/abfall/muellkalender"],
+      ["📋", "Dienstleistungen A–Z", "https://villach.at/Stadt-Service/Dienstleistungen-A-Z"],
+      ["📝", "Formulare", "https://villach.at/Stadt-Service/Formulare-A-Z"],
+      ["📌", "Amtstafel", "https://villach.at/Stadt-Service/Amtstafel"],
+      ["👁", "Augen auf! Mangel melden", "https://www.augenaufvillach.at"],
+    ]],
+    ["Unterwegs", [
+      ["🚌", "Stadtbus BUS:SI", "https://villach.at/bussi"],
+      ["🕒", "Fahrpläne Kärntner Linien", "https://www.kaerntner-linien.at/fahrplaene-linien/fahrplanportal/"],
+      ["🚆", "ÖBB-Fahrplan", "https://fahrplan.oebb.at/"],
+      ["🅿️", "Parken & Verkehr", "https://villach.at/Stadt-Service/Parken-und-Verkehr"],
+    ]],
+  ];
+  const NOTRUF = [["112", "Euro-Notruf"], ["144", "Rettung"], ["122", "Feuerwehr"], ["133", "Polizei"], ["140", "Bergrettung"], ["141", "Ärztenotdienst"], ["1450", "Gesundheitsberatung"], ["1455", "Apothekenruf"]];
+  function quickTile(tickets) {
+    const link = ([icon, label, href, goto]) => {
+      if (href === "VSV_TICKETS") { if (!tickets) return ""; href = tickets; }
+      const ext = /^https?:/.test(href);
+      return `<a class="ql" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ""}${goto ? ` data-goto="${goto}"` : ""}><span aria-hidden="true">${icon}</span>${esc(label)}</a>`;
+    };
+    return `<section class="tile wide quick" id="t-quick" aria-label="Schnellzugriffe">
+      <div class="tile-head"><span>⚡ Schnellzugriffe</span></div>
+      <div class="tile-body quick-grid">${QUICK.map(([title, items]) => `<div><h3>${esc(title)}</h3><div class="ql-list">${items.map(link).join("")}</div></div>`).join("")}</div>
+      <div class="notruf" aria-label="Notrufnummern"><b>Notruf</b>${NOTRUF.map(([n, l]) => `<a href="tel:${n}"><b>${n}</b> ${esc(l)}</a>`).join("")}</div>
+    </section>`;
+  }
+
+  // Wochenende: ab Donnerstagnachmittag bis Sonntag – Termine der kommenden Wochenendtage
+  function weekendTile(ev) {
+    const dow = new Date(TODAY + "T12:00:00").getDay();             // 0 = So … 6 = Sa
+    const hm = nowHM();
+    const fri = dow === 5 && hm >= "12:00", thu = dow === 4 && hm >= "15:00";
+    if (!(fri || thu || dow === 6)) return "";
+    const sat = dow === 6 ? TODAY : addDays(TODAY, dow === 5 ? 1 : 2);
+    const want = new Set([sat, addDays(sat, 1)]);
+    const list = ((ev && ev.data.upcoming) || []).filter((e) => want.has(e.date) && e.date > TODAY);
+    if (!list.length) return "";
+    const pick = list.slice().sort((a, b) => (a.date + (a.time || "00:00")).localeCompare(b.date + (b.time || "00:00"))).slice(0, 5);
+    return tile("wochenende", "🎉", dow === 6 ? "Morgen, Sonntag" : "Am Wochenende", "events",
+      `<ul class="mini">${pick.map((e) => `<li><b>${fmtDate(e.date, { weekday: "short" })} ${e.time ? esc(e.time) : "ganztags"}</b><span>${esc(e.title)}${e.location ? ` · ${esc(e.location)}` : ""}</span></li>`).join("")}</ul>`,
+      `${list.length} Termine`);
+  }
+
+  // Sport & Freizeit: Plätze zum Buchen
+  function leisureTile(orte) {
+    const c = (orte && orte.sportplaetze) || [];
+    if (!c.length) return "";
+    const n = (k) => c.filter((x) => x.sport.includes(k)).length;
+    return `<section class="tile" id="t-freizeit">
+      <a class="tile-head" href="#sport" data-goto="courts"><span>🎾 Sport & Freizeit</span><span class="go">›</span></a>
+      <div class="tile-body">
+        <p class="tile-lead"><b>${c.length}</b> Anlagen online buchbar</p>
+        <p class="tile-sub">Tennis: ${n("tennis")} · Padel: ${n("padel")} – Villach, Annenheim, Faaker See</p>
+        <div class="ql-list"><a class="ql" href="#sport" data-goto="courts" data-sport="tennis">🎾 Tennis</a><a class="ql" href="#sport" data-goto="courts" data-sport="padel">🏓 Padel</a><a class="ql" href="#sport" data-goto="freizeit">⛸ Eis, Baden, Berg …</a></div>
+      </div>
+    </section>`;
   }
 
   async function renderStart() {
     const h = +nowHM().slice(0, 2);
     const greet = h < 11 ? "Guten Morgen" : h < 14 ? "Mahlzeit" : h < 18 ? "Schönen Nachmittag" : "Guten Abend";
     $("#hello").innerHTML = `<div><h1>${greet}, Villach!</h1><p>${fmtDate(TODAY, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p></div><div id="wx"></div>`;
-    const [mn, ev, ki, sp, tr, nw, gs, wx, ap, fu, wn, nd] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather", "apotheke", "sprit", "warnungen", "notdienst"].map(load));
+    const [mn, ev, ki, sp, tr, nw, gs, wx, ap, fu, wn, nd, orte] = await Promise.all(["menus", "events", "kino", "sport", "traffic", "news", "geschichten", "weather", "apotheke", "sprit", "warnungen", "notdienst", "orte"].map(load));
     drawWeather(wx);
+    if (wx) $("#wx")?.insertAdjacentHTML("beforeend", staleNote(wx, 10));
+    // Reihenfolge nach Tageszeit und Relevanz: höhere Zahl = weiter oben
+    const hm = nowHM(), dow = new Date(TODAY + "T12:00:00").getDay();
+    const offDay = dow === 0 || isHoliday(TODAY);
+    const lunchTime = !offDay && dow !== 6 && hm >= "10:00" && hm < "14:00";
+    const evening = hm >= "17:00", night = hm >= "20:00" || hm < "07:00";
     const tiles = [];
+    const add = (p, html) => { if (html) tiles.push({ p, html, i: tiles.length }); };
 
     // Amtliche Wetterwarnungen – nur sichtbar, wenn es welche gibt
     const warn = warningTile(wn);
-    if (warn) tiles.push(warn);
+    add(100, warn);
 
     // Mittag: heute, sonst nächster Werktag aus der Vorschau
     if (mn) {
@@ -127,11 +233,11 @@
         const label = day.date === TODAY ? "heute" : dayName(day.date);
         const hits = open.flatMap((r) => alertHits(r).map((d) => ({ r, d })));
         if (hits.length) {
-          tiles.push(tile("alert", "🔔", `Dein Gericht ${label}`, "mittag",
+          add(lunchTime ? 91 : 62, tile("alert", "🔔", `Dein Gericht ${label}`, "mittag",
             `<ul class="mini">${hits.slice(0, 6).map(({ r, d }) => `<li><b>${esc(r.name)}</b><span>${esc((d.lines || [])[0] || "")}${d.price ? ` · ${esc(d.price)}` : ""}</span></li>`).join("")}</ul>`,
             hits.length > 6 ? `Alle ${hits.length} Treffer` : "Zu den Menüs"));
         }
-        tiles.push(tile("mittag", "🍽", `Mittag ${label}`, "mittag",
+        add(lunchTime ? 90 : hm < "10:00" && !offDay ? 70 : 15, tile("mittag", "🍽", `Mittag ${label}`, "mittag",
           `<p class="tile-lead"><b>${open.length}</b> Lokale mit Mittagsmenü${day.date !== TODAY ? " <span class=\"pre\">Vorschau</span>" : ""}</p>
            <ul class="mini menu-mini">${open.slice(0, 8).map((r) => {
              const ds = r.dishes || [];
@@ -140,51 +246,55 @@
              const d = ds.find((x) => !starter(x)) || ds[0];
              const line = d ? (d.lines || [])[0] : "";
              return `<li><b>${favs.includes(r.name.toLowerCase()) ? "★ " : ""}${esc(r.name)}</b><span>${esc(line || "")}${d && d.price ? ` · ${esc(d.price)}` : ""}</span></li>`;
-           }).join("")}</ul>`, "Alle Menüs"));
+           }).join("")}</ul>${staleNote(mn, 30)}`, "Alle Menüs"));
       } else {
-        tiles.push(tile("mittag", "🍽", "Mittag", "mittag", `<p class="tile-lead">Heute noch keine Menüs – sie werden ab ca. 9 Uhr geladen.</p>`, "Zu den Menüs"));
+        add(lunchTime ? 60 : 12, tile("mittag", "🍽", "Mittag", "mittag", `<p class="tile-lead">Heute noch keine Menüs – sie werden ab ca. 9 Uhr geladen.</p>`, "Zu den Menüs"));
       }
     }
 
     // Apotheken-Bereitschaft: Dienst eines Tages läuft bis 8 Uhr am Folgetag
     const apo = pharmacyTile(ap);
-    if (apo) tiles.push(apo);
+    add(night || offDay ? 85 : evening || dow === 6 ? 66 : 35, apo);
 
     // Ärztlicher Wochenend- und Feiertagsdienst – nur rund um Wochenende/Feiertag
     const doc = doctorTile(nd);
-    if (doc) tiles.push(doc);
+    add(offDay || dow === 6 ? 80 : 50, doc);
 
     // Spritpreise (E-Control): günstigste Tankstellen für Diesel und Super
     const fuel = fuelTile(fu);
-    if (fuel) tiles.push(fuel);
+    add(hm < "09:00" || (hm >= "15:00" && hm < "19:00") ? 45 : 25, fuel);
 
     // Events heute
     if (ev) {
       const today = (ev.data.upcoming || []).filter((e) => e.date === TODAY && !expired(e.date, e.time, e.end_time));
       const next = today.length ? today : (ev.data.upcoming || []).filter((e) => e.date > TODAY).slice(0, 4);
-      tiles.push(tile("events", "🎭", today.length ? "Heute in Villach" : "Demnächst", "events",
-        next.length ? `<ul class="mini">${next.slice(0, 5).map((e) => `<li><b>${e.time ? esc(e.time) : "ganztags"}${e.date !== TODAY ? " · " + fmtDate(e.date, { weekday: "short", day: "numeric", month: "numeric" }) : ""}</b><span>${esc(e.title)}${e.location ? ` · ${esc(e.location)}` : ""}</span></li>`).join("")}</ul>`
-          : `<p class="tile-lead">Keine Veranstaltungen gefunden.</p>`, `${(ev.data.upcoming || []).length} Termine ansehen`));
+      add(today.length ? (evening ? 75 : hm >= "14:00" ? 68 : 52) : 30, tile("events", "🎭", today.length ? "Heute in Villach" : "Demnächst", "events",
+        (next.length ? `<ul class="mini">${next.slice(0, 5).map((e) => `<li><b>${e.time ? esc(e.time) : "ganztags"}${e.date !== TODAY ? " · " + fmtDate(e.date, { weekday: "short", day: "numeric", month: "numeric" }) : ""}</b><span>${esc(e.title)}${e.location ? ` · ${esc(e.location)}` : ""}</span></li>`).join("")}</ul>`
+          : `<p class="tile-lead">Keine Veranstaltungen gefunden.</p>`) + staleNote(ev, 36), `${(ev.data.upcoming || []).length} Termine ansehen`));
     }
+    add(58, weekendTile(ev));
 
     // Verkehr
     if (tr) {
       const items = tr.data.items || [];
       const cur = items.filter((t) => t.section === "Aktuelle Störungen");
-      tiles.push(tile("verkehr", "🚗", "Verkehr", "verkehr",
+      const rush = !offDay && ((hm >= "06:00" && hm < "09:00") || (hm >= "15:00" && hm < "18:30"));
+      const trafficPrio = cur.length ? (rush ? 88 : 64) : rush ? 55 : 32;
+      add(trafficPrio, tile("verkehr", "🚗", "Verkehr", "verkehr",
         (cur.length
           ? `<p class="tile-lead warn">⚠️ <b>${cur.length}</b> aktuelle Störung${cur.length > 1 ? "en" : ""}</p><ul class="mini">${cur.slice(0, 2).map((t) => `<li><span>${esc(t.text.slice(0, 120))}${t.text.length > 120 ? " …" : ""}</span></li>`).join("")}</ul>`
           : `<p class="tile-lead ok">✅ Keine aktuellen Störungen</p>`) +
-        `<p class="tile-sub">${items.length - cur.length} Baustellen & Hinweise im Raum Villach</p>`, "Alle Meldungen"));
+        `<p class="tile-sub">${items.length - cur.length} Baustellen & Hinweise im Raum Villach</p>` + staleNote(tr, 9), "Alle Meldungen"));
     }
 
     // VSV
     if (sp && sp.data.vsv) {
       const v = sp.data.vsv, g = (v.upcoming || [])[0] || v.next_home, last = v.last_game;
       const row = (sp.data.table || []).find((r) => r.short === (sp.data.team || "VSV"));
-      tiles.push(tile("sport", "🏒", "VSV", "sport",
+      const gameToday = !!(g && g.start && g.start.slice(0, 10) === TODAY);
+      add(gameToday ? (hm < "22:30" ? 87 : 40) : g && g.start && g.start.slice(0, 10) === addDays(TODAY, 1) ? 48 : 34, tile("sport", "🏒", gameToday ? "VSV spielt heute" : "VSV", "sport",
         (g ? `<p class="tile-lead"><b>${g.home ? "Heim" : "Auswärts"} ${g.home ? "gegen" : "bei"} ${esc(g.opponent)}</b></p><p class="tile-sub">${gameWhen(g.start)}${g.arena ? " · " + esc(g.arena) : ""}</p>` : "") +
-        `<p class="tile-sub">${row ? `Tabelle: Platz ${row.pos} · ${row.pts} Punkte` : ""}${last ? `${row ? " · " : ""}Zuletzt ${esc(last.score)} ${last.won ? "✓" : "✗"}` : ""}</p>`, "Sport & Tabelle"));
+        `<p class="tile-sub">${row ? `Tabelle: Platz ${row.pos} · ${row.pts} Punkte` : ""}${last ? `${row ? " · " : ""}Zuletzt ${esc(last.score)} ${last.won ? "✓" : "✗"}` : ""}</p>${gameToday && g.home && g.tickets ? `<a class="btn small" href="${esc(g.tickets)}" target="_blank" rel="noopener">🎟 Tickets</a>` : ""}${staleNote(sp, 30)}`, "Sport & Tabelle"));
     }
 
     // Kino: nächste Vorstellungen ab jetzt
@@ -192,26 +302,28 @@
       const rest = [];
       (ki.data.shows || []).filter((x) => x.date === TODAY).forEach((x) => x.times.forEach((t) => { if (!expired(x.date, t.t)) rest.push({ t: t.t, title: x.title, cinema: x.cinema }); }));
       rest.sort((a, b) => a.t.localeCompare(b.t));
-      tiles.push(tile("kino", "🎬", "Heute im Kino", "kino",
+      add(rest.length ? (hm >= "16:00" ? 60 : 22) : 8, tile("kino", "🎬", "Heute im Kino", "kino",
         rest.length ? `<ul class="mini">${rest.slice(0, 5).map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.title)} · ${esc(x.cinema.replace(/ Villach$/, ""))}</span></li>`).join("")}</ul>`
           : `<p class="tile-lead">Heute keine Vorstellungen mehr.</p>`, "Ganzes Programm"));
     }
 
     // News
     if (nw) {
-      const items = (Array.isArray(nw.data) ? nw.data : nw.data.items) || [];
-      tiles.push(tile("news", "📰", "Aus Villach", "news",
-        `<ul class="mini news-mini">${items.slice(0, 5).map((n) => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span>${esc(n.source)}${n.date ? " · " + ago(n.date) : ""}</span></li>`).join("")}</ul>`, "Alle Nachrichten"));
+      const items = await nonSport((Array.isArray(nw.data) ? nw.data : nw.data.items) || []);
+      add(hm < "10:00" ? 72 : 46, tile("news", "📰", "Aus Villach", "news",
+        `<ul class="mini news-mini">${items.slice(0, 5).map((n) => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span>${esc(n.source)}${n.date ? " · " + ago(n.date) : ""}</span></li>`).join("")}</ul>${staleNote(nw, 12)}`, "Alle Nachrichten"));
     }
 
     // Drau G'schichten
     if (gs && (gs.stories || []).length) {
       const st = gs.stories[0];
-      tiles.push(tile("gschichten", "🌊", "Drau G'schichten", "gschichten",
+      add(10, tile("gschichten", "🌊", "Drau G'schichten", "gschichten",
         `<p class="tile-lead"><b>${esc(st.title)}</b></p><p class="tile-sub">${esc(st.teaser || "")}</p>
          ${st.url ? `<a class="btn small" href="${esc(st.url)}" target="_blank" rel="noopener">▶ Reel ansehen</a>` : ""}`, "Alle G'schichten"));
     }
-    $("#dash").innerHTML = tiles.join("");
+    add(20, leisureTile(orte));
+    const vsvTickets = sp && sp.data.vsv && sp.data.vsv.next_home && sp.data.vsv.next_home.tickets;
+    $("#dash").innerHTML = tiles.sort((a, b) => b.p - a.p || a.i - b.i).map((t) => t.html).join("") + quickTile(vsvTickets);
   }
 
   function pharmacyTile(ap) {
@@ -265,7 +377,7 @@
       <div class="tile-head"><span>⚠️ Wetterwarnung für Villach</span></div>
       <div class="tile-body">
         <ul class="mini warn-list">${rows}</ul>
-        <p class="tile-sub small">Quelle: <a href="https://warnungen.zamg.at/" target="_blank" rel="noopener">GeoSphere Austria</a> · CC BY 4.0</p>
+        <p class="tile-sub small">Datenquelle: <a href="https://data.hub.geosphere.at" target="_blank" rel="noopener">GeoSphere Austria - https://data.hub.geosphere.at</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></p>
       </div>
     </section>`;
   }
@@ -395,7 +507,7 @@
       <ul class="dishes">${dishes}</ul>${extras}
       <div class="foot">${r.website
         ? `<a class="home" href="${esc(r.website)}" target="_blank" rel="noopener">🌐 ${esc(hostOf(r.website))}</a>`
-        : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.lat ? `<a class="maplink" href="#karte" data-map="${esc(r.name)}">🗺 Karte</a>` : ""}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}</div>
+        : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.lat ? `<a class="maplink" href="#karte" data-map="${esc(r.name)}">🗺 Karte</a>` : ""}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}${r.kept ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Die Website war beim letzten Abruf nicht erreichbar – gezeigt wird der zuletzt gelesene Stand.">Stand ${esc(fmtTime(r.kept))} Uhr · Original</a>` : ""}${(r.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => `<a class="maplink" href="${esc(l.url)}" target="_blank" rel="noopener">💬 ${esc(l.label)}</a>`).join("")}</div>
     </article>`;
   }
 
@@ -424,6 +536,11 @@
     $("#closed-wrap").hidden = !closed.length;
     $("#closed-count").textContent = closed.length;
     $("#closed").innerHTML = closed.map((r) => `<li>${esc(r.name)}${r.dishes[0] ? " – " + esc(r.dishes[0].lines[0]) : ""}</li>`).join("");
+    // Lokale, deren Website beim letzten Abruf nicht erreichbar war (nur für heute bekannt)
+    const na = menuDay === TODAY && menus && menus.date === TODAY ? (menus.unavailable || []) : [];
+    $("#na-wrap").hidden = !na.length;
+    $("#na").innerHTML = na.map((r) => `<li><b>${esc(r.name)}</b> – Menü gerade nicht abrufbar ·
+      <a href="${esc(r.source_url || r.website)}" target="_blank" rel="noopener">auf der Website ansehen</a></li>`).join("");
   }
 
   const dayName = (iso, cap = false) => {
@@ -447,7 +564,7 @@
     if (menuDay !== TODAY) {
       note.hidden = false;
       note.innerHTML = `<b>Vorschau für ${esc(dayName(menuDay))}:</b> Möglicherweise sind (noch) nicht alle Menüs sichtbar.
-        Viele Lokale veröffentlichen ihr Menü erst am selben Tag (z. B. über mittag.at oder das Stadtmarketing) –
+        Viele Lokale veröffentlichen ihr Menü erst am selben Tag (z. B. über das Stadtmarketing) –
         die Übersicht wird laufend aktualisiert. Derzeit ${n === 1 ? "1 Lokal" : n + " Lokale"} mit Wochenkarte.`;
     } else if (menus.date !== TODAY) {
       note.hidden = false;
@@ -755,8 +872,60 @@
     if (m) mapFocus = m.dataset.map;
   });
 
+  // Sport & Freizeit (orte.json → freizeit) und Sporttermine aus den Veranstaltungen
+  const KAT = { eis: ["⛸", "Eis"], baden: ["🏊", "Baden"], klettern: ["🧗", "Klettern"], berg: ["⛰", "Berg & Ski"], rad: ["🚲", "Rad"], verein: ["👥", "Vereine & Hallen"], fitness: ["💪", "Fitness"], sport: ["🏅", "Sport"] };
+  const ART = { buchen: "btn", status: "btn ghost" };
+  const SPORT_RX = [
+    ["eis", /eishockey|eislauf|eisdisco|curling|eisstock/i], ["baden", /schwimm|baden/i], ["berg", /\bski|rodel|langlauf|skitour|schneeschuh|wanderung|winterwander/i],
+    ["rad", /radtour|radfahr|mountainbike|\bbike/i], ["klettern", /kletter|boulder/i],
+    ["sport", /\byoga|\blauf\b|lauf\s|silvesterlauf|marathon|turnier|fußball|volleyball|tennis|padel|sportfest|fitness|pilates|zumba/i]];
+  const sportKat = (e) => { const t = `${e.title} ${e.location || ""}`; const hit = SPORT_RX.find(([, rx]) => rx.test(t)); return hit ? hit[0] : null; };
+  const fz = { kat: "", gratis: false, familie: false, when: 7 };
+  const safeUrl = (u) => /^https:\/\//.test(u || "") ? u : "";
+  async function drawFreizeit() {
+    const [orte, ev] = await Promise.all([load("orte"), load("events")]);
+    const list = ((orte && orte.freizeit) || []).filter((x) => (!fz.kat || x.kat === fz.kat) && (!fz.gratis || x.gratis) && (!fz.familie || (x.fuer || []).includes("familie")));
+    $("#freizeit").innerHTML = list.map((x) => {
+      const [ic, lab] = KAT[x.kat] || KAT.sport;
+      const links = (x.links || []).filter((l) => safeUrl(l.url)).map((l) => `<a class="${ART[l.art] || "maplink"}" href="${esc(l.url)}" target="_blank" rel="noopener">${l.art === "webcam" ? "📷 " : l.art === "status" ? "🟢 " : ""}${esc(l.label)}</a>`).join("");
+      return `<div class="court">
+        <div class="court-top"><span class="court-tags"><span class="ctag fz">${ic} ${esc(lab)}</span>${x.gratis ? `<span class="ctag free">gratis</span>` : ""}</span></div>
+        <h3>${esc(x.name)}</h3>
+        ${x.address ? `<p class="court-sub">${esc(x.address)}</p>` : ""}
+        <p class="court-info">${esc(x.info || "")}</p>
+        <div class="court-actions">${links}${x.lat ? `<a class="maplink" href="#karte" data-map="${esc(x.name)}">🗺 Karte</a>` : ""}</div>
+      </div>`;
+    }).join("") || `<p class="empty">Nichts gefunden – Filter lockern?</p>`;
+    // Termine
+    const until = addDays(TODAY, fz.when === 7 ? 6 : fz.when);
+    const from = fz.when === 1 ? addDays(TODAY, 1) : TODAY;
+    const items = ((ev && ev.data.upcoming) || []).map((e) => ({ ...e, kat: sportKat(e) }))
+      .filter((e) => e.kat && e.date >= from && e.date <= until && !expired(e.date, e.time, e.end_time) && (!fz.kat || e.kat === fz.kat || (fz.kat === "verein" && e.kat === "sport")));
+    $("#fz-termine").innerHTML = items.slice(0, 12).map((e) => `<li><b>${e.date === TODAY ? "Heute" : fmtDate(e.date, { weekday: "short", day: "numeric", month: "numeric" })}${e.time ? " · " + esc(e.time) : ""}</b>
+      <span>${(KAT[e.kat] || KAT.sport)[0]} ${safeUrl(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}${e.location ? ` · ${esc(e.location)}` : ""}</span></li>`).join("")
+      || `<li class="empty">Keine Sporttermine in diesem Zeitraum.</li>`;
+  }
+  $("#fz-kat").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-kat]"); if (!b) return;
+    fz.kat = b.dataset.kat; $$("#fz-kat .chip").forEach((c) => c.classList.toggle("on", c === b)); drawFreizeit();
+  });
+  $("#fz-opt").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-opt]"); if (!b) return;
+    fz[b.dataset.opt] = !fz[b.dataset.opt]; b.classList.toggle("on", fz[b.dataset.opt]); b.setAttribute("aria-pressed", fz[b.dataset.opt]); drawFreizeit();
+  });
+  $("#fz-when").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-when]"); if (!b) return;
+    fz.when = +b.dataset.when; $$("#fz-when .chip").forEach((c) => c.classList.toggle("on", c === b)); drawFreizeit();
+  });
+  $("#freizeit").addEventListener("click", (e) => { const m = e.target.closest("[data-map]"); if (m) mapFocus = m.dataset.map; });
+  document.querySelector(".jumpnav")?.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-jump]"); if (!a) return;
+    e.preventDefault(); $("#" + a.dataset.jump)?.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+
   async function renderSport() {
     drawCourts();
+    drawFreizeit();
     const j = await load("sport");
     if (!j) { $("#sport-pin").innerHTML = `<p class="empty">Sportdaten konnten nicht geladen werden.</p>`; return; }
     const d = j.data, team = d.team || "VSV", v = d.vsv || {};
@@ -835,10 +1004,17 @@
       <div class="src">${esc(n.source)}${n.date ? " · " + ago(n.date) : ""}</div></li>`).join("")
       || `<li class="empty">Keine aktuellen Meldungen von dieser Quelle.</li>`;
   }
+  // Sportmeldungen gehören in den Reiter Sport: markiert vom Scraper ("sport") oder dort schon gelistet
+  async function nonSport(items) {
+    const sp = await load("sport");
+    const urls = new Set(((sp && sp.data && sp.data.news) || []).map((n) => n.url));
+    return items.filter((n) => !n.sport && !urls.has(n.url));
+  }
   async function renderNews() {
     const j = await load("news");
     if (!j) { $("#news").innerHTML = `<li class="empty">Nachrichten konnten nicht geladen werden.</li>`; return; }
-    newsData = Array.isArray(j.data) ? { items: j.data, sources: [] } : j.data;   // altes Format abfangen
+    newsData = Array.isArray(j.data) ? { items: j.data, sources: [] } : { ...j.data };   // altes Format abfangen
+    newsData.items = await nonSport(newsData.items);
     const counts = {};
     newsData.items.forEach((n) => (counts[n.source] = (counts[n.source] || 0) + 1));
     const names = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
@@ -851,7 +1027,7 @@
       drawNews();
     };
     const srcLinks = (newsData.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ");
-    $("#news-meta").innerHTML = `Stand: ${fmtTime(j.updated)} Uhr${srcLinks ? " · Quellen: " + srcLinks : ""}`;
+    $("#news-meta").innerHTML = `Sportmeldungen stehen im Reiter <a href="#sport">Sport</a>. · Stand: ${fmtTime(j.updated)} Uhr${srcLinks ? " · Quellen: " + srcLinks : ""}`;
     drawNews();
   }
 
@@ -1039,6 +1215,12 @@
          <a href="${route(c.lat, c.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.sport);
       m.layerKey = "sport";
       sportMarkers[c.name] = m;
+    });
+    ((orte && orte.freizeit) || []).filter((x) => x.lat).forEach((x) => {
+      const links = (x.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ");
+      sportMarkers[x.name] = L.marker([x.lat, x.lon], { icon: pin((KAT[x.kat] || KAT.sport)[0], "sport"), title: x.name }).bindPopup(
+        `<div class="mp"><h4>${esc(x.name)}</h4>${x.address ? `<p class="mp-sub">${esc(x.address)}</p>` : ""}<p>${esc(x.info || "")}</p>
+         <p class="mp-links">${links}${links ? " · " : ""}<a href="${route(x.lat, x.lon)}" target="_blank" rel="noopener">Route</a></p></div>`).addTo(mapLayers.sport);
     });
 
     const nLunch = Object.keys(mapMarkers).length;
