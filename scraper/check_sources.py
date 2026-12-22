@@ -83,11 +83,25 @@ def problems(status: dict, cfg: dict, today: date, now_dt: datetime) -> list[dic
     return out
 
 
+def review_due(quellen: dict, today: date) -> list[dict]:
+    """Wiedervorlage aus dem Quellen-Verzeichnis: Prüfung fällig oder Nutzung laut Anbieter untersagt."""
+    out = []
+    for q in (quellen or {}).get("quellen", []):
+        due = _d(q.get("pruefung_faellig"))
+        if q.get("status") == "konflikt":
+            out.append({"key": f"quelle:{q['id']}", "label": q["anbieter"], "what": "Nutzung laut Bedingungen untersagt",
+                        "since": q.get("geprueft") or "", "detail": (q.get("hinweis") or "")[:200]})
+        elif due and due <= today:
+            out.append({"key": f"quelle:{q['id']}", "label": q["anbieter"], "what": "Prüfung der Nutzungsbedingungen fällig",
+                        "since": due.isoformat(), "detail": "site/data/quellen.json aktualisieren"})
+    return out
+
+
 def body(probs: list[dict], stamp: str) -> str:
     rows = "\n".join(f"| {p['label']} | {p['what']} | seit {p['since']} | {p['detail'].replace('|', '/')} |"
                      for p in probs)
     keys = ",".join(p["key"] for p in probs)
-    return (f"Automatische Prüfung vom {stamp}. Diese Quellen liefern seit längerem nichts:\n\n"
+    return (f"Automatische Prüfung vom {stamp}. Diese Quellen brauchen Aufmerksamkeit (Ausfall oder Wiedervorlage aus dem Quellen-Verzeichnis):\n\n"
             f"| Quelle | Problem | Zeitraum | Hinweis |\n|---|---|---|---|\n{rows}\n\n"
             "Die Seite zeigt solange die letzten guten Daten bzw. das Lokal ohne Menü. "
             "Details stehen im Protokoll des letzten Laufs (Actions → „Daten holen“). "
@@ -135,6 +149,7 @@ def main(argv: list[str]) -> int:
     cfg = read_json(Path(__file__).parent / "config.json", {}) or {}
     n = now()
     probs = problems(status, cfg, n.date(), n)
+    probs += review_due(read_json(ROOT / "site" / "data" / "quellen.json", {}) or {}, n.date())
     stamp = n.strftime("%d.%m.%Y %H:%M")
     for p in probs:
         print(f"PROBLEM {p['label']}: {p['what']} seit {p['since']} {p['detail']}")

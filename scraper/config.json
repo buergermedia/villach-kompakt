@@ -74,6 +74,7 @@
       "lon": 13.84994,
       "website": "https://www.748.at",
       "url": "https://www.748.at/hungry-thirsty",
+      "links": [{"label": "Lunch-Updates per WhatsApp", "url": "https://chat.whatsapp.com/GgnQOTWt0BMBej9rk4eYPK"}],
       "selector": "div:-soup-contains(\"Montag\"):-soup-contains(\"Freitag\"):-soup-contains(\"Hauptgang\")"
     },
     {
@@ -111,7 +112,7 @@
       "lon": 13.8463,
       "website": "https://www.hanschur.at",
       "url": "https://www.hanschur.at/",
-      "pdf_link": "menueplan_\\d+-\\d{4}\\.pdf",
+      "pdf_label": "PDF Tagesgerichte", "pdf_link": "(?:menueplan|weihnacht|ostern|tagesgericht)[^\"]*\\.pdf",
       "stop": "^(Neu im Angebot|Tagessuppe)"
     },
     {
@@ -274,13 +275,7 @@
       "grid_stop": "TIPP DER WOCHE|Gericht kann",
       "_info": "Gemeinsamer Wochenplan aller Marktküchen (Gerichte können je Filiale abweichen); PDF enthält meist 2 Wochen."
     },
-    {
-      "id": "mittag_at",
-      "type": "mittag_at",
-      "url": "https://www.mittag.at/a/villach",
-      "max_distance_km": 15,
-      "fetch_details": true
-    },
+    
     {
       "id": "villach_stadtmarketing",
       "type": "villach_stadtmarketing",
@@ -476,7 +471,7 @@
       }
     ],
     "news_url_regex": "/sport/|/c-sport/|/eishockey|/fussball",
-    "news_regex": "\\b(?:VSV|Adler(?:horst)?|Eishockey|Fußball|Fussball|Kicker|Torjäger|Ski(?:fahr|renn|sprung|-?Weltcup)\\w*|Weltcup|Langlauf|Biathlon|Rodel\\w*|Marathon|Halbmarathon|Volleyball|Handball|Basketball|Tennis|Tischtennis|Turnier|Meisterschaft|Meister(?:titel|in)?|Landesliga|Regionalliga|Kärntner Liga|Unterliga|Derby|Trainer(?:in)?|Athlet(?:in)?|Sportler(?:in)?|Schwimm\\w*|Radrenn\\w*|Triathlon|Eiskunstlauf\\w*|Curling|Stocksport|Eisstock\\w*|Leichtathletik|Judo|Karate|Boxen|Ringen|Klettern|Kletter\\w*|Laufevent|Lauf(?:serie|veranstaltung)|ESV Admira|SK Treibach|ATSV|ATUS|KAC|Rotjacken|ICE Hockey League)\\b"
+    "news_regex": "\\b(?:VSV|Adler(?:horst)?|Eishockey|Fußball|Fussball|Kicker|Torjäger|Ski(?:fahr|renn|sprung|-?Weltcup)\\w*|Weltcup|Langlauf|Biathlon|Rodel\\w*|Marathon|Halbmarathon|Volleyball|Handball|Basketball|Tennis|Tischtennis|Turnier|Meisterschaft|Meistertitel|Staatsmeister\\w*|Weltmeister\\w*|Europameister\\w*|Medaille\\w*|Olympi\\w*|WM-\\w+|EM-\\w+|Bundesliga|Champions League|Tabellenführer\\w*|Spieltag|Play-?offs?|Heimsieg|Auswärtssieg|Sensationssieg|Torhüter\\w*|Goalie|Stürmer\\w*|Landesliga|Regionalliga|Kärntner Liga|Unterliga|Derby|Trainer(?:in)?|Athlet(?:in)?|Sportler(?:in)?|Schwimm\\w*|Radrenn\\w*|Radsport\\w*|Radprofi\\w*|Rad-?Talent\\w*|Rad-?Profi\\w*|Vuelta|Giro d\\w*|Tour de France|Mountainbike\\w*|Downhill|Skispring\\w*|Snowboard\\w*|Regatta|Ruder\\w*|Kanu\\w*|Kajak\\w*|Fecht\\w*|Golfturnier|Reitturnier|Triathlon|Eiskunstlauf\\w*|Curling|Stocksport|Eisstock\\w*|Leichtathletik|Judo|Karate|Boxen|Ringen|Klettern|Kletter\\w*|Laufevent|Lauf(?:serie|veranstaltung)|ESV Admira|SK Treibach|ATSV|ATUS|KAC|Rotjacken|ICE Hockey League)\\b"
   },
   "weather": {
     "place": "Villach",

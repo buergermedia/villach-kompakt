@@ -27,7 +27,7 @@ CFG = read_json(Path(__file__).parent / "config.json")
 
 def _fill(dst: dict, src: dict) -> None:
     """Fehlende Angaben (Koordinaten, Adresse, Menüpreis) aus der zweiten Quelle ergänzen."""
-    for f in ("lat", "lon", "address", "menu_price", "website", "extras"):
+    for f in ("lat", "lon", "address", "menu_price", "website", "extras", "links"):
         if not dst.get(f) and src.get(f):
             dst[f] = src[f]
 
@@ -198,7 +198,7 @@ def next_workdays(today, n: int = 4) -> list:
 
 
 def menus_for_day(f, day, today) -> list[dict]:
-    """Vorschau für einen künftigen Tag: nur Wochenkarten (mittag.at & Stadtmarketing kennen nur „heute“)."""
+    """Vorschau für einen künftigen Tag: nur Wochenkarten (das Stadtmarketing kennt nur „heute“)."""
     lists = []
     other_week = day.isocalendar()[:2] != today.isocalendar()[:2]
     for src in CFG["menus"]:
@@ -213,17 +213,52 @@ def menus_for_day(f, day, today) -> list[dict]:
     return apply_overrides(merge_restaurants(lists), read_json(Path(__file__).parent / "lokale.json", {}))
 
 
+def last_good(prev: dict | None, name: str, today) -> dict | None:
+    """Heutiges Menü eines Lokals aus dem letzten Stand (früherer Lauf heute oder Vorschau vom Vortag)."""
+    if not prev:
+        return None
+    day = today.isoformat()
+    pools = []
+    if prev.get("date") == day:
+        pools.append((prev.get("restaurants") or [], prev.get("updated")))
+    for d in prev.get("next_days") or []:
+        if d.get("date") == day:
+            pools.append((d.get("restaurants") or [], prev.get("updated")))
+    key = norm_name(name)
+    for rs, upd in pools:
+        for r in rs:
+            if r.get("source", "").startswith("mittag"):      # Altbestand der entfernten Quelle nie weiterverwenden
+                continue
+            if r.get("status") == "menu" and key in [norm_name(n) for n in [r["name"], *r.get("aliases", [])]]:
+                return {**r, "kept": upd}
+    return None
+
+
 def run_menus(f: Fetcher, today, status: dict):
     f = CachingFetcher(f)
-    lists = []
+    prev = read_json(DATA / "menus.json")
+    lists, unavailable = [], []
     for src in CFG["menus"]:
         try:
             res = menus.ADAPTERS[src["type"]](f, src, today)
+            if src.get("links"):                       # Zusatzlinks (z. B. WhatsApp-Kanal des Lokals)
+                res = [{**r, "links": src["links"]} for r in res]
             lists.append(res)
             status[f"menu:{src['id']}"] = {"ok": True, "count": len(res)}
         except Exception as e:
             traceback.print_exc()
             status[f"menu:{src['id']}"] = {"ok": False, "error": str(e)[:300]}
+            if src["type"] != "weekly" or today.weekday() >= 5:
+                continue
+            # Abruf fehlgeschlagen: gültiges Menü vom letzten Stand behalten, sonst als „nicht abrufbar“ zeigen
+            kept = last_good(prev, src["name"], today)
+            if kept:
+                print(f"  {src['name']}: letzter Stand behalten ({kept['kept']})")
+                lists.append([kept])
+            else:
+                unavailable.append({"name": src["name"], "address": src.get("address"), "lat": src.get("lat"),
+                                    "lon": src.get("lon"), "website": src.get("website") or menus.homepage(src["url"]),
+                                    "source_url": src.get("link", src["url"])})
     if not any(lists) and not today.weekday() >= 5:
         prev = read_json(DATA / "menus.json")
         if prev and prev.get("date") == today.isoformat():
@@ -236,7 +271,22 @@ def run_menus(f: Fetcher, today, status: dict):
         "restaurants": apply_overrides(merge_restaurants(lists),
                                        read_json(Path(__file__).parent / "lokale.json", {})),
         "next_days": next_days,
+        "unavailable": sorted(unavailable, key=lambda r: r["name"].lower()),
     })
+
+
+def tag_sport_news(data):
+    """Sportmeldungen markieren ("sport": true): sie erscheinen nur im Reiter Sport, nicht bei den Nachrichten."""
+    cfg = CFG.get("sport", {})
+    rx = re.compile(cfg.get("news_regex", r"$^"), re.I)
+    url_rx = re.compile(cfg.get("news_url_regex", r"$^"), re.I)
+    items = data.get("items", []) if isinstance(data, dict) else data
+    for it in items:
+        if sport.is_sport(it, rx, url_rx):
+            it["sport"] = True
+        else:
+            it.pop("sport", None)
+    return data
 
 
 def run_simple(name: str, fn, cfg, f, today, status, filename: str):
@@ -281,7 +331,7 @@ def main(argv: list[str]) -> int:
     if "traffic" in parts:
         run_simple("traffic", info.fetch_traffic, CFG["traffic"], f, today, status, "traffic.json")
     if "news" in parts:
-        run_simple("news", info.fetch_news, CFG["news"], f, today, status, "news.json")
+        run_simple("news", lambda fe, c, t: tag_sport_news(info.fetch_news(fe, c, t)), CFG["news"], f, today, status, "news.json")
     if "weather" in parts:
         run_simple("weather", weather.fetch_weather, CFG["weather"], f, today, status, "weather.json")
     if "sport" in parts:
