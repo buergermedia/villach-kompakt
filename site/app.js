@@ -552,6 +552,17 @@
     </article>`;
   }
 
+  let offOpen = false;      // Lokale ohne Menü: standardmäßig eingeklappt
+  const toggleOff = (jump) => {
+    offOpen = !$("#closed-wrap").open;
+    $("#closed-wrap").open = offOpen;
+    const b = $("#off-toggle");
+    if (b) { b.textContent = offOpen ? "ausblenden" : "anzeigen"; b.setAttribute("aria-expanded", offOpen); }
+    if (jump && offOpen) $("#closed-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("#closed-label").addEventListener("click", (e) => { e.preventDefault(); toggleOff(false); });
+  $("#menu-count").addEventListener("click", (e) => { if (e.target.closest("#off-toggle")) toggleOff(true); });
+
   function drawMenus() {
     const q = $("#q").value.trim();
     const ql = q.toLowerCase();
@@ -575,11 +586,15 @@
       : `<p class="empty">${filters.size || priceMax || q ? "Nichts gefunden – Filter lockern?" : menuDay === TODAY ? "Für heute sind noch keine Menüs da." : `Für ${dayName(menuDay)} sind noch keine Menüs veröffentlicht.`}</p>`;
     // Alle übrigen Lokale: geschlossen, ohne Menü, noch nicht veröffentlicht oder Website nicht erreichbar
     const total = list.length - closed.length;
-    $("#menu-count").innerHTML = `<b>${dayName(menuDay, true)} ${total} ${total === 1 ? "Menü" : "Menüs"} gefunden</b>${closed.length ? ` · ${closed.length} ${closed.length === 1 ? "Lokal" : "Lokale"} ohne Mittagsmenü` : ""}`;
     const menuOnly = filters.has("veg") || filters.has("alert") || priceMax;      // diese Filter betreffen nur Gerichte
     const off = menuOnly ? [] : closed.filter((r) => (!ql || r.name.toLowerCase().includes(ql)) && (!filters.has("fav") || favs.has(keyOf(r))))
       .sort((a, b) => a.name.localeCompare(b.name, "de"));
+    const offText = (n) => `${n} ${n === 1 ? "Lokal" : "Lokale"} ohne Mittagsmenü`;
+    const show = offOpen || !!ql || filters.has("fav");      // wer sucht, soll auch geschlossene Lokale finden
+    $("#menu-count").innerHTML = `<b>${dayName(menuDay, true)} ${total} ${total === 1 ? "Menü" : "Menüs"} gefunden</b>${closed.length ? ` · ${offText(closed.length)}` : ""}${off.length ? ` <button type="button" class="linkbtn" id="off-toggle" aria-controls="closed-wrap" aria-expanded="${show}">${show ? "ausblenden" : "anzeigen"}</button>` : ""}`;
     $("#closed-wrap").hidden = !off.length;
+    $("#closed-wrap").open = show;
+    $("#closed-label").textContent = offText(off.length);
     $("#closed").innerHTML = off.map((r) => offCard(r, q)).join("");
   }
 

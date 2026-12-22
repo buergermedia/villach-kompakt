@@ -146,7 +146,10 @@ main { max-width: 980px; margin: 0 auto; padding: 16px; min-height: 60vh; }
 mark { background: rgba(244,194,13,.3); color: inherit; border-radius: 3px; }
 
 .menu-count { margin: 4px 0 12px; }
-.off-h { margin: 26px 0 10px; color: var(--muted); }
+.off-wrap { margin: 22px 0 10px; scroll-margin-top: 130px; }
+.off-wrap > summary { cursor: pointer; padding: 10px 0; color: var(--muted); font-weight: 600; }
+.off-wrap[open] > summary { margin-bottom: 6px; }
+#off-toggle { color: var(--gold-ink); }
 .card.off { padding-top: 12px; padding-bottom: 12px; border-style: dashed; }
 .card.off h3 { font-size: 15px; }
 .off-text { margin: 6px 0 0; }

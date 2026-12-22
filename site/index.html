@@ -75,10 +75,10 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
     <div id="menu-note" class="note" hidden></div>
     <p id="menu-count" class="menu-count" role="status"></p>
     <div id="menus" class="grid"></div>
-    <div id="closed-wrap" hidden>
-      <h3 class="sub off-h" id="closed-label">Ohne Mittagsmenü</h3>
+    <details id="closed-wrap" class="off-wrap" hidden>
+      <summary id="closed-label">Ohne Mittagsmenü</summary>
       <div id="closed" class="grid off-grid"></div>
-    </div>
+    </details>
     <p class="meta" id="menu-meta"></p>
   </section>
 
