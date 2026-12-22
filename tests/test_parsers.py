@@ -430,10 +430,10 @@ def test_menus_for_day_nur_wochenkarten(monkeypatch):
             raise IOError("offline")
     cfg = {**run.CFG, "menus": [CFG["augustin_atrio"], CFG["stadtwirt"], CFG["villach_stadtmarketing"]]}
     monkeypatch.setattr(run, "CFG", cfg)
-    di = run.menus_for_day(run.CachingFetcher(F()), date(2026, 12, 15), TODAY)
+    di = run.menus_for_day(run.CachingFetcher(F()), date(2026, 12, 15), TODAY)[0]
     assert [r["name"] for r in di] == [CFG["augustin_atrio"]["name"]]
     assert di[0]["dishes"][0]["lines"][0] == "Faschiertes Laibchen"
-    assert run.menus_for_day(F(), date(2026, 12, 21), TODAY) == []        # Karte der Vorwoche nicht übernehmen
+    assert run.menus_for_day(F(), date(2026, 12, 21), TODAY)[0] == []        # Karte der Vorwoche nicht übernehmen
 
 
 def test_wochenkarte_ohne_datum_nicht_fuer_naechste_woche(monkeypatch):
@@ -866,7 +866,7 @@ def test_run_menus_keeps_and_marks_unavailable(tmp_path, monkeypatch):
     by = {r["name"]: r for r in out["restaurants"]}
     assert by["Adlerwirt"]["links"][0]["label"] == "WhatsApp"
     assert by["Baerenwirt"]["kept"] == "2026-12-21T09:17+01:00" and by["Baerenwirt"]["dishes"][0]["lines"] == ["Gulasch"]
-    assert [u["name"] for u in out["unavailable"]] == ["Cafe Central"] and out["unavailable"][0]["website"] == "https://c.example"
+    assert by["Cafe Central"]["status"] == "kein" and by["Cafe Central"]["label"] == "Website gerade nicht erreichbar"
     assert status["menu:b"]["ok"] is False
 
 
