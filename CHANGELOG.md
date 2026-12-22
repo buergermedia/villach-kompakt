@@ -1,5 +1,16 @@
 # Änderungen
 
+## 2026-12-22 – Feiertags-Prüfung und genauerer Sportfilter
+
+- Neu `scraper/feiertage.py`: kennt alle gesetzlichen Feiertage (auch die beweglichen, jedes Jahr automatisch) sowie
+  Heiligabend und Silvester. Grüße und Hinweise („Fröhliche Weihnachten!“, „geöffnet“) gelten nicht mehr als Gericht,
+  sondern stehen unter „kein Menü“. Menüs an diesen Tagen tragen den Hinweis „bitte beim Lokal nachfragen“.
+  BILLA und INTERSPAR sind an Feiertagen geschlossen (`holiday_closed`, Ausnahme 8. Dezember).
+- Stadtschenke, Bellini, Bacchus: Karte wird auch in Feiertagswochen ohne „Freitag“ gefunden.
+- Ausfall-Warnung zählt Feiertage nicht mehr als Werktage; erledigte Teil-Ausfälle verschwinden aus `status.json`.
+- Sportfilter: Berufswettbewerbe, Wirtschafts-/Politikteil und Vereinsfinanzen („Spendenaktion“, „Existenz“) bleiben
+  bei den Nachrichten (`not_regex`, `not_url_regex`).
+
 ## 2026-12-22 – mittag.at vollständig entfernt
 
 - Kein Abruf und kein Link mehr zu mittag.at (AGB 5.1 untersagt automatisches Auslesen): Quelle, Programmteil, Testdaten
