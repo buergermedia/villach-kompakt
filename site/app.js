@@ -386,9 +386,9 @@
         <p class="tile-sub">${cur.address ? `<a href="${maps}" target="_blank" rel="noopener">${esc(cur.address)}</a>` : ""}${cur.phone ? ` · <a href="tel:${esc(cur.phone.replace(/[^+\d]/g, ""))}">${esc(cur.phone)}</a>` : ""}</p>
         <p class="tile-sub">${when}</p>
         ${cur.also ? `<p class="tile-sub">Ebenfalls im Dienst: <b>${esc(cur.also.name)}</b>, ${esc(cur.also.address)} · <a href="tel:${esc(cur.also.phone.replace(/[^+\d]/g, ""))}">${esc(cur.also.phone)}</a></p>` : ""}
-        ${cur.source === "reihenfolge" ? `<p class="stale" role="note">Laut Nachtdienstkalender berechnet – die Tagesquelle war nicht erreichbar.</p>` : cur.differs ? `<p class="stale" role="note">Die Quellen sind heute uneinig – bitte unter 1455 nachfragen.</p>` : ""}
-        ${next ? `<ul class="mini">${next}</ul>` : ""}
-        <p class="tile-sub small">Angaben ohne Gewähr · Apothekenruf <a href="tel:1455">1455</a> ·
+        ${cur.differs && cur.source !== "reihenfolge" ? `<p class="stale" role="note">Die Quellen sind heute uneinig – bitte unter 1455 nachfragen.</p>` : ""}
+        ${next ? `<details class="extras"><summary>＋ Apotheken der nächsten Tage</summary><ul class="mini">${next}</ul></details>` : ""}
+        <p class="tile-sub small">${cur.source === "reihenfolge" ? "Laut Nachtdienstkalender berechnet, Tagesquelle nicht erreichbar · " : ""}Angaben ohne Gewähr · Apothekenruf <a href="tel:1455">1455</a> ·
           <a href="https://www.apothekerkammer.at" target="_blank" rel="noopener">Apothekerkammer</a> ·
           Quelle: <a href="https://www.perauapotheke.at/apothekenbereitschaft" target="_blank" rel="noopener">Bereitschaftskalender</a></p>
       </div>
