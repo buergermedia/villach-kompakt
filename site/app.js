@@ -248,7 +248,7 @@
              return `<li><b>${favs.includes(r.name.toLowerCase()) ? "★ " : ""}${esc(r.name)}</b><span>${esc(line || "")}${d && d.price ? ` · ${esc(d.price)}` : ""}</span></li>`;
            }).join("")}</ul>${staleNote(mn, 30)}`, "Alle Menüs"));
       } else {
-        add(lunchTime ? 60 : 12, tile("mittag", "🍽", "Mittag", "mittag", `<p class="tile-lead">Heute noch keine Menüs – sie werden ab ca. 9 Uhr geladen.</p>`, "Zu den Menüs"));
+        add(lunchTime ? 60 : 12, tile("mittag", "🍽", "Mittag", "mittag", `<p class="tile-lead">${offDay ? "Sonn- oder Feiertag – die meisten Lokale haben kein Mittagsmenü." : "Heute noch keine Menüs – sie werden ab ca. 9 Uhr geladen."}</p>`, "Zu den Menüs"));
       }
     }
 
@@ -507,7 +507,7 @@
       <ul class="dishes">${dishes}</ul>${extras}
       <div class="foot">${r.website
         ? `<a class="home" href="${esc(r.website)}" target="_blank" rel="noopener">🌐 ${esc(hostOf(r.website))}</a>`
-        : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.lat ? `<a class="maplink" href="#karte" data-map="${esc(r.name)}">🗺 Karte</a>` : ""}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}${r.kept ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Die Website war beim letzten Abruf nicht erreichbar – gezeigt wird der zuletzt gelesene Stand.">Stand ${esc(fmtTime(r.kept))} Uhr · Original</a>` : ""}${(r.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => `<a class="maplink" href="${esc(l.url)}" target="_blank" rel="noopener">💬 ${esc(l.label)}</a>`).join("")}</div>
+        : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.lat ? `<a class="maplink" href="#karte" data-map="${esc(r.name)}">🗺 Karte</a>` : ""}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}${r.kept ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Die Website war beim letzten Abruf nicht erreichbar – gezeigt wird der zuletzt gelesene Stand.">Stand ${esc(fmtTime(r.kept))} Uhr · Original</a>` : ""}${r.holiday ? `<span class="ocr fest">📅 ${esc(r.holiday)} – bitte beim Lokal nachfragen</span>` : ""}${(r.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => `<a class="maplink" href="${esc(l.url)}" target="_blank" rel="noopener">💬 ${esc(l.label)}</a>`).join("")}</div>
     </article>`;
   }
 
@@ -565,7 +565,10 @@
       note.hidden = false;
       note.innerHTML = `<b>Vorschau für ${esc(dayName(menuDay))}:</b> Möglicherweise sind (noch) nicht alle Menüs sichtbar.
         Viele Lokale veröffentlichen ihr Menü erst am selben Tag (z. B. über das Stadtmarketing) –
-        die Übersicht wird laufend aktualisiert. Derzeit ${n === 1 ? "1 Lokal" : n + " Lokale"} mit Wochenkarte.`;
+        die Übersicht wird laufend aktualisiert. Derzeit ${n === 1 ? "1 Lokal" : n + " Lokale"} mit Wochenkarte.${isHoliday(menuDay) ? " <b>Feiertag:</b> Viele Lokale haben geschlossen oder kein Mittagsmenü." : ""}`;
+    } else if (isHoliday(TODAY)) {
+      note.hidden = false;
+      note.textContent = "Feiertag – viele Lokale haben geschlossen oder kein Mittagsmenü. Bitte vorher nachfragen.";
     } else if (menus.date !== TODAY) {
       note.hidden = false;
       note.textContent = dow === 0 || dow === 6
