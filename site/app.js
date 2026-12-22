@@ -326,17 +326,18 @@
     $("#dash").innerHTML = tiles.sort((a, b) => b.p - a.p || a.i - b.i).map((t) => t.html).join("") + quickTile(vsvTickets);
   }
 
+  const dutiesOf = (ap) => (ap && (Array.isArray(ap.data) ? ap.data : (ap.data || {}).duties)) || [];   // altes und neues Format
   function pharmacyTile(ap) {
-    const list = (ap && ap.data) || [];
+    const list = dutiesOf(ap);
     if (!list.length) return "";
     const early = nowHM() < "08:00";
     const dutyDay = early ? addDays(TODAY, -1) : TODAY;
     const cur = list.find((x) => x.date === dutyDay);
     if (!cur) return "";
     const dow = new Date(dutyDay + "T12:00:00").getDay();
-    const from = dow === 0 ? "8" : dow === 6 ? "12" : "18";
+    const from = dow === 0 || isHoliday(dutyDay) ? "8" : dow === 6 ? "12" : "18";
     const when = early ? "noch bis 8 Uhr früh"
-      : `Bereitschaft ab ${from} Uhr (an Feiertagen ab 8 Uhr) bis morgen 8 Uhr`;
+      : `Bereitschaft ab ${from} Uhr bis morgen 8 Uhr`;
     const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cur.name + ", " + (cur.address || "Villach"))}`;
     const next = list.filter((x) => x.date > dutyDay).slice(0, 3)
       .map((x) => `<li><b>${fmtDate(x.date, { weekday: "short", day: "numeric", month: "numeric" })}</b><span>${esc(x.name)}</span></li>`).join("");
@@ -346,6 +347,8 @@
         <p class="tile-lead"><b>${esc(cur.name)}</b></p>
         <p class="tile-sub">${cur.address ? `<a href="${maps}" target="_blank" rel="noopener">${esc(cur.address)}</a>` : ""}${cur.phone ? ` · <a href="tel:${esc(cur.phone.replace(/[^+\d]/g, ""))}">${esc(cur.phone)}</a>` : ""}</p>
         <p class="tile-sub">${when}</p>
+        ${cur.also ? `<p class="tile-sub">Ebenfalls im Dienst: <b>${esc(cur.also.name)}</b>, ${esc(cur.also.address)} · <a href="tel:${esc(cur.also.phone.replace(/[^+\d]/g, ""))}">${esc(cur.also.phone)}</a></p>` : ""}
+        ${cur.source === "reihenfolge" ? `<p class="stale" role="note">Laut Nachtdienstkalender berechnet – die Tagesquelle war nicht erreichbar.</p>` : cur.differs ? `<p class="stale" role="note">Die Quellen sind heute uneinig – bitte unter 1455 nachfragen.</p>` : ""}
         ${next ? `<ul class="mini">${next}</ul>` : ""}
         <p class="tile-sub small">Angaben ohne Gewähr · Apothekenruf <a href="tel:1455">1455</a> ·
           <a href="https://www.apothekerkammer.at" target="_blank" rel="noopener">Apothekerkammer</a> ·
@@ -532,15 +535,27 @@
     });
     $("#menus").innerHTML = open.length ? open.map((r) => menuCard(r, q)).join("")
       : `<p class="empty">${filters.size || priceMax || q ? "Nichts gefunden – Filter lockern?" : menuDay === TODAY ? "Für heute sind noch keine Menüs da." : `Für ${dayName(menuDay)} sind noch keine Menüs veröffentlicht.`}</p>`;
-    $("#closed-label").textContent = `${menuDay === TODAY ? "Heute" : dayName(menuDay, true)} Ruhetag / kein Menü`;
-    $("#closed-wrap").hidden = !closed.length;
-    $("#closed-count").textContent = closed.length;
-    $("#closed").innerHTML = closed.map((r) => `<li>${esc(r.name)}${r.dishes[0] ? " – " + esc(r.dishes[0].lines[0]) : ""}</li>`).join("");
-    // Lokale, deren Website beim letzten Abruf nicht erreichbar war (nur für heute bekannt)
-    const na = menuDay === TODAY && menus && menus.date === TODAY ? (menus.unavailable || []) : [];
-    $("#na-wrap").hidden = !na.length;
-    $("#na").innerHTML = na.map((r) => `<li><b>${esc(r.name)}</b> – Menü gerade nicht abrufbar ·
-      <a href="${esc(r.source_url || r.website)}" target="_blank" rel="noopener">auf der Website ansehen</a></li>`).join("");
+    // Alle übrigen Lokale: geschlossen, ohne Menü, noch nicht veröffentlicht oder Website nicht erreichbar
+    const total = list.length - closed.length;
+    $("#menu-count").innerHTML = `<b>${dayName(menuDay, true)} ${total} ${total === 1 ? "Menü" : "Menüs"} gefunden</b>${closed.length ? ` · ${closed.length} ${closed.length === 1 ? "Lokal" : "Lokale"} ohne Mittagsmenü` : ""}`;
+    const menuOnly = filters.has("veg") || filters.has("alert") || priceMax;      // diese Filter betreffen nur Gerichte
+    const off = menuOnly ? [] : closed.filter((r) => (!ql || r.name.toLowerCase().includes(ql)) && (!filters.has("fav") || favs.has(keyOf(r))))
+      .sort((a, b) => a.name.localeCompare(b.name, "de"));
+    $("#closed-wrap").hidden = !off.length;
+    $("#closed").innerHTML = off.map((r) => offCard(r, q)).join("");
+  }
+
+  function offCard(r, q) {
+    const text = menuDay === TODAY && /am selben Tag/.test(r.label || "") ? "Noch kein Menü veröffentlicht" : r.label || "Kein Mittagsmenü", info = r.label ? r.info : ((r.dishes || [])[0] || { lines: [] }).lines.join(" · ");
+    const zu = /geschlossen|ruhetag|urlaub/i.test(text), web = r.website || r.source_url;
+    const fav = favs.has(keyOf(r));
+    return `<article class="card off">
+      <div class="head"><h3>${hl(r.name, q)}</h3>
+        <button class="fav ${fav ? "on" : ""}" data-fav="${esc(keyOf(r))}" aria-label="Favorit">${fav ? "★" : "☆"}</button></div>
+      <p class="off-text"><span class="offtag${zu ? " zu" : ""}">${menuDay === TODAY && !/nicht erreichbar/.test(text) ? "Heute: " : ""}${esc(text)}</span></p>
+      ${info ? `<p class="off-info">${esc(info)}</p>` : ""}
+      ${web ? `<div class="foot"><a class="home" href="${esc(web)}" target="_blank" rel="noopener">🌐 ${r.website ? esc(hostOf(web)) : "Menü online"}</a></div>` : ""}
+    </article>`;
   }
 
   const dayName = (iso, cap = false) => {
@@ -1179,7 +1194,7 @@
     let apoName = "";
     if (ap && orte) {
       const dutyDay = nowHM() < "08:00" ? addDays(TODAY, -1) : TODAY;
-      const cur = (ap.data || []).find((x) => x.date === dutyDay);
+      const cur = dutiesOf(ap).find((x) => x.date === dutyDay);
       const pos = cur && (orte.apotheken || {})[cur.name];
       if (pos) {
         apoName = cur.name;

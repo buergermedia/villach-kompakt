@@ -73,12 +73,12 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <small>Passende Gerichte werden markiert, nach oben gereiht und auf der Startseite angezeigt. Gespeichert nur auf diesem Gerät.</small>
     </form>
     <div id="menu-note" class="note" hidden></div>
+    <p id="menu-count" class="menu-count" role="status"></p>
     <div id="menus" class="grid"></div>
-    <div id="na-wrap" class="note na" hidden><p>⚠️ Diese Lokale haben normalerweise ein Mittagsmenü, ihre Website war beim letzten Abruf aber nicht lesbar:</p><ul id="na"></ul></div>
-    <details id="closed-wrap" class="closed" hidden>
-      <summary><span id="closed-label">Heute Ruhetag / kein Menü</span> (<span id="closed-count"></span>)</summary>
-      <ul id="closed"></ul>
-    </details>
+    <div id="closed-wrap" hidden>
+      <h3 class="sub off-h" id="closed-label">Ohne Mittagsmenü</h3>
+      <div id="closed" class="grid off-grid"></div>
+    </div>
     <p class="meta" id="menu-meta"></p>
   </section>
 
