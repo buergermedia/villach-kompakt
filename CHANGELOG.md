@@ -1,5 +1,17 @@
 # Änderungen
 
+## 2026-12-22 – Alle Lokale in der Übersicht, Apotheken-Ersatzquelle, Nachrichtenquellen
+
+- Reiter Mittag: jedes bekannte Lokal steht an jedem Werktag in der Liste. Ohne Menü trägt es einen Text, z. B.
+  „Geschlossen“, „Ruhetag“, „Betriebsurlaub“, „Kein Mittagsmenü“, „Noch kein Menü veröffentlicht“ oder „Website gerade
+  nicht erreichbar“ (`scraper/uebersicht.py`). „x Menüs gefunden“ zählt nur echte Menüs.
+- Fällt eine Website aus, bleibt auch in der Vorschau das zuletzt gelesene Menü stehen.
+- Apotheke im Dienst: zweite Quelle ohne Abruf – die Dienstreihenfolge laut gedrucktem Nachtdienstkalender Villach 2026.
+  Sie springt bei Ausfall ein und dient als Gegenprobe (November 2026 bis Februar 2027: 120 von 120 Tagen gleich).
+  Neu: Gerlitzen Apotheke (Treffen) als zweite Dienstapotheke, wenn die Marien-Apotheke Dienst hat; Beginn an
+  Feiertagen richtig (8 Uhr); Telefonnummer der Kreis-Apotheke korrigiert.
+- Nachrichten: „5 Minuten“ entfernt (Anbieter lehnt Abrufe ab), MeinBezirk nur noch mit Schlagzeile und Link.
+
 ## 2026-12-22 – Feiertags-Prüfung und genauerer Sportfilter
 
 - Neu `scraper/feiertage.py`: kennt alle gesetzlichen Feiertage (auch die beweglichen, jedes Jahr automatisch) sowie

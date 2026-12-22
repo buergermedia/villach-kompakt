@@ -252,10 +252,9 @@ EVIS.AT ist die offizielle Plattform der ASFINAG für Echtzeit-Verkehrsinformati
 | Quelle | Feed | Filter |
 |---|---|---|
 | Stadt Villach | villach.at, News-RSS | alle Meldungen |
-| MeinBezirk Villach | meinbezirk.at/villach/rss | alle |
-| MeinBezirk Villach-Land | meinbezirk.at/villach-land/rss | alle |
+| MeinBezirk Villach | meinbezirk.at/villach/rss | alle, nur Schlagzeile und Link |
+| MeinBezirk Villach-Land | meinbezirk.at/villach-land/rss | alle, nur Schlagzeile und Link |
 | Kleine Zeitung | Villach-Ressort (RSS) | alle |
-| 5 Minuten | 5min.at/feed | nur Villach & Umgebung |
 | Krone Kärnten | api.krone.at (Kärnten-RSS) | nur Villach & Umgebung |
 | ORF Kärnten | rss.orf.at/kaernten.xml | nur Villach & Umgebung |
 | Polizei Kärnten | Presseaussendungen der LPD (RSS des BMI) | nur Villach & Umgebung |
