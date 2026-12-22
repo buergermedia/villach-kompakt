@@ -24,31 +24,6 @@ def test_price():
     assert find_price("ohne Preis") is None
 
 
-def test_mittag_overview():
-    items = menus.parse_mittag_overview(fx("mittag_villach_raw.html"))
-    names = [i["name"] for i in items]
-    assert len(items) == 9
-    assert "INTERSPAR-Restaurant Villach" in names
-    zauchner = next(i for i in items if i["name"] == "Gasthof zum Zauchnerwirt")
-    assert zauchner["status"] == "ruhetag"
-    vin = next(i for i in items if i["name"] == "Pizzeria Vinissimo")
-    assert vin["town"] == "Hermagor" and vin["truncated"]
-    spar = next(i for i in items if i["name"] == "INTERSPAR-Restaurant Villach")
-    dishes = menus._dishes_from_lines(spar["lines"])
-    assert [d["price"] for d in dishes] == [None, "9,40 €", "8,40 €"]
-    assert dishes[1]["lines"][0] == "Spaghetti Bolognese"
-
-
-def test_mittag_detail():
-    det = menus.parse_mittag_detail(fx("mittag_detail_vinissimo.html"), TODAY)
-    assert det["address"].startswith("Egger Straße 9")
-    assert any("Amatricana" in l for l in det["lines"])
-    dishes = menus._dishes_from_lines(det["lines"])
-    assert len(dishes) >= 3  # Suppe/Menü 1/Menü 2 ... getrennt
-    # anderes Datum -> kein Menü
-    assert menus.parse_mittag_detail(fx("mittag_detail_vinissimo.html"), date(2026, 12, 15))["lines"] is None
-
-
 def test_villach():
     items = menus.parse_villach(fx("villach_mittag.html"), TODAY)
     assert [i["name"] for i in items] == ["Café Konditorei Restaurant Rainer", "SEVEN FOUR EIGHT"]
@@ -181,6 +156,11 @@ def test_more_restaurants():
     assert h["dishes"][1]["price"] == "9,40 / 11,60 €" and h["dishes"][1]["lines"] == ["Fleisch-Nudel mit Sauerkraut"]
     assert weekly("hanschur", "hanschur", date(2026, 12, 17))["dishes"][0]["lines"][0] == \
         "Schweinsbraten mit Sauerkraut und Semmelknödel"  # Silbentrennung im PDF
+    # Weihnachtswoche: anderer Dateiname, "Montag: 1. …" (Nummer statt Datum), Zeitraum "21.12.2026 und 23.12.2025"
+    x = weekly("hanschur", "hanschur_xmas", date(2026, 12, 21))
+    assert x["dishes"][1] == {"lines": ["Kärntner Käsnudel mit kleinem Salat"], "price": "9,40 / 11,60 €", "label": None}
+    assert weekly("hanschur", "hanschur_xmas", date(2026, 12, 23))["dishes"][0]["lines"] == ["Putenpariser mit Erbsen-Reis und Salat"]
+    assert weekly("hanschur", "hanschur_xmas", date(2026, 12, 28)) is None
     s = weekly("stern", "stern", date(2026, 12, 16))
     assert [d["label"] for d in s["dishes"]] == ["Tagesteller", "Vegan"] and s["menu_price"] == "12,90 €"
     assert weekly("hopf", "hopf", TODAY) is None  # Montag geschlossen
@@ -444,8 +424,7 @@ def test_menus_for_day_nur_wochenkarten(monkeypatch):
 
         def bytes(self, url):
             raise IOError("offline")
-    cfg = {**run.CFG, "menus": [CFG["augustin_atrio"], CFG["stadtwirt"],
-                                {"id": "mittag_at", "type": "mittag_at", "url": "https://www.mittag.at/a/villach"}]}
+    cfg = {**run.CFG, "menus": [CFG["augustin_atrio"], CFG["stadtwirt"], CFG["villach_stadtmarketing"]]}
     monkeypatch.setattr(run, "CFG", cfg)
     di = run.menus_for_day(run.CachingFetcher(F()), date(2026, 12, 15), TODAY)
     assert [r["name"] for r in di] == [CFG["augustin_atrio"]["name"]]
@@ -537,11 +516,9 @@ def test_fetch_traffic_kombiniert_und_ueberlebt_ausfall():
 
 
 def test_homepage_link():
-    from sources.menus import homepage, parse_mittag_detail
+    from sources.menus import homepage
     assert homepage("https://www.748.at/hungry-thirsty") == "https://www.748.at"
-    assert homepage("http://www.pizzeria-vinissimo.at/?utm_campaign=mittag.at") == "http://www.pizzeria-vinissimo.at"
-    det = parse_mittag_detail((FX / "mittag_detail_vinissimo.html").read_text(encoding="utf-8"), TODAY)
-    assert det["website"] == "http://www.pizzeria-vinissimo.at"          # aus mittag.at, ohne Tracking
+    assert homepage("http://www.lokal.at/?utm_campaign=x") == "http://www.lokal.at"
     assert all(c.get("website", "").startswith("https://") for c in CFG.values() if c["type"] == "weekly")
 
 
@@ -685,9 +662,9 @@ def test_lokale_gleiche_adresse_werden_zusammengefuehrt():
         return {"name": name, "address": addr, "status": "menu", "source": src,
                 "dishes": [{"lines": [d], "price": None, "label": None} for d in dishes]}
     out = merge_restaurants([
-        [r("Gasthof Bacher", "Vassacher Straße 58, 9500 Villach", ["Pariser Schnitzel"], "mittag.at"),
-         r("Imbisse Hanschur", "Hauptplatz 31, 9500 Villach", ["Spinatknödel"], "mittag.at"),
-         r("INTERSPAR-Restaurant Villach", "Ringmauergasse 9, 9500 Villach", ["Huhn", "Quiche", "Suppe"], "mittag.at"),
+        [r("Gasthof Bacher", "Vassacher Straße 58, 9500 Villach", ["Pariser Schnitzel"], "villach.at"),
+         r("Imbisse Hanschur", "Hauptplatz 31, 9500 Villach", ["Spinatknödel"], "villach.at"),
+         r("INTERSPAR-Restaurant Villach", "Ringmauergasse 9, 9500 Villach", ["Huhn", "Quiche", "Suppe"], "villach.at"),
          r("Augustin Atrio", "Atrio, Kärntner Straße 34, 9500 Villach", ["Bolognese"], "Website")],
         [r("Bacherwirt", "Vassacher Straße 58, 9500 Villach", ["Pariser Schnitzel"], "Website"),
          r("Hanschur Imbisse", "Hauptplatz 31, 9500 Villach", ["Spinatknödel"], "Website"),
@@ -774,7 +751,7 @@ def test_quellen_warnung_regeln():
           "menu:b": {"ok": True, "count": 0, "time": "2026-12-15T10:05+01:00", "first_seen": "2026-12-15"},
           "news": {"ok": False, "time": "2026-12-15T10:05+01:00", "fail_since": "2026-12-14T09:00+01:00"},
           "kino": {"ok": False, "time": "2026-12-15T10:05+01:00", "fail_since": "2026-12-15T09:00+01:00"}}
-    cfg = {"menus": [{"id": "a", "name": "Lokal A"}, {"id": "b", "name": "Lokal B"}]}
+    cfg = {"menus": [{"id": "a", "name": "Adlerwirt"}, {"id": "b", "name": "Baerenwirt"}]}
     got = {p["key"] for p in c.problems(st, cfg, date(2026, 12, 15), datetime(2026, 12, 15, 16, tzinfo=TZ))}
     assert got == {"menu:a", "news"}   # b ist neu, kino erst seit heute früh
 
@@ -849,3 +826,52 @@ def test_aerztenotdienst():
     assert first["doctors"][1]["phone"] == "06649264417"           # Gosch Grazyna, Name umgedreht
     assert [d["date"] for d in days][:5] == ["2026-12-12", "2026-12-13", "2026-12-19", "2026-12-20", "2026-12-24"]
     assert days[2]["doctors"][0]["phone"] is None                   # Telefonliste kennt nur das nächste Wochenende
+
+
+def test_menu_fallback_last_good():
+    import run
+    prev = {"date": "2026-12-21", "updated": "2026-12-21T09:17+01:00",
+            "restaurants": [{"name": "SEVEN FOUR EIGHT", "status": "menu", "dishes": [{"lines": ["Suppe"], "price": None, "label": None}]}],
+            "next_days": [{"date": "2026-12-22", "restaurants": [{"name": "Hanschur Imbisse", "status": "menu", "dishes": []}]}]}
+    assert run.last_good(prev, "Seven Four Eight", date(2026, 12, 21))["kept"] == "2026-12-21T09:17+01:00"
+    assert run.last_good(prev, "Hanschur Imbisse", date(2026, 12, 22))["name"] == "Hanschur Imbisse"   # aus der Vorschau
+    assert run.last_good(prev, "Hanschur Imbisse", date(2026, 12, 23)) is None
+    assert run.last_good(None, "x", date(2026, 12, 21)) is None
+    prev["restaurants"][0]["source"] = "mittag.at"                      # Altbestand der entfernten Quelle
+    assert run.last_good(prev, "SEVEN FOUR EIGHT", date(2026, 12, 21)) is None
+
+
+def test_run_menus_keeps_and_marks_unavailable(tmp_path, monkeypatch):
+    import run
+    monkeypatch.setattr(run, "DATA", tmp_path)
+    monkeypatch.setattr(run, "CFG", {**run.CFG, "menu_preview_days": 0, "menus": [
+        {"id": "a", "type": "weekly", "name": "Adlerwirt", "url": "https://a.example/menu", "links": [{"label": "WhatsApp", "url": "https://chat.whatsapp.com/x"}]},
+        {"id": "b", "type": "weekly", "name": "Baerenwirt", "url": "https://b.example/karte", "website": "https://b.example"},
+        {"id": "c", "type": "weekly", "name": "Cafe Central", "url": "https://c.example/"}]})
+    (tmp_path / "menus.json").write_text(json.dumps({"date": "2026-12-21", "updated": "2026-12-21T09:17+01:00",
+        "restaurants": [{"name": "Baerenwirt", "status": "menu", "dishes": [{"lines": ["Gulasch"], "price": "9,90 €", "label": None}]}]}))
+
+    def fake(f, cfg, day):
+        if cfg["id"] == "a":
+            return [{"name": "Adlerwirt", "status": "menu", "dishes": [{"lines": ["Schnitzel"], "price": None, "label": None}]}]
+        raise ValueError("offline")
+    monkeypatch.setitem(menus.ADAPTERS, "weekly", fake)
+    status = {}
+    run.run_menus(None, date(2026, 12, 21), status)
+    out = json.loads((tmp_path / "menus.json").read_text())
+    by = {r["name"]: r for r in out["restaurants"]}
+    assert by["Adlerwirt"]["links"][0]["label"] == "WhatsApp"
+    assert by["Baerenwirt"]["kept"] == "2026-12-21T09:17+01:00" and by["Baerenwirt"]["dishes"][0]["lines"] == ["Gulasch"]
+    assert [u["name"] for u in out["unavailable"]] == ["Cafe Central"] and out["unavailable"][0]["website"] == "https://c.example"
+    assert status["menu:b"]["ok"] is False
+
+
+def test_sport_news_tagging():
+    import run
+    data = {"items": [{"title": "Nach Sensationssieg! VSV-Trainer schützt Pechvogel", "url": "https://x/a"},
+                      {"title": "Rot-weiß-rote Hoffnung - Rad-Talent am Weg zur Vuelta", "url": "https://x/b"},
+                      {"title": "Neuer Radweg in Villach wurde fertiggestellt", "url": "https://x/c"},
+                      {"title": "Bäckermeisterin eröffnet Filiale", "url": "https://x/d"},
+                      {"title": "Ergebnis", "url": "https://www.kleinezeitung.at/sport/eishockey/123"}]}
+    run.tag_sport_news(data)
+    assert [bool(i.get("sport")) for i in data["items"]] == [True, True, False, False, True]
