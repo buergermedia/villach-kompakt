@@ -505,6 +505,7 @@
   const keyOf = (r) => r.name.toLowerCase();
   // Vegetarisch automatisch erkennen: ausdrücklich markiert ODER kein Fleisch-/Fischwort im Gericht.
   // Suppen & Vorspeisen zählen nicht – ein Lokal gilt als „vegetarisch möglich“, wenn ein Hauptgericht passt.
+  const NO_DISH = /brunch|\bbuffet\b|frühstück|überraschung/i;      // kein einzelnes Gericht: keine Aussage möglich
   const VEG_YES = /vegetar|vegan|veggie|fleischlos/i;
   const MEAT = /fleisch|schnitzel|h[uü]hn|hendl|chicken|pute|truthahn|rind|beef|schwein|pork|kalb|\blamm|speck|schinken|prosciutto|wurst|würst|salami|braten|gulasch|gulyas|leber|faschiert|[cć]evap|burger|bolognese|carbonara|rag[uù]|ragout|fisch|lachs|forelle|dorsch|zander|thunfisch|tuna|garnel|shrimp|scampi|calamar|tintenfisch|muschel|scholle|rotbarsch|saibling|sardell|sardin|\bente\b|enten|\bgans|gänse|wildschwein|wildbret|hirsch|\breh|kotelett|cordon|geschnetzel|stelze|ripperl|spare ?rib|polpett|matrosen|frankfurter|krainer|leberkäse|kebab|döner|gyros|steak|medaillon|grammel|selch|kassler|lungenbraten|tafelspitz|backhendl|nuggets|bacon|pancetta|chorizo|krabben|hummer|oktopus|meeresfr|gröstl|köttbullar|gefüllte paprika|paprika gefüllt|lasagne(?!.*(gemüse|spinat|kürbis|vegetar|veggie))|moussaka|chili con|tacos|kebap|cevapcici|hascheé|haschee|fleckerl(?!.*(kraut|vegetar))/i;
   const isStarter = (d) => /vorspeise|suppe|salat|dessert|nachspeise|nachtisch/i.test(d.label || "") ||
@@ -512,7 +513,7 @@
     /suppe|salat/i.test(((d.lines || [])[0] || "").split(/\s+mit\s+/i)[0]);   // „Lauch-Cremesuppe oder Salat“, aber nicht „Knödel mit Salat“
   const isVeg = (d) => {
     const t = `${d.label || ""} ${(d.lines || []).join(" ")}`;
-    return VEG_YES.test(t) || !MEAT.test(t);
+    return VEG_YES.test(t) || (!MEAT.test(t) && !NO_DISH.test(t));
   };
   const vegMains = (r) => r.dishes.filter((d) => !isStarter(d) && isVeg(d));
   const PRICE_STEPS = [null, 10, 12, 15];
@@ -521,6 +522,17 @@
     const t = esc(text);
     if (!q) return t;
     return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig"), "<mark>$1</mark>");
+  };
+
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    web: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
+    map: svg('<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),
+    chat: svg('<path d="M4 20l1.400-4A8 8 0 1 1 8.300 18.900z"/>'),
+  };
+  const footLink = (r) => {
+    const u = r.website || r.source_url;
+    return u ? `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(hostOf(u))}">${ICON.web}${r.website ? "Website" : "Menü online"}</a>` : "";
   };
 
   function menuCard(r, q) {
@@ -541,14 +553,16 @@
         <summary>＋ ${ex.length} ${esc(r.extras.title || "weitere Tagesgerichte")}${ex.some(dishHit) ? " · 🔔" : ""}</summary>
         <ul class="dishes">${ex.map((d, i) => dishLi(d, d.label !== (ex[i - 1] || {}).label ? d.label : null)).join("")}</ul>
       </details>` : "";
+    // Herkunft: aus einem Bild gelesen bzw. zuletzt gelesener Stand – führt zum Original
+    const src = [r.ocr ? "Aus Bild" : "", r.kept ? `Stand ${fmtTime(r.kept)} Uhr` : ""].filter(Boolean).join(" · ");
+    const why = [r.ocr ? "Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich." : "", r.kept ? "Die Website war beim letzten Abruf nicht erreichbar – gezeigt wird der zuletzt gelesene Stand." : "", "Tippen öffnet das Original."].filter(Boolean).join(" ");
+    const source = src ? `<a class="src" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="${esc(why)}">${esc(src)}</a>` : "";
     return `<article class="card">
       <div class="head"><div><h3>${hl(r.name, q)}</h3>
         <div class="where"><a href="${maps}" target="_blank" rel="noopener">${esc(r.address || r.town)}</a> ${dist}</div></div>
-        <button class="fav ${fav ? "on" : ""}" data-fav="${esc(keyOf(r))}" aria-label="Favorit">${fav ? "★" : "☆"}</button></div>
+        ${r.menu_price ? `<span class="menu-price" title="Menüpreis">${esc(r.menu_price)}</span>` : ""}<button class="fav ${fav ? "on" : ""}" data-fav="${esc(keyOf(r))}" aria-label="Favorit">${fav ? "★" : "☆"}</button></div>
       <ul class="dishes">${dishes}</ul>${extras}
-      <div class="foot">${r.website
-        ? `<a class="home" href="${esc(r.website)}" target="_blank" rel="noopener">🌐 ${esc(hostOf(r.website))}</a>`
-        : `<a class="home" href="${esc(r.source_url)}" target="_blank" rel="noopener">🌐 Menü online</a>`}${r.lat ? `<a class="maplink" href="#karte" data-map="${esc(r.name)}">🗺 Karte</a>` : ""}${r.menu_price ? `<span class="badge">Menü ${esc(r.menu_price)}</span>` : ""}${r.ocr ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Aus einem Bild der Karte automatisch gelesen – Tippfehler möglich. Tippen öffnet das Original.">aus Bild gelesen · Original</a>` : ""}${r.kept ? `<a class="ocr" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="Die Website war beim letzten Abruf nicht erreichbar – gezeigt wird der zuletzt gelesene Stand.">Stand ${esc(fmtTime(r.kept))} Uhr · Original</a>` : ""}${r.holiday ? `<span class="ocr fest">📅 ${esc(r.holiday)} – bitte beim Lokal nachfragen</span>` : ""}${(r.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => `<a class="maplink" href="${esc(l.url)}" target="_blank" rel="noopener">💬 ${esc(l.label)}</a>`).join("")}</div>
+      <div class="foot">${footLink(r)}${r.lat ? `<a href="#karte" data-map="${esc(r.name)}">${ICON.map}Karte</a>` : ""}${(r.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.label)}">${ICON.chat}${/whatsapp/i.test(l.url) ? "WhatsApp" : esc(l.label)}</a>`).join("")}${source}</div>
     </article>`;
   }
 
@@ -607,7 +621,7 @@
         <button class="fav ${fav ? "on" : ""}" data-fav="${esc(keyOf(r))}" aria-label="Favorit">${fav ? "★" : "☆"}</button></div>
       <p class="off-text"><span class="offtag${zu ? " zu" : ""}">${menuDay === TODAY && !/nicht erreichbar/.test(text) ? "Heute: " : ""}${esc(text)}</span></p>
       ${info ? `<p class="off-info">${esc(info)}</p>` : ""}
-      ${web ? `<div class="foot"><a class="home" href="${esc(web)}" target="_blank" rel="noopener">🌐 ${r.website ? esc(hostOf(web)) : "Menü online"}</a></div>` : ""}
+      ${web ? `<div class="foot">${footLink(r)}</div>` : ""}
     </article>`;
   }
 
@@ -629,14 +643,20 @@
     const dow = new Date(TODAY + "T12:00:00").getDay();
     const n = dayRestaurants().filter((r) => r.status === "menu").length;
     note.classList.toggle("preview", menuDay !== TODAY);
+    // Heiligabend, Silvester: einmal über der Liste statt auf jeder Karte
+    const fest = isHoliday(menuDay) ? "" : (dayRestaurants().find((r) => r.holiday) || {}).holiday || "";
+    const ask = fest ? `<b>${esc(fest)}:</b> Bitte beim Lokal nachfragen, ob geöffnet ist.` : "";
     if (menuDay !== TODAY) {
       note.hidden = false;
       note.innerHTML = `<b>Vorschau für ${esc(dayName(menuDay))}:</b> Möglicherweise sind (noch) nicht alle Menüs sichtbar.
         Viele Lokale veröffentlichen ihr Menü erst am selben Tag (z. B. über das Stadtmarketing) –
-        die Übersicht wird laufend aktualisiert. Derzeit ${n === 1 ? "1 Lokal" : n + " Lokale"} mit Wochenkarte.${isHoliday(menuDay) ? " <b>Feiertag:</b> Viele Lokale haben geschlossen oder kein Mittagsmenü." : ""}`;
+        die Übersicht wird laufend aktualisiert. Derzeit ${n === 1 ? "1 Lokal" : n + " Lokale"} mit Wochenkarte.${isHoliday(menuDay) ? " <b>Feiertag:</b> Viele Lokale haben geschlossen oder kein Mittagsmenü. Bitte vorher nachfragen." : ""}${ask ? `<br>📅 ${ask}` : ""}`;
     } else if (isHoliday(TODAY)) {
       note.hidden = false;
       note.textContent = "Feiertag – viele Lokale haben geschlossen oder kein Mittagsmenü. Bitte vorher nachfragen.";
+    } else if (ask) {
+      note.hidden = false;
+      note.innerHTML = `📅 ${ask}`;
     } else if (menus.date !== TODAY) {
       note.hidden = false;
       note.textContent = dow === 0 || dow === 6
