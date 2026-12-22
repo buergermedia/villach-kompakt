@@ -70,7 +70,8 @@ def _dishes_from_lines(lines: list[str]) -> list[dict]:
                 # in PDFs umbrochene Zeilen ("… mit brauner Butter und" + "frischem Parmesan") verbinden
                 prev = PRICE_RE.sub("", cur[-1]).rstrip() if cur else ""
                 if cur and not find_price(cur[-1]) and re.search(r"[a-zäöüß]-$", prev):
-                    cur[-1] = prev[:-1] + l  # Silbentrennung "Sauer-" + "kraut"
+                    # Silbentrennung "Sauer-" + "kraut"; vor Großbuchstaben bleibt der Bindestrich ("Erbsen-Reis")
+                    cur[-1] = (prev if l[:1].isupper() else prev[:-1]) + l
                 elif cur and not find_price(cur[-1]) and re.search(r"(\bund|\bmit|,|&)$", prev):
                     cur[-1] = f"{prev} {l}"
                 else:
@@ -111,6 +112,10 @@ def _header(l: str):
     m = HEADER_RE.match(l)
     if not m or len(l) > 60:
         return None
+    if m.group(2) and not m.group(3) and (m.group(4) or "").lower() not in MONTHS:
+        # "Montag: 1. Leberkäse …" – die Zahl ist eine Nummerierung, kein Datum
+        rest = l[m.end(1):].lstrip(" ,:(")
+        return WD.index(m.group(1).lower()), None, None, None, rest
     rest = re.sub(r"^[●•+\s]*(heute)?[●•+\s]*", "", m.group(5) or "", flags=re.I).strip()
     if rest and len(rest) > 40:  # ganze Sätze ("Montag bis Freitag geöffnet") sind keine Überschrift
         return None
@@ -125,12 +130,14 @@ def _week_ok(text: str, today: date) -> bool | None:
     m = re.search(r"(?<![a-z])kw[\s_-]*(\d{1,2}(?:\s*[_/+&,-]\s*\d{1,2})*)(?!\d)", t)
     if m:  # auch "KW 50/51" bzw. Dateiname "…_KW_50_51_…" (Plan für zwei Wochen)
         return today.isocalendar().week in [int(x) for x in re.findall(r"\d{1,2}", m.group(1))]
-    m = re.search(r"(\d{1,2})[./ ](\d{1,2})[./ ](\d{2,4})\D{0,25}?(?:-|–|bis)\D{0,25}?(\d{1,2})[./ ](\d{1,2})[./ ](\d{2,4})", t)
+    m = re.search(r"(\d{1,2})[./ ](\d{1,2})[./ ](\d{2,4})\D{0,25}?(?:-|–|bis|und)\D{0,25}?(\d{1,2})[./ ](\d{1,2})[./ ](\d{2,4})", t)
     if m:
         y1, y2 = (int(m.group(3)), int(m.group(6)))
         y1, y2 = (y1 + 2000 if y1 < 100 else y1), (y2 + 2000 if y2 < 100 else y2)
         a = date(y1, int(m.group(2)), int(m.group(1)))
         b = date(y2, int(m.group(5)), int(m.group(4)))
+        if b < a:  # Tippfehler im Jahr ("21.12.2026 und 23.12.2025") oder Jahreswechsel
+            b = b.replace(year=a.year) if b.replace(year=a.year) >= a else b.replace(year=a.year + 1)
         return a <= today <= b
     m = re.search(r"(\d{1,2})\.(\d{1,2})\.\D{0,25}?(?:-|–|bis)\D{0,25}?(\d{1,2})\.(\d{1,2})\.(\d{4})", t)
     if m:  # "Montag, 07.12. bis Freitag, 11.12.2026"
@@ -682,89 +689,6 @@ def homepage(url: str | None) -> str | None:
     return m.group(1) if m else None
 
 
-# --------------------------------------------------------------------------- mittag.at
-
-def parse_mittag_overview(html: str) -> list[dict]:
-    soup = BeautifulSoup(html, "lxml")
-    out = []
-    for dl in soup.select("section#menus dl[id^=r-]"):
-        slug = dl["id"][2:]
-        dt = dl.find("dt")
-        a = dt.find("a")
-        geo = dt.find("span", attrs={"data-lat": True})
-        town = None
-        for sp in dt.find_all("span"):
-            t = clean(sp.get_text())
-            if t.startswith("·"):
-                town = t.strip("· ").strip()
-        menu_dd = next((dd for dd in dl.find_all("dd") if not set(dd.get("class", [])) & {"actions", "control", "rm"}), None)
-        lines = html_lines(menu_dd) if menu_dd else []
-        joined = " ".join(l for l in lines if l)
-        status = "ruhetag" if re.fullmatch(r"(ruhetag|geschlossen|urlaub.*|betriebsurlaub.*)", joined.lower()) else "menu"
-        truncated = joined.endswith("...") or bool(dl.select_one(".rm-link"))
-        out.append({
-            "slug": slug,
-            "name": clean(a.get_text()) if a else slug,
-            "lat": float(geo["data-lat"]) if geo else None,
-            "lon": float(geo["data-lon"]) if geo else None,
-            "town": town or "Villach",
-            "status": status,
-            "lines": lines,
-            "truncated": truncated,
-            "source": "mittag.at",
-            "source_url": f"https://www.mittag.at/r/{slug}",
-        })
-    return out
-
-
-def parse_mittag_detail(html: str, today: date) -> dict:
-    """Vollständiges Tagesmenü + Adresse aus der Detailseite. Liefert lines=None, wenn das Datum nicht passt."""
-    soup = BeautifulSoup(html, "lxml")
-    res: dict = {"lines": None, "address": None, "website": None}
-    web = soup.select_one("a.web[href], a[itemprop=url][href]")
-    home = homepage(web["href"]) if web else None
-    if home and "mittag.at" not in home:
-        res["website"] = home
-    adr = soup.select_one("address.adr")
-    if adr:
-        res["address"] = clean(" ".join(adr.get_text(" ").split()))
-        res["address"] = res["address"].replace(" ,", ",")
-    cur = soup.select_one("#current-menu .current-menu")
-    d = soup.select_one("#current-menu p.menu-date")
-    if cur and d:
-        m = re.search(r"(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)", d.get_text())
-        if m and MONTHS.get(m.group(2).lower()) == today.month and int(m.group(1)) == today.day:
-            res["lines"] = html_lines(cur)
-    return res
-
-
-def fetch_mittag(fetch, cfg: dict, today: date) -> list[dict]:
-    from core import VILLACH_CENTER, distance_km
-
-    items = parse_mittag_overview(fetch.text(cfg["url"]))
-    max_km = cfg.get("max_distance_km")
-    out = []
-    for it in items:
-        if max_km and it["lat"] is not None and distance_km(VILLACH_CENTER, (it["lat"], it["lon"])) > max_km:
-            continue
-        if cfg.get("fetch_details", True) and it["status"] == "menu":
-            try:
-                det = parse_mittag_detail(fetch.text(it["source_url"]), today)
-                it["address"] = det["address"]
-                it["website"] = det.get("website")
-                if det["lines"]:
-                    it["lines"] = det["lines"]
-            except Exception as e:  # Detailseite ist optional
-                it["detail_error"] = str(e)
-        it["dishes"] = _dishes_from_lines(it.pop("lines")) if it["status"] == "menu" else []
-        it.pop("truncated", None)
-        it.pop("slug", None)
-        it.setdefault("address", None)
-        it["menu_price"] = None
-        out.append(it)
-    return out
-
-
 # --------------------------------------------------------------------------- villach.at Stadtmarketing
 
 def parse_villach(html: str, today: date) -> list[dict]:
@@ -840,7 +764,6 @@ def fetch_html_selector(fetch, cfg: dict, today: date) -> list[dict]:
 
 
 ADAPTERS = {
-    "mittag_at": fetch_mittag,
     "villach_stadtmarketing": fetch_villach,
     "html_selector": fetch_html_selector,
     "weekly": fetch_weekly,
