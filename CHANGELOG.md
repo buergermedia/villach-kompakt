@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2026-12-22 – Menükarten aufgeräumt
+
+- Fußzeile der Menükarten: „Website“, „Karte“ und Herkunft („Aus Bild“, „Stand …“) in einer Zeile, Menüpreis oben neben
+  dem Lokalnamen. Hinweis zu Heiligabend und Silvester einmal über der Liste statt auf jeder Karte.
+- Brunch, Buffet und Frühstück werden nicht mehr automatisch als vegetarisch markiert.
+
 ## 2026-12-22 – Lokale ohne Menü eingeklappt
 
 - Reiter Mittag: Lokale ohne Mittagsmenü sind standardmäßig eingeklappt und lassen sich oben neben der Anzahl oder unter
