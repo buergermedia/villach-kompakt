@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2026-12-22 – Apotheken-Kachel ruhiger
+
+- Startseite: sichtbar ist nur die Apotheke, die gerade Dienst hat; die nächsten Tage lassen sich ausklappen.
+  Der Hinweis auf den berechneten Dienst steht klein in der Quellenzeile statt in Rot.
+
 ## 2026-12-22 – Weniger und treffendere Quellen-Warnungen
 
 - „Keine Wetterwarnung“ gilt nicht mehr als Ausfall; gemeldet wird nur noch, wenn die Abfrage selbst scheitert.
