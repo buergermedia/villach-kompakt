@@ -25,7 +25,7 @@ async def run():
             await pg.goto(BASE + "#start")
             await pg.wait_for_selector("#dash .tile", timeout=10000)
             hello = await pg.inner_text("#hello h1")
-            ids = await pg.eval_on_selector_all("#dash > section", "els => els.map(e => e.id.replace('t-',''))")
+            ids = await pg.eval_on_selector_all("#dash section.tile", "els => els.map(e => e.id.replace('t-',''))")
             errs = [e for e in errs if "net::ERR_FAILED" not in e and "Failed to load resource" not in e]
             ok = ids[-1] == "quick" and not errs
             fails += not ok
