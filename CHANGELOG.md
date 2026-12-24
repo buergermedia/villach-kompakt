@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2026-12-24 – Impressum vor Bots geschützt
+
+- Name und E-Mail-Adresse stehen nicht mehr lesbar im Quelltext, sondern werden erst im Browser eingesetzt.
+- Suchmaschinen werden per „noindex“ gebeten, die Impressum-Seite nicht aufzunehmen. Die Startseite bleibt auffindbar.
+
 ## 2026-12-22 – Startseite am Computer neu, Floorball
 
 - Startseite ab 760 px Breite: links Sport, Termine, Mittagsmenüs, Nachrichten, Kino, rechts Apotheke, Arzt, Verkehr und Sprit.
