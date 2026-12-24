@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <title>Impressum & Datenschutz – Villach kompakt</title>
 <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="style.css">
@@ -13,8 +14,8 @@
   <h1>Impressum</h1>
   <!-- Offenlegung nach § 25 MedienG -->
   <p><strong>Medieninhaber und Herausgeber:</strong><br>
-  Michael Bürger, Villach<br>
-  E-Mail: <a href="mailto:mbuerger.vi@gmail.com">mbuerger.vi@gmail.com</a></p>
+  <span id="mi"><noscript>Bitte JavaScript aktivieren, um Name und Kontakt zu sehen.</noscript></span><br>
+  E-Mail: <a id="mk"></a></p>
   <p><strong>Blattlinie:</strong> Informationen zu Mittagsmenüs, Veranstaltungen, Verkehr und Geschichte der Stadt Villach.</p>
 
   <h2>Hinweis zu den Inhalten</h2>
@@ -39,6 +40,12 @@
   technisch notwendige Verbindungsdaten (z. B. IP-Adresse).</p>
 </main>
 <script>
+/* Name und E-Mail stehen zum Schutz vor Adress-Sammlern nicht lesbar im Quelltext */
+{
+  const dec = (t) => decodeURIComponent(atob(t)), a = document.getElementById("mk");
+  document.getElementById("mi").textContent = dec("TWljaGFlbCUyMEIlQzMlQkNyZ2VyJTJDJTIwVmlsbGFjaA==");
+  a.textContent = dec("bWJ1ZXJnZXIudmklNDBnbWFpbC5jb20="); a.href = "mail" + "to:" + a.textContent;
+}
 (async () => {
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   try {
