@@ -1,0 +1,127 @@
+{
+ "updated": "2026-12-26T19:38+01:00",
+ "data": {
+  "stand": "12.12.2026",
+  "items": [
+   {
+    "section": "Sperren & Umleitungen",
+    "text": "Derzeit keine Sperren gemeldet.",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Verkehrsbehinderungen",
+    "text": "Aufgrund von Fernwärmearbeiten entlang der Ossiachersee Süduferstraße, Gst. Nr. 1126/4, KG Villach kommt es noch bis 18. Dezember zu einer Einbahnführung.",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Ringmauergasse Straßensperre, Veranstaltung",
+    "text": "Ringmauergasse : Im Gemeindegebiet von Villach in beide Richtungen wegen Aufbau für Veranstaltung gesperrt für den motorisierten Verkehr von Sonntag, 10. Jänner 2027, 18.00 Uhr bis 21.00 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-12-18T14:03:58Z",
+    "id": "EVIS-MC/9f1045f3-0295-4ecf-809a-4efb18ca3b9a",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Draulände Straßensperre, Veranstaltung",
+    "text": "Draulände : Im Gemeindegebiet von Villach in Richtung wegen Veranstaltung gesperrt für den motorisierten Verkehr von Montag, 11. Jänner 2027, 06.00 Uhr bis 21.00 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-12-18T14:03:06Z",
+    "id": "EVIS-MC/4fe66f47-3d7f-4851-adc6-2d4973bb29b0",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Ringmauergasse Straßensperre, Veranstaltung",
+    "text": "Ringmauergasse : Im Gemeindegebiet von Villach in beide Richtungen wegen Veranstaltung gesperrt für den motorisierten Verkehr von Montag, 11. Jänner 2027, 06.00 Uhr bis 21.00 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-12-18T13:59:49Z",
+    "id": "EVIS-MC/9b1ca6f0-af4e-4129-996c-eb137f3384da",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Gerlitzen Gipfelstraße Straßensperre, Wintersperre",
+    "text": "Gerlitzen Gipfelstraße zwischen Teuchen Landesstraße und Ende der Straße in beiden Richtungen gesperrt, Wintersperre, bis voraussichtlich 08.05.2027",
+    "author": "EVIS.AT",
+    "updated": "2026-12-11T08:44:37Z",
+    "id": "OEAMTC-EVIS/r_OEAMTC-EVIS/3644_TIC-OEAMTC-EVIS/1",
+    "origin": "EVIS.AT"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Paul-Jobst-Weg Straßensperre, Bauarbeiten",
+    "text": "Paul-Jobst-Weg : Im Gemeindegebiet von Villach in beide Richtungen Paul-Jobst-Weg wegen Errichtung einer Wohnanlage gesperrt für den motorisierten Verkehr von Montag, 03. August 2026, 08.00 Uhr bis Dienstag, 31. August 2027, 23.55 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-09-21T06:21:16Z",
+    "id": "EVIS-MC/b0ffe4b9-b67e-435d-b83b-d444681a2c4d",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Reparaturarbeiten, Gegenverkehrsbereich, Geschwindigkeitslimits beachten",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Knoten Villach bei Anschlussstelle Villach-Ossiacher See ist der linke Fahrstreifen gesperrt, 22.09.2026 05:00 - 15.01.2027 07:00, Instandsetzung.",
+    "author": "ASFINAG",
+    "updated": "2026-12-03T06:55:12Z",
+    "id": "2335636_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Reparaturarbeiten, Spursperren",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Knoten Villach nach Salzburg bei Anschlussstelle Villach-Ossiacher See Verkehr wird über die Gegenfahrbahn umgeleitet, 22.09.2026 05:00 - 15.01.2027 07:00, Instandsetzung.",
+    "author": "ASFINAG",
+    "updated": "2026-12-03T06:55:12Z",
+    "id": "2335636_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A11 Belagsarbeiten, Gegenverkehrsbereich, Geschwindigkeitslimits beachten",
+    "text": "A11 Karawanken Autobahn: In Fahrtrichtung von Ljubljana (SLO) nach Villach bei Anschlussstelle St.Jakob/Rosental ist der linke Fahrstreifen gesperrt, ist der rechte Fahrstreifen in Fahrtrichtung mit Spurverengung befahrbar, 22.09.2026 05:00 - 23.09.2027 18:00, Generalsanierung.",
+    "author": "ASFINAG",
+    "updated": "2026-10-21T12:47:39Z",
+    "id": "2358657_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A11 Belagsarbeiten, Spursperren, Geschwindigkeitslimits beachten",
+    "text": "A11 Karawanken Autobahn: In Fahrtrichtung von Villach nach Ljubljana (SLO) bei Anschlussstelle St.Jakob/Rosental Verkehr wird über die Gegenfahrbahn umgeleitet, 22.09.2026 05:00 - 23.09.2027 18:00, Generalsanierung.",
+    "author": "ASFINAG",
+    "updated": "2026-10-21T12:47:39Z",
+    "id": "2358657_1",
+    "origin": "ASFINAG"
+   }
+  ],
+  "source_url": "https://villach.at/verkehrsmeldungen",
+  "sources": [
+   {
+    "name": "Stadt Villach",
+    "url": "https://villach.at/verkehrsmeldungen"
+   },
+   {
+    "name": "ASFINAG – Störungen Autobahn",
+    "url": "https://www.asfinag.at/verkehr/verkehrsmeldungen/"
+   },
+   {
+    "name": "Land Kärnten – Störungen",
+    "url": "https://evis.asfinag.at"
+   },
+   {
+    "name": "Polizei – Verkehrsmeldungen Kärnten",
+    "url": "https://evis.asfinag.at"
+   },
+   {
+    "name": "Land Kärnten – Baustellen",
+    "url": "https://evis.asfinag.at"
+   },
+   {
+    "name": "ASFINAG – Baustellen Autobahn",
+    "url": "https://www.asfinag.at/verkehr/baustellen/"
+   }
+  ],
+  "errors": []
+ }
+}

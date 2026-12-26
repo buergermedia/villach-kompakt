@@ -1,0 +1,232 @@
+{
+ "menu:villach_stadtmarketing": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "events": {
+  "ok": true,
+  "count": 45,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "traffic": {
+  "ok": true,
+  "count": 11,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "news": {
+  "ok": true,
+  "count": 42,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "menu:augustin_atrio": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:zauchnerwirt": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:inside": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-24"
+ },
+ "menu:frierss": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:stadtschenke": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-24"
+ },
+ "menu:748": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:bacherwirt": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-22"
+ },
+ "menu:stadtwirt": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-21"
+ },
+ "menu:hanschur": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-23"
+ },
+ "menu:stern": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:hopf": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:primavera": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15"
+ },
+ "menu:bellini": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:bacchus": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "kino": {
+  "ok": true,
+  "count": 52,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "sport": {
+  "ok": true,
+  "count": 26,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "weather": {
+  "ok": true,
+  "count": 4,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "youtube": {
+  "ok": true,
+  "count": 15,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "menu:josef": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-24"
+ },
+ "menu:mw": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:milo": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:charles": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:gasser": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "menu:billa_plus": {
+  "ok": true,
+  "count": 1,
+  "time": "2026-12-25T12:00+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-25"
+ },
+ "apotheke": {
+  "ok": true,
+  "count": 8,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "sprit": {
+  "ok": true,
+  "count": 10,
+  "time": "2026-12-26T20:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "warnungen": {
+  "ok": true,
+  "count": 0,
+  "time": "2026-12-26T20:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-20"
+ },
+ "notdienst": {
+  "ok": true,
+  "count": 8,
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-26"
+ },
+ "apotheke:teilweise": {
+  "ok": false,
+  "error": "Kalender nicht erreichbar: HTTPSConnectionPool(host='www.perauapotheke.at', port=443): Max retries exceeded with url: /apothekenbereitschaft?month=202612 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.perauapotheke.at', port=443) at 0x7fa48ed4d070>, 'Connection to www.perauapotheke.at tim",
+  "time": "2026-12-26T19:39+01:00",
+  "first_seen": "2026-12-26",
+  "fail_since": "2026-12-26T19:39+01:00"
+ }
+}

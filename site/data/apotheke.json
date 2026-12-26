@@ -1,0 +1,66 @@
+{
+ "updated": "2026-12-26T19:38+01:00",
+ "data": {
+  "duties": [
+   {
+    "date": "2026-12-25",
+    "name": "Kreis-Apotheke",
+    "address": "Hauptplatz 9, 9500 Villach",
+    "phone": "+43 4242 24118",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "Perau Apotheke",
+    "address": "Ossiacher Zeile 11, 9500 Villach",
+    "phone": "+43 4242 23529",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2026-12-27",
+    "name": "Flora-Apotheke",
+    "address": "Badstubenweg 93, 9500 Villach",
+    "phone": "+43 4242 56130",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2026-12-28",
+    "name": "Obere Apotheke",
+    "address": "10. Oktober-Straße 4, 9500 Villach",
+    "phone": "+43 4242 24128",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2026-12-29",
+    "name": "Leonhard-Apotheke",
+    "address": "Ernst-Pliwa-Gasse 4, 9500 Villach",
+    "phone": "+43 4242 42137",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2026-12-30",
+    "name": "Wulfenia Apotheke",
+    "address": "Hans-Gasser-Platz 2, 9500 Villach",
+    "phone": "+43 4242 24903",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2026-12-31",
+    "name": "Lind-Apotheke",
+    "address": "Genotteallee 12, 9500 Villach",
+    "phone": "+43 4242 25654",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-01",
+    "name": "Völkendorf-Apotheke",
+    "address": "Völkendorfer Straße 23a, 9500 Villach",
+    "phone": "+43 4242 55966",
+    "source": "reihenfolge"
+   }
+  ],
+  "errors": [
+   "Kalender nicht erreichbar: HTTPSConnectionPool(host='www.perauapotheke.at', port=443): Max retries exceeded with url: /apothekenbereitschaft?month=202612 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.perauapotheke.at', port=443) at 0x7fa48ed4d070>, 'Connection to www.perauapotheke.at timed out. (connect timeout=25)'))"
+  ]
+ }
+}

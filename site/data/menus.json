@@ -1,0 +1,2112 @@
+{
+ "date": "2026-12-25",
+ "updated": "2026-12-25T11:57+01:00",
+ "restaurants": [
+  {
+   "name": "Café Konditorei Restaurant Rainer",
+   "address": "Kirchenplatz 5, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61282,
+   "lon": 13.84496,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "WIR FEIERN MIT UNSEREN FAMILIEN",
+      "UND WÜNSCHEN IHNEN EINEN",
+      "GERUHSAMEN FESTTAG"
+     ],
+     "price": null,
+     "label": "Hauptspeise"
+    }
+   ],
+   "menu_price": "0,00 €",
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2041&lunch=true",
+   "holiday": "Christtag",
+   "website": "https://www.konditorei-rainer-restaurant.at"
+  },
+  {
+   "name": "Gasthof Gasser",
+   "address": "Vassacher Straße 63, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.6329,
+   "lon": 13.84485,
+   "status": "menu",
+   "dishes": [
+    {
+     "lines": [
+      "Zart gedünsteter Kalbsbraten",
+      "mit eeinem Natursaftl, dazu gedünsteter Butterreis",
+      "und ein gemischter Salat"
+     ],
+     "price": null,
+     "label": null
+    },
+    {
+     "lines": [
+      "In Kürbiskernpanade gebackenes",
+      "Hühnerbrustfilet",
+      "mit Petersilkartoffeln",
+      "dazu ein bunter Salat"
+     ],
+     "price": "20,90 €",
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://gasthaus-gasser.at",
+   "website": "https://gasthaus-gasser.at",
+   "holiday": "Christtag"
+  },
+  {
+   "name": "Augustin Atrio",
+   "address": "Atrio, Kärntner Straße 34, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.59581,
+   "lon": 13.836,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "FEIERTAG - Geschlossen -"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
+   "website": "https://gut-essen-trinken.at/das-augustin-atrio-villach/",
+   "label": "Geschlossen (Christtag)",
+   "info": ""
+  },
+  {
+   "name": "Bacherwirt",
+   "address": "Vassacher Straße 58, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.63235,
+   "lon": 13.84519,
+   "website": "https://www.bacherwirt.at",
+   "source": "Website des Lokals",
+   "source_url": "https://www.bacherwirt.at/files/bacherwirt/pdf/de_restaurant_tagesmenues.pdf",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "BILLA PLUS Marktküche",
+   "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.6035,
+   "lon": 13.85915,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "Christtag – Geschäft geschlossen"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+   "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+   "label": "Geschlossen (Christtag)",
+   "info": ""
+  },
+  {
+   "name": "Cafe Bistro Bellini",
+   "address": "Hauptplatz 7, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.6144,
+   "lon": 13.8473,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "geöffnet"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
+   "website": "https://www.cafe-bistro-bellini.at",
+   "label": "Kein Mittagsmenü",
+   "info": "Lokal hat geöffnet"
+  },
+  {
+   "name": "Cafe-Restaurant M&W",
+   "address": "Badstubenweg 70, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.63141,
+   "lon": 13.82722,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "Schöne Weihnachtsfeiertage ! · Wir kochen a la carte für Euch!"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.m-w-villach.at/",
+   "website": "https://www.m-w-villach.at",
+   "ocr": true,
+   "label": "Kein Mittagsmenü",
+   "info": "Schöne Weihnachtsfeiertage ! · Wir kochen a la carte für Euch!"
+  },
+  {
+   "name": "Charles in Villach",
+   "address": "Hauptplatz 26, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61377,
+   "lon": 13.84625,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "Fröhliche Weihnachten!"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.charlesinvillach.at/kulinarik",
+   "website": "https://www.charlesinvillach.at",
+   "label": "Kein Mittagsmenü",
+   "info": "Fröhliche Weihnachten!"
+  },
+  {
+   "name": "Der Stadtwirt",
+   "address": "Italiener Straße 14, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61076,
+   "lon": 13.84292,
+   "website": "https://www.stadtwirt-villach.at",
+   "source": "Website des Lokals",
+   "source_url": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Frierss feines Haus",
+   "address": "Gewerbezeile 2b, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.60561,
+   "lon": 13.87129,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "Christtag"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
+   "website": "https://feines-haus.at",
+   "label": "Kein Mittagsmenü",
+   "info": ""
+  },
+  {
+   "name": "Gasthaus Bacchus",
+   "address": "Khevenhüllergasse 13, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61265,
+   "lon": 13.84803,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "(25.12.-26.12.) GESCHLOSSEN"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+   "website": "https://gasthaus-bacchus.at",
+   "label": "Geschlossen (Christtag)",
+   "info": "(25.12.-26.12.) GESCHLOSSEN"
+  },
+  {
+   "name": "Gasthaus Inside",
+   "address": "Ossiacher Zeile 70, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61701,
+   "lon": 13.86033,
+   "website": "https://www.cafe-inside.at",
+   "source": "Website des Lokals",
+   "source_url": "https://www.cafe-inside.at/mittagsmenue",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Gasthof Hopf",
+   "address": "St. Magdalener Straße 109, 9524 Villach",
+   "town": "Villach",
+   "lat": 46.61301,
+   "lon": 13.88771,
+   "website": "https://gasthof-hopf.com",
+   "source": "Website des Lokals",
+   "source_url": "https://gasthof-hopf.com/aktuelles/",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Gasthof zum Zauchnerwirt",
+   "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
+   "town": "Villach",
+   "lat": 46.62294,
+   "lon": 13.91033,
+   "website": "https://www.zauchnerwirt.com",
+   "source": "Website des Lokals",
+   "source_url": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Grubers in the City",
+   "address": "Hauptplatz 1 9500 Villach",
+   "town": "Villach",
+   "lat": 46.615,
+   "lon": 13.84771,
+   "website": null,
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2039&lunch=true",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Hanschur Imbisse",
+   "address": "Hauptplatz 31, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61314,
+   "lon": 13.8463,
+   "website": "https://www.hanschur.at",
+   "source": "Website des Lokals",
+   "source_url": "https://www.hanschur.at/",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "INTERSPAR Restaurant",
+   "address": "Ringmauergasse 9 9500 Villach",
+   "town": "Villach",
+   "lat": null,
+   "lon": null,
+   "website": null,
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2069&lunch=true",
+   "label": "Geschlossen (Christtag)",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Josef Villach",
+   "address": "Treffner Straße 100, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.63289,
+   "lon": 13.85645,
+   "website": "https://josef-villach.at",
+   "source": "Website des Lokals",
+   "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Primavera",
+   "address": "Nikolaigasse 36, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61451,
+   "lon": 13.85787,
+   "website": "https://www.pizza-primavera.at",
+   "source": "Website des Lokals",
+   "source_url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Restaurant Milo",
+   "address": "Kleinsattelstraße 2/1, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.60181,
+   "lon": 13.88261,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "Wir wünschen Ihnen einen schönen Feiertag!"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+   "website": "https://www.hotel-seven.at",
+   "label": "Kein Mittagsmenü",
+   "info": "Wir wünschen Ihnen einen schönen Feiertag!"
+  },
+  {
+   "name": "SEVEN FOUR EIGHT",
+   "address": "Europaplatz 2, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61519,
+   "lon": 13.84994,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "Heute geschlossen"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://www.748.at/hungry-thirsty",
+   "website": "https://www.748.at",
+   "links": [
+    {
+     "label": "Lunch-Updates per WhatsApp",
+     "url": "https://chat.whatsapp.com/GgnQOTWt0BMBej9rk4eYPK"
+    }
+   ],
+   "label": "Geschlossen (Christtag)",
+   "info": "Heute geschlossen"
+  },
+  {
+   "name": "Stadtschenke",
+   "address": "Nikolaigasse 14, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61496,
+   "lon": 13.85145,
+   "website": "https://www.stadtschenke.at",
+   "source": "Website des Lokals",
+   "source_url": "https://www.stadtschenke.at",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  },
+  {
+   "name": "Stern",
+   "address": "Hans-Gasser-Platz 9, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61256,
+   "lon": 13.84362,
+   "status": "ruhetag",
+   "dishes": [
+    {
+     "lines": [
+      "geöffnet ab 17 Uhr mit Abendküche ab 17 Uhr"
+     ],
+     "price": null,
+     "label": null
+    }
+   ],
+   "menu_price": null,
+   "source": "Website des Lokals",
+   "source_url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
+   "website": "https://stern-villach.jimdofree.com",
+   "label": "Kein Mittagsmenü",
+   "info": "geöffnet ab 17 Uhr mit Abendküche ab 17 Uhr"
+  },
+  {
+   "name": "Villacher Brauhof",
+   "address": "Bahnhofstraße 8 9500 Villach",
+   "town": "Villach",
+   "lat": null,
+   "lon": null,
+   "website": null,
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2072&lunch=true",
+   "label": "Kein Mittagsmenü",
+   "info": "",
+   "status": "kein",
+   "dishes": [],
+   "menu_price": null
+  }
+ ],
+ "next_days": [
+  {
+   "date": "2026-12-28",
+   "restaurants": [
+    {
+     "name": "Augustin Atrio",
+     "address": "Atrio, Kärntner Straße 34, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.59581,
+     "lon": 13.836,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Paprikahendl",
+        "von der Hühnerbrust mit Sauerrahmspätzle - Knoblauchcremesuppe"
+       ],
+       "price": "13,90 €",
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
+     "website": "https://gut-essen-trinken.at/das-augustin-atrio-villach/"
+    },
+    {
+     "name": "BILLA PLUS Marktküche",
+     "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6035,
+     "lon": 13.85915,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Herzhafte Käsespätzle",
+        "mit Röstzwiebeln & Blattsalat"
+       ],
+       "price": null,
+       "label": "Menü 1"
+      },
+      {
+       "lines": [
+        "Gebackener Leberkäse",
+        "mit Erdäpfel-Mayonnaisesalat"
+       ],
+       "price": null,
+       "label": "Menü 2"
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
+    },
+    {
+     "name": "Cafe-Restaurant M&W",
+     "address": "Badstubenweg 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63141,
+     "lon": 13.82722,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Nudelsuppe",
+        "Zigeuner Schnitzel mit Pommes"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.m-w-villach.at/",
+     "website": "https://www.m-w-villach.at",
+     "ocr": true
+    },
+    {
+     "name": "Bacherwirt",
+     "address": "Vassacher Straße 58, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63235,
+     "lon": 13.84519,
+     "website": "https://www.bacherwirt.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.bacherwirt.at/files/bacherwirt/pdf/de_restaurant_tagesmenues.pdf",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Cafe Bistro Bellini",
+     "address": "Hauptplatz 7, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6144,
+     "lon": 13.8473,
+     "website": "https://www.cafe-bistro-bellini.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Café Konditorei Restaurant Rainer",
+     "address": "Kirchenplatz 5, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61282,
+     "lon": 13.84496,
+     "website": "https://www.konditorei-rainer-restaurant.at",
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2041&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Charles in Villach",
+     "address": "Hauptplatz 26, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61377,
+     "lon": 13.84625,
+     "website": "https://www.charlesinvillach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.charlesinvillach.at/kulinarik",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Der Stadtwirt",
+     "address": "Italiener Straße 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61076,
+     "lon": 13.84292,
+     "website": "https://www.stadtwirt-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Frierss feines Haus",
+     "address": "Gewerbezeile 2b, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60561,
+     "lon": 13.87129,
+     "website": "https://feines-haus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "website": "https://gasthaus-bacchus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Inside",
+     "address": "Ossiacher Zeile 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61701,
+     "lon": 13.86033,
+     "website": "https://www.cafe-inside.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-inside.at/mittagsmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Gasser",
+     "address": "Vassacher Straße 63, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6329,
+     "lon": 13.84485,
+     "website": "https://gasthaus-gasser.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-gasser.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Hopf",
+     "address": "St. Magdalener Straße 109, 9524 Villach",
+     "town": "Villach",
+     "lat": 46.61301,
+     "lon": 13.88771,
+     "website": "https://gasthof-hopf.com",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthof-hopf.com/aktuelles/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof zum Zauchnerwirt",
+     "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
+     "town": "Villach",
+     "lat": 46.62294,
+     "lon": 13.91033,
+     "website": "https://www.zauchnerwirt.com",
+     "source": "Website des Lokals",
+     "source_url": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Grubers in the City",
+     "address": "Hauptplatz 1 9500 Villach",
+     "town": "Villach",
+     "lat": 46.615,
+     "lon": 13.84771,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2039&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Hanschur Imbisse",
+     "address": "Hauptplatz 31, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61314,
+     "lon": 13.8463,
+     "website": "https://www.hanschur.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hanschur.at/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "INTERSPAR Restaurant",
+     "address": "Ringmauergasse 9 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2069&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Josef Villach",
+     "address": "Treffner Straße 100, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63289,
+     "lon": 13.85645,
+     "website": "https://josef-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Primavera",
+     "address": "Nikolaigasse 36, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61451,
+     "lon": 13.85787,
+     "website": "https://www.pizza-primavera.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Restaurant Milo",
+     "address": "Kleinsattelstraße 2/1, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60181,
+     "lon": 13.88261,
+     "website": "https://www.hotel-seven.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "SEVEN FOUR EIGHT",
+     "address": "Europaplatz 2, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61519,
+     "lon": 13.84994,
+     "website": "https://www.748.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.748.at/hungry-thirsty",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "website": "https://www.stadtschenke.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stern",
+     "address": "Hans-Gasser-Platz 9, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61256,
+     "lon": 13.84362,
+     "website": "https://stern-villach.jimdofree.com",
+     "source": "Website des Lokals",
+     "source_url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Villacher Brauhof",
+     "address": "Bahnhofstraße 8 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2072&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "restaurants": [
+    {
+     "name": "Augustin Atrio",
+     "address": "Atrio, Kärntner Straße 34, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.59581,
+     "lon": 13.836,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Pariser Schnitzel",
+        "von der Pute mit Erbsenreis - Brokkolicremesuppe"
+       ],
+       "price": "13,90 €",
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
+     "website": "https://gut-essen-trinken.at/das-augustin-atrio-villach/"
+    },
+    {
+     "name": "BILLA PLUS Marktküche",
+     "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6035,
+     "lon": 13.85915,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Süßkartoffel- Kichererbsen-Curry",
+        "auf gedämpftem Basmatireis"
+       ],
+       "price": null,
+       "label": "Menü 1"
+      },
+      {
+       "lines": [
+        "Cevapcici vom Grill",
+        "mit Pommes frites & Zwiebelsenf"
+       ],
+       "price": null,
+       "label": "Menü 2"
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
+    },
+    {
+     "name": "Cafe-Restaurant M&W",
+     "address": "Badstubenweg 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63141,
+     "lon": 13.82722,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Knoblauchcremesuppe",
+        "Piccata Milanese"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.m-w-villach.at/",
+     "website": "https://www.m-w-villach.at",
+     "ocr": true
+    },
+    {
+     "name": "Bacherwirt",
+     "address": "Vassacher Straße 58, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63235,
+     "lon": 13.84519,
+     "website": "https://www.bacherwirt.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.bacherwirt.at/files/bacherwirt/pdf/de_restaurant_tagesmenues.pdf",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Cafe Bistro Bellini",
+     "address": "Hauptplatz 7, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6144,
+     "lon": 13.8473,
+     "website": "https://www.cafe-bistro-bellini.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Café Konditorei Restaurant Rainer",
+     "address": "Kirchenplatz 5, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61282,
+     "lon": 13.84496,
+     "website": "https://www.konditorei-rainer-restaurant.at",
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2041&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Charles in Villach",
+     "address": "Hauptplatz 26, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61377,
+     "lon": 13.84625,
+     "website": "https://www.charlesinvillach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.charlesinvillach.at/kulinarik",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Der Stadtwirt",
+     "address": "Italiener Straße 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61076,
+     "lon": 13.84292,
+     "website": "https://www.stadtwirt-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Frierss feines Haus",
+     "address": "Gewerbezeile 2b, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60561,
+     "lon": 13.87129,
+     "website": "https://feines-haus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "website": "https://gasthaus-bacchus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Inside",
+     "address": "Ossiacher Zeile 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61701,
+     "lon": 13.86033,
+     "website": "https://www.cafe-inside.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-inside.at/mittagsmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Gasser",
+     "address": "Vassacher Straße 63, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6329,
+     "lon": 13.84485,
+     "website": "https://gasthaus-gasser.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-gasser.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Hopf",
+     "address": "St. Magdalener Straße 109, 9524 Villach",
+     "town": "Villach",
+     "lat": 46.61301,
+     "lon": 13.88771,
+     "website": "https://gasthof-hopf.com",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthof-hopf.com/aktuelles/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof zum Zauchnerwirt",
+     "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
+     "town": "Villach",
+     "lat": 46.62294,
+     "lon": 13.91033,
+     "website": "https://www.zauchnerwirt.com",
+     "source": "Website des Lokals",
+     "source_url": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Grubers in the City",
+     "address": "Hauptplatz 1 9500 Villach",
+     "town": "Villach",
+     "lat": 46.615,
+     "lon": 13.84771,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2039&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Hanschur Imbisse",
+     "address": "Hauptplatz 31, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61314,
+     "lon": 13.8463,
+     "website": "https://www.hanschur.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hanschur.at/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "INTERSPAR Restaurant",
+     "address": "Ringmauergasse 9 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2069&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Josef Villach",
+     "address": "Treffner Straße 100, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63289,
+     "lon": 13.85645,
+     "website": "https://josef-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Primavera",
+     "address": "Nikolaigasse 36, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61451,
+     "lon": 13.85787,
+     "website": "https://www.pizza-primavera.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Restaurant Milo",
+     "address": "Kleinsattelstraße 2/1, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60181,
+     "lon": 13.88261,
+     "website": "https://www.hotel-seven.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "SEVEN FOUR EIGHT",
+     "address": "Europaplatz 2, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61519,
+     "lon": 13.84994,
+     "website": "https://www.748.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.748.at/hungry-thirsty",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "website": "https://www.stadtschenke.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stern",
+     "address": "Hans-Gasser-Platz 9, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61256,
+     "lon": 13.84362,
+     "website": "https://stern-villach.jimdofree.com",
+     "source": "Website des Lokals",
+     "source_url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Villacher Brauhof",
+     "address": "Bahnhofstraße 8 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2072&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "restaurants": [
+    {
+     "name": "Augustin Atrio",
+     "address": "Atrio, Kärntner Straße 34, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.59581,
+     "lon": 13.836,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Rindsragout",
+        "mit Pilzen und Nudeln - Rindssuppe mit Eintropf"
+       ],
+       "price": "13,90 €",
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
+     "website": "https://gut-essen-trinken.at/das-augustin-atrio-villach/"
+    },
+    {
+     "name": "BILLA PLUS Marktküche",
+     "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6035,
+     "lon": 13.85915,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Cremiges Tomatenrisotto",
+        "dazu frischer Rucola & Kirschtomaten"
+       ],
+       "price": null,
+       "label": "Menü 1"
+      },
+      {
+       "lines": [
+        "Cordon Bleu",
+        "vom heimischen Schwein, mit Petersilerdäpfeln"
+       ],
+       "price": null,
+       "label": "Menü 2"
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche"
+    },
+    {
+     "name": "Cafe-Restaurant M&W",
+     "address": "Badstubenweg 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63141,
+     "lon": 13.82722,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Leberreissuppe",
+        "Tiroler Gröstl mit Spiegelei"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.m-w-villach.at/",
+     "website": "https://www.m-w-villach.at",
+     "ocr": true
+    },
+    {
+     "name": "Bacherwirt",
+     "address": "Vassacher Straße 58, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63235,
+     "lon": 13.84519,
+     "website": "https://www.bacherwirt.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.bacherwirt.at/files/bacherwirt/pdf/de_restaurant_tagesmenues.pdf",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Cafe Bistro Bellini",
+     "address": "Hauptplatz 7, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6144,
+     "lon": 13.8473,
+     "website": "https://www.cafe-bistro-bellini.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Café Konditorei Restaurant Rainer",
+     "address": "Kirchenplatz 5, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61282,
+     "lon": 13.84496,
+     "website": "https://www.konditorei-rainer-restaurant.at",
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2041&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Charles in Villach",
+     "address": "Hauptplatz 26, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61377,
+     "lon": 13.84625,
+     "website": "https://www.charlesinvillach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.charlesinvillach.at/kulinarik",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Der Stadtwirt",
+     "address": "Italiener Straße 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61076,
+     "lon": 13.84292,
+     "website": "https://www.stadtwirt-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Frierss feines Haus",
+     "address": "Gewerbezeile 2b, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60561,
+     "lon": 13.87129,
+     "website": "https://feines-haus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "website": "https://gasthaus-bacchus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Inside",
+     "address": "Ossiacher Zeile 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61701,
+     "lon": 13.86033,
+     "website": "https://www.cafe-inside.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-inside.at/mittagsmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Gasser",
+     "address": "Vassacher Straße 63, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6329,
+     "lon": 13.84485,
+     "website": "https://gasthaus-gasser.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-gasser.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Hopf",
+     "address": "St. Magdalener Straße 109, 9524 Villach",
+     "town": "Villach",
+     "lat": 46.61301,
+     "lon": 13.88771,
+     "website": "https://gasthof-hopf.com",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthof-hopf.com/aktuelles/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof zum Zauchnerwirt",
+     "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
+     "town": "Villach",
+     "lat": 46.62294,
+     "lon": 13.91033,
+     "website": "https://www.zauchnerwirt.com",
+     "source": "Website des Lokals",
+     "source_url": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Grubers in the City",
+     "address": "Hauptplatz 1 9500 Villach",
+     "town": "Villach",
+     "lat": 46.615,
+     "lon": 13.84771,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2039&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Hanschur Imbisse",
+     "address": "Hauptplatz 31, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61314,
+     "lon": 13.8463,
+     "website": "https://www.hanschur.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hanschur.at/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "INTERSPAR Restaurant",
+     "address": "Ringmauergasse 9 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2069&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Josef Villach",
+     "address": "Treffner Straße 100, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63289,
+     "lon": 13.85645,
+     "website": "https://josef-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Primavera",
+     "address": "Nikolaigasse 36, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61451,
+     "lon": 13.85787,
+     "website": "https://www.pizza-primavera.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Restaurant Milo",
+     "address": "Kleinsattelstraße 2/1, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60181,
+     "lon": 13.88261,
+     "website": "https://www.hotel-seven.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "SEVEN FOUR EIGHT",
+     "address": "Europaplatz 2, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61519,
+     "lon": 13.84994,
+     "website": "https://www.748.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.748.at/hungry-thirsty",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "website": "https://www.stadtschenke.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stern",
+     "address": "Hans-Gasser-Platz 9, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61256,
+     "lon": 13.84362,
+     "website": "https://stern-villach.jimdofree.com",
+     "source": "Website des Lokals",
+     "source_url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Villacher Brauhof",
+     "address": "Bahnhofstraße 8 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2072&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "restaurants": [
+    {
+     "name": "BILLA PLUS Marktküche",
+     "address": "Bruno-Kreisky-Straße 25, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6035,
+     "lon": 13.85915,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Gebackener Zucchini- Nudelauflauf",
+        "dazu Blattsalat & Kräuterdressing"
+       ],
+       "price": null,
+       "label": "Menü 1"
+      },
+      {
+       "lines": [
+        "Lachsfilet",
+        "auf Zitronen-Tagliatelle"
+       ],
+       "price": null,
+       "label": "Menü 2"
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "website": "https://www.billa.at/unsere-maerkte/billa-plus/marktkueche",
+     "holiday": "Silvester"
+    },
+    {
+     "name": "Cafe-Restaurant M&W",
+     "address": "Badstubenweg 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63141,
+     "lon": 13.82722,
+     "status": "menu",
+     "dishes": [
+      {
+       "lines": [
+        "Käserahmsuppe",
+        "Gebackene Calamari Ringe mit Petersilkartoffeln"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://www.m-w-villach.at/",
+     "website": "https://www.m-w-villach.at",
+     "ocr": true,
+     "holiday": "Silvester"
+    },
+    {
+     "name": "Augustin Atrio",
+     "address": "Atrio, Kärntner Straße 34, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.59581,
+     "lon": 13.836,
+     "status": "ruhetag",
+     "dishes": [
+      {
+       "lines": [
+        "Geöffnet bis 14 Uhr · Wir wünschen einen Guten Rutsch ins neue Jahr!"
+       ],
+       "price": null,
+       "label": null
+      }
+     ],
+     "menu_price": null,
+     "source": "Website des Lokals",
+     "source_url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/mittagsmenues/",
+     "website": "https://gut-essen-trinken.at/das-augustin-atrio-villach/",
+     "label": "Kein Mittagsmenü",
+     "info": "Geöffnet bis 14 Uhr · Wir wünschen einen Guten Rutsch ins neue Jahr!"
+    },
+    {
+     "name": "Bacherwirt",
+     "address": "Vassacher Straße 58, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63235,
+     "lon": 13.84519,
+     "website": "https://www.bacherwirt.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.bacherwirt.at/files/bacherwirt/pdf/de_restaurant_tagesmenues.pdf",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Cafe Bistro Bellini",
+     "address": "Hauptplatz 7, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6144,
+     "lon": 13.8473,
+     "website": "https://www.cafe-bistro-bellini.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-bistro-bellini.at/unser-angebot/speisen--mittagsmenue-",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Café Konditorei Restaurant Rainer",
+     "address": "Kirchenplatz 5, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61282,
+     "lon": 13.84496,
+     "website": "https://www.konditorei-rainer-restaurant.at",
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2041&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Charles in Villach",
+     "address": "Hauptplatz 26, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61377,
+     "lon": 13.84625,
+     "website": "https://www.charlesinvillach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.charlesinvillach.at/kulinarik",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Der Stadtwirt",
+     "address": "Italiener Straße 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61076,
+     "lon": 13.84292,
+     "website": "https://www.stadtwirt-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtwirt-villach.at/de/essen-trinken/tageskarte",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Frierss feines Haus",
+     "address": "Gewerbezeile 2b, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60561,
+     "lon": 13.87129,
+     "website": "https://feines-haus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://feines-haus.at/restaurant/#mittagsmenu",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Bacchus",
+     "address": "Khevenhüllergasse 13, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61265,
+     "lon": 13.84803,
+     "website": "https://gasthaus-bacchus.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-bacchus.at/speisekarte.php",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthaus Inside",
+     "address": "Ossiacher Zeile 70, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61701,
+     "lon": 13.86033,
+     "website": "https://www.cafe-inside.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.cafe-inside.at/mittagsmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Gasser",
+     "address": "Vassacher Straße 63, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.6329,
+     "lon": 13.84485,
+     "website": "https://gasthaus-gasser.at",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthaus-gasser.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof Hopf",
+     "address": "St. Magdalener Straße 109, 9524 Villach",
+     "town": "Villach",
+     "lat": 46.61301,
+     "lon": 13.88771,
+     "website": "https://gasthof-hopf.com",
+     "source": "Website des Lokals",
+     "source_url": "https://gasthof-hopf.com/aktuelles/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Gasthof zum Zauchnerwirt",
+     "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
+     "town": "Villach",
+     "lat": 46.62294,
+     "lon": 13.91033,
+     "website": "https://www.zauchnerwirt.com",
+     "source": "Website des Lokals",
+     "source_url": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Grubers in the City",
+     "address": "Hauptplatz 1 9500 Villach",
+     "town": "Villach",
+     "lat": 46.615,
+     "lon": 13.84771,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2039&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Hanschur Imbisse",
+     "address": "Hauptplatz 31, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61314,
+     "lon": 13.8463,
+     "website": "https://www.hanschur.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hanschur.at/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "INTERSPAR Restaurant",
+     "address": "Ringmauergasse 9 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2069&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Josef Villach",
+     "address": "Treffner Straße 100, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.63289,
+     "lon": 13.85645,
+     "website": "https://josef-villach.at",
+     "source": "Website des Lokals",
+     "source_url": "https://josef-villach.at/index.php/mittagsmenue/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Primavera",
+     "address": "Nikolaigasse 36, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61451,
+     "lon": 13.85787,
+     "website": "https://www.pizza-primavera.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.pizza-primavera.at/pizzeria-villach/mittagsmenue-der-pizzeria-villach-pizza-pasta-tagesgerichte/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Restaurant Milo",
+     "address": "Kleinsattelstraße 2/1, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.60181,
+     "lon": 13.88261,
+     "website": "https://www.hotel-seven.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.hotel-seven.at/speisekarte-mittagsmenues/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "SEVEN FOUR EIGHT",
+     "address": "Europaplatz 2, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61519,
+     "lon": 13.84994,
+     "website": "https://www.748.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.748.at/hungry-thirsty",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stadtschenke",
+     "address": "Nikolaigasse 14, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61496,
+     "lon": 13.85145,
+     "website": "https://www.stadtschenke.at",
+     "source": "Website des Lokals",
+     "source_url": "https://www.stadtschenke.at",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Stern",
+     "address": "Hans-Gasser-Platz 9, 9500 Villach",
+     "town": "Villach",
+     "lat": 46.61256,
+     "lon": 13.84362,
+     "website": "https://stern-villach.jimdofree.com",
+     "source": "Website des Lokals",
+     "source_url": "https://stern-villach.jimdofree.com/menu-speisekarten/",
+     "label": "Noch kein Menü veröffentlicht",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    },
+    {
+     "name": "Villacher Brauhof",
+     "address": "Bahnhofstraße 8 9500 Villach",
+     "town": "Villach",
+     "lat": null,
+     "lon": null,
+     "website": null,
+     "source": "villach.at",
+     "source_url": "mittagsmenue/details?id=2072&lunch=true",
+     "label": "Menü erscheint erst am selben Tag",
+     "info": "",
+     "status": "kein",
+     "dishes": [],
+     "menu_price": null
+    }
+   ]
+  }
+ ],
+ "known": [
+  {
+   "name": "Café Konditorei Restaurant Rainer",
+   "address": "Kirchenplatz 5, 9500 Villach",
+   "town": "Villach",
+   "lat": 46.61282,
+   "lon": 13.84496,
+   "website": "https://www.konditorei-rainer-restaurant.at",
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2041&lunch=true",
+   "seen": "2026-12-25"
+  },
+  {
+   "name": "Grubers in the City",
+   "address": "Hauptplatz 1 9500 Villach",
+   "town": "Villach",
+   "lat": 46.615,
+   "lon": 13.84771,
+   "website": null,
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2039&lunch=true",
+   "seen": "2026-12-23"
+  },
+  {
+   "name": "INTERSPAR Restaurant",
+   "address": "Ringmauergasse 9 9500 Villach",
+   "town": "Villach",
+   "lat": null,
+   "lon": null,
+   "website": null,
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2069&lunch=true",
+   "seen": "2026-12-24"
+  },
+  {
+   "name": "Villacher Brauhof",
+   "address": "Bahnhofstraße 8 9500 Villach",
+   "town": "Villach",
+   "lat": null,
+   "lon": null,
+   "website": null,
+   "source": "villach.at",
+   "source_url": "mittagsmenue/details?id=2072&lunch=true",
+   "seen": "2026-12-23"
+  }
+ ]
+}

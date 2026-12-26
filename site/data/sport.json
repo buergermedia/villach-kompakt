@@ -1,0 +1,686 @@
+{
+ "updated": "2026-12-26T19:39+01:00",
+ "data": {
+  "season": "2026/27",
+  "team": "VSV",
+  "table": [
+   {
+    "pos": 1,
+    "id": 10,
+    "short": "OLL",
+    "team": "Ljubljana",
+    "full": "Olimpija Ljubljana",
+    "gp": 35,
+    "w": 20,
+    "wot": 3,
+    "lot": 0,
+    "l": 11,
+    "gf": 134,
+    "ga": 94,
+    "diff": 40,
+    "pts": 67,
+    "live": true
+   },
+   {
+    "pos": 2,
+    "id": 7,
+    "short": "HCB",
+    "team": "Bozen",
+    "full": "HCB Südtirol Alperia",
+    "gp": 32,
+    "w": 19,
+    "wot": 3,
+    "lot": 4,
+    "l": 6,
+    "gf": 129,
+    "ga": 92,
+    "diff": 37,
+    "pts": 67,
+    "live": false
+   },
+   {
+    "pos": 3,
+    "id": 13,
+    "short": "BWL",
+    "team": "Linz",
+    "full": "Steinbach Black Wings Linz",
+    "gp": 34,
+    "w": 17,
+    "wot": 7,
+    "lot": 1,
+    "l": 9,
+    "gf": 125,
+    "ga": 97,
+    "diff": 28,
+    "pts": 66,
+    "live": true
+   },
+   {
+    "pos": 4,
+    "id": 5,
+    "short": "HCP",
+    "team": "Pustertal",
+    "full": "HC Falkensteiner Pustertal",
+    "gp": 33,
+    "w": 19,
+    "wot": 3,
+    "lot": 2,
+    "l": 9,
+    "gf": 106,
+    "ga": 78,
+    "diff": 28,
+    "pts": 65,
+    "live": true
+   },
+   {
+    "pos": 5,
+    "id": 9,
+    "short": "G99",
+    "team": "Graz99ers",
+    "full": "Moser Medical Graz99ers",
+    "gp": 32,
+    "w": 15,
+    "wot": 6,
+    "lot": 5,
+    "l": 6,
+    "gf": 103,
+    "ga": 81,
+    "diff": 22,
+    "pts": 62,
+    "live": false
+   },
+   {
+    "pos": 6,
+    "id": 2,
+    "short": "KAC",
+    "team": "KAC",
+    "full": "EC-KAC",
+    "gp": 33,
+    "w": 18,
+    "wot": 2,
+    "lot": 3,
+    "l": 10,
+    "gf": 112,
+    "ga": 86,
+    "diff": 26,
+    "pts": 61,
+    "live": false
+   },
+   {
+    "pos": 7,
+    "id": 3,
+    "short": "RBS",
+    "team": "Salzburg",
+    "full": "EC Red Bull Salzburg",
+    "gp": 33,
+    "w": 14,
+    "wot": 2,
+    "lot": 3,
+    "l": 13,
+    "gf": 99,
+    "ga": 100,
+    "diff": -1,
+    "pts": 50,
+    "live": true
+   },
+   {
+    "pos": 8,
+    "id": 4,
+    "short": "FTC",
+    "team": "FTC Budapest",
+    "full": "FTC-Telekom",
+    "gp": 32,
+    "w": 13,
+    "wot": 3,
+    "lot": 2,
+    "l": 14,
+    "gf": 123,
+    "ga": 120,
+    "diff": 3,
+    "pts": 47,
+    "live": true
+   },
+   {
+    "pos": 9,
+    "id": 1,
+    "short": "VSV",
+    "team": "VSV",
+    "full": "EC iDM Wärmepumpen VSV",
+    "gp": 32,
+    "w": 11,
+    "wot": 3,
+    "lot": 4,
+    "l": 14,
+    "gf": 98,
+    "ga": 113,
+    "diff": -15,
+    "pts": 43,
+    "live": true
+   },
+   {
+    "pos": 10,
+    "id": 12,
+    "short": "VIC",
+    "team": "Vienna Capitals",
+    "full": "Vienna Capitals",
+    "gp": 32,
+    "w": 11,
+    "wot": 3,
+    "lot": 2,
+    "l": 16,
+    "gf": 90,
+    "ga": 98,
+    "diff": -8,
+    "pts": 41,
+    "live": true
+   },
+   {
+    "pos": 11,
+    "id": 85,
+    "short": "MHC",
+    "team": "Milano",
+    "full": "Milano HC",
+    "gp": 33,
+    "w": 9,
+    "wot": 1,
+    "lot": 9,
+    "l": 13,
+    "gf": 96,
+    "ga": 116,
+    "diff": -20,
+    "pts": 39,
+    "live": true
+   },
+   {
+    "pos": 12,
+    "id": 8,
+    "short": "AVS",
+    "team": "Fehérvár",
+    "full": "Hydro Fehervar AV 19",
+    "gp": 33,
+    "w": 9,
+    "wot": 3,
+    "lot": 3,
+    "l": 18,
+    "gf": 88,
+    "ga": 124,
+    "diff": -36,
+    "pts": 36,
+    "live": true
+   },
+   {
+    "pos": 13,
+    "id": 6,
+    "short": "HCI",
+    "team": "Innsbruck",
+    "full": "HC TIWAG Innsbruck - Die Haie",
+    "gp": 32,
+    "w": 6,
+    "wot": 3,
+    "lot": 4,
+    "l": 19,
+    "gf": 69,
+    "ga": 111,
+    "diff": -42,
+    "pts": 28,
+    "live": false
+   },
+   {
+    "pos": 14,
+    "id": 11,
+    "short": "PIV",
+    "team": "Vorarlberg",
+    "full": "Pioneers Vorarlberg",
+    "gp": 34,
+    "w": 3,
+    "wot": 2,
+    "lot": 2,
+    "l": 26,
+    "gf": 83,
+    "ga": 145,
+    "diff": -62,
+    "pts": 16,
+    "live": true
+   }
+  ],
+  "vsv": {
+   "next_home": {
+    "id": 8394,
+    "start": "2026-12-28T19:15+01:00",
+    "home": true,
+    "opponent": "Vienna Capitals",
+    "opponent_short": "VIC",
+    "arena": "Villacher Stadthalle",
+    "tickets": "https://www.ecvsv.at/tickets/",
+    "tv": "sporteurope.tv",
+    "status": "BEFORE_MATCH",
+    "url": "https://www.ecvsv.at/spielplan/"
+   },
+   "next_game": {
+    "id": 8387,
+    "start": "2026-12-26T18:00+01:00",
+    "home": false,
+    "opponent": "Pustertal",
+    "opponent_short": "HCP",
+    "arena": "Intercable Arena",
+    "tickets": "https://ticket.midaticket.it/Pustertal/Events",
+    "tv": "sporteurope.tv",
+    "status": "LIVE",
+    "url": "https://www.ecvsv.at/spielplan/"
+   },
+   "last_game": {
+    "id": 8380,
+    "start": "2026-12-22T19:15+01:00",
+    "home": true,
+    "opponent": "Fehérvár",
+    "opponent_short": "AVS",
+    "arena": "Villacher Stadthalle",
+    "tickets": "https://www.ecvsv.at/tickets/",
+    "tv": "sporteurope.tv",
+    "status": "AFTER_MATCH",
+    "url": "https://www.ecvsv.at/spielplan/",
+    "score": "1:3",
+    "won": false,
+    "extra": null
+   },
+   "upcoming": [
+    {
+     "id": 8387,
+     "start": "2026-12-26T18:00+01:00",
+     "home": false,
+     "opponent": "Pustertal",
+     "opponent_short": "HCP",
+     "arena": "Intercable Arena",
+     "tickets": "https://ticket.midaticket.it/Pustertal/Events",
+     "tv": "sporteurope.tv",
+     "status": "LIVE",
+     "url": "https://www.ecvsv.at/spielplan/"
+    },
+    {
+     "id": 8394,
+     "start": "2026-12-28T19:15+01:00",
+     "home": true,
+     "opponent": "Vienna Capitals",
+     "opponent_short": "VIC",
+     "arena": "Villacher Stadthalle",
+     "tickets": "https://www.ecvsv.at/tickets/",
+     "tv": "sporteurope.tv",
+     "status": "BEFORE_MATCH",
+     "url": "https://www.ecvsv.at/spielplan/"
+    },
+    {
+     "id": 8400,
+     "start": "2026-12-30T18:45+01:00",
+     "home": false,
+     "opponent": "Linz",
+     "opponent_short": "BWL",
+     "arena": "Linz AG Eisarena",
+     "tickets": "https://tickets.blackwings.at/events",
+     "tv": "sporteurope.tv",
+     "status": "BEFORE_MATCH",
+     "url": "https://www.ecvsv.at/spielplan/"
+    },
+    {
+     "id": 8409,
+     "start": "2027-01-01T18:00+01:00",
+     "home": true,
+     "opponent": "FTC Budapest",
+     "opponent_short": "FTC",
+     "arena": "Villacher Stadthalle",
+     "tickets": "https://www.ecvsv.at/tickets/",
+     "tv": "sporteurope.tv",
+     "status": "BEFORE_MATCH",
+     "url": "https://www.ecvsv.at/spielplan/"
+    },
+    {
+     "id": 8413,
+     "start": "2027-01-03T15:00+01:00",
+     "home": false,
+     "opponent": "Ljubljana",
+     "opponent_short": "OLL",
+     "arena": "Hala Tivoli",
+     "tickets": "https://www.eventim.si/artist/hk-olimpija-ljubljana/",
+     "tv": "sporteurope.tv",
+     "status": "BEFORE_MATCH",
+     "url": "https://www.ecvsv.at/spielplan/"
+    }
+   ],
+   "live": true
+  },
+  "news": [
+   {
+    "title": "Können die Adler Punkte aus Bruneck entführen?",
+    "url": "https://www.kleinezeitung.at/artikel/41577696/koennen-die-adler-punkte-aus-bruneck-entfuehren",
+    "date": "2026-12-26T17:30:00+01:00",
+    "source": "Kleine Zeitung",
+    "teaser": "Der VSV gastiert heute beim viertplatzierten HC Pustertal und muss weiterhin auf Felix Maxa (verletzt) verzichten.",
+    "sport": true
+   },
+   {
+    "title": "Villach: „Bitte machen Sie keine Werbung fürs Rodeln“",
+    "url": "https://www.kleinezeitung.at/artikel/41561914/villach-bitte-machen-sie-keine-werbung-fuers-rodeln",
+    "date": "2026-12-26T06:00:00+01:00",
+    "source": "Kleine Zeitung",
+    "teaser": "Wer rund um Villach rodeln möchte, hat weniger Auswahl als früher. Die Angst vor Haftungsfragen und Klagen lässt manche Winterfreuden verschwinden.",
+    "sport": true
+   },
+   {
+    "title": "Schwere Auswärtsaufgabe am Stefanitag: Adler gastieren beim Vizemeister in Bruneck!",
+    "url": "https://www.ecvsv.at/schwere-auswaertsaufgabe-am-stefanitag-adler-gastieren-beim-vizemeister-in-bruneck/",
+    "date": "2026-12-25T09:26:48+01:00",
+    "source": "EC VSV",
+    "teaser": "Nach der kurzen Weihnachtspause wartet auf den EC iDM Wärmepumpen VSV am morgigen Samstag (18:00 Uhr, live auf Sporteurope.tv sowie im Radio Kärnten Eishockey-Magazin) eine anspruchsvolle …"
+   },
+   {
+    "title": "Kurze Pause! So feiern Kärntens Eishockey-Cracks Weihnachten",
+    "url": "https://www.kleinezeitung.at/artikel/41576987/kurze-pause-so-feiern-kaerntens-eishockey-cracks-weihnachten",
+    "date": "2026-12-24T11:12:59+01:00",
+    "source": "Kleine Zeitung",
+    "teaser": "Bereits am Stefanitag ist der VSV schon wieder in Bruneck im Einsatz, der KAC einen Tag später in Graz. So gingen sich einige wenige Heimat-Trips aus.",
+    "sport": true
+   },
+   {
+    "title": "Luki feiert Geburtstag - VSV-Christkind: „Ich hoffe auf eine Überraschung!“",
+    "url": "https://www.krone.at/4424643",
+    "date": "2026-12-24T10:58:58+01:00",
+    "source": "Krone Kärnten",
+    "teaser": "VSV-„Christkind“ Schreier wird heute 27 Jahre alt Nach zwei Saisonen als Stürmer ist er defensiv gefragt",
+    "sport": true
+   },
+   {
+    "title": "VSV-Fans sammeln mehr als 131.000 Euro für ihren Klub",
+    "url": "https://www.meinbezirk.at/villach/c-lokales/vsv-fans-sammeln-mehr-als-131000-euro-fuer-ihren-klub_a9089361",
+    "date": "2026-12-23T11:06:55+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": null,
+    "sport": true
+   },
+   {
+    "title": "Sensationell: VSV-Fans sammeln mehr als 131.000 Euro für ihren Klub!",
+    "url": "https://www.ecvsv.at/sensationell-vsv-fans-sammeln-mehr-als-131-000-euro-fuer-ihren-klub/",
+    "date": "2026-12-23T10:43:37+01:00",
+    "source": "EC VSV",
+    "teaser": "Blau-weiße Solidarität übertrifft alle Erwartungen: Mehr als 1.200 Spender und eine sehr erfolgreiche Charity-Auktion sorgen für ein sensationelles Ergebnis. Beim „Fest der Helfer“ wurde heute von …"
+   },
+   {
+    "title": "Mit Leidenschaft für den Skisport und die nächste Generation",
+    "url": "https://www.meinbezirk.at/villach/c-sport/mit-leidenschaft-fuer-den-skisport-und-die-naechste-generation_a9087423",
+    "date": "2026-12-23T10:00:29+01:00",
+    "source": "MeinBezirk Villach",
+    "teaser": null,
+    "sport": true
+   },
+   {
+    "title": "Adler bleiben im letzten Spiel vor Weihnachten ohne Punkte",
+    "url": "https://www.ecvsv.at/adler-bleiben-im-letzten-spiel-vor-weihnachten-ohne-punkte/",
+    "date": "2026-12-22T22:30:29+01:00",
+    "source": "EC VSV",
+    "teaser": "Der EC iDM Wärmepumpen VSV musste sich im letzten Spiel vor Weihnachten vor heimischem Publikum Hydro Fehérvár AV19 mit 1:3 geschlagen geben. Trotz eines Traumstarts und einer über weite Strecken …"
+   },
+   {
+    "title": "Nach Comeback-Sieg in Budapest: Adler wollen gegen Fehérvár vor heimischer Kulisse nachlegen!",
+    "url": "https://www.ecvsv.at/nach-comeback-sieg-in-budapest-adler-wollen-gegen-fehervar-vor-heimischer-kulisse-nachlegen/",
+    "date": "2026-12-21T12:54:23+01:00",
+    "source": "EC VSV",
+    "teaser": "Nach dem spektakulären 6:5-Auswärtserfolg bei FTC-Telekom Budapest wartet auf den EC iDM Wärmepumpen VSV bereits am Dienstagabend (19:15 Uhr, live auf Sporteurope.tv sowie im Radio Kärnten …"
+   },
+   {
+    "title": "Was für ein Comeback! Adler drehen 0:3-Rückstand und feiern 6:5-Auswärtssieg in Budapest!",
+    "url": "https://www.ecvsv.at/was-fuer-ein-comeback-adler-drehen-03-rueckstand-und-feiern-65-auswaertssieg-in-budapest/",
+    "date": "2026-12-20T19:10:35+01:00",
+    "source": "EC VSV",
+    "teaser": "Der EC iDM Wärmepumpen VSV feierte am Sonntagnachmittag nach einer beeindruckenden Aufholjagd einen 6:5-Auswärtserfolg bei FTC-Telekom Budapest. Nachdem die Blau-Weißen bereits nach knapp neun …"
+   },
+   {
+    "title": "Adler wollen in Budapest zurück auf die Siegerstraße!",
+    "url": "https://www.ecvsv.at/adler-wollen-in-budapest-zurueck-auf-die-siegerstrasse/",
+    "date": "2026-12-19T08:21:00+01:00",
+    "source": "EC VSV",
+    "teaser": "Nach der 2:5-Heimniederlage gegen Tabellenführer HCB Südtirol Alperia wartet auf den EC iDM Wärmepumpen VSV bereits am morgigen Sonntag die nächste Herausforderung in der win2day ICE Hockey League. …"
+   }
+  ],
+  "floorball": {
+   "season": "2026/27",
+   "updated": "2026-12-26T19:39+01:00",
+   "teams": [
+    {
+     "slug": "kampfmannschaft",
+     "name": "Herren",
+     "upcoming": [
+      {
+       "id": 16503,
+       "home": true,
+       "opponent": "Wiener FV",
+       "url": "https://www.vsv-unihockey.at/spiele/16503",
+       "start": "2027-01-09T18:00+01:00",
+       "arena": "Sankt Martin, Villach"
+      },
+      {
+       "id": 16504,
+       "home": true,
+       "opponent": "FBC Dragons",
+       "url": "https://www.vsv-unihockey.at/spiele/16504",
+       "start": "2027-01-10T15:00+01:00",
+       "arena": "Sankt Martin, Villach"
+      },
+      {
+       "id": 16453,
+       "home": false,
+       "opponent": "FBC Borovnica",
+       "url": "https://www.vsv-unihockey.at/spiele/16453",
+       "start": "2027-01-17T15:00+01:00",
+       "arena": "Osnovna šola Dobrova, Dobrova"
+      },
+      {
+       "id": 16505,
+       "home": true,
+       "opponent": "FBK Loka",
+       "url": "https://www.vsv-unihockey.at/spiele/16505",
+       "start": "2027-01-23T18:00+01:00",
+       "arena": "Sankt Martin, Villach"
+      }
+     ],
+     "next_home": {
+      "id": 16503,
+      "home": true,
+      "opponent": "Wiener FV",
+      "url": "https://www.vsv-unihockey.at/spiele/16503",
+      "start": "2027-01-09T18:00+01:00",
+      "arena": "Sankt Martin, Villach"
+     },
+     "last": {
+      "id": 16461,
+      "home": false,
+      "opponent": "IBK Cartoon Heroes",
+      "url": "https://www.vsv-unihockey.at/spiele/16461",
+      "start": "2026-11-29T14:10+01:00",
+      "arena": "Batthyány Sportiskolai Általános Iskola, Érd",
+      "score": "2:8",
+      "won": true,
+      "extra": null
+     },
+     "table": {
+      "league": "3 Nations – IFL",
+      "rows": [
+       {
+        "pos": 1,
+        "team": "FBK Loka",
+        "gp": 12,
+        "pts": 32,
+        "diff": 54,
+        "me": false
+       },
+       {
+        "pos": 2,
+        "team": "FBC Borovnica",
+        "gp": 11,
+        "pts": 23,
+        "diff": 17,
+        "me": false
+       },
+       {
+        "pos": 3,
+        "team": "KAC Floorball",
+        "gp": 10,
+        "pts": 21,
+        "diff": 18,
+        "me": false
+       },
+       {
+        "pos": 4,
+        "team": "VSV Unihockey",
+        "gp": 9,
+        "pts": 19,
+        "diff": 31,
+        "me": true
+       },
+       {
+        "pos": 5,
+        "team": "Wiener FV",
+        "gp": 10,
+        "pts": 14,
+        "diff": 7,
+        "me": false
+       },
+       {
+        "pos": 6,
+        "team": "Phoenix Fireball",
+        "gp": 11,
+        "pts": 12,
+        "diff": -27,
+        "me": false
+       },
+       {
+        "pos": 7,
+        "team": "FBC Dragons",
+        "gp": 10,
+        "pts": 3,
+        "diff": -47,
+        "me": false
+       },
+       {
+        "pos": 8,
+        "team": "IBK Cartoon Heroes",
+        "gp": 11,
+        "pts": 2,
+        "diff": -53,
+        "me": false
+       }
+      ]
+     }
+    },
+    {
+     "slug": "damen",
+     "name": "Damen",
+     "upcoming": [
+      {
+       "id": 16533,
+       "home": true,
+       "opponent": "ASKÖ UHC Linz",
+       "url": "https://www.vsv-unihockey.at/spiele/16533",
+       "start": "2027-01-09T12:00+01:00",
+       "arena": "Sankt Martin, Villach"
+      },
+      {
+       "id": 16535,
+       "home": true,
+       "opponent": "Wiener FV",
+       "url": "https://www.vsv-unihockey.at/spiele/16535",
+       "start": "2027-01-23T15:00+01:00",
+       "arena": "Sankt Martin, Villach"
+      },
+      {
+       "id": 16525,
+       "home": false,
+       "opponent": "FBC München",
+       "url": "https://www.vsv-unihockey.at/spiele/16525",
+       "start": "2027-01-30T15:00+01:00",
+       "arena": "Bildungscampus Riem, München"
+      },
+      {
+       "id": 16536,
+       "home": true,
+       "opponent": "FBC Dragons",
+       "url": "https://www.vsv-unihockey.at/spiele/16536",
+       "start": "2027-02-06T15:00+01:00",
+       "arena": "Sankt Martin, Villach"
+      }
+     ],
+     "next_home": {
+      "id": 16533,
+      "home": true,
+      "opponent": "ASKÖ UHC Linz",
+      "url": "https://www.vsv-unihockey.at/spiele/16533",
+      "start": "2027-01-09T12:00+01:00",
+      "arena": "Sankt Martin, Villach"
+     },
+     "last": {
+      "id": 16512,
+      "home": false,
+      "opponent": "Wiener FV",
+      "url": "https://www.vsv-unihockey.at/spiele/16512",
+      "start": "2026-12-06T13:00+01:00",
+      "arena": "PAHO Kurt Kucera Rundhalle, Wien",
+      "score": "14:0",
+      "won": false,
+      "extra": null
+     },
+     "table": {
+      "league": "3 Nations W-IFL",
+      "rows": [
+       {
+        "pos": 1,
+        "team": "FBC München",
+        "gp": 5,
+        "pts": 14,
+        "diff": 10,
+        "me": false
+       },
+       {
+        "pos": 2,
+        "team": "HSI/Wikings Zell",
+        "gp": 7,
+        "pts": 12,
+        "diff": 14,
+        "me": false
+       },
+       {
+        "pos": 3,
+        "team": "Wiener FV",
+        "gp": 4,
+        "pts": 9,
+        "diff": 21,
+        "me": false
+       },
+       {
+        "pos": 4,
+        "team": "FBC Dragons",
+        "gp": 4,
+        "pts": 6,
+        "diff": -2,
+        "me": false
+       },
+       {
+        "pos": 5,
+        "team": "ASKÖ UHC Linz",
+        "gp": 5,
+        "pts": 1,
+        "diff": -19,
+        "me": false
+       },
+       {
+        "pos": 6,
+        "team": "VSV Unihockey",
+        "gp": 3,
+        "pts": 0,
+        "diff": -24,
+        "me": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "errors": []
+ }
+}
