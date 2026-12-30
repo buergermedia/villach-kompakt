@@ -578,6 +578,7 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
       pdf_label  Regex für die Beschriftung des PDF-Links (wenn der Dateiname nichts verrät)
       image      true, wenn url direkt ein Bild der Karte ist (wird per Texterkennung gelesen)
       image_link Regex für das Bild der Karte auf der Seite url (Texterkennung)
+      image_layout "month" = Monatsplan mit mehreren Wochen (sources/monatsplan.py), zusammen mit image_link
       image_in   CSS-Selektor eines Bereichs, dessen Bilder die Karte sind (das zur Woche passende zählt)
     PDFs ohne Text (Scans) werden automatisch per Texterkennung gelesen.
     optional: mode ("weekly"|"daily"), stop (Regex fürs Ende eines Tages), menu_price (Regex mit Gruppe),
@@ -602,6 +603,22 @@ def fetch_weekly(fetch, cfg: dict, today: date) -> list[dict]:
             next((c for c in cands if c[0] is None), cands[0])
         if ok is None and any(c[0] is False for c in cands):  # die anderen Bilder sind sicher alte Wochen
             cfg = {**cfg, "trust_weekday": True}
+        ocr = True
+    elif cfg.get("image_layout") == "month":      # Monatsplan: alle verlinkten Pläne probieren (Monatswechsel)
+        from urllib.parse import urljoin
+
+        from sources.monatsplan import month_plan_lines
+
+        page = fetch.text(cfg["url"])
+        urls = list(dict.fromkeys(urljoin(cfg["url"], u.replace("&amp;", "&").split("#")[0]) for u in
+                                  re.findall(r'(?:src|href|data-src)="([^"]*' + cfg["image_link"] + r')(?:#[^"]*)?"', page, re.I)))
+        if not urls:
+            raise ValueError("Bild der Karte nicht gefunden")
+        lines = []
+        for u in urls[:3]:
+            lines = month_plan_lines(fetch.bytes(u), today)
+            if lines:
+                break
         ocr = True
     elif cfg.get("image") or cfg.get("image_link"):
         img_url = cfg["url"]
