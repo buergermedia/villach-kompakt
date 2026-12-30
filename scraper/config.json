@@ -203,6 +203,20 @@
       "skip": "^(Bitte w|Hausgemacht|Grie|oder$|Fritt|Gemischt)"
     },
     {
+      "id": "fruhmann",
+      "type": "weekly",
+      "name": "Fleischerei Fruhmann",
+      "address": "Triester Straße 1, 9241 Wernberg",
+      "town": "Wernberg",
+      "lat": 46.62507,
+      "lon": 13.92966,
+      "website": "https://www.fruhmann.at",
+      "url": "https://www.fruhmann.at/sb-mittagsteller/",
+      "image_layout": "month",
+      "image_link": "Mittagsteller_\\d{1,2}_\\d{4}\\.(?:png|jpe?g|webp)",
+      "_info": "SB-Mittagsteller Mo–Sa ab 11 Uhr, Monatsplan als Bild (Dateiname mit Monat und Jahr) -> Texterkennung je Tag."
+    },
+    {
       "id": "mw",
       "type": "weekly",
       "name": "Cafe-Restaurant M&W",
