@@ -106,6 +106,8 @@ Dazu kommen diese Lokale direkt von ihrer eigenen Website:
 | Der Stadtwirt | Tageskarte (PDF, wechselnder Dateiname) | nur wenn das PDF von heute ist |
 | Hanschur Imbisse | Tagesgerichte der Woche (PDF) | |
 | Stern | Mittagskarte der Woche (PDF) | Tagesteller + vegetarisch/vegan |
+| Josef Villach | Wochenmenü (Bild, Texterkennung) | |
+| Fleischerei Fruhmann (Wernberg) | SB-Mittagsteller (Monatsplan als Bild, Texterkennung) | `scraper/sources/monatsplan.py` liest nur den gesuchten Tag; passen Woche, Zeilenzahl oder Wochentag nicht, gibt es kein Menü |
 | Gasthof Hopf | Wochenmenü (Website) | Di–Fr |
 | Primavera | Wochenmenü (Website) | Website wird nur unregelmäßig aktualisiert (`leer_ok`: keine Meldung, wenn die Karte veraltet ist) |
 | Cafe Bistro Bellini | Tagesangebote (Website) | auch auf villach.at |
@@ -114,7 +116,7 @@ Dazu kommen diese Lokale direkt von ihrer eigenen Website:
 Ist eine Karte nicht von dieser Woche bzw. von heute, wird sie **nicht** angezeigt – lieber kein Menü als ein falsches.
 Steht ein Lokal in mehreren Quellen, wird es nur einmal gezeigt (zuerst die eigene Website).
 
-**Nicht automatisch lesbar:** Josef Villach, Fleischerei Fruhmann, FantasTisch (Menü nur auf Facebook),
+**Nicht automatisch lesbar:** FantasTisch (Menü nur auf Facebook),
 GPS-Kantine im Technologiepark (nur Bild), Restaurant Charles (PDF ohne lesbare Tageszuordnung),
 sowie Lokale, die ihr Menü nur auf Facebook oder Instagram posten (z. B. Villacher Brauhof, Café Post Office).
 

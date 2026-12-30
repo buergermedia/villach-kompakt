@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2026-12-30 – Fleischerei Fruhmann wieder dabei
+
+- Der SB-Mittagsteller der Fleischerei Fruhmann (Wernberg) kommt jetzt direkt von fruhmann.at. Der Monatsplan steht dort
+  als Bild; gelesen wird per Texterkennung nur der jeweilige Tag, auf der Karte steht deshalb „Aus Bild“.
+- Passen Woche, Zahl der Zeilen oder Wochentag nicht zusammen, wird kein Menü gezeigt statt eines falschen.
+
 ## 2026-12-24 – Impressum vor Bots geschützt
 
 - Name und E-Mail-Adresse stehen nicht mehr lesbar im Quelltext, sondern werden erst im Browser eingesetzt.
