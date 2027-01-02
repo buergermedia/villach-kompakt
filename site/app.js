@@ -870,6 +870,33 @@
       { timeout: 8000, maximumAge: 300000 },
     );
   });
+  // Karten lückenlos stapeln: jede Karte kommt in die gerade kürzeste Spalte, die Reihenfolge im Dokument bleibt gleich.
+  // Beim Auf- und Zuklappen behalten alle Karten ihre Spalte, nur die darunter rücken nach.
+  function stapeln(box) {
+    const LUECKE = 12, MIN = 320;                                   // wie .karten in style.css
+    let anzahl = 0, platz = new Map();
+    const legen = (neu) => {
+      const w = box.clientWidth, karten = [...box.children];
+      if (!w) return;                                               // Bereich gerade nicht sichtbar
+      const n = window.innerWidth < 700 ? 1 : Math.max(1, Math.floor((w + LUECKE) / (MIN + LUECKE)));
+      if (neu || n !== anzahl) { platz = new Map(); anzahl = n; }
+      box.classList.toggle("stapelt", n > 1);
+      const hoehe = Array(n).fill(0), masse = karten.map((k) => Math.ceil(k.getBoundingClientRect().height) + LUECKE);
+      karten.forEach((k, i) => {
+        if (n === 1) { k.style.gridArea = ""; return; }
+        if (!platz.has(k)) platz.set(k, hoehe.indexOf(Math.min(...hoehe)));
+        const s = platz.get(k);
+        k.style.gridArea = `${hoehe[s] + 1} / ${s + 1} / span ${masse[i]} / auto`;
+        hoehe[s] += masse[i];
+      });
+    };
+    const groesse = new ResizeObserver(() => legen(false));
+    const neu = () => { groesse.disconnect(); groesse.observe(box); [...box.children].forEach((k) => groesse.observe(k)); legen(true); };
+    new MutationObserver(neu).observe(box, { childList: true });
+    document.fonts?.ready.then(() => legen(true));
+    neu();
+  }
+  ["#menus", "#closed"].forEach((x) => stapeln($(x)));
   $("#menus").addEventListener("click", (e) => {
     const m = e.target.closest("[data-map]");
     if (m) { mapFocus = m.dataset.map; return; }   // Link führt zu #karte, dort wird das Lokal geöffnet

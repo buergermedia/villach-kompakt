@@ -103,6 +103,7 @@ main { padding: 0 12px 20px; min-height: 60vh; max-width: 1264px; }
 .karte h2, .tile h2 { font-size: 20px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
 .karte h2 span, .sec span { color: var(--muted); font-weight: 400; font-size: 16px; }
 .karten { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.karten.stapelt { grid-auto-rows: 1px; row-gap: 0; margin-bottom: -12px; }      /* Plätze vergibt stapeln() in app.js */
 .sec { font-size: 20px; line-height: 1.25; margin: 26px 4px 10px; scroll-margin-top: 12px; }
 .karte > .zl, .karte > .tbl { margin-top: 4px; }
 
