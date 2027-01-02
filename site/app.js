@@ -106,6 +106,44 @@
     } else if (tries < 20) setTimeout(() => countView(tab, tries + 1), 500);
   }
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  // Klicks zählen (GoatCounter-Ereignisse), nur zusammengefasst, z. B. „Anruf: Pizzeria Aroma“ oder „Küche: Pizza“.
+  // Nie gezählt: Notruf, Arzt und Apotheke, Suchbegriffe, „Mein Gericht“, Favoriten, Standort.
+  const KLICK = { anruf: "Anruf", web: "Website", chat: "WhatsApp", karte: "Karte", route: "Route", kalender: "Buchung", ok: "Website", kamera: "Webcam" };      // nach dem Symbol des Knopfs
+  const ORTE_IN = ["mittag", "karte", "sport", "produkte", "kino"];                          // nur hier wird der Name des Betriebs mitgezählt
+  function klickName(el) {
+    if (el.closest("#t-apotheke, #t-arzt, .notruf, .leaflet-control")) return "";
+    const pin = el.closest(".leaflet-marker-icon"), ob = el.closest("[data-ort]");
+    if (pin || ob) { const x = ob ? orteAlle[+ob.dataset.ort] : orteAlle.find((o) => o.name === pin.title); return x && x.art !== "apotheke" ? `Auf Karte geöffnet: ${x.name}` : ""; }
+    if (el.closest("#map-card") && gewaehlt && gewaehlt.art === "apotheke") return "";
+    const chip = el.closest("button.chip, button[data-menue]");
+    if (chip) {
+      if (chip.dataset.menue) return `Menü geöffnet: ${chip.dataset.menue}`;
+      if (chip.classList.contains("on")) return "";                                         // Abwählen zählt nicht
+      if (chip.dataset.kueche) return `Küche: ${chip.dataset.kueche}`;
+      if ("offen" in chip.dataset) return "Filter: Jetzt geöffnet";
+      if (chip.dataset.filter || chip.id === "price" || chip.id === "near") return `Filter: ${{ fav: "Favoriten", veg: "Vegetarisch", alert: "Mein Gericht", price: "Preis", near: "In der Nähe" }[chip.dataset.filter || chip.id]}`;
+      const gruppe = { "gastro-art": "Lokale", "map-layers": "Karte zeigt", "court-filter": "Plätze", "fz-kat": "Freizeit", "fz-opt": "Freizeit", "prod-kat": "Produkte" }[chip.parentElement.id];
+      return gruppe ? `Filter ${gruppe}: ${chip.textContent.trim()}` : "";
+    }
+    const ort = () => { const k = el.closest("article, li.z, #map-card, .karte"), h = k && k.querySelector("h3, h2"); return h ? h.textContent.trim() : ""; };
+    const auf = el.closest("details.lokal > summary");
+    if (auf) return auf.parentElement.open ? "" : `Lokal geöffnet: ${ort()}`;
+    const a = el.closest("a[href]"); if (!a) return "";
+    const extern = /^https?:$/.test(a.protocol) && a.host !== location.host, name = ORTE_IN.includes(bereich) && ort();
+    const symbol = (a.querySelector("use")?.getAttribute("href") || "").split("#")[1], art = a.closest(".cal-menu") ? "" : KLICK[symbol];
+    if (name && art && (extern || a.protocol === "tel:" || a.dataset.map)) return `${art}: ${name}`;
+    if (name && extern && a.closest(".where")) return `Route: ${name}`;
+    return extern ? `Link ${bereich}: ${a.host.replace(/^www\./, "")}` : "";
+  }
+  // vor allen anderen Klick-Funktionen (true): diese zeichnen Listen neu, danach wäre das Element weg
+  document.addEventListener("click", (e) => {
+    try {
+      const n = e.isTrusted && klickName(e.target);
+      if (n) window.goatcounter?.count?.({ path: n.slice(0, 120), title: n.slice(0, 120), event: true });
+    } catch { /* Zählung darf nie stören */ }
+  }, true);
+
   // Links mit data-goto (z. B. „Platz buchen“): nach dem Reiterwechsel zum Abschnitt scrollen
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-goto]");
