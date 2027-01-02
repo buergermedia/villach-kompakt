@@ -43,6 +43,7 @@ async def main():
         melde(mehr > 9 and await g.locator("#map .pin").count() >= vorher, "Karte: Ebene Produkte", vorher, mehr)
         await g.click("#map-list .ortbtn >> nth=1"); name = await g.inner_text("#map-card h3")
         melde(await g.locator("#map .pin.gewaehlt").count() == 1 and bool(name), "Karte: aus Liste gewählt", name)
+        await g.wait_for_timeout(700)                                          # Karte gleitet zum Punkt
         k, q = await g.locator("#map-card").bounding_box(), await g.locator("#map .pin.gewaehlt").bounding_box()
         melde(q["y"] + q["height"] <= k["y"], "Karte: Punkt nicht verdeckt")
         await g.click("#map-card .zu"); melde(await g.locator("#map-card").is_hidden(), "Karte: schließen")
