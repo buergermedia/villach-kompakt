@@ -4,7 +4,7 @@
 
 - Der Bereich „Mittag“ heißt jetzt „Menü“ (Navigation, Seitentitel, Startseite, Karte). Die Adresse `#mittag` bleibt, alte Links funktionieren.
 - **Küche:** Jedes Lokal hat Kategorien (z. B. Italienisch, Pizza, Griechisch), mehrere sind möglich. Filter mit Mehrfachauswahl bei den Menüs und
-  bei „Jetzt geöffnet“, die Suche findet sie auch. Grundlage sind die Angaben in OpenStreetMap; rund 55 Lokale sind mit ihrer Website oder
+  bei „Jetzt geöffnet“, die Suche findet sie auch. Grundlage sind die Angaben in OpenStreetMap; rund 45 Lokale sind mit ihrer Website oder
   Speisekarte abgeglichen (`kueche` in `scraper/gastro.json`).
 - **Formatierung** (`scraper/formatierung.py`): überall Name des Gerichts fett, Beilagen grau. Suppe und Hauptspeise sind getrennt, Gänge heißen
   einheitlich Vorspeise, Hauptspeise, Dessert. Ein Preis für das ganze Menü steht oben beim Lokal, nicht mehr beim letzten Gang.
