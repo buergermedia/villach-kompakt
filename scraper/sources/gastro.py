@@ -101,7 +101,7 @@ def times(hours: str | None, start: date, days: int) -> list[list[list[int]]] | 
 
 
 def _tokens(name: str) -> set[str]:
-    stop = {"restaurant", "gasthof", "gasthaus", "cafe", "café", "bistro", "pizzeria", "konditorei", "villach", "zum", "der", "die", "das", "the", "und", "imbisse"}
+    stop = {"restaurant", "gasthof", "gasthaus", "cafe", "café", "bistro", "pizzeria", "konditorei", "villach", "zum", "der", "die", "das", "the", "und", "imbisse", "atrio", "city"}
     return {t for t in re.split(r"[^a-zäöüß0-9]+", name.lower()) if len(t) >= 3 and t not in stop}
 
 
@@ -111,8 +111,9 @@ def link_menus(places: list[dict], menus: list[dict]) -> None:
         if not m.get("lat") or not m.get("lon"):
             continue
         near = [p for p in places if not p.get("menu") and p.get("lat") and km((m["lat"], m["lon"]), (p["lat"], p["lon"])) < 0.15]
-        mt = _tokens(m["name"])
-        hit = [p for p in near if any(x.startswith(y) or y.startswith(x) for x in mt for y in _tokens(p["name"]) if min(len(x), len(y)) >= 4)]
+        mt, kurz = _tokens(m["name"]), re.sub(r"\W", "", m["name"].lower())
+        hit = [p for p in near if any(x.startswith(y) or y.startswith(x) for x in mt for y in _tokens(p["name"]) if min(len(x), len(y)) >= 4)
+               or re.sub(r"\W", "", p["name"].lower()) == kurz]                          # „M & W“ = „M&W“
         if hit:
             best = min(hit, key=lambda p: km((m["lat"], m["lon"]), (p["lat"], p["lon"])))
             best["menu"] = best["name"] = m["name"]
