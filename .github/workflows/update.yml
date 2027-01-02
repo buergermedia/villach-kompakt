@@ -55,7 +55,7 @@ jobs:
         if: github.event_name != 'push'
         run: |
           if [ "${{ github.event.schedule }}" = "0 5,14,18 * * *" ]; then
-            python scraper/run.py events kino traffic news sport weather youtube apotheke warnungen notdienst
+            python scraper/run.py events kino traffic news sport weather youtube apotheke warnungen notdienst gastro
           elif [ "${{ github.event.schedule }}" = "40 21 * * *" ]; then
             python scraper/run.py news sport weather warnungen
           elif [ "${{ github.event.schedule }}" = "0 17 * * 0" ]; then
