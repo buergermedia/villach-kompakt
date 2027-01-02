@@ -68,6 +68,27 @@
       ]
     },
     {
+      "id": "osm-overpass",
+      "anbieter": "OpenStreetMap-Mitwirkende (Overpass API)",
+      "datenquelle": "https://overpass-api.de/api/interpreter",
+      "verwendung": "Lokale in Villach mit Öffnungszeiten",
+      "status": "lizenz",
+      "lizenz": "Open Database License (ODbL) 1.0",
+      "erlaubte_nutzung": "frei, auch kommerziell, mit Namensnennung; eine daraus abgeleitete Datenbank muss ebenfalls unter ODbL stehen (site/data/gastro.json trägt den Hinweis)",
+      "quellenangabe": "„© OpenStreetMap-Mitwirkende“ mit Link zu openstreetmap.org/copyright",
+      "intervall_erlaubt": "weniger als 10.000 Anfragen pro Tag; eindeutiger User-Agent oder Referer Pflicht",
+      "intervall_genutzt": "1× pro Woche",
+      "geprueft": "2027-01-02",
+      "pruefung_faellig": "2027-07-02",
+      "kontakt": null,
+      "fundstelle": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+      "hinweis": "Einzelne Öffnungszeiten von Hand geprüft und ergänzt (scraper/gastro.json, mit Quelle und Datum).",
+      "hosts": [
+        "overpass-api.de",
+        "openstreetmap.org"
+      ]
+    },
+    {
       "id": "basemap-at",
       "anbieter": "basemap.at (Länder, Städtebund, BEV)",
       "datenquelle": "https://mapsneu.wien.gv.at/basemap/",
