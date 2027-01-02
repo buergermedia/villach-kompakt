@@ -256,7 +256,7 @@ footer { max-width: 1264px; margin-top: 12px; padding: 16px 16px 24px; color: va
 .leiste a.active { color: var(--ink); font-weight: 700; } .leiste a.active .pille { background: var(--gelb); color: var(--schwarz); }
 
 @media (min-width: 700px) {
-  .toolbar { grid-template-columns: minmax(220px, 1fr) auto; } .quick-grid { grid-template-columns: repeat(3, 1fr); }
+  .toolbar { grid-template-columns: minmax(250px, 1fr) auto; align-items: start; } .quick-grid { grid-template-columns: repeat(3, 1fr); }
   .karten { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } .karten.breit { display: block; columns: 2; column-gap: 12px; } .karten.breit > * { break-inside: avoid; margin-bottom: 12px; }
   .zl.zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; } .zl.zwei .z:nth-child(2) { border-top: 0; }
   .sport-grid { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } .fb-tables { grid-template-columns: 1fr 1fr; }
