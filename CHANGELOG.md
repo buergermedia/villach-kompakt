@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2027-01-02 – Statistik zählt auch Klicks
+
+- GoatCounter zählt zusammengefasst, welche Lokale, Filter, Küchen und Links angetippt werden (Ereignisse wie „Anruf: …“, „Küche: Pizza“).
+  Weiterhin ohne Cookies. Nie gezählt: Notruf, Ärztenotdienst, Apotheke, Suchbegriffe, „Mein Gericht“-Stichwörter, einzelne Favoriten, Standort.
+- Herkunft messen: Links mit `?campaign=instagram` (oder `whatsapp`, `qr-…`) erscheinen in GoatCounter unter „Campaigns“.
+- Impressum ergänzt. Test: `tests/browser_klicks.py`.
+
 ## 2027-01-02 – Impressum neu gegliedert
 
 - Quellen nach Themen zusammengefasst statt über 40 Einzelzeilen; offene Daten stehen mit Lizenz und Link extra. Datenschutz in kurzen Punkten.
