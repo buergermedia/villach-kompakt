@@ -21,6 +21,17 @@ QUERY = ('[out:json][timeout:60];area["boundary"="administrative"]["admin_level"
          'nwr["amenity"~"^(restaurant|cafe|fast_food|pub|bar|biergarten|ice_cream|food_court)$"]["name"](area.v);out center tags;')
 ARTEN = {"restaurant": "restaurant", "biergarten": "restaurant", "food_court": "restaurant", "cafe": "cafe",
          "fast_food": "imbiss", "pub": "bar", "bar": "bar", "ice_cream": "eis"}
+# Küche/Kategorien: Angaben „cuisine“ und „diet:…“ aus OpenStreetMap, Berichtigungen als „kueche“ in scraper/gastro.json
+KUECHE = {"regional": ["Österreichisch"], "austrian": ["Österreichisch"], "local": ["Österreichisch"], "international": ["International"],
+          "italian": ["Italienisch"], "pasta": ["Italienisch"], "pizza": ["Pizza"], "italian_pizza": ["Italienisch", "Pizza"],
+          "greek": ["Griechisch"], "balkan": ["Balkan"], "croatian": ["Balkan"],
+          "chinese": ["Chinesisch", "Asiatisch"], "japanese": ["Sushi", "Asiatisch"], "sushi": ["Sushi", "Asiatisch"], "vietnamese": ["Vietnamesisch", "Asiatisch"],
+          "thai": ["Thailändisch", "Asiatisch"], "asian": ["Asiatisch"], "noodle": ["Asiatisch"], "indian": ["Indisch"], "mexican": ["Mexikanisch"],
+          "kebab": ["Kebap"], "turkish": ["Kebap"], "oriental": ["Orientalisch"], "burger": ["Burger"], "steak_house": ["Steak & Grill"], "chicken": ["Steak & Grill"],
+          "sausage": ["Würstel & Snacks"], "hot_dog": ["Würstel & Snacks"], "german": ["Würstel & Snacks"], "sandwich": ["Würstel & Snacks"],
+          "fish": ["Fisch"], "coffee_shop": ["Kaffee & Kuchen"], "cake": ["Kaffee & Kuchen"], "donut": ["Kaffee & Kuchen"], "ice_cream": ["Eis"], "breakfast": ["Frühstück"]}
+NAMEN = [(r"pizz", "Pizza"), (r"kebap|kebab|döner", "Kebap"), (r"^china", "Chinesisch"), (r"gasthaus|gasthof|wirt\b|buschenschenke|stüberl", "Österreichisch")]
+KATEGORIEN = sorted({k for v in KUECHE.values() for k in v} | {"Alpe-Adria", "Vegetarisch & vegan"})
 DAYS_AHEAD = 9                    # so viele Tage voraus, dazu gestern (Lokale, die nach Mitternacht noch offen haben)
 MAX_AGE = 7                       # OpenStreetMap höchstens einmal pro Woche abfragen
 MAX_OFFEN = 20 * 60               # mehr Stunden am Tag glauben wir nur bei „24/7“ – sonst ist die Angabe fehlerhaft
@@ -53,6 +64,7 @@ def parse_osm(data: dict) -> list[dict]:
             "lat": round(p["lat"], 5), "lon": round(p["lon"], 5),
             "phone": (t.get("phone") or t.get("contact:phone") or t.get("contact:mobile") or "").split(";")[0].strip() or None,
             "website": _url(t), "hours": (t.get("opening_hours") or "").strip() or None,
+            "cuisine": ";".join(x for x in [t.get("cuisine"), "veg" if {t.get("diet:vegetarian"), t.get("diet:vegan")} & {"yes", "only"} else None] if x),
             "geprueft": checked if re.fullmatch(r"\d{4}-\d\d-\d\d", checked) else None,
         })
     return out
@@ -75,6 +87,23 @@ def apply_manual(places: list[dict], manual: list[dict]) -> list[dict]:
         newer = m.get("hours") and p["hours"] and (p["geprueft"] or "") > (m.get("geprueft") or "")
         p.update({k: v for k, v in m.items() if not (newer and k in ("hours", "geprueft", "quelle"))})
     return [*by_id.values(), *own]
+
+
+def kategorien(p: dict) -> list[str]:
+    """Küche eines Lokals, mehrere möglich: von Hand geprüft („kueche“), sonst OpenStreetMap, sonst eindeutiger Name."""
+    if "kueche" in p:
+        return p["kueche"]
+    roh = [x.strip(" _") for x in re.split(r"[;,]", (p.get("cuisine") or "").lower())]
+    out = [k for x in roh for k in KUECHE.get(x, [])]
+    if p["art"] in ("restaurant", "imbiss") and not out:
+        out = [k for rx, k in NAMEN if re.search(rx, p["name"].lower())]
+    if p["art"] == "cafe":
+        out.append("Kaffee & Kuchen")
+    if p["art"] == "eis":
+        out.append("Eis")
+    if "veg" in roh:
+        out.append("Vegetarisch & vegan")
+    return list(dict.fromkeys(out))
 
 
 def _sauber(hours: str) -> str:
@@ -118,7 +147,11 @@ def _tokens(name: str) -> set[str]:
 def link_menus(places: list[dict], menus: list[dict]) -> None:
     """Lokale mit Mittagsmenü erkennen (nahe beieinander und ähnlicher Name) und gleich benennen."""
     for m in menus:
-        if not m.get("lat") or not m.get("lon"):
+        if not m.get("lat") or not m.get("lon"):               # nur Adresse bekannt: „Ringmauergasse 9 9500 Villach“
+            ort = re.sub(r",?\s*9\d{3} .*$", "", m.get("address") or "")
+            p = next((p for p in places if ort and p.get("address") == ort and not p.get("menu") and p["art"] == "restaurant"), None)
+            if p:
+                p["menu"] = p["name"] = m["name"]
             continue
         near = [p for p in places if not p.get("menu") and p.get("lat") and km((m["lat"], m["lon"]), (p["lat"], p["lon"])) < 0.15]
         mt, kurz = _tokens(m["name"]), re.sub(r"\W", "", m["name"].lower())
@@ -157,7 +190,7 @@ def build(osm: list[dict], manual: list[dict], menus: list[dict], today: date) -
         if p.get("hinweis_bis") and today.isoformat() > p["hinweis_bis"]:
             note = None
         row = {"name": p["name"], "art": p["art"], "address": p.get("address"), "lat": p.get("lat"), "lon": p.get("lon"), "phone": p.get("phone"),
-               "website": p.get("website"), "zeiten": t, "hinweis": note, "menu": p.get("menu"), "geprueft": p.get("geprueft"),
+               "website": p.get("website"), "kueche": kategorien(p) or None, "zeiten": t, "hinweis": note, "menu": p.get("menu"), "geprueft": p.get("geprueft"),
                "feiertag_offen": bool(t) and "PH" not in (p.get("hours") or "") and p.get("hours") != "24/7" or None}
         out.append({k: v for k, v in row.items() if v is not None})
     return sorted(out, key=lambda r: r["name"].lower().lstrip("\"'„"))
@@ -165,7 +198,7 @@ def build(osm: list[dict], manual: list[dict], menus: list[dict], today: date) -
 
 def load_osm(f, old: dict | None, today: date) -> dict:
     """Rohdaten aus OpenStreetMap – höchstens wöchentlich neu, bei einem Ausfall gilt der letzte Stand."""
-    if old and old.get("lokale") and (today - date.fromisoformat(old["abgerufen"])).days < MAX_AGE:
+    if old and old.get("lokale") and "cuisine" in old["lokale"][0] and (today - date.fromisoformat(old["abgerufen"])).days < MAX_AGE:
         return old
     try:
         r = f.request("POST", API, data={"data": QUERY}, headers={"Referer": SITE, "Accept": "*/*"})

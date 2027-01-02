@@ -489,22 +489,25 @@ def pdf_column_lines(data: bytes, cfg: dict) -> list[str]:
     raw = [l.rstrip() for l in text.replace("\f", "\n").split("\n")]
     width = max((len(l) for l in raw), default=80)
     split = int(cfg.get("column_split", 0.45) * width)
-    left, right, head = [], [], []
-    started = False
-    for l in raw:
-        segs = [(m.start(), m.group(0).strip()) for m in re.finditer(r"\S+(?: {1,3}\S+)*", l)]
-        if not segs:
-            continue
-        both = any(p < split for p, _ in segs) and any(p >= split for p, _ in segs)
-        if both:
-            started = True
-        if not started:  # Kopf (Titel, Datum) steht mittig über beiden Spalten
-            head.append(" ".join(s for _, s in segs))
-            continue
-        if cfg.get("stop") and re.search(cfg["stop"], l.strip(), re.I) and not both:
+    stop = re.compile(cfg["stop"], re.I) if cfg.get("stop") else None
+    rows = [[(m.start(), m.group(0).strip()) for m in re.finditer(r"\S+(?: {1,3}\S+)*", l)] for l in raw]
+    both = lambda segs: any(p < split for p, _ in segs) and any(p >= split for p, _ in segs)  # noqa: E731
+    kasten = []                                    # Zeilen der zwei Kästen
+    for l, segs in zip(raw, rows):
+        if stop and kasten and stop.search(l.strip()) and not both(segs):
             break
-        for p, s in segs:
-            (left if p < split else right).append(s)
+        if segs and (kasten or both(segs)):
+            kasten.append(segs)
+    # Beginn der rechten Spalte aus dem Text, nicht aus den Preisen: die Preise der linken Spalte stehen an ihrem rechten Rand
+    nur_preis = lambda s: not strip_price(s)  # noqa: E731
+    split = min((p for segs in kasten for p, s in segs if p >= split and not nur_preis(s)), default=split)
+    left, right = [], []
+    head = [" ".join(s for _, s in segs) for segs in rows[:next((i for i, x in enumerate(rows) if kasten and x is kasten[0]), len(rows))] if segs]
+    for segs in kasten:
+        for spalte, teil in ((left, [s for p, s in segs if p < split]), (right, [s for p, s in segs if p >= split])):
+            if len(teil) > 1 and nur_preis(teil[-1]):        # „Kleinere Portion … 17,90“ ist eine Zeile
+                teil = [" ".join(teil)]
+            spalte.extend(teil)
     return [clean(l) for l in head + ["***"] + left + ["***"] + right]
 
 
