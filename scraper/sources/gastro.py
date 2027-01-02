@@ -23,6 +23,7 @@ ARTEN = {"restaurant": "restaurant", "biergarten": "restaurant", "food_court": "
          "fast_food": "imbiss", "pub": "bar", "bar": "bar", "ice_cream": "eis"}
 DAYS_AHEAD = 9                    # so viele Tage voraus, dazu gestern (Lokale, die nach Mitternacht noch offen haben)
 MAX_AGE = 7                       # OpenStreetMap höchstens einmal pro Woche abfragen
+MAX_OFFEN = 20 * 60               # mehr Stunden am Tag glauben wir nur bei „24/7“ – sonst ist die Angabe fehlerhaft
 WINTER = (11, 12, 1, 2)           # Eissalons: in diesen Monaten nur glauben, wenn in diesem Winter geprüft
 
 
@@ -76,13 +77,20 @@ def apply_manual(places: list[dict], manual: list[dict]) -> list[dict]:
     return [*by_id.values(), *own]
 
 
+def _sauber(hours: str) -> str:
+    """Leerzeichen um Beistriche und Striche entfernen: „Mo, We-Fr 11:00-14:30“ liest die Bibliothek sonst als
+    „Montag ganztägig, Mittwoch bis Freitag 11:00-14:30“. Text in Anführungszeichen bleibt unverändert."""
+    return "".join(x if x.startswith('"') else re.sub(r"\s*([,–-])\s*", lambda m: m[1].replace("–", "-"), x)
+                   for x in re.split(r'("[^"]*")', hours))
+
+
 def times(hours: str | None, start: date, days: int) -> list[list[list[int]]] | None:
     """Öffnungszeiten je Tag als Minuten ab Mitternacht, z. B. [[660, 1380]]; nach Mitternacht > 1440.
     None = nicht lesbar oder keine Angabe. Zeiten „auf Anfrage“ zählen nicht."""
     if not hours:
         return None
     try:
-        oh = OpeningHours(hours, country="AT")
+        oh = OpeningHours(_sauber(hours), country="AT")
     except Exception:
         return None
     a, b = datetime.combine(start, datetime.min.time()), datetime.combine(start + timedelta(days=days), datetime.min.time())
@@ -97,6 +105,8 @@ def times(hours: str | None, start: date, days: int) -> list[list[list[int]]] | 
             if 0 <= i < days:
                 out[i].append([int((s - day0).total_seconds() // 60), int((stop - day0).total_seconds() // 60)])
             s = stop
+    if "24/7" not in hours and any(sum(b - a for a, b in d) >= MAX_OFFEN for d in out):
+        return None                                      # z. B. Tippfehler in OpenStreetMap: lieber „nicht bekannt“ als falsch
     return out
 
 
@@ -126,6 +136,10 @@ def build(osm: list[dict], manual: list[dict], menus: list[dict], today: date) -
     link_menus(places, menus)
     for p in places:
         t, note = times(p.get("hours"), start, DAYS_AHEAD + 2), p.get("hinweis")
+        if not t and p.get("hours"):
+            print(f"  Öffnungszeiten nicht lesbar oder unglaubwürdig: {p['name']} – {p['hours']}")
+        if p.get("gilt_bis") and today.isoformat() > p["gilt_bis"]:
+            t = None
         if t and p["art"] == "eis" and today.month in WINTER and (p.get("geprueft") or "") < winter:
             t, note = None, note or "Eissalons haben im Winter oft geschlossen."
         if t and p.get("saison"):
@@ -134,10 +148,12 @@ def build(osm: list[dict], manual: list[dict], menus: list[dict], today: date) -
             note = note or (None if von <= today.month <= bis else "Saisonbetrieb, im Winter geschlossen.")
         if p.get("urlaub"):
             von, bis = p["urlaub"]
-            if t:
+            if t is None and von <= today.isoformat() and (start + timedelta(days=DAYS_AHEAD + 1)).isoformat() <= bis:
+                t = [[] for _ in range(DAYS_AHEAD + 2)]  # Zeiten unbekannt, aber im ganzen Zeitraum geschlossen
+            elif t:
                 t = [[] if von <= (start + timedelta(days=i)).isoformat() <= bis else x for i, x in enumerate(t)]
             if von <= today.isoformat() <= bis:
-                note = f"Betriebsurlaub bis {int(bis[8:])}.{int(bis[5:7])}."
+                note = p.get("hinweis") or f"Betriebsurlaub bis {int(bis[8:])}.{int(bis[5:7])}."
         if p.get("hinweis_bis") and today.isoformat() > p["hinweis_bis"]:
             note = None
         row = {"name": p["name"], "art": p["art"], "address": p.get("address"), "lat": p.get("lat"), "lon": p.get("lon"), "phone": p.get("phone"),
