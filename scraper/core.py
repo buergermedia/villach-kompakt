@@ -149,10 +149,10 @@ def norm_name(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", s)
 
 
-def write_json(path: Path, data) -> None:
+def write_json(path: Path, data, kompakt: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, **({"separators": (",", ":")} if kompakt else {"indent": 1})), encoding="utf-8")
     os.replace(tmp, path)
 
 

@@ -4,7 +4,7 @@ Aufruf:
     python scraper/run.py            # alles
     python scraper/run.py menus      # nur Mittagsmenüs
     python scraper/run.py events kino news sport traffic youtube apotheke
-    python scraper/run.py sprit warnungen notdienst
+    python scraper/run.py sprit warnungen notdienst gastro
 
 Fällt eine Quelle aus, bleiben ihre letzten guten Daten erhalten; der Fehler steht in status.json.
 """
@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 import sys
 import traceback
+from datetime import timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -20,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from feiertage import check_menus  # noqa: E402
 from uebersicht import complete, known_places  # noqa: E402
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
-from sources import apotheke, info, kino, menus, notdienst, sport, sprit, warnungen, weather  # noqa: E402
+from sources import apotheke, gastro, info, kino, menus, notdienst, sport, sprit, warnungen, weather  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
@@ -190,7 +191,6 @@ class CachingFetcher:
 
 def preview_days(today, n: int = 4) -> list:
     """Alle Tage nach heute bis einschließlich des n-ten Werktags (Mo–Fr), also mit Samstag und Sonntag dazwischen."""
-    from datetime import timedelta
     out, d, work = [], today, 0
     while work < n:
         d += timedelta(days=1)
@@ -317,8 +317,26 @@ def run_simple(name: str, fn, cfg, f, today, status, filename: str):
         status[name] = {"ok": False, "error": str(e)[:300]}
 
 
+def run_gastro(f, today, status: dict) -> None:
+    """Alle Lokale mit Öffnungszeiten; OpenStreetMap wird nur einmal pro Woche abgefragt."""
+    try:
+        raw = gastro.load_osm(f, read_json(DATA / "gastro_osm.json"), today)
+        write_json(DATA / "gastro_osm.json", raw, kompakt=True)
+        m = read_json(DATA / "menus.json", {}) or {}
+        seen = {r["name"]: r for d in [m, *(m.get("next_days") or [])] for r in d.get("restaurants") or []}
+        rows = gastro.build(raw["lokale"], read_json(Path(__file__).parent / "gastro.json")["lokale"], list(seen.values()), today)
+        write_json(DATA / "gastro.json", {
+            "lizenz": "Daten: © OpenStreetMap-Mitwirkende, Open Database License (ODbL) 1.0 – https://www.openstreetmap.org/copyright",
+            "updated": now().isoformat(timespec="minutes"), "osm_stand": raw.get("stand"),
+            "ab": (today - timedelta(days=1)).isoformat(), "lokale": rows}, kompakt=True)
+        status["gastro"] = {"ok": True, "count": len(rows)}
+    except Exception as e:
+        traceback.print_exc()
+        status["gastro"] = {"ok": False, "error": str(e)[:300]}
+
+
 def main(argv: list[str]) -> int:
-    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube", "apotheke", "sprit", "warnungen", "notdienst"}
+    parts = set(argv) or {"menus", "events", "kino", "traffic", "news", "sport", "weather", "youtube", "apotheke", "sprit", "warnungen", "notdienst", "gastro"}
     today = now().date()
     f = Fetcher()
     status_all = read_json(DATA / "status.json", {}) or {}
@@ -331,6 +349,8 @@ def main(argv: list[str]) -> int:
                 print("Story-Bild erstellt")
         except Exception:
             traceback.print_exc()
+    if "gastro" in parts:                      # nach den Menüs: verknüpft Lokale mit ihrem Mittagsmenü
+        run_gastro(f, today, status)
     if "apotheke" in parts:
         run_simple("apotheke", apotheke.fetch_pharmacy, CFG.get("apotheke", {}), f, today, status, "apotheke.json")
     if "sprit" in parts:
