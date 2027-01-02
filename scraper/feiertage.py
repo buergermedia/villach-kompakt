@@ -57,8 +57,11 @@ def is_hours(line: str) -> bool:
     return bool(n) and not re.search(r"[A-Za-zÄÖÜäöüß]{2}", HOUR_WORDS.sub(" ", rest))
 
 
+WEEKDAYS_ONLY = re.compile(r"(?:\W|\b(?:mon|diens|donners|frei|sams|sonn)tag|\bmittwoch|\bund\b|\bbis\b)+", re.I)
+
+
 def is_note(dish: dict) -> bool:
-    lines = [l for l in dish.get("lines") or [] if re.search(r"[A-Za-zÄÖÜäöüß]{2}", l)]
+    lines = [l for l in dish.get("lines") or [] if re.search(r"[A-Za-zÄÖÜäöüß]{2}", l) and not WEEKDAYS_ONLY.fullmatch(l)]   # „Samstag, Sonntag“ + „geöffnet“
     return not lines or bool(NOTE_RE.search(lines[0])) or is_hours(lines[0])
 
 
