@@ -517,20 +517,18 @@
       "anbieter": "Gasthof zum Zauchnerwirt",
       "datenquelle": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
       "verwendung": "Mittagsmenü",
-      "status": "ungeregelt",
+      "status": "entfernt",
       "lizenz": "keine Lizenzangabe",
       "erlaubte_nutzung": "ungeklärt – das Lokal veröffentlicht das Menü zur Werbung; Zustimmung empfohlen",
       "quellenangabe": "„Website des Lokals“ mit Link auf die Karte",
       "intervall_erlaubt": "keine Vorgabe gefunden",
-      "intervall_genutzt": "Mo–Fr stündlich ca. 7:17–11:17, dazu tägl. 6, 15, 19 Uhr und So ca. 18 Uhr (je 1 Abruf pro Lauf)",
-      "geprueft": null,
-      "pruefung_faellig": "2027-06-21",
+      "intervall_genutzt": "–",
+      "geprueft": "2027-01-02",
+      "pruefung_faellig": null,
       "kontakt": null,
       "fundstelle": null,
-      "hinweis": "Nutzungsbedingungen der Website nicht geprüft.",
-      "hosts": [
-        "zauchnerwirt.com"
-      ]
+      "hinweis": "Küche seit 28.12.2026 geschlossen; Lokal am 2.1.2027 aus der Liste genommen, kein Abruf mehr.",
+      "hosts": []
     },
     {
       "id": "lokal-inside",
