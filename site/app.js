@@ -1472,10 +1472,11 @@
 
   $("#map-layers").addEventListener("click", (e) => {
     const b = e.target.closest("[data-layer]");
-    if (!b || !map) return;
+    if (!b) return;
     const k = b.dataset.layer, on = !mapAn.has(k);
     on ? mapAn.add(k) : mapAn.delete(k);
     b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    if (!map) return;                                   // Karte lädt noch: die Auswahl gilt, sobald sie da ist
     if (!on && gewaehlt && gewaehlt.art === k) waehleOrt(null); else zeichnePins();
     zeichneListe();
   });
