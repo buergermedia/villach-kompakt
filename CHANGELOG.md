@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2027-01-02 – Impressum neu gegliedert
+
+- Quellen nach Themen zusammengefasst statt über 40 Einzelzeilen; offene Daten stehen mit Lizenz und Link extra. Datenschutz in kurzen Punkten.
+  Am Computer zweispaltig. Der Inhalt der Pflichtangaben ist unverändert.
+
 ## 2027-01-02 – Menü: Küche wählbar, einheitliche Formatierung, neuer Name
 
 - Der Bereich „Mittag“ heißt jetzt „Menü“ (Navigation, Seitentitel, Startseite, Karte). Die Adresse `#mittag` bleibt, alte Links funktionieren.
