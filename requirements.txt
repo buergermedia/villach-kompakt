@@ -4,3 +4,4 @@ lxml>=5.0
 tzdata
 pypdf>=4.0
 pillow>=10
+opening-hours-py>=2.1,<3
