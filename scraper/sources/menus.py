@@ -117,6 +117,7 @@ def _header(l: str):
         rest = l[m.end(1):].lstrip(" ,:(")
         return WD.index(m.group(1).lower()), None, None, None, rest
     rest = re.sub(r"^[●•+\s]*(heute)?[●•+\s]*", "", m.group(5) or "", flags=re.I).strip()
+    rest = re.sub(r"^20\d\d\b[\s,:.)]*", "", rest)          # Jahr der Überschrift („Dienstag, 22. Dezember 2026“) ist kein Gericht
     if rest and len(rest) > 40:  # ganze Sätze ("Montag bis Freitag geöffnet") sind keine Überschrift
         return None
     if re.match(r"^(bis|[-–])\s*(" + "|".join(WD) + r")", rest, re.I):  # Zeitraum "Montag, 7.12. bis Freitag, …"
