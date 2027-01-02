@@ -119,7 +119,7 @@ def render(items: list[tuple[dict, dict]], today: date, total: int, site: str) -
     return img
 
 
-def make_story(data_dir: Path, today: date, site: str = "buergermedia.github.io/villach-kompakt") -> bool:
+def make_story(data_dir: Path, today: date, site: str = "villach-kompakt.at") -> bool:
     menus = json.loads((data_dir / "menus.json").read_text(encoding="utf-8"))
     if menus.get("date") != today.isoformat():
         return False
