@@ -15,19 +15,6 @@
       "extras_url": "https://gut-essen-trinken.at/das-augustin-atrio-villach/tagesempfehlungen/"
     },
     {
-      "id": "zauchnerwirt",
-      "type": "weekly",
-      "name": "Gasthof zum Zauchnerwirt",
-      "address": "Ferdinand-Wedenig-Straße 49, 9500 Villach-Zauchen",
-      "lat": 46.62294,
-      "lon": 13.91033,
-      "website": "https://www.zauchnerwirt.com",
-      "url": "https://www.zauchnerwirt.com/index.php?page=wochenmenue",
-      "selector": ".wochenmenue",
-      "stop": "^Menüs$",
-      "menu_price": "Menüpreis:\\s*€?\\s*(\\d+,\\d{2})"
-    },
-    {
       "id": "inside",
       "type": "weekly",
       "name": "Gasthaus Inside",
