@@ -5,7 +5,7 @@
     "geprueft = Datum der letzten Prüfung der Nutzungsbedingungen (null = noch nicht geprüft). pruefung_faellig: danach meldet check_sources.py eine Wiedervorlage.",
     "Keine Rechtsberatung – das Verzeichnis dokumentiert, was die Anbieter veröffentlichen."
   ],
-  "stand": "2026-12-30",
+  "stand": "2027-01-02",
   "quellen": [
     {
       "id": "met-norway",
@@ -989,7 +989,8 @@
       "hosts": [
         "api.github.com",
         "github.com",
-        "buergermedia.github.io"
+        "buergermedia.github.io",
+        "villach-kompakt.at"
       ]
     },
     {
