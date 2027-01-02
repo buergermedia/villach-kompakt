@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2027-01-02 – Mittag ohne Lücken am Computer
+
+- Die Lokal-Karten stehen nicht mehr in starren Reihen, sondern rücken in die jeweils kürzeste Spalte nach (`stapeln()` in `site/app.js`).
+  Beim Aufklappen behalten alle Karten ihre Spalte. Am Handy bleibt es bei einer Spalte. Test: `tests/browser_mittag.py`.
+
 ## 2027-01-02 – Öffnungszeiten geprüft, Zauchnerwirt entfernt
 
 - **Fehler behoben:** Angaben wie „Mo, We-Fr …“ (Leerzeichen nach dem Beistrich) wurden als „Montag rund um die Uhr“ gelesen.
