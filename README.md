@@ -4,7 +4,7 @@ Eine Website (am Handy auch als „App“ nutzbar), die jeden Werktag automatisc
 
 - **Start – „Villach auf einen Blick“** – Wetter-Widget (jetzt + 3 Tage, MET Norway) und Kacheln, die sich nach Tageszeit, Wochentag und Relevanz selbst ordnen: Wetterwarnungen immer ganz oben; vormittags Verkehr und Nachrichten, mittags die Menüs, abends Veranstaltungen, Kino und die Apotheke im Dienst; an Sonn- und Feiertagen Apotheke und Ärztedienst zuerst; ab Donnerstagnachmittag Wochenendtipps; das VSV-Spiel am Spieltag weit oben (mit Ticket-Link bei Heimspielen). Dazu „Sport & Freizeit“ (Plätze buchen) und unten immer die Schnellzugriffe (Rathaus-Termin, Müllkalender, Formulare, Amtstafel, Stadtbus, Fahrpläne, Parken) samt Notrufnummern. Sind Daten älter als erwartet, steht in der Kachel „⏳ Stand … – evtl. nicht aktuell“.
 - **Mittag** – die Mittagsmenüs der Villacher Lokale (von den Websites der Lokale und von villach.at), mit Suche, Favoriten, Preisfilter und „In der Nähe“
-- **Events** – Veranstaltungen der nächsten 10 Tage: Kalender der Stadt Villach, Veranstaltungskalender der Region Villach – Faaker See – Ossiacher See, VSV-Heimspiele und Publikumseislauf in der Stadthalle; jeder Termin mit „📅 Zum Kalender“ (Apple/Outlook-Datei, Google, Outlook.com, Microsoft 365)
+- **Termine** – Veranstaltungen der nächsten 10 Tage: Kalender der Stadt Villach, Veranstaltungskalender der Region Villach – Faaker See – Ossiacher See, VSV-Heimspiele und Publikumseislauf in der Stadthalle; jeder Termin mit „Kalender“ (Apple/Outlook-Datei, Google, Outlook.com, Microsoft 365)
 - **Kino** – Programm für heute und die nächsten 2 Tage: Cineplexx Villach, Stadtkino Villach und Filmstudio
 - **Sport** – oben nächstes VSV-Spiel und nächstes Heimspiel (mit Tickets, TV und letztem Ergebnis), darunter Sportmeldungen mit Villach-Bezug und daneben eine kompakte ICE-Tabelle
 - **Verkehr** – Meldungen der Stadt Villach plus EVIS.AT (ASFINAG, Land Kärnten, ÖAMTC, Polizei) für Villach und Umgebung inkl. A2/A10/A11; Details unten
@@ -70,7 +70,7 @@ Seite im Browser öffnen →
 
 | Was | Wann (Wiener Zeit, Winter) |
 |---|---|
-| Alles inkl. Mittagsmenüs | Mo–Fr ca. 9:05, 10:05, 11:05 Uhr |
+| Alles inkl. Mittagsmenüs | täglich, auch am Wochenende und an Feiertagen, stündlich ca. 7:17 bis 11:17 Uhr |
 | Events, Kino, Verkehr, News, Sport | täglich ca. 6, 15 und 19 Uhr |
 | Mittagsmenüs der neuen Woche (Vorschau) | Sonntag ca. 18 Uhr |
 | Sport (Tabelle nach den Abendspielen) | täglich ca. 22:40 Uhr |
@@ -82,7 +82,7 @@ Die Zeiten stehen in `.github/workflows/update.yml` (in UTC, also im Winter 1 St
 
 ## Menüs der nächsten Tage
 
-Über die Tag-Buttons im Mittag-Tab (Heute, Morgen, Mi., …) siehst du eine Vorschau auf die nächsten vier Werktage.
+Über die Tag-Buttons im Mittag-Tab (Heute, Morgen, Mi., …) siehst du eine Vorschau auf die nächsten vier Werktage. Samstag und Sonntag erscheinen, sobald ein Lokal dafür ein Menü hat.
 
 - **Woher die Vorschau kommt:** nur aus den **Wochenkarten** auf den Websites der Lokale. Das Stadtmarketing zeigt immer nur den heutigen Tag. Diese Lokale erscheinen deshalb erst am jeweiligen Tag. Darauf weist der Hinweis bei jedem Vorschau-Tag hin.
 - **Wochenkarten ohne Datum oder Kalenderwoche** werden nur für die laufende Woche übernommen. So erscheint am Freitag nicht die alte Montagskarte als „nächster Montag“.
@@ -127,6 +127,7 @@ sowie Lokale, die ihr Menü nur auf Facebook oder Instagram posten (z. B. Villac
 - **iPhone:** Seite in Safari öffnen → Teilen → **Zum Home-Bildschirm** (Schalter „Als Web-App öffnen“ an lassen).
 - **Mac:** Seite in Safari öffnen → **Ablage → Zum Dock hinzufügen…**; in Chrome: Installieren-Symbol in der Adressleiste.
 - Name unter dem Icon: **VI kompakt**. Ohne Internet zeigt die App den zuletzt geladenen Stand (Offline-Speicher `site/sw.js`).
+- **Design:** Alle Bereiche nutzen denselben Baukasten (Regeln am Anfang von `site/style.css`, Bausteine `zeile`, `act`, `karte` in `site/app.js`, Symbole in `site/icons.svg`).
 - **Hell / Dunkel / Auto:** Knopf rechts oben. „Auto“ folgt der Einstellung des Geräts; die Wahl wird im Browser gemerkt.
 
 ## Texterkennung und doppelte Einträge

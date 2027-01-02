@@ -1,5 +1,22 @@
 # Änderungen
 
+## 2027-01-02 – Neues, einheitliches Design
+
+- Alle Bereiche und das Impressum haben denselben Aufbau: gelber Kopf mit Farbsymbol, Titel und Filterzeile, darunter weiße
+  Karten mit gleich gebauten Zeilen (links Zeit, Preis oder Datum, rechts Titel, Zusatz und Knöpfe).
+- Menü: am Handy unten (Heute, Mittag, Karte, Termine, Mehr), am Computer links mit allen Bereichen. „Events“ heißt jetzt „Termine“.
+- Ein Symbolsatz (`site/icons.svg`) statt Emojis. Schrift Atkinson Hyperlegible Next (SIL OFL), liegt im Repository, kein Abruf bei Google.
+- Hell, Dunkel und Automatisch wie bisher; der Knopf gilt jetzt auch im Impressum (`site/thema.js`).
+- Karte: graue Karte von basemap.at als Standard, an das Farbschema angepasst; OpenStreetMap und Luftbild zur Auswahl.
+  Punkte in den Bereichsfarben, nahe Punkte mit Zahl zusammengefasst, Angaben in einer Karte am unteren Rand, dazu eine Ortsliste.
+- Termine: Filter Alle, Heute, Morgen, Laufend. Verkehr: Filter Stadt, Umland, Autobahn, Tanken; Angekündigtes steht getrennt,
+  abgelaufene Meldungen („noch bis 18. Dezember“) werden ausgeblendet. News nach Tagen gruppiert.
+- **Mittagsmenüs auch am Wochenende und an Feiertagen:** Der Abruf läuft jetzt täglich. Samstag und Sonntag stehen in der
+  Vorschau, sobald ein Lokal dafür ein Menü hat. Reine Öffnungszeiten und Grüße („10.00 - 20.00 geöffnet“, „Happy New Year“)
+  gelten nicht als Gericht, Geschäfte (BILLA, INTERSPAR) am Sonntag als geschlossen.
+- Bacherwirt: Die Jahreszahl aus der Überschrift („2026“) erscheint nicht mehr als Gericht.
+- Neuer Browser-Test `tests/browser_design.py` für alle Bereiche, Hell/Dunkel und drei Breiten.
+
 ## 2026-12-30 – Fleischerei Fruhmann wieder dabei
 
 - Der SB-Mittagsteller der Fleischerei Fruhmann (Wernberg) kommt jetzt direkt von fruhmann.at. Der Monatsplan steht dort
