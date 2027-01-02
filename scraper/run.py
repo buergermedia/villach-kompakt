@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from feiertage import check_menus, holiday  # noqa: E402
+from feiertage import check_menus  # noqa: E402
 from uebersicht import complete, known_places  # noqa: E402
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
 from sources import apotheke, info, kino, menus, notdienst, sport, sprit, warnungen, weather  # noqa: E402
@@ -188,14 +188,14 @@ class CachingFetcher:
         return getattr(self.inner, name)
 
 
-def next_workdays(today, n: int = 4) -> list:
-    """Die nächsten n Werktage (Mo–Fr) nach heute."""
+def preview_days(today, n: int = 4) -> list:
+    """Alle Tage nach heute bis einschließlich des n-ten Werktags (Mo–Fr), also mit Samstag und Sonntag dazwischen."""
     from datetime import timedelta
-    out, d = [], today
-    while len(out) < n:
+    out, d, work = [], today, 0
+    while work < n:
         d += timedelta(days=1)
-        if d.weekday() < 5:
-            out.append(d)
+        out.append(d)
+        work += d.weekday() < 5
     return out
 
 
@@ -260,7 +260,7 @@ def run_menus(f: Fetcher, today, status: dict):
         except Exception as e:
             traceback.print_exc()
             status[f"menu:{src['id']}"] = {"ok": False, "error": str(e)[:300]}
-            if src["type"] != "weekly" or today.weekday() >= 5 or holiday(today):
+            if src["type"] != "weekly":
                 continue
             # Abruf fehlgeschlagen: gültiges Menü vom letzten Stand behalten, sonst als „nicht abrufbar“ zeigen
             kept = last_good(prev, src["name"], today)
@@ -269,15 +269,17 @@ def run_menus(f: Fetcher, today, status: dict):
                 lists.append([kept])
             else:
                 failed.add(src["id"])
-    if not any(lists) and not today.weekday() >= 5:
+    if not any(lists):
         if prev and prev.get("date") == today.isoformat():
             return  # heute schon gute Daten – nicht mit leerer Liste überschreiben
     rests = with_overrides(check_menus(merge_restaurants(lists), today, CFG.get("holiday_closed", [])))
     known = known_places(CFG, prev, rests, today)
     full = lambda r, bad, d: complete(r, CFG, known, bad, d, today, _same_place, with_overrides, now().hour < 11)  # noqa: E731
     next_days = []
-    for d in next_workdays(today, CFG.get("menu_preview_days", 4)):
+    for d in preview_days(today, CFG.get("menu_preview_days", 4)):
         r, bad = menus_for_day(f, d, today, prev)
+        if d.weekday() >= 5 and not any(x["status"] == "menu" for x in r):
+            continue          # Samstag/Sonntag nur zeigen, wenn es dafür schon ein Menü gibt
         next_days.append({"date": d.isoformat(), "restaurants": full(r, bad, d)})
     write_json(DATA / "menus.json", {
         "date": today.isoformat(),

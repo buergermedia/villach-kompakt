@@ -1,4 +1,4 @@
-"""Vollständige Lokal-Übersicht: jedes bekannte Lokal steht an jedem Werktag in der Liste.
+"""Vollständige Lokal-Übersicht: jedes bekannte Lokal steht an jedem Tag in der Liste.
 
 Ohne Menü bekommt es einen kurzen Text ("label"), z. B. „Geschlossen“ oder „Kein Mittagsmenü“. Als Menü gezählt
 werden nur Einträge mit status == "menu". "info" ist der Originaltext des Lokals, falls er mehr sagt als das Label.
@@ -47,15 +47,14 @@ def known_places(cfg: dict, prev: dict | None, today_list: list[dict], today: da
 
 
 def complete(rests: list[dict], cfg: dict, known: list[dict], failed: set[str], day: date, today: date, same_place, overrides, early: bool = False) -> list[dict]:
-    """Fehlende Lokale ergänzen und alle Einträge ohne Menü beschriften (nur Mo–Fr).
+    """Fehlende Lokale ergänzen und alle Einträge ohne Menü beschriften.
     early = vor 11 Uhr: Lokale können ihr heutiges Menü noch veröffentlichen."""
     out = [r if r.get("status") == "menu" else label_for(r, day) for r in rests]
-    if day.weekday() >= 5:
-        return out
     names = {norm_name(n) for r in rests for n in [r["name"], *r.get("aliases", [])]}
-    fest = holiday(day)
+    weekend = day.weekday() >= 5
+    fest = holiday(day) or ("Sonntag" if day.weekday() == 6 else None)
     shops = tuple(cfg.get("holiday_closed", [])) if fest and (day.month, day.day) != (12, 8) else ()      # Geschäfte: feiertags zu
-    none = "Kein Mittagsmenü" if fest or (day == today and not early) else "Noch kein Menü veröffentlicht"
+    none = "Am Wochenende meist kein Mittagsmenü" if weekend else "Kein Mittagsmenü" if fest or (day == today and not early) else "Noch kein Menü veröffentlicht"
     extra = []
     for m in cfg["menus"]:
         if m["type"] != "weekly":
@@ -66,7 +65,7 @@ def complete(rests: list[dict], cfg: dict, known: list[dict], failed: set[str], 
                       none,
                       "info": "Menü bitte direkt beim Lokal ansehen" if m["id"] in failed else ""})
     for k in known:
-        extra.append({**{f: k.get(f) for f in FIELDS}, "label": none if fest or day == today else "Menü erscheint erst am selben Tag",
+        extra.append({**{f: k.get(f) for f in FIELDS}, "label": none if weekend or fest or day == today else "Menü erscheint erst am selben Tag",
                       "info": ""})
     for r in overrides([{**r, "status": "kein", "dishes": [], "menu_price": None} for r in extra]):
         if norm_name(r["name"]) in names or any(same_place(o, r) for o in out):

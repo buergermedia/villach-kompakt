@@ -41,19 +41,30 @@ _NAMES = "|".join([*FIXED.values(), *MOVABLE.values(), *HALF.values(), "Heiliger
 # Zeile, mit der kein Gericht beginnt: Gruß, Öffnungshinweis, bloßer Name des Feiertags
 NOTE_RE = re.compile(
     r"\b(?:froh\w*|fröhlich\w*|gesegnet\w*|schön\w*|besinnlich\w*)\s+(?:weihnacht\w*|ostern|osterfest|feiertag\w*|pfingst\w*|fest\w*)"
-    r"|\bwir\s+wünschen\b|\bgeschlossen\b|\bbetriebsurlaub\b|\bruhetag\b|\bguten\s+rutsch\b|\bprosit\s+neujahr\b"
+    r"|\bwir\s+wünschen\b|\bgeschlossen\b|\bbetriebsurlaub\b|\bruhetag\b|\bguten\s+rutsch\b|\bprosit\s+neujahr\b|\bhappy\s+new\s+year\b"
     r"|^\W*(?:wieder\s+)?geöffnet\b|^\W*reservier\w*\b|^\W*wir\s+haben\b.*\b(?:geöffnet|offen|urlaub)\b"
     rf"|^\W*(?:{_NAMES})\b\W*(?:$|tag\b|unsere?\b|geöffnet|ab\s+\d|von\s+\d)", re.I)
 
 
+HOURS = re.compile(r"\d{1,2}(?:[.:]\d{2})?\s*(?:uhr)?\s*(?:-|–|bis)\s*\d{1,2}(?:[.:]\d{2})?\s*(?:uhr)?", re.I)
+HOUR_WORDS = re.compile(r"\b(?:geöffnet|offen|geschlossen|uhr|von|bis|ab|und|durchgehend|warme?|küche|küchenzeiten|öffnungszeiten|restaurant|konditorei|café|cafe|bar|"
+                        r"montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|feiertag\w*|sonn|mo|di|mi|do|fr|sa|so)\b", re.I)
+
+
+def is_hours(line: str) -> bool:
+    """Reine Öffnungszeiten, z. B. „Restaurant 10.00 - 16.00 geöffnet“ oder „11 bis 14 Uhr“."""
+    rest, n = HOURS.subn(" ", line)
+    return bool(n) and not re.search(r"[A-Za-zÄÖÜäöüß]{2}", HOUR_WORDS.sub(" ", rest))
+
+
 def is_note(dish: dict) -> bool:
     lines = [l for l in dish.get("lines") or [] if re.search(r"[A-Za-zÄÖÜäöüß]{2}", l)]
-    return not lines or bool(NOTE_RE.search(lines[0]))
+    return not lines or bool(NOTE_RE.search(lines[0])) or is_hours(lines[0])
 
 
 def check_menus(rests: list[dict], day: date, closed_names: list[str] = ()) -> list[dict]:
     """Grüße/Hinweise aussortieren (jeden Tag) und Menüs an Feiertagen kennzeichnen."""
-    fest, special = holiday(day), special_day(day)
+    fest, special = holiday(day) or ("Sonntag" if day.weekday() == 6 else None), special_day(day)
     out = []
     for r in rests:
         if r.get("status") != "menu":
