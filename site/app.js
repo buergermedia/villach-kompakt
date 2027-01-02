@@ -30,6 +30,8 @@
   // „Mein Gericht“: eigene Stichwörter (nur auf diesem Gerät gespeichert); passende Gerichte werden markiert
   let alertWords = store.get("dishAlerts", []);
   const fold = (s) => (s || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  // Kurzname für Listen: besteht der Name nur aus einem Wort, gehört die erste Beilage dazu („Spaghetti in Pilzrahmsauce“)
+  const kurzName = (d) => { const [a = "", b = ""] = (d && d.lines) || []; return b && !/\s/.test(a) && /^(mit|in|im|auf) /.test(b) ? `${a} ${b.split(/,| (?=mit | dazu )| und /)[0]}` : a; };
   const dishHit = (d) => alertWords.length > 0 && alertWords.some((w) => fold((d.lines || []).join(" ")).includes(fold(w)));
   const extrasOf = (r) => (r.extras && r.extras.dishes) || [];    // Zusatzgerichte (z. B. Augustin „Tagesempfehlungen“)
   const alertHits = (r) => [...(r.dishes || []), ...extrasOf(r)].filter(dishHit);
@@ -58,7 +60,7 @@
 
   // Seitenkopf: jeder Bereich hat Symbol, Titel und Unterzeile an derselben Stelle
   const BEREICH = {
-    start: ["Heute", "Villach kompakt"], mittag: ["Mittag", "Menüs der Woche"], karte: ["Karte", "Lokale, Apotheke, Märkte und Parken"],
+    start: ["Heute", "Villach kompakt"], mittag: ["Menü", "Menüs der Woche"], karte: ["Karte", "Lokale, Apotheke, Märkte und Parken"],
     events: ["Termine", "Veranstaltungen in Villach und Umgebung"], kino: ["Kino", "Cineplexx, Stadtkino und Filmstudio"],
     sport: ["Sport", "VSV, Floorball, Plätze und Freizeit"], verkehr: ["Verkehr", "Villach und Umgebung"], news: ["News", "Schlagzeilen aus Villach"],
     gschichten: ["Drau G'schichten", "Villach in kurzen Videos"], produkte: ["Produkte von hier", "Betriebe aus Villach und Umgebung"], mehr: ["Alle Bereiche", "Villach kompakt"],
@@ -342,20 +344,20 @@
         const hits = open.flatMap((r) => alertHits(r).map((d) => ({ r, d })));
         if (hits.length) {
           add(lunchTime ? 91 : 62, tile("alert", ["mittag", "glocke"], `Dein Gericht ${label}`, "mittag",
-            liste(hits.slice(0, 6).map(({ r, d }) => zeile(d.price ? euroPreis(d.price) : "", esc((d.lines || [])[0] || ""), esc(r.name)))),
+            liste(hits.slice(0, 6).map(({ r, d }) => zeile(d.price ? euroPreis(d.price) : "", esc(kurzName(d)), esc(r.name)))),
             hits.length > 6 ? `Alle ${hits.length} Treffer` : "Zu den Menüs"));
         }
-        add(lunchTime ? 90 : hm < "10:00" && !offDay ? 70 : 15, tile("mittag", "mittag", `Mittag ${label}`, "mittag",
+        add(lunchTime ? 90 : hm < "10:00" && !offDay ? 70 : 15, tile("mittag", "mittag", `Menü ${label}`, "mittag",
           liste(open.slice(0, 8).map((r) => {
              const ds = r.dishes || [];
              const starter = (x) => /vorspeise|suppe|salat|dessert|nachspeise|nachtisch/i.test(x.label || "") ||
                /^(tages)?suppe|^(menü)?salat|^suppe oder/i.test(((x.lines || [])[0] || "").trim());
              const d = ds.find((x) => !starter(x)) || ds[0], preis = (d && d.price) || r.menu_price;
-             const line = d ? (d.lines || [])[0] : "";
+             const line = kurzName(d);
              return zeile(preis ? euroPreis(preis) : "", esc(line || ""), `${favs.includes(r.name.toLowerCase()) ? ic("stern-voll").replace('class="ic"', 'class="ic" style="display:inline;width:15px;height:15px;vertical-align:-2px"') + " " : ""}${esc(r.name)}`);
            }), "menu-mini") + staleNote(mn, 30), open.length === 1 ? "Zum Menü" : `Alle ${open.length} Menüs`));
       } else {
-        add(lunchTime ? 60 : 12, tile("mittag", "mittag", "Mittag", "mittag", `<p class="tile-sub">${offDay ? "Sonn- oder Feiertag – die meisten Lokale haben kein Mittagsmenü." : "Heute noch keine Menüs – sie werden ab ca. 9 Uhr geladen."}</p>`, "Zu den Menüs"));
+        add(lunchTime ? 60 : 12, tile("mittag", "mittag", "Menü", "mittag", `<p class="tile-sub">${offDay ? "Sonn- oder Feiertag – die meisten Lokale haben kein Mittagsmenü." : "Heute noch keine Menüs – sie werden ab ca. 9 Uhr geladen."}</p>`, "Zu den Menüs"));
       }
     }
 
@@ -617,7 +619,7 @@
     const source = src ? `<a class="src" href="${esc(r.source_url)}" target="_blank" rel="noopener" title="${esc(why)}">${esc(src)}</a>` : "";
     return `<article class="karte">
       <div class="head"><div><h3>${hl(r.name, q)}</h3>
-        <div class="where"><a href="${maps}" target="_blank" rel="noopener">${esc((r.address || r.town).replace(/, 9500 Villach$/, ""))}</a>${dist}</div></div>
+        <div class="where"><a href="${maps}" target="_blank" rel="noopener">${esc((r.address || r.town).replace(/,? 9500 Villach$/, ""))}</a>${dist}</div>${kuecheVon(r).length ? `<div class="where">${hl(kuecheVon(r).join(", "), q)}</div>` : ""}</div>
         ${r.menu_price ? `<span class="menu-price" title="Menüpreis">${euroPreis(r.menu_price)}</span>` : ""}${favBtn(r)}</div>
       <ul class="zl dishes">${dishes}</ul>${extras}
       <div class="acts foot">${footLink(r)}${r.lat ? act("karte", "Karte", "#karte", { attr: ` data-map="${esc(r.name)}"` }) : ""}${(r.links || []).filter((l) => /^https:\/\//.test(l.url)).map((l) => act("chat", /whatsapp/i.test(l.url) ? "WhatsApp" : l.label, l.url, { attr: ` title="${esc(l.label)}"` })).join("")}${source}</div>
@@ -638,6 +640,28 @@
   // ---- Jetzt geöffnet: alle Lokale aus gastro.json (OpenStreetMap + geprüfte Ergänzungen)
   const LOKAL = { restaurant: "Restaurant", cafe: "Café", imbiss: "Imbiss", bar: "Bar", eis: "Eis" };
   const LOKAL_FILTER = [["", "Alle"], ["restaurant", "Restaurants"], ["cafe", "Cafés"], ["imbiss", "Imbiss"], ["bar", "Bars"], ["eis", "Eis"]];
+  // Küche: Kategorien aus gastro.json, auch für die Lokale mit Menü; mehrere wählbar (eine davon muss passen)
+  let kuecheNach = {};
+  const kuechen = new Set();
+  const kuecheVon = (r) => r.kueche || kuecheNach[r.name] || [];
+  const kuecheOk = (r) => !kuechen.size || kuecheVon(r).some((k) => kuechen.has(k));
+  function drawKueche(lokale) {
+    const n = {};
+    lokale.forEach((r) => kuecheVon(r).forEach((k) => { n[k] = (n[k] || 0) + 1; }));
+    kuechen.forEach((k) => { n[k] = n[k] || 0; });                                          // Gewähltes bleibt sichtbar
+    const l = Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b, "de")), x = $("#kueche").scrollLeft;
+    $("#kueche").hidden = l.length < 2;
+    $("#kueche").innerHTML = l.map((k, i) => `<button type="button" class="chip${kuechen.has(k) ? " on" : i > 6 ? " mehr" : ""}" data-kueche="${esc(k)}" aria-pressed="${kuechen.has(k)}">${esc(k)} <small>${n[k]}</small></button>`).join("") + (l.length > 8 ? `<button type="button" class="chip weitere" aria-expanded="${$("#kueche").classList.contains("alle")}">${$("#kueche").classList.contains("alle") ? "Weniger" : "Mehr Küchen"}</button>` : "");      // am Computer zuerst nur die häufigsten, am Handy wischen
+    $("#kueche").scrollLeft = x;
+  }
+  $("#kueche").addEventListener("click", (e) => {
+    if (e.target.closest(".weitere")) { $("#kueche").classList.toggle("alle"); drawMenus(); $("#kueche .weitere").focus({ preventScroll: true }); return; }
+    const b = e.target.closest("[data-kueche]"); if (!b) return;
+    const k = b.dataset.kueche;
+    kuechen.has(k) ? kuechen.delete(k) : kuechen.add(k);
+    drawMenus();
+    $(`#kueche [data-kueche="${CSS.escape(k)}"]`)?.focus({ preventScroll: true });
+  });
   let gastro = null, lokalArt = "", offenGewuenscht = false;
   const uhr = (m) => m === 1440 ? "24:00" : `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
   // Zeiten eines Lokals am Tag iso: [[von, bis], …] in Minuten ab Mitternacht; undefined = nicht bekannt
@@ -655,7 +679,7 @@
     }
     return { art: "zu", text: "" };
   }
-  const lokaleSuche = (x, ql) => !ql || [x.name, x.address, LOKAL[x.art]].join(" ").toLowerCase().includes(ql);
+  const lokaleSuche = (x, ql) => !ql || [x.name, x.address, LOKAL[x.art], ...kuecheVon(x)].join(" ").toLowerCase().includes(ql);
   function lokalZeile(x, st, q) {
     const dist = here && x.lat ? km(here, [x.lat, x.lon]) : null;
     const sub = [LOKAL[x.art], x.address, dist !== null ? (dist < 1 ? `${Math.round(dist * 100) * 10} m` : `${dist.toFixed(1).replace(".", ",")} km`) : ""].filter(Boolean);
@@ -663,7 +687,7 @@
     const tags = [hatMenu && "Mittagsmenü", st.art === "offen" && st.rest <= 30 && `schließt in ${st.rest} Min.`, st.art === "offen" && x.feiertag_offen && isHoliday(TODAY) && "Feiertag: bitte nachfragen"].filter(Boolean);
     const woche = x.zeiten ? [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(TODAY, i)).map((iso) => [iso, zeitenAm(x, iso)]).filter(([, t]) => t) : [];
     return `<li class="z${st.art === "unbekannt" ? " ohne" : ""}">${st.art === "unbekannt" ? "" : `<div class="z-l${st.art === "offen" ? " win" : ""}">${esc(st.text)}</div>`}<details class="z-b lokal" data-lokal="${esc(keyOf(x))}">
-      <summary><h3 class="z-t">${favs.has(keyOf(x)) ? ic("stern-voll") : ""}${hl(x.name, q)}</h3><div class="z-s">${hl(sub.join(", "), q)}</div>${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}${x.hinweis ? `<div class="z-s">${esc(x.hinweis)}</div>` : ""}</summary>
+      <summary><h3 class="z-t">${favs.has(keyOf(x)) ? ic("stern-voll") : ""}${hl(x.name, q)}</h3><div class="z-s">${hl(sub.join(", "), q)}</div>${kuecheVon(x).length && !(x.art === "cafe" || x.art === "eis") || kuecheVon(x).length > 1 ? `<div class="z-s">${hl(kuecheVon(x).join(", "), q)}</div>` : ""}${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}${x.hinweis ? `<div class="z-s">${esc(x.hinweis)}</div>` : ""}</summary>
       ${woche.length ? `<table class="zeiten"><tbody>${woche.map(([iso, t]) => `<tr${iso === TODAY ? ' class="heute"' : ""}><th scope="row">${iso === TODAY ? "Heute" : fmtDate(iso, { weekday: "long" })}</th><td>${t.length ? t.map(([a, b]) => b - a >= 1440 ? "rund um die Uhr" : `${uhr(a)}–${uhr(b)}`).join(", ") : "geschlossen"}${isHoliday(iso) ? " (Feiertag)" : ""}</td></tr>`).join("")}</tbody></table>` : ""}
       <div class="acts">${hatMenu ? `<button type="button" class="act haupt" data-menue="${esc(x.menu)}">${ic("mittag")}Mittagsmenü</button>` : ""}${x.phone ? act("anruf", "Anrufen", telNr(x.phone), { attr: ` title="${esc(x.phone)}"` }) : ""}${x.website ? act("web", "Website", x.website, { attr: ` title="${esc(hostOf(x.website))}"` }) : ""}${x.lat ? act("karte", "Karte", "#karte", { attr: ` data-map="${esc(x.name)}"` }) : ""}<button type="button" class="act" data-fav="${esc(keyOf(x))}" aria-pressed="${favs.has(keyOf(x))}">${ic(favs.has(keyOf(x)) ? "stern-voll" : "stern")}Favorit</button></div>
       ${x.geprueft ? `<p class="tile-sub small">Zeiten zuletzt geprüft: ${fmtDate(x.geprueft, { day: "numeric", month: "numeric", year: "numeric" })}</p>` : ""}</details></li>`;
@@ -673,7 +697,8 @@
     const q = $("#q").value.trim(), ql = q.toLowerCase(), auf = new Set($$("#gastro details.lokal[open]").map((d) => d.dataset.lokal));
     const zu = new Set($$("#gastro details.gruppe").filter((d) => d.open).map((d) => d.dataset.gruppe));
     const all = gastro.lokale.map((x) => ({ x, st: lokalStatus(x) }));
-    const list = all.filter(({ x }) => (!lokalArt || x.art === lokalArt) && lokaleSuche(x, ql) && (!filters.has("fav") || favs.has(keyOf(x))));
+    drawKueche(gastro.lokale.filter((x) => !lokalArt || x.art === lokalArt));
+    const list = all.filter(({ x }) => kuecheOk(x) && (!lokalArt || x.art === lokalArt) && lokaleSuche(x, ql) && (!filters.has("fav") || favs.has(keyOf(x))));
     const weit = ({ x }) => x.lat ? km(here, [x.lat, x.lon]) : 99;
     list.sort((a, b) => (favs.has(keyOf(b.x)) - favs.has(keyOf(a.x))) || (here ? weit(a) - weit(b) : 0));      // sonst alphabetisch wie in der Datei
     const g = (art) => list.filter((e) => e.st.art === art), n = all.filter((e) => e.st.art === "offen").length, jetzt = g("offen");
@@ -710,7 +735,9 @@
     const list = dayRestaurants();
     let open = list.filter((r) => r.status === "menu");
     const closed = list.filter((r) => r.status !== "menu");
-    if (ql) open = open.filter((r) => (r.name + " " + [...r.dishes, ...extrasOf(r)].map((d) => d.lines.join(" ")).join(" ")).toLowerCase().includes(ql));
+    drawKueche(list);
+    if (kuechen.size) open = open.filter(kuecheOk);
+    if (ql) open = open.filter((r) => (r.name + " " + kuecheVon(r).join(" ") + " " + [...r.dishes, ...extrasOf(r)].map((d) => d.lines.join(" ")).join(" ")).toLowerCase().includes(ql));
     if (filters.has("fav")) open = open.filter((r) => favs.has(keyOf(r)));
     if (filters.has("veg")) open = open.filter((r) => vegMains(r).length);
     if (filters.has("alert")) open = open.filter((r) => alertHits(r).length);
@@ -724,14 +751,14 @@
       return a.name.localeCompare(b.name, "de");
     });
     $("#menus").innerHTML = open.length ? open.map((r) => menuCard(r, q)).join("")
-      : `<p class="empty">${filters.size || priceMax || q ? "Nichts gefunden – Filter lockern?" : menuDay === TODAY ? "Für heute sind noch keine Menüs da." : `Für ${dayName(menuDay)} sind noch keine Menüs veröffentlicht.`}</p>`;
+      : `<p class="empty">${filters.size || kuechen.size || priceMax || q ? "Nichts gefunden – Filter lockern?" : menuDay === TODAY ? "Für heute sind noch keine Menüs da." : `Für ${dayName(menuDay)} sind noch keine Menüs veröffentlicht.`}</p>`;
     // Alle übrigen Lokale: geschlossen, ohne Menü, noch nicht veröffentlicht oder Website nicht erreichbar
     const total = list.length - closed.length;
     const menuOnly = filters.has("veg") || filters.has("alert") || priceMax;      // diese Filter betreffen nur Gerichte
-    const off = menuOnly ? [] : closed.filter((r) => (!ql || r.name.toLowerCase().includes(ql)) && (!filters.has("fav") || favs.has(keyOf(r))))
+    const off = menuOnly ? [] : closed.filter((r) => kuecheOk(r) && (!ql || r.name.toLowerCase().includes(ql)) && (!filters.has("fav") || favs.has(keyOf(r))))
       .sort((a, b) => a.name.localeCompare(b.name, "de"));
     const offText = (n) => `${n} ${n === 1 ? "Lokal" : "Lokale"} ohne Mittagsmenü`;
-    const show = offOpen || !!ql || filters.has("fav");      // wer sucht, soll auch geschlossene Lokale finden
+    const show = offOpen || !!ql || kuechen.size > 0 || filters.has("fav");      // wer sucht, soll auch geschlossene Lokale finden
     setSub("mittag", `${total} ${total === 1 ? "Menü" : "Menüs"} für ${dayName(menuDay)}`);
     $("#menu-count").innerHTML = `${closed.length ? `<b>${offText(closed.length)}</b>` : ""}${off.length ? ` <button type="button" class="linkbtn" id="off-toggle" aria-controls="closed-wrap" aria-expanded="${show}">${show ? "ausblenden" : "anzeigen"}</button>` : ""}`;
     $("#closed-wrap").hidden = !off.length;
@@ -744,7 +771,7 @@
     const text = menuDay === TODAY && /am selben Tag/.test(r.label || "") ? "Noch kein Menü veröffentlicht" : r.label || "Kein Mittagsmenü", info = r.label ? r.info : ((r.dishes || [])[0] || { lines: [] }).lines.join(" · ");
     const zu = /geschlossen|ruhetag|urlaub/i.test(text), web = r.website || r.source_url;
     return `<article class="karte off">
-      <div class="head"><h3>${hl(r.name, q)}</h3>${favBtn(r)}</div>
+      <div class="head"><div><h3>${hl(r.name, q)}</h3>${kuecheVon(r).length ? `<div class="where">${hl(kuecheVon(r).join(", "), q)}</div>` : ""}</div>${favBtn(r)}</div>
       <span class="tag offtag${zu ? " zu" : ""}">${menuDay === TODAY && !/nicht erreichbar/.test(text) ? "Heute: " : ""}${esc(text)}</span>
       ${info ? `<p class="off-info">${esc(info)}</p>` : ""}
       ${web ? `<div class="acts">${footLink(r)}</div>` : ""}
@@ -792,6 +819,7 @@
 
   async function renderMittag() {
     [menus, gastro] = await Promise.all([load("menus"), load("gastro")]);
+    kuecheNach = Object.fromEntries(((gastro && gastro.lokale) || []).filter((x) => x.menu && x.kueche).map((x) => [x.menu, x.kueche]));
     if (gastro && !(gastro.lokale || []).some((x) => zeitenAm(x, TODAY))) gastro = null;      // veraltet: lieber nicht anzeigen
     if (!menus) { $("#menus").innerHTML = `<p class="empty">Menüs konnten nicht geladen werden.</p>`; return; }
     // Alle bekannten Tage sammeln (heute + Vorschau), nur ab heute
@@ -1370,8 +1398,8 @@
         const fv = store.get("favs", []);
         day.restaurants.filter((r) => r.status === "menu" && r.lat).forEach((r) => {
           const preis = r.dishes.some((d) => d.price);
-          out.push({ art: "mittag", name: r.name, lat: r.lat, lon: r.lon, fav: fv.includes(r.name.toLowerCase()), sub: `Mittag ${esc(lunchDay)}${r.menu_price ? `, Menü ${euroPreis(r.menu_price)}` : ""}`,
-            html: liste(r.dishes.slice(0, 3).map((d) => zeile(preis ? (d.price ? euroPreis(d.price) : "") : null, esc((d.lines || [])[0] || "")))),
+          out.push({ art: "mittag", name: r.name, lat: r.lat, lon: r.lon, fav: fv.includes(r.name.toLowerCase()), sub: `Menü ${esc(lunchDay)}${r.menu_price ? `, ${euroPreis(r.menu_price)}` : ""}`,
+            html: liste(r.dishes.slice(0, 3).map((d) => zeile(preis ? (d.price ? euroPreis(d.price) : "") : null, esc(kurzName(d))))),
             acts: act("mittag", "Alle Gerichte", "#mittag", { attr: ` data-q="${esc(r.name)}"` }) + (r.website ? act("web", "Website", r.website) : "") });
         });
       }
@@ -1520,7 +1548,7 @@
     if (e.target.closest(".zu")) return waehleOrt(null);
     const o = e.target.closest("[data-ort]");
     if (o) { waehleOrt(orteAlle[+o.dataset.ort]); if (!o.closest("#map-card")) $("#map-wrap").scrollIntoView({ block: "nearest" }); return; }
-    const a = e.target.closest("[data-q]");             // „Alle Gerichte“: zum Bereich Mittag, nach dem Lokal gesucht
+    const a = e.target.closest("[data-q]");             // „Alle Gerichte“: zum Bereich Menü, nach dem Lokal gesucht
     if (a) { $("#q").value = a.dataset.q; menus && setOffen(false); }
   });
 

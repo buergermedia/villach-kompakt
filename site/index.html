@@ -26,7 +26,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   <a class="marke" href="#start">Villach kompakt</a>
   <nav class="tabs" aria-label="Bereiche">
     <a href="#start" data-tab="start"><span class="sq a-start"><svg class="ic" aria-hidden="true"><use href="icons.svg#start"/></svg></span><span>Heute</span></a>
-    <a href="#mittag" data-tab="mittag"><span class="sq a-mittag"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span><span>Mittag</span></a>
+    <a href="#mittag" data-tab="mittag"><span class="sq a-mittag"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span><span>Menü</span></a>
     <a href="#karte" data-tab="karte"><span class="sq a-karte"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span><span>Karte</span></a>
     <a href="#events" data-tab="events"><span class="sq a-events"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span><span>Termine</span></a>
     <a href="#kino" data-tab="kino"><span class="sq a-kino"><svg class="ic" aria-hidden="true"><use href="icons.svg#kino"/></svg></span><span>Kino</span></a>
@@ -67,8 +67,9 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
         <button class="chip" id="near">In der Nähe</button>
       </div>
     </div>
+    <div class="nur-offen"><div class="chips scroll" id="gastro-art" role="group" aria-label="Art des Lokals"></div></div>
+    <div class="chips scroll" id="kueche" role="group" aria-label="Küche, mehrere wählbar" hidden></div>
     <div class="nur-offen">
-      <div class="chips scroll" id="gastro-art" role="group" aria-label="Art des Lokals"></div>
       <div id="gastro" class="stapel"></div>
       <p class="meta" id="gastro-meta"></p>
     </div>
@@ -93,7 +94,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   <!-- KARTE -->
   <section id="view-karte" class="view" hidden>
     <div class="band"><div class="chips scroll" id="map-layers" role="group" aria-label="Was die Karte zeigt">
-      <button class="chip on" data-layer="mittag" aria-pressed="true">Mittag</button>
+      <button class="chip on" data-layer="mittag" aria-pressed="true">Menü</button>
       <button class="chip" data-layer="lokale" aria-pressed="false">Alle Lokale</button>
       <button class="chip on" data-layer="apotheke" aria-pressed="true">Apotheke</button>
       <button class="chip on" data-layer="markt" aria-pressed="true">Märkte</button>
@@ -239,7 +240,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   <!-- ALLE BEREICHE (Menüpunkt „Mehr“ am Handy) -->
   <section id="view-mehr" class="view" hidden>
     <div class="bereiche">
-      <a href="#mittag"><span class="sq a-mittag"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span><b>Mittag</b><small>Menüs der Woche</small></a>
+      <a href="#mittag"><span class="sq a-mittag"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span><b>Menü</b><small>Menüs der Woche</small></a>
       <a href="#karte"><span class="sq a-karte"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span><b>Karte</b><small>Lokale, Märkte, Parken</small></a>
       <a href="#events"><span class="sq a-events"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span><b>Termine</b><small>Veranstaltungen</small></a>
       <a href="#kino"><span class="sq a-kino"><svg class="ic" aria-hidden="true"><use href="icons.svg#kino"/></svg></span><b>Kino</b><small>Drei Kinos</small></a>
@@ -266,7 +267,7 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
 
 <nav class="leiste" aria-label="Hauptbereiche">
   <a href="#start" data-tab="start"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#start"/></svg></span>Heute</a>
-  <a href="#mittag" data-tab="mittag"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span>Mittag</a>
+  <a href="#mittag" data-tab="mittag"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span>Menü</a>
   <a href="#karte" data-tab="karte"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span>Karte</a>
   <a href="#events" data-tab="events"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span>Termine</a>
   <a href="#mehr" data-tab="mehr"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#mehr"/></svg></span>Mehr</a>

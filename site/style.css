@@ -187,7 +187,7 @@ mark { background: var(--gelb); color: var(--schwarz); border-radius: 3px; }
 
 /* Jetzt geöffnet: alle Lokale */
 .nur-offen, .modus-offen .nur-menue { display: none; } .modus-offen .nur-offen { display: block; }
-#gastro-art { margin-bottom: 12px; } #gastro .z:not(.ohne) { grid-template-columns: 76px minmax(0, 1fr); } #gastro .z-l { white-space: nowrap; }
+#gastro-art, #kueche { margin-bottom: 12px; } #kueche .weitere { display: none; } #kueche .chip small { font-weight: 400; } #gastro .z:not(.ohne) { grid-template-columns: 76px minmax(0, 1fr); } #gastro .z-l { white-space: nowrap; }
 .lokal > summary { list-style: none; cursor: pointer; position: relative; padding-right: 28px; } .lokal > summary::-webkit-details-marker { display: none; }
 .lokal > summary::after { content: ""; position: absolute; right: 6px; top: 7px; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } .lokal[open] > summary::after { transform: rotate(-135deg); top: 11px; }
 .gruppe > summary { font-size: 20px; line-height: 1.25; font-weight: 700; cursor: pointer; padding: 4px 0; } .gruppe > summary span { color: var(--muted); font-weight: 400; font-size: 16px; }
@@ -265,6 +265,7 @@ footer { max-width: 1264px; margin-top: 12px; padding: 16px 16px 24px; color: va
 .leiste a.active { color: var(--ink); font-weight: 700; } .leiste a.active .pille { background: var(--gelb); color: var(--schwarz); }
 
 @media (min-width: 700px) {
+  #kueche { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } #kueche .weitere { display: inline-flex; } #kueche:not(.alle) .mehr { display: none; }
   .toolbar { grid-template-columns: minmax(250px, 1fr) auto; align-items: start; } .quick-grid { grid-template-columns: repeat(3, 1fr); }
   .karten { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); } .karten.breit { display: block; columns: 2; column-gap: 12px; } .karten.breit > * { break-inside: avoid; margin-bottom: 12px; }
   .zl.zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; } .zl.zwei .z:nth-child(2) { border-top: 0; }
