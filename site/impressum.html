@@ -2,34 +2,66 @@
 <html lang="de-AT" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <title>Impressum & Datenschutz – Villach kompakt</title>
 <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<meta name="theme-color" content="#ffd400">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <p><a href="./">← zurück</a></p>
-  <h1>Impressum</h1>
+<div class="seite">
+  <a class="marke" href="./#start">Villach kompakt</a>
+  <nav class="tabs" aria-label="Bereiche">
+    <a href="./#start" data-tab="start"><span class="sq a-start"><svg class="ic" aria-hidden="true"><use href="icons.svg#start"/></svg></span><span>Heute</span></a>
+    <a href="./#mittag" data-tab="mittag"><span class="sq a-mittag"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span><span>Mittag</span></a>
+    <a href="./#karte" data-tab="karte"><span class="sq a-karte"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span><span>Karte</span></a>
+    <a href="./#events" data-tab="events"><span class="sq a-events"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span><span>Termine</span></a>
+    <a href="./#kino" data-tab="kino"><span class="sq a-kino"><svg class="ic" aria-hidden="true"><use href="icons.svg#kino"/></svg></span><span>Kino</span></a>
+    <a href="./#sport" data-tab="sport"><span class="sq a-sport"><svg class="ic" aria-hidden="true"><use href="icons.svg#sport"/></svg></span><span>Sport</span></a>
+    <a href="./#verkehr" data-tab="verkehr"><span class="sq a-verkehr"><svg class="ic" aria-hidden="true"><use href="icons.svg#verkehr"/></svg></span><span>Verkehr</span></a>
+    <a href="./#news" data-tab="news"><span class="sq a-news"><svg class="ic" aria-hidden="true"><use href="icons.svg#news"/></svg></span><span>News</span></a>
+    <a href="./#gschichten" data-tab="gschichten"><span class="sq a-gschichten"><svg class="ic" aria-hidden="true"><use href="icons.svg#gschichten"/></svg></span><span>Drau G'schichten</span></a>
+    <a href="./#produkte" data-tab="produkte"><span class="sq a-produkte"><svg class="ic" aria-hidden="true"><use href="icons.svg#produkte"/></svg></span><span>Produkte von hier</span></a>
+    <a href="impressum.html" class="active" aria-current="page"><span class="sq a-impressum"><svg class="ic" aria-hidden="true"><use href="icons.svg#impressum"/></svg></span><span>Impressum</span></a>
+  </nav>
+</div>
+
+<header class="kopf">
+  <div class="kopf-zeile">
+    <span class="sq gross a-impressum" id="ph-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#impressum"/></svg></span>
+    <div class="kopf-text"><h1 id="ph-title">Impressum</h1><p class="kopf-sub" id="ph-sub">Wer diese Seite macht und woher die Daten kommen</p></div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Farbschema wechseln"><svg class="ic" aria-hidden="true"><use href="icons.svg#auto"/></svg></button>
+  </div>
+</header>
+
+<main class="text">
+  <div class="band"><nav class="chips" aria-label="Abschnitte">
+    <a class="chip on" href="#kontakt">Kontakt</a><a class="chip" href="#daten">Quellen</a><a class="chip" href="#datenschutz">Datenschutz</a>
+  </nav></div>
+  <section class="karte" id="kontakt"><h2>Kontakt</h2>
   <!-- Offenlegung nach § 25 MedienG -->
   <p><strong>Medieninhaber und Herausgeber:</strong><br>
   <span id="mi"><noscript>Bitte JavaScript aktivieren, um Name und Kontakt zu sehen.</noscript></span><br>
   E-Mail: <a id="mk"></a></p>
   <p><strong>Blattlinie:</strong> Informationen zu Mittagsmenüs, Veranstaltungen, Verkehr und Geschichte der Stadt Villach.</p>
 
-  <h2>Hinweis zu den Inhalten</h2>
+  </section>
+  <section class="karte"><h2>Hinweis zu den Inhalten</h2>
   <p>Mittagsmenüs, Termine, Verkehrsmeldungen und Schlagzeilen werden automatisch von den jeweils verlinkten Quellen übernommen. Alle Angaben ohne Gewähr; maßgeblich sind die Angaben der Lokale
   und Veranstalter. Für Inhalte verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
 
-  <h2>Datenquellen</h2>
+  </section>
+  <section class="karte" id="daten"><h2>Datenquellen</h2>
   <p>Diese Seite verwendet Daten folgender Anbieter. Frei lizenzierte Daten werden gemäß Lizenz genannt; alle übrigen
   Inhalte sind mit der jeweiligen Quelle verlinkt. Anbieter, die eine Übernahme nicht wünschen, erreichen mich unter der
   oben genannten Adresse – die Quelle wird dann umgehend entfernt.</p>
-  <div class="scroll"><table class="tbl quellen" id="quellen"><thead><tr><th class="l">Anbieter</th><th class="l">Verwendung</th><th class="l">Lizenz / Quellenangabe</th></tr></thead><tbody></tbody></table></div>
+  <ul class="zl quellen" id="quellen"></ul>
   <p class="meta" id="quellen-stand"></p>
 
-  <h2>Datenschutz</h2>
+  </section>
+  <section class="karte" id="datenschutz"><h2>Datenschutz</h2>
   <p>Diese Seite setzt keine Cookies. Für eine anonyme Besucherstatistik (welche Bereiche wie oft aufgerufen werden)
   wird <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> verwendet: Gezählt werden
   nur zusammengefasst je Stunde bzw. Tag: aufgerufener Bereich, Herkunftsseite, Browser, Betriebssystem, Sprache,
@@ -38,7 +70,17 @@
   Die Standortfunktion („In der Nähe“) nutzt deinen Standort ausschließlich im Browser, um Entfernungen zu berechnen –
   er wird nicht übertragen. Die Seite wird über GitHub Pages (GitHub Inc.) ausgeliefert; dabei verarbeitet GitHub
   technisch notwendige Verbindungsdaten (z. B. IP-Adresse).</p>
+  </section>
 </main>
+
+<nav class="leiste" aria-label="Hauptbereiche">
+  <a href="./#start" data-tab="start"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#start"/></svg></span>Heute</a>
+  <a href="./#mittag" data-tab="mittag"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span>Mittag</a>
+  <a href="./#karte" data-tab="karte"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span>Karte</a>
+  <a href="./#events" data-tab="events"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span>Termine</a>
+  <a href="./#mehr" data-tab="mehr" class=active><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#mehr"/></svg></span>Mehr</a>
+</nav>
+<script src="thema.js"></script>
 <script>
 /* Name und E-Mail stehen zum Schutz vor Adress-Sammlern nicht lesbar im Quelltext */
 {
@@ -51,8 +93,8 @@
   try {
     const q = await (await fetch("data/quellen.json", { cache: "no-cache" })).json();
     const rows = q.quellen.filter((x) => ["lizenz", "ungeregelt", "konflikt"].includes(x.status));
-    document.querySelector("#quellen tbody").innerHTML = rows.map((x) => `<tr><td class="l">${esc(x.anbieter)}</td><td class="l">${esc(x.verwendung || "")}</td>
-      <td class="l">${x.status === "lizenz" ? esc(x.lizenz) + " · " + esc(x.quellenangabe) : "Quelle verlinkt"}</td></tr>`).join("");
+    document.querySelector("#quellen").innerHTML = rows.map((x) => `<li class="z ohne"><div class="z-b"><h3 class="z-t">${esc(x.anbieter)}</h3><div class="z-s">${esc(x.verwendung || "")}</div>
+      <div class="z-s">${x.status === "lizenz" ? esc(x.lizenz) + ". " + esc(x.quellenangabe) : "Quelle verlinkt"}</div></div></li>`).join("");
     document.querySelector("#quellen-stand").textContent = `Stand des Quellen-Verzeichnisses: ${new Date(q.stand + "T12:00:00").toLocaleDateString("de-AT")}`;
   } catch (e) { document.querySelector("#quellen").outerHTML = "<p>Quellenliste konnte nicht geladen werden.</p>"; }
 })();

@@ -1,8 +1,8 @@
 /* Villach kompakt – Offline-Speicher.
    Immer zuerst aus dem Netz laden (damit Menüs & News aktuell sind); nur ohne Verbindung
    wird der zuletzt geladene Stand aus dem Zwischenspeicher gezeigt. */
-const CACHE = "vik-v1";
-const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png"];
+const CACHE = "vik-v2";
+const SHELL = ["./", "index.html", "style.css", "app.js", "thema.js", "icons.svg", "fonts/atkinson-next.woff2", "fonts/atkinson-next-ext.woff2", "impressum.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

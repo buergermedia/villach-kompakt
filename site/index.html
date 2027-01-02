@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Villach kompakt</title>
-<meta name="claude:search" content="A mobile-first local portal for Villach showing today's restaurant lunch menus with search, favourites and price filter, plus events, traffic notices, news headlines and a stories section. Dark design with a gold accent and tabbed navigation, like a city info app or lunch-menu aggregator.">
+<meta name="claude:search" content="A mobile-first local portal for Villach showing today's restaurant lunch menus with search, favourites and price filter, plus events, traffic notices, news headlines and a stories section. Yellow header, white cards and one coloured symbol per area, in light and dark.">
 
 <meta name="description" content="Mittagsmenüs, Veranstaltungen, Verkehr und Nachrichten aus Villach – plus Drau G'schichten.">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffd400">
 <script>/* Farbschema vor dem ersten Zeichnen setzen (kein Aufblitzen) */
 try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
@@ -19,199 +18,232 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
 <meta name="application-name" content="VI kompakt">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="brandrow">
-  <a class="brand" href="#start" aria-label="Zur Startseite">
-    <span class="logo" aria-hidden="true">VI</span>
-    <div>
-      <div class="name">Villach kompakt</div>
-      <div class="sub" id="today">Villach heute</div>
-    </div>
-  </a>
-  <button class="theme-btn" id="theme-btn" type="button" aria-label="Farbschema wechseln"><span class="ti"></span><span class="tl">Auto</span></button>
-  </div>
+<div class="seite">
+  <a class="marke" href="#start">Villach kompakt</a>
   <nav class="tabs" aria-label="Bereiche">
-    <a href="#start" data-tab="start">Start</a>
-    <a href="#mittag" data-tab="mittag">Mittag</a>
-    <a href="#karte" data-tab="karte">Karte</a>
-    <a href="#events" data-tab="events">Events</a>
-    <a href="#kino" data-tab="kino">Kino</a>
-    <a href="#sport" data-tab="sport">Sport</a>
-    <a href="#verkehr" data-tab="verkehr">Verkehr</a>
-    <a href="#news" data-tab="news">News</a>
-    <a href="#gschichten" data-tab="gschichten">Drau G'schichten</a>
+    <a href="#start" data-tab="start"><span class="sq a-start"><svg class="ic" aria-hidden="true"><use href="icons.svg#start"/></svg></span><span>Heute</span></a>
+    <a href="#mittag" data-tab="mittag"><span class="sq a-mittag"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span><span>Mittag</span></a>
+    <a href="#karte" data-tab="karte"><span class="sq a-karte"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span><span>Karte</span></a>
+    <a href="#events" data-tab="events"><span class="sq a-events"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span><span>Termine</span></a>
+    <a href="#kino" data-tab="kino"><span class="sq a-kino"><svg class="ic" aria-hidden="true"><use href="icons.svg#kino"/></svg></span><span>Kino</span></a>
+    <a href="#sport" data-tab="sport"><span class="sq a-sport"><svg class="ic" aria-hidden="true"><use href="icons.svg#sport"/></svg></span><span>Sport</span></a>
+    <a href="#verkehr" data-tab="verkehr"><span class="sq a-verkehr"><svg class="ic" aria-hidden="true"><use href="icons.svg#verkehr"/></svg></span><span>Verkehr</span></a>
+    <a href="#news" data-tab="news"><span class="sq a-news"><svg class="ic" aria-hidden="true"><use href="icons.svg#news"/></svg></span><span>News</span></a>
+    <a href="#gschichten" data-tab="gschichten"><span class="sq a-gschichten"><svg class="ic" aria-hidden="true"><use href="icons.svg#gschichten"/></svg></span><span>Drau G'schichten</span></a>
+    <a href="#produkte" data-tab="produkte"><span class="sq a-produkte"><svg class="ic" aria-hidden="true"><use href="icons.svg#produkte"/></svg></span><span>Produkte von hier</span></a>
+    <a href="impressum.html"><span class="sq a-impressum"><svg class="ic" aria-hidden="true"><use href="icons.svg#impressum"/></svg></span><span>Impressum</span></a>
   </nav>
+</div>
+
+<header class="kopf">
+  <div class="kopf-zeile">
+    <span class="sq gross a-start" id="ph-ic"><svg class="ic" aria-hidden="true"><use href="icons.svg#start"/></svg></span>
+    <div class="kopf-text"><h1 id="ph-title">Heute</h1><p class="kopf-sub" id="ph-sub">Villach heute</p></div>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Farbschema wechseln"><svg class="ic" aria-hidden="true"><use href="icons.svg#auto"/></svg></button>
+  </div>
 </header>
 
 <main>
-  <!-- MITTAG -->
   <!-- START -->
   <section id="view-start" class="view" hidden>
-    <div class="hello" id="hello"></div>
+    <div class="band" id="hello"></div>
     <div class="dash" id="dash"></div>
   </section>
 
+  <!-- MITTAG -->
   <section id="view-mittag" class="view" hidden>
-    <div class="chips scroll day-chips" id="menu-days" role="tablist" aria-label="Tag wählen"></div>
+    <div class="band"><div class="chips scroll day-chips" id="menu-days" role="tablist" aria-label="Tag wählen"></div></div>
     <div class="toolbar">
       <input id="q" type="search" placeholder="Lokal oder Gericht suchen …" autocomplete="off">
       <div class="chips">
-        <button class="chip" data-filter="fav">★ Favoriten</button>
-        <button class="chip" data-filter="veg" title="Automatisch erkannt – im Zweifel im Lokal nachfragen">🌱 Vegetarisch</button>
-        <button class="chip" data-filter="alert">🔔 Mein Gericht</button>
-        <button class="chip" id="price" title="Tippen wechselt die Preisgrenze">💶 Preis</button>
-        <button class="chip" id="near">📍 In der Nähe</button>
+        <button class="chip" data-filter="fav">Favoriten</button>
+        <button class="chip" data-filter="veg" title="Automatisch erkannt – im Zweifel im Lokal nachfragen">Vegetarisch</button>
+        <button class="chip" data-filter="alert">Mein Gericht</button>
+        <button class="chip" id="price" title="Tippen wechselt die Preisgrenze">Preis</button>
+        <button class="chip" id="near">In der Nähe</button>
       </div>
     </div>
-    <div id="alert-bar" class="alert-bar" hidden>🔔 Mein Gericht: <b id="alert-words"></b> <button type="button" class="linkbtn" id="alert-edit">ändern</button></div>
+    <div id="alert-bar" class="alert-bar" hidden>Mein Gericht: <b id="alert-words"></b> <button type="button" class="linkbtn" id="alert-edit">ändern</button></div>
     <form id="alert-form" class="alert-form" hidden>
-      <label for="alert-input">🔔 Mein Gericht – Stichwörter, mit Beistrich getrennt</label>
+      <label for="alert-input">Mein Gericht – Stichwörter, mit Beistrich getrennt</label>
       <div><input id="alert-input" type="text" placeholder="z. B. Schnitzel, Kasnudeln, Gulasch" autocomplete="off"><button class="chip on" type="submit">Speichern</button></div>
       <small>Passende Gerichte werden markiert, nach oben gereiht und auf der Startseite angezeigt. Gespeichert nur auf diesem Gerät.</small>
     </form>
     <div id="menu-note" class="note" hidden></div>
     <p id="menu-count" class="menu-count" role="status"></p>
-    <div id="menus" class="grid"></div>
+    <div id="menus" class="karten"></div>
     <details id="closed-wrap" class="off-wrap" hidden>
       <summary id="closed-label">Ohne Mittagsmenü</summary>
-      <div id="closed" class="grid off-grid"></div>
+      <div id="closed" class="karten off-grid"></div>
     </details>
     <p class="meta" id="menu-meta"></p>
   </section>
 
   <!-- KARTE -->
   <section id="view-karte" class="view" hidden>
-    <div class="chips scroll map-chips" id="map-layers">
-      <button class="chip on" data-layer="mittag">🍽 Mittag</button>
-      <button class="chip on" data-layer="apotheke">💊 Apotheke</button>
-      <button class="chip on" data-layer="markt">🥕 Märkte</button>
-      <button class="chip on" data-layer="parken">🅿️ Parkhäuser</button>
-      <button class="chip" data-layer="sport">🎾 Sport</button>
-      <button class="chip" data-layer="produkte">🧺 Produkte von hier</button>
-      <button class="chip" id="map-me">📍 Mein Standort</button>
+    <div class="band"><div class="chips scroll" id="map-layers" role="group" aria-label="Was die Karte zeigt">
+      <button class="chip on" data-layer="mittag" aria-pressed="true">Mittag</button>
+      <button class="chip on" data-layer="apotheke" aria-pressed="true">Apotheke</button>
+      <button class="chip on" data-layer="markt" aria-pressed="true">Märkte</button>
+      <button class="chip on" data-layer="parken" aria-pressed="true">Parken</button>
+      <button class="chip" data-layer="sport" aria-pressed="false">Sport</button>
+      <button class="chip" data-layer="produkte" aria-pressed="false">Produkte</button>
+    </div></div>
+    <div class="kartenplatz">
+      <div id="map-wrap">
+        <div id="map" role="application" aria-label="Karte von Villach"></div>
+        <div id="map-card" class="map-card" role="status" hidden></div>
+      </div>
+      <section class="karte map-liste"><h2>In der Nähe</h2><ul class="zl" id="map-list"></ul></section>
     </div>
-    <div id="map" role="application" aria-label="Karte von Villach"></div>
     <p class="meta" id="map-meta"></p>
   </section>
 
   <!-- EVENTS -->
   <section id="view-events" class="view" hidden>
+    <div class="band"><div class="chips scroll" id="ev-when" role="group" aria-label="Zeitraum">
+      <button class="chip on" data-when="alle">Alle</button>
+      <button class="chip" data-when="heute">Heute</button>
+      <button class="chip" data-when="morgen">Morgen</button>
+      <button class="chip" data-when="laufend">Laufend</button>
+    </div></div>
+    <div class="stapel">
     <div id="ongoing"></div>
-    <div id="events"></div>
+    <div id="ev-liste"></div>
+    </div>
     <p class="meta">Quellen: <a href="https://villach.at/stadt-erleben/veranstaltungen" target="_blank" rel="noopener">Stadt Villach</a>, <a href="https://www.visitvillach.at/de/events-in-der-region-villach.html" target="_blank" rel="noopener">Region Villach</a>, <a href="https://www.ecvsv.at/spielplan/" target="_blank" rel="noopener">EC VSV</a>, <a href="https://villach.at/eistermine" target="_blank" rel="noopener">Stadthalle</a> · <span id="events-meta"></span></p>
   </section>
 
   <!-- SPORT -->
   <section id="view-sport" class="view" hidden>
-    <nav class="chips scroll jumpnav" aria-label="Bereiche im Reiter Sport">
-      <a class="chip" href="#sport" data-jump="sport-pin">🏒 VSV &amp; Tabelle</a>
-      <a class="chip" href="#sport" data-jump="floorball-wrap" id="floorball-jump" hidden>🏑 Floorball</a>
-      <a class="chip" href="#sport" data-jump="courts-h">🎾 Platz buchen</a>
-      <a class="chip" href="#sport" data-jump="freizeit-h">🏃 Sport &amp; Freizeit</a>
-    </nav>
-    <div id="sport-pin"></div>
+    <div class="band"><nav class="chips scroll jumpnav" aria-label="Abschnitte im Bereich Sport">
+      <a class="chip" href="#sport" data-jump="sport-pin">VSV</a>
+      <a class="chip" href="#sport" data-jump="floorball-wrap" id="floorball-jump" hidden>Floorball</a>
+      <a class="chip" href="#sport" data-jump="courts-h">Platz buchen</a>
+      <a class="chip" href="#sport" data-jump="freizeit-h">Freizeit</a>
+    </nav></div>
     <div class="sport-grid">
       <div class="sport-main">
-        <h2 class="sec">Sport aus Villach</h2>
-        <ul id="sport-news" class="news"></ul>
+        <section class="karte" id="sport-pin"></section>
+        <section class="karte"><h2>Berichte</h2><ul id="sport-news" class="zl"></ul></section>
       </div>
-      <aside class="sport-side">
-        <h2 class="sec">ICE Hockey League <span id="sport-season"></span></h2>
+      <section class="karte sport-side">
+        <h2>ICE Hockey League <span id="sport-season"></span></h2>
         <div id="sport-table"></div>
-        <a class="more" href="https://www.ice.hockey" target="_blank" rel="noopener">Ausführliche Tabelle auf ice.hockey →</a>
-      </aside>
+        <a class="tile-more" href="https://www.ice.hockey" target="_blank" rel="noopener">Ausführliche Tabelle auf ice.hockey</a>
+      </section>
     </div>
     <div id="floorball-wrap" hidden>
-      <h2 class="sec">🏑 Floorball: VSV Unihockey <span id="floorball-season"></span></h2>
-      <div id="floorball-games" class="gtiles"></div>
+      <h2 class="sec">Floorball: VSV Unihockey <span id="floorball-season"></span></h2>
+      <section class="karte" id="floorball-games"></section>
       <div id="floorball-tables" class="fb-tables"></div>
       <p class="meta">Quelle: <a href="https://www.vsv-unihockey.at/spielplan" target="_blank" rel="noopener">VSV Unihockey</a> – dort auch Herren II, Nachwuchs und Kalender-Abo.</p>
     </div>
-    <h2 class="sec" id="courts-h">🎾 Platz buchen</h2>
+    <h2 class="sec" id="courts-h">Platz buchen</h2>
     <div class="chips" id="court-filter">
       <button class="chip on" data-sport="">Alle</button>
       <button class="chip" data-sport="tennis">Tennis</button>
       <button class="chip" data-sport="padel">Padel</button>
     </div>
-    <div id="courts" class="courts"></div>
+    <section class="karte"><ul id="courts" class="zl zwei"></ul></section>
     <p class="meta">Gebucht wird direkt beim Betreiber. Freie Padel-Courts in ganz Österreich zeigt <a href="https://padelradar.io/at" target="_blank" rel="noopener">Padelradar</a>.</p>
-    <h2 class="sec" id="freizeit-h">🏃 Sport &amp; Freizeit</h2>
+    <h2 class="sec" id="freizeit-h">Sport &amp; Freizeit</h2>
     <div class="chips scroll" id="fz-kat" role="group" aria-label="Sportart">
       <button class="chip on" data-kat="">Alle</button>
-      <button class="chip" data-kat="eis">⛸ Eis</button>
-      <button class="chip" data-kat="baden">🏊 Baden</button>
-      <button class="chip" data-kat="klettern">🧗 Klettern</button>
-      <button class="chip" data-kat="berg">⛰ Berg &amp; Ski</button>
-      <button class="chip" data-kat="rad">🚲 Rad</button>
-      <button class="chip" data-kat="verein">👥 Vereine &amp; Hallen</button>
+      <button class="chip" data-kat="eis">Eis</button>
+      <button class="chip" data-kat="baden">Baden</button>
+      <button class="chip" data-kat="klettern">Klettern</button>
+      <button class="chip" data-kat="berg">Berg &amp; Ski</button>
+      <button class="chip" data-kat="rad">Rad</button>
+      <button class="chip" data-kat="verein">Vereine &amp; Hallen</button>
     </div>
     <div class="chips" id="fz-opt" role="group" aria-label="Weitere Filter">
-      <button class="chip" data-opt="gratis" aria-pressed="false">💶 Gratis</button>
-      <button class="chip" data-opt="familie" aria-pressed="false">👨‍👩‍👧 Für Familien</button>
+      <button class="chip" data-opt="gratis" aria-pressed="false">Gratis</button>
+      <button class="chip" data-opt="familie" aria-pressed="false">Für Familien</button>
     </div>
-    <div class="fz-dates">
-      <h3 class="sub">Sporttermine</h3>
+    <section class="karte fz-dates">
+      <h2>Sporttermine</h2>
       <div class="chips" id="fz-when" role="group" aria-label="Zeitraum">
         <button class="chip" data-when="0">Heute</button>
         <button class="chip" data-when="1">Morgen</button>
         <button class="chip on" data-when="7">7 Tage</button>
       </div>
-      <ul id="fz-termine" class="mini fz-list"></ul>
-    </div>
-    <div id="freizeit" class="courts"></div>
+      <ul id="fz-termine" class="zl fz-list"></ul>
+    </section>
+    <section class="karte"><ul id="freizeit" class="zl zwei"></ul></section>
     <p class="meta">Angaben ohne Gewähr – maßgeblich sind die verlinkten offiziellen Seiten. <a href="https://villach.at/sportveranstaltungen" target="_blank" rel="noopener">Alle Sportveranstaltungen der Stadt</a></p>
     <p class="meta">Tabelle &amp; Spielplan: <a href="https://www.ice.hockey" target="_blank" rel="noopener">win2day ICE Hockey League</a> · Vereinsnews: <a href="https://www.ecvsv.at" target="_blank" rel="noopener">EC VSV</a> · <span id="sport-meta"></span></p>
   </section>
 
   <!-- KINO -->
   <section id="view-kino" class="view" hidden>
-    <div class="chips" id="kino-days"></div>
-    <div id="kino"></div>
+    <div class="band"><div class="chips scroll" id="kino-days"></div></div>
+    <div id="kino-liste" class="karten breit"></div>
     <p class="meta">Quellen: <a href="https://www.cineplexx.at/cinemas/Cineplexx-Villach" target="_blank" rel="noopener">Cineplexx</a>, <a href="https://www.uncut.at/villach/filmstudio/" target="_blank" rel="noopener">uncut.at</a> (Filmstudio) · <span id="kino-meta"></span></p>
   </section>
 
   <!-- VERKEHR -->
   <section id="view-verkehr" class="view" hidden>
-    <div id="traffic"></div>
+    <div class="band"><div class="chips scroll" id="tr-art" role="group" aria-label="Welche Meldungen">
+      <button class="chip on" data-art="">Alle</button>
+      <button class="chip" data-art="stadt">Stadt</button>
+      <button class="chip" data-art="umland">Umland</button>
+      <button class="chip" data-art="autobahn">Autobahn</button>
+      <button class="chip" data-art="tanken">Tanken</button>
+    </div></div>
+    <div id="traffic" class="stapel"></div>
     <a class="report" href="https://www.augenaufvillach.at" target="_blank" rel="noopener">
-      <span class="report-i" aria-hidden="true">👁</span>
+      <span class="sq a-verkehr"><svg class="ic" aria-hidden="true"><use href="icons.svg#auge"/></svg></span>
       <span><b>Schlagloch, kaputte Laterne, wilder Müll?</b><br>
       Direkt an die Stadt melden – mit Foto und Standort über <u>Augen auf! Villach</u></span>
-      <span class="go" aria-hidden="true">›</span>
     </a>
     <p class="meta">Villach und Umgebung inkl. A2, A10 und A11 rund um Villach. Daten: Stadt Villach und <a href="https://evis.asfinag.at" target="_blank" rel="noopener">EVIS.AT</a> (ASFINAG, Land Kärnten, ÖAMTC, Polizei). <span id="traffic-meta"></span></p>
   </section>
 
   <!-- PRODUKTE VON HIER (ohne eigenen Reiter, über die Startseite) -->
   <section id="view-produkte" class="view" hidden>
-    <h2 class="sec">🧺 Produkte von hier</h2>
-    <p class="meta">Betriebe aus Villach und Umgebung, die selbst herstellen. Einträge sind kostenlos und ohne Reihung.</p>
-    <div class="chips scroll" id="prod-kat" role="group" aria-label="Art der Produkte"></div>
-    <div id="prod" class="courts"></div>
+    <div class="band"><div class="chips scroll" id="prod-kat" role="group" aria-label="Art der Produkte"></div></div>
+    <p class="meta oben">Betriebe aus Villach und Umgebung, die selbst herstellen. Einträge sind kostenlos und ohne Reihung.</p>
+    <div id="prod" class="karten breit"></div>
     <p class="meta">Angaben ohne Gewähr – Öffnungszeiten bitte beim Betrieb erfragen. Fehlt jemand oder stimmt etwas nicht? Kontakt im <a href="impressum.html">Impressum</a>.</p>
   </section>
 
   <!-- NEWS -->
   <section id="view-news" class="view" hidden>
-    <div class="chips scroll" id="news-src"></div>
-    <ul id="news" class="news"></ul>
+    <div class="band"><div class="chips scroll" id="news-src"></div></div>
+    <div id="news-liste" class="stapel"></div>
     <p class="meta">Schlagzeilen und Kurztext mit Link zum Originalartikel. <span id="news-meta"></span></p>
   </section>
 
   <!-- G'SCHICHTEN -->
   <section id="view-gschichten" class="view" hidden>
-    <div class="hero">
-      <h1>G'schichten von der Drau</h1>
-      <p id="gs-intro">Villach in kurzen Reels – Geschichte, Kurioses und Menschen aus der Stadt.</p>
-      <div class="links">
-        <a class="btn" id="gs-ig" href="https://www.instagram.com/drau.geschichten/" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn ghost" id="gs-yt" href="https://www.youtube.com/@drau.geschichten" target="_blank" rel="noopener">YouTube</a>
-      </div>
+    <div class="band"><div class="chips">
+      <a class="chip" id="gs-ig" href="https://www.instagram.com/drau.geschichten/" target="_blank" rel="noopener">Instagram</a>
+      <a class="chip" id="gs-yt" href="https://www.youtube.com/@drau.geschichten" target="_blank" rel="noopener">YouTube</a>
+    </div></div>
+    <div id="stories" class="stapel"></div>
+  </section>
+
+  <!-- ALLE BEREICHE (Menüpunkt „Mehr“ am Handy) -->
+  <section id="view-mehr" class="view" hidden>
+    <div class="bereiche">
+      <a href="#mittag"><span class="sq a-mittag"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span><b>Mittag</b><small>Menüs der Woche</small></a>
+      <a href="#karte"><span class="sq a-karte"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span><b>Karte</b><small>Lokale, Märkte, Parken</small></a>
+      <a href="#events"><span class="sq a-events"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span><b>Termine</b><small>Veranstaltungen</small></a>
+      <a href="#kino"><span class="sq a-kino"><svg class="ic" aria-hidden="true"><use href="icons.svg#kino"/></svg></span><b>Kino</b><small>Drei Kinos</small></a>
+      <a href="#sport"><span class="sq a-sport"><svg class="ic" aria-hidden="true"><use href="icons.svg#sport"/></svg></span><b>Sport</b><small>VSV, Plätze, Freizeit</small></a>
+      <a href="#verkehr"><span class="sq a-verkehr"><svg class="ic" aria-hidden="true"><use href="icons.svg#verkehr"/></svg></span><b>Verkehr</b><small>Sperren, Tanken</small></a>
+      <a href="#news"><span class="sq a-news"><svg class="ic" aria-hidden="true"><use href="icons.svg#news"/></svg></span><b>News</b><small>Schlagzeilen</small></a>
+      <a href="#gschichten"><span class="sq a-gschichten"><svg class="ic" aria-hidden="true"><use href="icons.svg#gschichten"/></svg></span><b>Drau G'schichten</b><small>Kurze Videos</small></a>
+      <a href="#produkte"><span class="sq a-produkte"><svg class="ic" aria-hidden="true"><use href="icons.svg#produkte"/></svg></span><b>Produkte von hier</b><small>Betriebe der Region</small></a>
+      <a href="impressum.html"><span class="sq a-impressum"><svg class="ic" aria-hidden="true"><use href="icons.svg#impressum"/></svg></span><b>Impressum</b><small>Kontakt, Quellen</small></a>
     </div>
-    <div id="stories" class="grid"></div>
+    <a class="report" href="https://www.augenaufvillach.at" target="_blank" rel="noopener"><span class="sq a-verkehr"><svg class="ic" aria-hidden="true"><use href="icons.svg#auge"/></svg></span>
+      <span><b>Mangel im Stadtgebiet entdeckt?</b><br>Direkt an die Stadt melden über <u>Augen auf! Villach</u></span></a>
   </section>
 </main>
 
@@ -224,6 +256,15 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
   <a href="impressum.html">Impressum &amp; Datenschutz</a></p>
 </footer>
 
+<nav class="leiste" aria-label="Hauptbereiche">
+  <a href="#start" data-tab="start"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#start"/></svg></span>Heute</a>
+  <a href="#mittag" data-tab="mittag"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#mittag"/></svg></span>Mittag</a>
+  <a href="#karte" data-tab="karte"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#karte"/></svg></span>Karte</a>
+  <a href="#events" data-tab="events"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#events"/></svg></span>Termine</a>
+  <a href="#mehr" data-tab="mehr"><span class="pille"><svg class="ic" aria-hidden="true"><use href="icons.svg#mehr"/></svg></span>Mehr</a>
+</nav>
+
+<script src="thema.js"></script>
 <script src="app.js"></script>
 <!-- Besucherzählung ohne Cookies (GoatCounter); Seitenaufrufe zählt app.js je Reiter -->
 <script data-goatcounter="https://villach-kompakt.goatcounter.com/count"
