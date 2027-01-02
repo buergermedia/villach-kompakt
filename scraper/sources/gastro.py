@@ -16,7 +16,7 @@ from opening_hours import OpeningHours
 from sources.sprit import km
 
 API = "https://overpass-api.de/api/interpreter"
-SITE = "https://buergermedia.github.io/villach-kompakt/"
+SITE = "https://villach-kompakt.at/"
 QUERY = ('[out:json][timeout:60];area["boundary"="administrative"]["admin_level"~"^(6|8)$"]["name"="Villach"]->.v;'
          'nwr["amenity"~"^(restaurant|cafe|fast_food|pub|bar|biergarten|ice_cream|food_court)$"]["name"](area.v);out center tags;')
 ARTEN = {"restaurant": "restaurant", "biergarten": "restaurant", "food_court": "restaurant", "cafe": "cafe",
