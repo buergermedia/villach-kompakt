@@ -61,12 +61,18 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <input id="q" type="search" placeholder="Lokal oder Gericht suchen …" autocomplete="off">
       <div class="chips">
         <button class="chip" data-filter="fav">Favoriten</button>
-        <button class="chip" data-filter="veg" title="Automatisch erkannt – im Zweifel im Lokal nachfragen">Vegetarisch</button>
-        <button class="chip" data-filter="alert">Mein Gericht</button>
-        <button class="chip" id="price" title="Tippen wechselt die Preisgrenze">Preis</button>
+        <button class="chip nur-menue" data-filter="veg" title="Automatisch erkannt – im Zweifel im Lokal nachfragen">Vegetarisch</button>
+        <button class="chip nur-menue" data-filter="alert">Mein Gericht</button>
+        <button class="chip nur-menue" id="price" title="Tippen wechselt die Preisgrenze">Preis</button>
         <button class="chip" id="near">In der Nähe</button>
       </div>
     </div>
+    <div class="nur-offen">
+      <div class="chips scroll" id="gastro-art" role="group" aria-label="Art des Lokals"></div>
+      <div id="gastro" class="stapel"></div>
+      <p class="meta" id="gastro-meta"></p>
+    </div>
+    <div class="nur-menue">
     <div id="alert-bar" class="alert-bar" hidden>Mein Gericht: <b id="alert-words"></b> <button type="button" class="linkbtn" id="alert-edit">ändern</button></div>
     <form id="alert-form" class="alert-form" hidden>
       <label for="alert-input">Mein Gericht – Stichwörter, mit Beistrich getrennt</label>
@@ -81,12 +87,14 @@ try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") 
       <div id="closed" class="karten off-grid"></div>
     </details>
     <p class="meta" id="menu-meta"></p>
+    </div>
   </section>
 
   <!-- KARTE -->
   <section id="view-karte" class="view" hidden>
     <div class="band"><div class="chips scroll" id="map-layers" role="group" aria-label="Was die Karte zeigt">
       <button class="chip on" data-layer="mittag" aria-pressed="true">Mittag</button>
+      <button class="chip" data-layer="lokale" aria-pressed="false">Alle Lokale</button>
       <button class="chip on" data-layer="apotheke" aria-pressed="true">Apotheke</button>
       <button class="chip on" data-layer="markt" aria-pressed="true">Märkte</button>
       <button class="chip on" data-layer="parken" aria-pressed="true">Parken</button>

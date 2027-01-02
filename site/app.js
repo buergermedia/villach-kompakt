@@ -110,6 +110,7 @@
     if (!a) return;
     const sport = a.dataset.sport || "";
     setTimeout(() => {
+      if (a.dataset.goto === "offen") { offenGewuenscht = true; if (menus) { setOffen(true); offenGewuenscht = false; } }
       if (a.dataset.goto === "freizeit") $("#freizeit-h")?.scrollIntoView({ block: "start" });
       if (a.dataset.goto === "courts") {
         const b = $(`#court-filter [data-sport="${sport}"]`);
@@ -179,6 +180,7 @@
   // Schnellzugriffe: nur offizielle Seiten bzw. direkte Buchungsseiten
   const QUICK = [
     ["Buchen & Termine", [
+      ["Jetzt geöffnete Lokale", "#mittag", "offen"],
       ["Tennis & Padel buchen", "#sport", "courts"],
       ["Termin im Rathaus", "https://villach.at/Stadt-Service/Online-Termine"],
       ["VSV-Tickets", "VSV_TICKETS"],
@@ -549,6 +551,7 @@
   const favs = new Set(store.get("favs", []));
   const filters = new Set();
   let here = null;
+  let offen = false;        // Ansicht „Jetzt geöffnet“ (alle Lokale) statt Mittagsmenüs
 
   const priceNum = (p) => (p ? parseFloat(p.replace(",", ".")) : null);
   const minPrice = (r) => {
@@ -632,7 +635,76 @@
   $("#closed-label").addEventListener("click", (e) => { e.preventDefault(); toggleOff(false); });
   $("#menu-count").addEventListener("click", (e) => { if (e.target.closest("#off-toggle")) toggleOff(true); });
 
+  // ---- Jetzt geöffnet: alle Lokale aus gastro.json (OpenStreetMap + geprüfte Ergänzungen)
+  const LOKAL = { restaurant: "Restaurant", cafe: "Café", imbiss: "Imbiss", bar: "Bar", eis: "Eis" };
+  const LOKAL_FILTER = [["", "Alle"], ["restaurant", "Restaurants"], ["cafe", "Cafés"], ["imbiss", "Imbiss"], ["bar", "Bars"], ["eis", "Eis"]];
+  let gastro = null, lokalArt = "", offenGewuenscht = false;
+  const uhr = (m) => m === 1440 ? "24:00" : `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
+  // Zeiten eines Lokals am Tag iso: [[von, bis], …] in Minuten ab Mitternacht; undefined = nicht bekannt
+  const zeitenAm = (x, iso) => x.zeiten && x.zeiten[Math.round((Date.parse(iso) - Date.parse(gastro.ab)) / 864e5)];
+  function lokalStatus(x) {
+    const heute = zeitenAm(x, TODAY), vortag = zeitenAm(x, addDays(TODAY, -1)) || [], m = +nowHM().slice(0, 2) * 60 + +nowHM().slice(3, 5);
+    if (!heute) return { art: "unbekannt" };
+    const jetzt = heute.find(([a, b]) => a <= m && m < b) || vortag.map(([a, b]) => [a - 1440, b - 1440]).find(([, b]) => m < b);
+    if (jetzt) return jetzt[0] === 0 && jetzt[1] === 1440 ? { art: "offen", text: "24 Std.", rest: 999 } : { art: "offen", text: `bis ${uhr(jetzt[1])}`, rest: jetzt[1] - m };
+    const spaeter = heute.find(([a]) => a > m);
+    if (spaeter) return { art: "spaeter", text: `ab ${uhr(spaeter[0])}`, ab: spaeter[0] };
+    for (let i = 1; i < 8; i++) {
+      const t = zeitenAm(x, addDays(TODAY, i));
+      if (t && t.length) return { art: "zu", text: `${fmtDate(addDays(TODAY, i), { weekday: "short" }).replace(".", "")} ${uhr(t[0][0])}` };
+    }
+    return { art: "zu", text: "" };
+  }
+  const lokaleSuche = (x, ql) => !ql || [x.name, x.address, LOKAL[x.art]].join(" ").toLowerCase().includes(ql);
+  function lokalZeile(x, st, q) {
+    const dist = here && x.lat ? km(here, [x.lat, x.lon]) : null;
+    const sub = [LOKAL[x.art], x.address, dist !== null ? (dist < 1 ? `${Math.round(dist * 100) * 10} m` : `${dist.toFixed(1).replace(".", ",")} km`) : ""].filter(Boolean);
+    const hatMenu = x.menu && menuDays.some((d) => d.date === TODAY && d.restaurants.some((r) => r.name === x.menu && r.status === "menu"));
+    const tags = [hatMenu && "Mittagsmenü", st.art === "offen" && st.rest <= 30 && `schließt in ${st.rest} Min.`, st.art === "offen" && x.feiertag_offen && isHoliday(TODAY) && "Feiertag: bitte nachfragen"].filter(Boolean);
+    const woche = x.zeiten ? [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(TODAY, i)).map((iso) => [iso, zeitenAm(x, iso)]).filter(([, t]) => t) : [];
+    return `<li class="z${st.art === "unbekannt" ? " ohne" : ""}">${st.art === "unbekannt" ? "" : `<div class="z-l${st.art === "offen" ? " win" : ""}">${esc(st.text)}</div>`}<details class="z-b lokal" data-lokal="${esc(keyOf(x))}">
+      <summary><h3 class="z-t">${favs.has(keyOf(x)) ? ic("stern-voll") : ""}${hl(x.name, q)}</h3><div class="z-s">${hl(sub.join(", "), q)}</div>${tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}${x.hinweis ? `<div class="z-s">${esc(x.hinweis)}</div>` : ""}</summary>
+      ${woche.length ? `<table class="zeiten"><tbody>${woche.map(([iso, t]) => `<tr${iso === TODAY ? ' class="heute"' : ""}><th scope="row">${iso === TODAY ? "Heute" : fmtDate(iso, { weekday: "long" })}</th><td>${t.length ? t.map(([a, b]) => b - a >= 1440 ? "rund um die Uhr" : `${uhr(a)}–${uhr(b)}`).join(", ") : "geschlossen"}${isHoliday(iso) ? " (Feiertag)" : ""}</td></tr>`).join("")}</tbody></table>` : ""}
+      <div class="acts">${hatMenu ? `<button type="button" class="act haupt" data-menue="${esc(x.menu)}">${ic("mittag")}Mittagsmenü</button>` : ""}${x.phone ? act("anruf", "Anrufen", telNr(x.phone), { attr: ` title="${esc(x.phone)}"` }) : ""}${x.website ? act("web", "Website", x.website, { attr: ` title="${esc(hostOf(x.website))}"` }) : ""}${x.lat ? act("karte", "Karte", "#karte", { attr: ` data-map="${esc(x.name)}"` }) : ""}<button type="button" class="act" data-fav="${esc(keyOf(x))}" aria-pressed="${favs.has(keyOf(x))}">${ic(favs.has(keyOf(x)) ? "stern-voll" : "stern")}Favorit</button></div>
+      ${x.geprueft ? `<p class="tile-sub small">Zeiten zuletzt geprüft: ${fmtDate(x.geprueft, { day: "numeric", month: "numeric", year: "numeric" })}</p>` : ""}</details></li>`;
+  }
+  const offenAnzahl = () => gastro ? gastro.lokale.filter((x) => lokalStatus(x).art === "offen").length : 0;
+  function drawGastro() {
+    const q = $("#q").value.trim(), ql = q.toLowerCase(), auf = new Set($$("#gastro details.lokal[open]").map((d) => d.dataset.lokal));
+    const zu = new Set($$("#gastro details.gruppe").filter((d) => d.open).map((d) => d.dataset.gruppe));
+    const all = gastro.lokale.map((x) => ({ x, st: lokalStatus(x) }));
+    const list = all.filter(({ x }) => (!lokalArt || x.art === lokalArt) && lokaleSuche(x, ql) && (!filters.has("fav") || favs.has(keyOf(x))));
+    const weit = ({ x }) => x.lat ? km(here, [x.lat, x.lon]) : 99;
+    list.sort((a, b) => (favs.has(keyOf(b.x)) - favs.has(keyOf(a.x))) || (here ? weit(a) - weit(b) : 0));      // sonst alphabetisch wie in der Datei
+    const g = (art) => list.filter((e) => e.st.art === art), n = all.filter((e) => e.st.art === "offen").length, jetzt = g("offen");
+    const zeilen = (l) => liste(l.map(({ x, st }) => lokalZeile(x, st, q)), "zwei");
+    const gruppe = (art, titel, l = g(art)) => l.length ? `<details class="karte gruppe" data-gruppe="${art}"${zu.has(art) || (ql && !jetzt.length) ? " open" : ""}><summary>${titel} <span>${l.length}</span></summary>${zeilen(l)}</details>` : "";
+    setSub("mittag", `${n} Lokale haben jetzt geöffnet`);
+    $("#offen-zahl").textContent = n;
+    $("#gastro-art").innerHTML = LOKAL_FILTER.map(([k, l]) => `<button class="chip${k === lokalArt ? " on" : ""}" data-art="${k}" aria-pressed="${k === lokalArt}">${l}</button>`).join("");
+    $("#gastro").innerHTML = (jetzt.length ? karte(`Jetzt geöffnet <span>${jetzt.length}</span>`, zeilen(jetzt))
+      : `<section class="karte"><p>${list.length ? "Von diesen Lokalen hat gerade keines geöffnet." : "Nichts gefunden – Filter lockern?"}</p></section>`) +
+      gruppe("spaeter", "Öffnet heute noch", g("spaeter").sort((a, b) => a.st.ab - b.st.ab)) + gruppe("zu", "Geschlossen, nächste Öffnung") + gruppe("unbekannt", "Öffnungszeiten nicht bekannt");
+    $$("#gastro details.lokal").forEach((d) => { if (auf.has(d.dataset.lokal)) d.open = true; });
+  }
+  function setOffen(an) {
+    offen = an && !!gastro;
+    $("#view-mittag").classList.toggle("modus-offen", offen);
+    $$("#menu-days .chip").forEach((c) => { const on = offen ? "offen" in c.dataset : c.dataset.day === menuDay; c.classList.toggle("on", on); c.setAttribute("aria-selected", on); });
+    drawMenus();
+  }
+  // Uhrzeit weiterlaufen lassen, solange die Ansicht offen ist und niemand ein Lokal aufgeklappt hat
+  setInterval(() => { if (offen && bereich === "mittag" && !document.hidden && !$("#gastro details.lokal[open]")) drawGastro(); }, 60000);
+  $("#gastro-art").addEventListener("click", (e) => { const b = e.target.closest("[data-art]"); if (b) { lokalArt = b.dataset.art; drawGastro(); } });
+  $("#gastro").addEventListener("click", (e) => {
+    const m = e.target.closest("[data-map]"); if (m) { mapFocus = m.dataset.map; return; }
+    const f = e.target.closest("[data-fav]"), me = e.target.closest("[data-menue]");
+    if (f) { const k = f.dataset.fav; favs.has(k) ? favs.delete(k) : favs.add(k); store.set("favs", [...favs]); drawGastro(); }
+    if (me) { menuDay = TODAY; $("#q").value = me.dataset.menue; setOffen(false); drawMenuNote(); scrollTo(0, 0); }
+  });
+
   function drawMenus() {
+    if (offen) return drawGastro();
     const q = $("#q").value.trim();
     const ql = q.toLowerCase();
     const list = dayRestaurants();
@@ -719,7 +791,8 @@
   }
 
   async function renderMittag() {
-    menus = await load("menus");
+    [menus, gastro] = await Promise.all([load("menus"), load("gastro")]);
+    if (gastro && !(gastro.lokale || []).some((x) => zeitenAm(x, TODAY))) gastro = null;      // veraltet: lieber nicht anzeigen
     if (!menus) { $("#menus").innerHTML = `<p class="empty">Menüs konnten nicht geladen werden.</p>`; return; }
     // Alle bekannten Tage sammeln (heute + Vorschau), nur ab heute
     const all = [{ date: menus.date, restaurants: menus.restaurants }, ...(menus.next_days || [])];
@@ -731,21 +804,23 @@
       const frei = isWeekend || isHoliday(TODAY), hat = (d) => d.restaurants.some((r) => r.status === "menu");
       menuDay = ((frei && menuDays.find(hat)) || menuDays[0]).date;
     }
-    $("#menu-days").innerHTML = menuDays.map((d) => {
+    $("#menu-days").innerHTML = (gastro ? `<button class="chip" data-offen role="tab" aria-selected="false">Jetzt geöffnet <small id="offen-zahl">${offenAnzahl()}</small></button>` : "") + menuDays.map((d) => {
       const n = d.restaurants.filter((r) => r.status === "menu").length;
       return `<button class="chip ${d.date === menuDay ? "on" : ""}" data-day="${d.date}" role="tab" aria-selected="${d.date === menuDay}">
         ${chipLabel(d.date)} <small>${n}</small></button>`;
     }).join("");
     $("#menu-days").onclick = (e) => {
+      if (e.target.closest("[data-offen]")) return setOffen(true);
       const b = e.target.closest("[data-day]"); if (!b) return;
       menuDay = b.dataset.day;
-      $$("#menu-days .chip").forEach((c) => { c.classList.toggle("on", c === b); c.setAttribute("aria-selected", c === b); });
       drawMenuNote();
-      drawMenus();
+      setOffen(false);
     };
+    if (gastro) $("#gastro-meta").innerHTML = `Lokale und Öffnungszeiten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), ergänzt um Angaben der Betriebe. Ohne Gewähr – bei Urlaub und an Feiertagen bitte vorher anrufen. Falsche Zeiten? <a href="impressum.html">Bitte melden</a>.`;
     $("#menu-meta").textContent = `Stand: ${fmtTime(menus.updated)} Uhr, andere Tage sind eine Vorschau aus den Wochenkarten`;
     drawMenuNote();
-    drawMenus();
+    setOffen(offenGewuenscht || offen);
+    offenGewuenscht = false;
   }
 
   $("#q").addEventListener("input", () => menus && drawMenus());
@@ -1238,7 +1313,7 @@
   let map = null, mapFocus = null, meMarker = null, standort = null, pins = null, orteAlle = [], gewaehlt = null;
   const mapAn = new Set(["mittag", "apotheke", "markt", "parken"]);
   // Art → [Farbbereich, Symbol]
-  const ORT = { mittag: ["mittag", "mittag"], apotheke: ["dienst", "dienst"], markt: ["produkte", "markt"], parken: ["verkehr", "parken"], sport: ["sport", "sport"], produkte: ["produkte", "produkte"] };
+  const ORT = { mittag: ["mittag", "mittag"], apotheke: ["dienst", "dienst"], markt: ["produkte", "markt"], parken: ["verkehr", "parken"], sport: ["sport", "sport"], produkte: ["produkte", "produkte"], lokale: ["mittag", "mittag"] };
   const loadAsset = (tag, attrs) => new Promise((ok, err) => {
     const el = document.createElement(tag); Object.assign(el, attrs); el.onload = ok; el.onerror = err; document.head.appendChild(el);
   });
@@ -1257,7 +1332,7 @@
   const telAct = (p) => p ? act("anruf", "Anrufen", telNr(p), { attr: ` title="${esc(p)}"` }) : "";
 
   // Alle Orte für Karte und Liste einsammeln: { art, name, lat, lon, sub, html, acts }
-  function sammleOrte(mn, ap, orte) {
+  function sammleOrte(mn, ap, orte, ga) {
     const out = [], o = orte || {};
     let lunchDay = "", apoName = "";
     if (mn) {
@@ -1289,6 +1364,15 @@
     (o.freizeit || []).filter((x) => x.lat).forEach((x) => out.push({ art: "sport", name: x.name, lat: x.lat, lon: x.lon, sub: esc(x.address || KAT[x.kat] || ""), html: `<p class="z-s">${esc(x.info || "")}</p>`,
       acts: (x.links || []).filter((l) => safeUrl(l.url)).slice(0, 2).map((l) => act(ART[l.art] || "web", l.label, l.url)).join("") }));
     (o.produkte || []).forEach((x) => out.push({ art: "produkte", name: x.name, lat: x.lat, lon: x.lon, sub: esc(x.address), html: `<p class="z-s">${esc(x.info)}</p>`, acts: telAct(x.phone) + (webUrl(x.url) ? act("web", "Website", x.url) : "") }));
+    if (ga) {
+      gastro = ga;
+      const schon = new Set(out.filter((x) => x.art === "mittag").map((x) => x.name));      // mit Mittagsmenü schon auf der Karte
+      ga.lokale.filter((x) => x.lat && !schon.has(x.name) && !schon.has(x.menu)).forEach((x) => {
+        const st = lokalStatus(x), wann = { offen: `geöffnet${st.rest === 999 ? "" : " " + st.text}`, spaeter: `öffnet um ${(st.text || "").slice(3)}`, zu: "jetzt geschlossen" }[st.art];
+        out.push({ art: "lokale", name: x.name, lat: x.lat, lon: x.lon, sub: [LOKAL[x.art], wann].filter(Boolean).join(", "), html: `<p class="z-s">${esc([x.address, x.hinweis].filter(Boolean).join(". "))}</p>`,
+          acts: telAct(x.phone) + (x.website ? act("web", "Website", x.website) : "") });
+      });
+    }
     return { out, lunchDay, apoName };
   }
 
@@ -1327,7 +1411,7 @@
     if (x) {
       $("#map-card").innerHTML = `${zuBtn}<h3>${esc(x.name)}</h3><div class="z-s">${x.sub}</div>${x.html || ""}<div class="acts">${act("route", "Route", route(x.lat, x.lon), { haupt: true })}${x.acts || ""}</div>`;
       // Punkt oberhalb der Karte mit den Angaben zeigen
-      const z = zoom || Math.max(map.getZoom(), 15), p = map.project([x.lat, x.lon], z).add([0, Math.min(110, map.getSize().y / 5)]);
+      const z = zoom || Math.max(map.getZoom(), 15), p = map.project([x.lat, x.lon], z).add([0, Math.min(($("#map-card").offsetHeight + 28) / 2, map.getSize().y / 2 - 40)]);      // Mitte der freien Fläche
       map.setView(map.unproject(p, z), z, { animate: !zoom });
     }
     zeichnePins();
@@ -1342,7 +1426,7 @@
   async function renderKarte() {
     $("#map-meta").textContent = "Karte wird geladen …";
     try { await leaflet(); } catch (e) { $("#map-meta").textContent = "Karte konnte nicht geladen werden."; return; }
-    const [mn, ap, orte] = await Promise.all(["menus", "apotheke", "orte"].map(load));
+    const [mn, ap, orte, ga] = await Promise.all(["menus", "apotheke", "orte", "gastro"].map(load));
     map = L.map("map", { zoomControl: false, attributionControl: true, minZoom: 10, maxZoom: 19 }).setView([46.6143, 13.8463], 15);
     map.attributionControl.setPrefix(false);
     const OSM = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende';
@@ -1362,14 +1446,14 @@
     const lt = $("#map .leaflet-control-layers-toggle"); lt.innerHTML = ic("ebene"); lt.title = "Kartenart wählen"; lt.setAttribute("aria-label", lt.title);
     L.control.zoom({ position: "topright", zoomInTitle: "Vergrößern", zoomOutTitle: "Verkleinern" }).addTo(map);
     pins = L.layerGroup().addTo(map);
-    const { out, lunchDay, apoName } = sammleOrte(mn, ap, orte);
+    const { out, lunchDay, apoName } = sammleOrte(mn, ap, orte, ga);
     orteAlle = out;
     const lokale = out.filter((x) => x.art === "mittag");
     $("#map-meta").textContent = `${lokale.length} ${lokale.length === 1 ? "Lokal" : "Lokale"} mit Mittagsmenü${lunchDay ? " " + lunchDay.replace(/\.$/, "") : ""}${apoName ? `. Apotheke im Dienst: ${apoName}` : ""}. Parkhäuser ohne Live-Belegung.`;
     setSub("karte", lokale.length ? `${lokale.length} ${lokale.length === 1 ? "Lokal" : "Lokale"} mit Mittagsmenü ${lunchDay}` : BEREICH.karte[1]);
 // Ausschnitt: Lokale in der Stadt; weiter entfernte (Wernberg, Faaker See) beim Herauszoomen
     const mitte = [46.6143, 13.8463], nah = lokale.filter((x) => km(mitte, [x.lat, x.lon]) < 2.2);
-    if (lokale.length) map.fitBounds(L.latLngBounds((nah.length ? nah : lokale).map((x) => [x.lat, x.lon]).concat([mitte])).pad(0.04), { maxZoom: 15 });
+    if (lokale.length) map.fitBounds(L.latLngBounds((nah.length ? nah : lokale).map((x) => [x.lat, x.lon]).concat([mitte])).pad(0.04), { maxZoom: 15, animate: false });      // ohne Animation: sonst ginge ein schneller Tipp verloren
     map.on("zoomend", zeichnePins);
     map.on("click", () => waehleOrt(null));
     zeichnePins(); zeichneListe();
@@ -1409,7 +1493,7 @@
     const o = e.target.closest("[data-ort]");
     if (o) { waehleOrt(orteAlle[+o.dataset.ort]); if (!o.closest("#map-card")) $("#map-wrap").scrollIntoView({ block: "nearest" }); return; }
     const a = e.target.closest("[data-q]");             // „Alle Gerichte“: zum Bereich Mittag, nach dem Lokal gesucht
-    if (a) { $("#q").value = a.dataset.q; menus && drawMenus(); }
+    if (a) { $("#q").value = a.dataset.q; menus && setOffen(false); }
   });
 
   const RENDER = { start: renderStart, mittag: renderMittag, karte: renderKarte, events: renderEvents, kino: renderKino, sport: renderSport, verkehr: renderVerkehr, news: renderNews, gschichten: renderGschichten, produkte: renderProdukte, mehr: () => {} };

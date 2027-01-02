@@ -184,6 +184,14 @@ mark { background: var(--gelb); color: var(--schwarz); border-radius: 3px; }
 .alert-bar { margin: 0 4px 12px; } .alert-form { background: var(--card); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; display: grid; gap: 8px; }
 .alert-form div { display: flex; gap: 8px; } .alert-form small { color: var(--muted); font-size: 14px; }
 
+/* Jetzt geöffnet: alle Lokale */
+.nur-offen, .modus-offen .nur-menue { display: none; } .modus-offen .nur-offen { display: block; }
+#gastro-art { margin-bottom: 12px; } #gastro .z:not(.ohne) { grid-template-columns: 76px minmax(0, 1fr); } #gastro .z-l { white-space: nowrap; }
+.lokal > summary { list-style: none; cursor: pointer; position: relative; padding-right: 28px; } .lokal > summary::-webkit-details-marker { display: none; }
+.lokal > summary::after { content: ""; position: absolute; right: 6px; top: 7px; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } .lokal[open] > summary::after { transform: rotate(-135deg); top: 11px; }
+.gruppe > summary { font-size: 20px; line-height: 1.25; font-weight: 700; cursor: pointer; padding: 4px 0; } .gruppe > summary span { color: var(--muted); font-weight: 400; font-size: 16px; }
+.zeiten { border-collapse: collapse; margin-top: 8px; font-size: 15px; font-variant-numeric: tabular-nums; } .zeiten th { text-align: left; font-weight: 400; padding: 2px 16px 2px 0; } .zeiten td { padding: 2px 0; } .zeiten .heute { font-weight: 700; } .zeiten .heute th { font-weight: 700; }
+
 /* Kalender-Auswahl */
 .cal > summary, .kt > summary { list-style: none; } .cal > summary::-webkit-details-marker, .kt > summary::-webkit-details-marker { display: none; }
 .cal[open] { flex-basis: 100%; }
