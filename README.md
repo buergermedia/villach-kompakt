@@ -3,8 +3,8 @@
 Eine Website (am Handy auch als „App“ nutzbar), die jeden Werktag automatisch zeigt:
 
 - **Start – „Villach auf einen Blick“** – Wetter-Widget (jetzt + 3 Tage, MET Norway) und Kacheln, die sich nach Tageszeit, Wochentag und Relevanz selbst ordnen: Wetterwarnungen immer ganz oben; vormittags Verkehr und Nachrichten, mittags die Menüs, abends Veranstaltungen, Kino und die Apotheke im Dienst; an Sonn- und Feiertagen Apotheke und Ärztedienst zuerst; ab Donnerstagnachmittag Wochenendtipps; das VSV-Spiel am Spieltag weit oben (mit Ticket-Link bei Heimspielen). Dazu „Sport & Freizeit“ (Plätze buchen) und unten immer die Schnellzugriffe (Rathaus-Termin, Müllkalender, Formulare, Amtstafel, Stadtbus, Fahrpläne, Parken) samt Notrufnummern. Sind Daten älter als erwartet, steht in der Kachel „⏳ Stand … – evtl. nicht aktuell“.
-- **Mittag** – die Mittagsmenüs der Villacher Lokale (von den Websites der Lokale und von villach.at), mit Suche, Favoriten, Preisfilter und „In der Nähe“
-- **Jetzt geöffnet** (im Bereich Mittag) – alle Lokale in Villach mit Öffnungszeiten aus OpenStreetMap, ergänzt in `scraper/gastro.json` (dort auch Betriebsurlaub, Saison und eigene Lokale eintragen)
+- **Menü** – die Mittagsmenüs der Villacher Lokale (von den Websites der Lokale und von villach.at), mit Suche, Favoriten, Preisfilter, Küche (mehrere wählbar) und „In der Nähe“
+- **Jetzt geöffnet** (im Bereich Menü) – alle Lokale in Villach mit Öffnungszeiten aus OpenStreetMap, ergänzt in `scraper/gastro.json` (dort auch Betriebsurlaub, Saison und eigene Lokale eintragen)
 - **Termine** – Veranstaltungen der nächsten 10 Tage: Kalender der Stadt Villach, Veranstaltungskalender der Region Villach – Faaker See – Ossiacher See, VSV-Heimspiele und Publikumseislauf in der Stadthalle; jeder Termin mit „Kalender“ (Apple/Outlook-Datei, Google, Outlook.com, Microsoft 365)
 - **Kino** – Programm für heute und die nächsten 2 Tage: Cineplexx Villach, Stadtkino Villach und Filmstudio
 - **Sport** – oben nächstes VSV-Spiel und nächstes Heimspiel (mit Tickets, TV und letztem Ergebnis), darunter Sportmeldungen mit Villach-Bezug und daneben eine kompakte ICE-Tabelle
@@ -83,7 +83,7 @@ Die Zeiten stehen in `.github/workflows/update.yml` (in UTC, also im Winter 1 St
 
 ## Menüs der nächsten Tage
 
-Über die Tag-Buttons im Mittag-Tab (Heute, Morgen, Mi., …) siehst du eine Vorschau auf die nächsten vier Werktage. Samstag und Sonntag erscheinen, sobald ein Lokal dafür ein Menü hat.
+Über die Tag-Buttons im Bereich Menü (Heute, Morgen, Mi., …) siehst du eine Vorschau auf die nächsten vier Werktage. Samstag und Sonntag erscheinen, sobald ein Lokal dafür ein Menü hat.
 
 - **Woher die Vorschau kommt:** nur aus den **Wochenkarten** auf den Websites der Lokale. Das Stadtmarketing zeigt immer nur den heutigen Tag. Diese Lokale erscheinen deshalb erst am jeweiligen Tag. Darauf weist der Hinweis bei jedem Vorschau-Tag hin.
 - **Wochenkarten ohne Datum oder Kalenderwoche** werden nur für die laufende Woche übernommen. So erscheint am Freitag nicht die alte Montagskarte als „nächster Montag“.
