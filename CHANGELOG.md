@@ -12,7 +12,7 @@
 - Termine: Filter Alle, Heute, Morgen, Laufend. Verkehr: Filter Stadt, Umland, Autobahn, Tanken; Angekündigtes steht getrennt,
   abgelaufene Meldungen („noch bis 18. Dezember“) werden ausgeblendet. News nach Tagen gruppiert.
 - **Mittagsmenüs auch am Wochenende und an Feiertagen:** Der Abruf läuft jetzt täglich. Samstag und Sonntag stehen in der
-  Vorschau, sobald ein Lokal dafür ein Menü hat. Reine Öffnungszeiten und Grüße („10.00 - 20.00 geöffnet“, „Happy New Year“)
+  Vorschau, sobald ein Lokal dafür ein Menü hat. Reine Öffnungszeiten und Grüße („10.00 - 20.00 geöffnet“, „Samstag, Sonntag geöffnet“, „Happy New Year“)
   gelten nicht als Gericht, Geschäfte (BILLA, INTERSPAR) am Sonntag als geschlossen.
 - Bacherwirt: Die Jahreszahl aus der Überschrift („2026“) erscheint nicht mehr als Gericht.
 - Neuer Browser-Test `tests/browser_design.py` für alle Bereiche, Hell/Dunkel und drei Breiten.
