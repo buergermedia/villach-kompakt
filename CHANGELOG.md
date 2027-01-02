@@ -1,5 +1,15 @@
 # Änderungen
 
+## 2027-01-02 – Öffnungszeiten geprüft, Zauchnerwirt entfernt
+
+- **Fehler behoben:** Angaben wie „Mo, We-Fr …“ (Leerzeichen nach dem Beistrich) wurden als „Montag rund um die Uhr“ gelesen.
+  Betroffen waren Pizzeria Aroma, 29er und Der Stadtwirt.
+- **Neue Sperre:** Mehr als 20 Stunden am Tag gelten nur noch bei ausdrücklichem „24/7“, sonst steht „Zeiten nicht bekannt“.
+- Zeiten vieler Lokale mit deren Websites verglichen und berichtigt oder ergänzt, Quelle je Lokal in `scraper/gastro.json`.
+  BILLA Marktküche und XXXLutz Restaurant zeigen die Zeiten des Marktes bzw. Möbelhauses, mit Hinweis.
+- Neues Feld `gilt_bis` für befristete Angaben; Winterpause auch ohne bekannte Öffnungszeiten.
+- Entfernt: Gasthof zum Zauchnerwirt (Küche geschlossen, kein Abruf mehr), da Mario (dauerhaft geschlossen).
+
 ## 2027-01-02 – Alle Lokale und „Jetzt geöffnet“
 
 - Mittag: neue Ansicht „Jetzt geöffnet“ mit allen Lokalen in Villach, egal ob mit Mittagsmenü. Gruppen: geöffnet, öffnet heute noch,

@@ -98,7 +98,6 @@ Dazu kommen diese Lokale direkt von ihrer eigenen Website:
 | Lokal | Quelle | Hinweis |
 |---|---|---|
 | Augustin Atrio | Wochenkarte (Website) | |
-| Gasthof zum Zauchnerwirt | Wochenkarte (Website) | |
 | Gasthaus Inside | Wochenkarte (Website) | |
 | Frierss feines Haus | Wochenkarte (Website) | |
 | Stadtschenke | Wochenkarte (Website) | wird nur angezeigt, wenn die Kalenderwoche stimmt |
