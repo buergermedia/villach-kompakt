@@ -33,6 +33,13 @@ def test_samstag_aus_wochenkarte():
     assert check_menus([r], SUN)[0]["status"] == "ruhetag"
 
 
+def test_nur_geoeffnet_ist_kein_menue():
+    lines = ["Freitag", "Penne mit Räucherlachs", "Samstag, Sonntag", "geöffnet", "Aufpreis Suppe oder Salat zum Angebot", "€ 2,10"]      # Cafe Bistro Bellini
+    for d in (SAT, SUN):
+        assert check_menus([{"name": "Bellini", **menus.parse_weekly(lines, d, {})}], d)[0]["status"] != "menu"
+    assert not is_note({"lines": ["Samstag", "Backhendl mit Salat"]})
+
+
 def test_jahr_in_ueberschrift():
     res = menus.parse_weekly(["Dienstag, 22. Dezember 2026", "Rindsbouillon", "mit Nudel"], date(2026, 12, 22), {})
     assert "2026" not in " ".join(l for d in res["dishes"] for l in d["lines"])
