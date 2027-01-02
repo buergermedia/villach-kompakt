@@ -1,5 +1,14 @@
 # Änderungen
 
+## 2027-01-02 – Alle Lokale und „Jetzt geöffnet“
+
+- Mittag: neue Ansicht „Jetzt geöffnet“ mit allen Lokalen in Villach, egal ob mit Mittagsmenü. Gruppen: geöffnet, öffnet heute noch,
+  geschlossen, Zeiten nicht bekannt; Filter Restaurants, Cafés, Imbiss, Bars, Eis; Suche, Favoriten und „In der Nähe“ gelten auch hier.
+  Aufgeklappt: Zeiten der nächsten sieben Tage, Anruf, Website, Karte.
+- Startseite: Schnellzugriff „Jetzt geöffnete Lokale“. Karte: neue Ebene „Alle Lokale“; der gewählte Punkt liegt nie unter den Angaben.
+- Daten: OpenStreetMap (ODbL), einmal pro Woche; berichtigt und ergänzt in `scraper/gastro.json` mit Quelle und Prüfdatum.
+  Feiertage, Betriebsurlaub und Saisonbetrieb sind berücksichtigt (`scraper/sources/gastro.py`).
+
 ## 2027-01-02 – Neues, einheitliches Design
 
 - Alle Bereiche und das Impressum haben denselben Aufbau: gelber Kopf mit Farbsymbol, Titel und Filterzeile, darunter weiße
