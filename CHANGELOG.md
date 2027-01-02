@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2027-01-02 – Eigene Domain villach-kompakt.at
+
+- Die Seite läuft unter https://villach-kompakt.at. Die alte GitHub-Adresse und `www.` leiten dorthin weiter, ebenso `villachkompakt.at` (Weiterleitung bei INWX).
+- Domain bei GitHub bestätigt (TXT-Eintrag bei INWX, bitte nicht löschen). Eingetragen ist sie in den Pages-Einstellungen des Repositorys.
+- Kennung der Abrufe, Story-Bild und Quellen-Verzeichnis nennen die neue Adresse.
+
 ## 2027-01-02 – Statistik zählt auch Klicks
 
 - GoatCounter zählt zusammengefasst, welche Lokale, Filter, Küchen und Links angetippt werden (Ereignisse wie „Anruf: …“, „Küche: Pizza“).
