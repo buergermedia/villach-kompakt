@@ -38,39 +38,48 @@
 
 <main class="text">
   <div class="band"><nav class="chips" aria-label="Abschnitte">
-    <a class="chip on" href="#kontakt">Kontakt</a><a class="chip" href="#daten">Quellen</a><a class="chip" href="#datenschutz">Datenschutz</a>
+    <a class="chip" href="#kontakt">Kontakt</a><a class="chip" href="#datenschutz">Datenschutz</a><a class="chip" href="#daten">Quellen</a>
   </nav></div>
+  <div class="text-spalten">
+  <div class="stapel">
   <section class="karte" id="kontakt"><h2>Kontakt</h2>
   <!-- Offenlegung nach § 25 MedienG -->
-  <p><strong>Medieninhaber und Herausgeber:</strong><br>
-  <span id="mi"><noscript>Bitte JavaScript aktivieren, um Name und Kontakt zu sehen.</noscript></span><br>
-  E-Mail: <a id="mk"></a></p>
-  <p><strong>Blattlinie:</strong> Informationen zu Mittagsmenüs, Veranstaltungen, Verkehr und Geschichte der Stadt Villach.</p>
-
+  <dl class="fakten">
+    <div><dt>Medieninhaber und Herausgeber</dt><dd id="mi"><noscript>Bitte JavaScript aktivieren, um Name und Kontakt zu sehen.</noscript></dd></div>
+    <div><dt>E-Mail</dt><dd><a id="mk"></a></dd></div>
+    <div><dt>Blattlinie</dt><dd>Informationen zu Mittagsmenüs, Veranstaltungen, Verkehr und Geschichte der Stadt Villach</dd></div>
+  </dl>
   </section>
-  <section class="karte"><h2>Hinweis zu den Inhalten</h2>
-  <p>Mittagsmenüs, Termine, Verkehrsmeldungen und Schlagzeilen werden automatisch von den jeweils verlinkten Quellen übernommen. Alle Angaben ohne Gewähr; maßgeblich sind die Angaben der Lokale
-  und Veranstalter. Für Inhalte verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
-
-  </section>
-  <section class="karte" id="daten"><h2>Datenquellen</h2>
-  <p>Diese Seite verwendet Daten folgender Anbieter. Frei lizenzierte Daten werden gemäß Lizenz genannt; alle übrigen
-  Inhalte sind mit der jeweiligen Quelle verlinkt. Anbieter, die eine Übernahme nicht wünschen, erreichen mich unter der
-  oben genannten Adresse – die Quelle wird dann umgehend entfernt.</p>
-  <ul class="zl quellen" id="quellen"></ul>
-  <p class="meta" id="quellen-stand"></p>
-
+  <section class="karte" id="inhalte"><h2>Inhalte ohne Gewähr</h2>
+  <p>Menüs, Termine, Verkehrsmeldungen und Schlagzeilen werden automatisch von den verlinkten Quellen übernommen. Maßgeblich sind die Angaben der Lokale und Veranstalter.
+  Für Inhalte verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
   </section>
   <section class="karte" id="datenschutz"><h2>Datenschutz</h2>
-  <p>Diese Seite setzt keine Cookies. Für eine anonyme Besucherstatistik (welche Bereiche wie oft aufgerufen werden)
-  wird <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> verwendet: Gezählt werden
-  nur zusammengefasst je Stunde bzw. Tag: aufgerufener Bereich, Herkunftsseite, Browser, Betriebssystem, Sprache,
-  Bildschirmbreite und Land. IP-Adressen werden nicht gespeichert, es werden keine Profile über Besucher erstellt und
-  keine Daten an Dritte weitergegeben; die Server stehen in Finnland und Deutschland. Favoriten werden nur lokal in deinem Browser gespeichert.
-  Die Standortfunktion („In der Nähe“) nutzt deinen Standort ausschließlich im Browser, um Entfernungen zu berechnen –
-  er wird nicht übertragen. Die Seite wird über GitHub Pages (GitHub Inc.) ausgeliefert; dabei verarbeitet GitHub
-  technisch notwendige Verbindungsdaten (z. B. IP-Adresse).</p>
+  <dl class="fakten">
+    <div><dt>Cookies</dt><dd>Diese Seite setzt keine.</dd></div>
+    <div><dt>Favoriten</dt><dd>Werden nur lokal in deinem Browser gespeichert.</dd></div>
+    <div><dt>Standort</dt><dd>„In der Nähe“ berechnet Entfernungen ausschließlich im Browser. Dein Standort wird nicht übertragen.</dd></div>
+    <div><dt>Statistik</dt><dd><a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> zählt anonym, zusammengefasst je Stunde bzw. Tag: aufgerufener Bereich,
+      Herkunftsseite, Browser, Betriebssystem, Sprache, Bildschirmbreite und Land. IP-Adressen werden nicht gespeichert, es werden keine Profile über Besucher erstellt und keine Daten an Dritte weitergegeben.
+      Die Server stehen in Finnland und Deutschland.</dd></div>
+    <div><dt>Auslieferung</dt><dd>Die Seite kommt über GitHub Pages (GitHub Inc.). GitHub verarbeitet dabei technisch notwendige Verbindungsdaten, z. B. die IP-Adresse.</dd></div>
+  </dl>
   </section>
+  </div>
+  <section class="karte" id="daten"><h2>Quellen</h2>
+  <p>Alle Inhalte sind auf der Seite mit ihrer Quelle verlinkt. Wer eine Übernahme nicht wünscht, schreibt mir bitte – die Quelle wird dann umgehend entfernt.</p>
+  <h3>Offene Daten mit Lizenz</h3>
+  <dl class="fakten">
+    <div><dt>Wetter</dt><dd><a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a></dd></div>
+    <div><dt>Wetterwarnungen</dt><dd>Datenquelle: GeoSphere Austria – <a href="https://data.hub.geosphere.at" target="_blank" rel="noopener">https://data.hub.geosphere.at</a>, Datensatz „warnungen v1“ (DOI 10.60669/cnev-wv98), CC BY 4.0</dd></div>
+    <div><dt>Karte</dt><dd>Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a> (Länder, Städtebund, BEV), CC BY 4.0</dd></div>
+    <div><dt>Karte und Lokale</dt><dd><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Open Database License (ODbL)</dd></div>
+  </dl>
+  <h3>Weitere Quellen</h3>
+  <dl class="fakten" id="quellen"></dl>
+  <p class="meta" id="quellen-stand"></p>
+  </section>
+  </div>
 </main>
 
 <nav class="leiste" aria-label="Hauptbereiche">
@@ -92,10 +101,16 @@
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   try {
     const q = await (await fetch("data/quellen.json", { cache: "no-cache" })).json();
-    const rows = q.quellen.filter((x) => ["lizenz", "ungeregelt", "konflikt"].includes(x.status));
-    document.querySelector("#quellen").innerHTML = rows.map((x) => `<li class="z ohne"><div class="z-b"><h3 class="z-t">${esc(x.anbieter)}</h3><div class="z-s">${esc(x.verwendung || "")}</div>
-      <div class="z-s">${x.status === "lizenz" ? esc(x.lizenz) + ". " + esc(x.quellenangabe) : "Quelle verlinkt"}</div></div></li>`).join("");
-    document.querySelector("#quellen-stand").textContent = `Stand des Quellen-Verzeichnisses: ${new Date(q.stand + "T12:00:00").toLocaleDateString("de-AT")}`;
+    const GRUPPEN = [["Menüs", /^lokal-/], ["Stadt und Region", /^(villach-stadt|region-villach)$/], ["Verkehr und Sprit", /^(evis|econtrol-sprit)$/], ["Kino", /^(cineplexx|uncut)$/],
+      ["Sport", /^(ecvsv|vsv-unihockey|icehl-daten)$/], ["Notdienste", /^(apotheken|aerztekammer)$/], ["Nachrichten", /^(polizei|orf|kleinezeitung|krone|meinbezirk)$/], ["Sonstige", /./]];
+    const SCHON = ["met-norway", "geosphere-warnungen", "osm-kacheln", "osm-overpass", "basemap-at"];      // stehen oben mit Lizenz
+    const nach = {};
+    q.quellen.filter((x) => ["lizenz", "ungeregelt", "konflikt"].includes(x.status) && !SCHON.includes(x.id)).forEach((x) => {
+      const g = GRUPPEN.find(([, rx]) => rx.test(x.id))[0];
+      (nach[g] ||= []).push(x.anbieter + (x.status === "lizenz" ? ` (${x.lizenz})` : ""));
+    });
+    document.querySelector("#quellen").innerHTML = GRUPPEN.filter(([g]) => nach[g]).map(([g]) => `<div><dt>${g}</dt><dd>${esc(nach[g].join(", "))}</dd></div>`).join("");
+    document.querySelector("#quellen-stand").textContent = `Stand: ${new Date(q.stand + "T12:00:00").toLocaleDateString("de-AT")}`;
   } catch (e) { document.querySelector("#quellen").outerHTML = "<p>Quellenliste konnte nicht geladen werden.</p>"; }
 })();
 </script>
