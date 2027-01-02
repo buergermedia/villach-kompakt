@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from feiertage import check_menus  # noqa: E402
+from formatierung import formatiere  # noqa: E402
 from uebersicht import complete, known_places  # noqa: E402
 from core import Fetcher, now, norm_name, read_json, write_json  # noqa: E402
 from sources import apotheke, gastro, info, kino, menus, notdienst, sport, sprit, warnungen, weather  # noqa: E402
@@ -274,7 +275,7 @@ def run_menus(f: Fetcher, today, status: dict):
             return  # heute schon gute Daten – nicht mit leerer Liste überschreiben
     rests = with_overrides(check_menus(merge_restaurants(lists), today, CFG.get("holiday_closed", [])))
     known = known_places(CFG, prev, rests, today)
-    full = lambda r, bad, d: complete(r, CFG, known, bad, d, today, _same_place, with_overrides, now().hour < 11)  # noqa: E731
+    full = lambda r, bad, d: [formatiere(x) for x in complete(r, CFG, known, bad, d, today, _same_place, with_overrides, now().hour < 11)]  # noqa: E731
     next_days = []
     for d in preview_days(today, CFG.get("menu_preview_days", 4)):
         r, bad = menus_for_day(f, d, today, prev)
