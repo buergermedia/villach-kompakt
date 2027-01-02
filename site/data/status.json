@@ -1,0 +1,241 @@
+{
+ "menu:villach_stadtmarketing": {
+  "ok": true,
+  "count": 3,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "events": {
+  "ok": true,
+  "count": 50,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "traffic": {
+  "ok": true,
+  "count": 22,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "news": {
+  "ok": true,
+  "count": 39,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:augustin_atrio": {
+  "ok": true,
+  "count": 1,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:inside": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-31"
+ },
+ "menu:frierss": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-31"
+ },
+ "menu:stadtschenke": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-24"
+ },
+ "menu:748": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-01"
+ },
+ "menu:bacherwirt": {
+  "ok": true,
+  "count": 1,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:stadtwirt": {
+  "ok": true,
+  "count": 1,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:hanschur": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-30"
+ },
+ "menu:stern": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-01"
+ },
+ "menu:hopf": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-18"
+ },
+ "menu:primavera": {
+  "ok": false,
+  "error": "Selektor 'div:-soup-contains(\"Mittagsgerichte der Woche\"):-soup-contains(\"Montag\", \"Dienstag\", \"Mittwoch\", \"Donnerstag\", \"Freitag\")' nicht gefunden – Seite geändert?",
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "fail_since": "2026-12-27T18:20+01:00"
+ },
+ "menu:bellini": {
+  "ok": true,
+  "count": 1,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:bacchus": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-01"
+ },
+ "kino": {
+  "ok": true,
+  "count": 58,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "sport": {
+  "ok": true,
+  "count": 22,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "weather": {
+  "ok": true,
+  "count": 4,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "youtube": {
+  "ok": true,
+  "count": 15,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:josef": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2026-12-30"
+ },
+ "menu:mw": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-01"
+ },
+ "menu:milo": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-01"
+ },
+ "menu:charles": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-01"
+ },
+ "menu:gasser": {
+  "ok": true,
+  "count": 1,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:billa_plus": {
+  "ok": true,
+  "count": 0,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-01"
+ },
+ "apotheke": {
+  "ok": true,
+  "count": 8,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "sprit": {
+  "ok": true,
+  "count": 10,
+  "time": "2027-01-02T16:46+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "warnungen": {
+  "ok": true,
+  "count": 1,
+  "time": "2027-01-02T16:46+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "notdienst": {
+  "ok": true,
+  "count": 6,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-15",
+  "last_good": "2027-01-02"
+ },
+ "menu:fruhmann": {
+  "ok": false,
+  "error": "Bild der Karte nicht gefunden",
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2026-12-30",
+  "last_good": "2027-01-01",
+  "fail_since": "2027-01-02T11:37+01:00"
+ },
+ "gastro": {
+  "ok": true,
+  "count": 263,
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2027-01-02",
+  "last_good": "2027-01-02"
+ },
+ "apotheke:teilweise": {
+  "ok": false,
+  "error": "Kalender nicht erreichbar: HTTPSConnectionPool(host='www.perauapotheke.at', port=443): Max retries exceeded with url: /apothekenbereitschaft?month=202701 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.perauapotheke.at', port=443) at 0x7fc15a7e77a0>, 'Connection to www.perauapotheke.at tim",
+  "time": "2027-01-02T15:47+01:00",
+  "first_seen": "2027-01-02",
+  "fail_since": "2027-01-02T15:47+01:00"
+ }
+}

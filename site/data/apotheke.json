@@ -1,0 +1,71 @@
+{
+ "updated": "2027-01-02T15:46+01:00",
+ "data": {
+  "duties": [
+   {
+    "date": "2027-01-01",
+    "name": "Völkendorf-Apotheke",
+    "address": "Völkendorfer Straße 23a, 9500 Villach",
+    "phone": "+43 4242 55966",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-02",
+    "name": "Drau Apotheke",
+    "address": "Ossiacher Zeile 45, 9500 Villach",
+    "phone": "+43 4242 28464",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-03",
+    "name": "Apotheke Landskron",
+    "address": "Ossiacher Straße 34, 9500 Villach",
+    "phone": "+43 4242 41988",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-04",
+    "name": "St. Martin Apotheke",
+    "address": "St. Martiner Straße 44, 9500 Villach",
+    "phone": "+43 4242 59512",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-05",
+    "name": "Marien-Apotheke",
+    "address": "Maria-Gailer-Straße 36, 9500 Villach",
+    "phone": "+43 4242 31393",
+    "also": {
+     "name": "Gerlitzen Apotheke",
+     "address": "Eichrainweg 9, 9521 Treffen",
+     "phone": "+43 4248 29628"
+    },
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-06",
+    "name": "Sonnen Apotheke",
+    "address": "Kärntner Straße 11, 9500 Villach",
+    "phone": "+43 4242 35350",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-07",
+    "name": "Kreis-Apotheke",
+    "address": "Hauptplatz 9, 9500 Villach",
+    "phone": "+43 4242 24118",
+    "source": "reihenfolge"
+   },
+   {
+    "date": "2027-01-08",
+    "name": "Perau Apotheke",
+    "address": "Ossiacher Zeile 11, 9500 Villach",
+    "phone": "+43 4242 23529",
+    "source": "reihenfolge"
+   }
+  ],
+  "errors": [
+   "Kalender nicht erreichbar: HTTPSConnectionPool(host='www.perauapotheke.at', port=443): Max retries exceeded with url: /apothekenbereitschaft?month=202701 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.perauapotheke.at', port=443) at 0x7fc15a7e77a0>, 'Connection to www.perauapotheke.at timed out. (connect timeout=25)'))"
+  ]
+ }
+}

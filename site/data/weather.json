@@ -1,0 +1,57 @@
+{
+ "updated": "2027-01-02T15:47+01:00",
+ "data": {
+  "updated": "2027-01-02T13:19:07Z",
+  "now": {
+   "temp": 2,
+   "symbol": "heavysleet",
+   "icon": "🌨️",
+   "text": "starker Schneeregen",
+   "wind_kmh": 6
+  },
+  "days": [
+   {
+    "date": "2027-01-02",
+    "min": 0,
+    "max": 2,
+    "symbol": "heavysleet",
+    "icon": "🌨️",
+    "text": "starker Schneeregen",
+    "rain_mm": 23.3
+   },
+   {
+    "date": "2027-01-03",
+    "min": -8,
+    "max": 1,
+    "symbol": "cloudy",
+    "icon": "☁️",
+    "text": "bewölkt",
+    "rain_mm": 3.2
+   },
+   {
+    "date": "2027-01-04",
+    "min": -11,
+    "max": 1,
+    "symbol": "cloudy",
+    "icon": "☁️",
+    "text": "bewölkt",
+    "rain_mm": 0.0
+   },
+   {
+    "date": "2027-01-05",
+    "min": -7,
+    "max": 1,
+    "symbol": "partlycloudy_day",
+    "icon": "⛅",
+    "text": "teils bewölkt",
+    "rain_mm": 0.0
+   }
+  ],
+  "place": "Villach",
+  "credit": {
+   "name": "MET Norway (yr.no)",
+   "url": "https://www.yr.no/de",
+   "license": "CC BY 4.0"
+  }
+ }
+}

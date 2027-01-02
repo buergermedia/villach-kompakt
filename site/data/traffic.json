@@ -1,0 +1,226 @@
+{
+ "updated": "2027-01-02T15:47+01:00",
+ "data": {
+  "stand": "12.12.2026",
+  "items": [
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A10 Stau",
+    "text": "A10 Tauern Autobahn, Villach Richtung Salzburg, zwischen Knoten Villach (km 183.6) und Villach-Ossiacher See (km 179.1), Unterflurtrasse St. Andrä, 2 km Stau",
+    "author": "ASFINAG",
+    "updated": "2027-01-02T14:46:32Z",
+    "id": "k5rFAu6cqXGNf+NbTrF41Q_A10_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A10 Unfall, Spursperren",
+    "text": "A10 Tauern Autobahn, Salzburg Richtung Villach, zwischen Spittal Ost (km 147.0) und Paternion-Feistritz (km 159.6), bei km 147.0, Unfall, erster Fahrstreifen gesperrt",
+    "author": "ASFINAG",
+    "updated": "2027-01-02T14:46:08Z",
+    "id": "WI6MJvpHi+BjcN74ra8Q/A_A10_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A02 Stau",
+    "text": "A2 Süd Autobahn, Klagenfurt Richtung Villach, zwischen Velden Ost (km 342.4) und Wernberg (km 352.3), 4 km Stau",
+    "author": "ASFINAG",
+    "updated": "2027-01-02T14:45:42Z",
+    "id": "29z59c0n2Z6LD0XdCIeOuw_A02_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A10 Unfall, Spursperren",
+    "text": "A10 Tauern Autobahn, Villach Richtung Salzburg, zwischen Villach-Ossiacher See (km 179.1) und Villach West (km 173.2), bei km 173.3, Unfall, zweiter Fahrstreifen gesperrt, Voraussichtliche Dauer: bis circa 16:30 Uhr",
+    "author": "ASFINAG",
+    "updated": "2027-01-02T14:45:32Z",
+    "id": "yKdlTICqnogtwFQUfjz2VQ_A10_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A11 Straßensperre",
+    "text": "A11 Karawanken Autobahn, Villach Richtung Ljubljana (SLO), zwischen St. Jakob/Rosental (km 11.5) und Karawankentunnel A/SLO Staatsgrenze, Tunnel Karawanken gesperrt",
+    "author": "ASFINAG",
+    "updated": "2027-01-02T14:35:21Z",
+    "id": "qtIgvLVd/s4xxpAYVixjLg_A11_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A10 Spursperren, Defektes Fahrzeug",
+    "text": "A10 Tauern Autobahn, Salzburg Richtung Villach, zwischen Spittal Ost (km 147.0) und Paternion-Feistritz (km 159.6), bei km 155.0, Verkehrsbehinderung durch defektes Fahrzeug, Voraussichtliche Dauer: bis circa 14:00 Uhr",
+    "author": "ASFINAG",
+    "updated": "2027-01-02T13:24:13Z",
+    "id": "osRT4wQUF/vmuOQ2kNNdSA_A10_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "L33,L27 Gefährliche Fahrbedingungen, Behinderung, Verwenden Sie Schneeketten",
+    "text": "L33 Zwischen Gemeinde Paternion und St. Stefan im Gailtal in beide Richtungen zwischen Pöllan und Sankt Stefan an der Gail 18 9623 St. Stefan im Gailtal Verkehrsbehinderung gefährliche Fahrbahnverhältnisse und Schneekettenpflicht für den motorisierten Verkehr von Samstag, 02. Jänner 2027, 13.50 Uhr bis Sonntag, 03. Jänner 2027, 13.50 Uhr.\n\nBei Rückfragen wenden Sie sich an Landespolizeidirektion Kärnten:\neMail: LPD-K-EA-Landesleitzentrale@polizei.gv.at\nTelefon: 059 133 202310",
+    "author": "Landespolizeidirektion Kärnten",
+    "updated": "2027-01-02T12:50:51Z",
+    "id": "EVIS-MC/7e609530-58c5-426d-829d-a2995b4c54b2",
+    "origin": "Landespolizeidirektion Kärnten"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "B109 Gefährliche Fahrbedingungen, Behinderung, Verwenden Sie Schneeketten",
+    "text": "Krainberg : Im Gemeindegebiet von Arnoldstein in beide Richtungen zwischen Krainberg und Wurzenpass Verkehrsbehinderung Schneekettenpflicht und gefährliche Fahrbahnverhältnisse für den motorisierten Verkehr von Samstag, 02. Jänner 2027, 12.39 Uhr bis Sonntag, 03. Jänner 2027, 16.39 Uhr.\n\nBei Rückfragen wenden Sie sich an Landespolizeidirektion Kärnten:\neMail: LPD-K-EA-Landesleitzentrale@polizei.gv.at\nTelefon: 059 133 202310",
+    "author": "Landespolizeidirektion Kärnten",
+    "updated": "2027-01-02T12:40:34Z",
+    "id": "EVIS-MC/e5b283e1-cb3a-46ce-9a46-06635b3cabd4",
+    "origin": "Landespolizeidirektion Kärnten"
+   },
+   {
+    "section": "Aktuelle Störungen",
+    "title": "A2 Stau, Defekter LKW",
+    "text": "A2 - Süd Autobahn : In Kärnten in Richtungen Villach - StrK: 292 defekter Lkw Stau zu erwarten für den motorisierten Verkehr ab Samstag, 02. Jänner 2027, 15.11 Uhr.\n\nBei Rückfragen wenden Sie sich an Polizei Landesleitzentrale Kärnten:\neMail: LPD-K-EA-Landesleitzentrale@polizei.gv.at\nTelefon: 059 133 202310",
+    "author": "Polizei Landesleitzentrale Kärnten",
+    "updated": "2027-01-02T14:12:48Z",
+    "id": "739f3dbf-3a63-495f-9d7f-289ca1bc6fa5",
+    "origin": "Polizei Landesleitzentrale Kärnten"
+   },
+   {
+    "section": "Sperren & Umleitungen",
+    "text": "Derzeit keine Sperren gemeldet.",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Verkehrsbehinderungen",
+    "text": "Aufgrund von Fernwärmearbeiten entlang der Ossiachersee Süduferstraße, Gst. Nr. 1126/4, KG Villach kommt es noch bis 18. Dezember zu einer Einbahnführung.",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Ringmauergasse Straßensperre, Veranstaltung",
+    "text": "Ringmauergasse : Im Gemeindegebiet von Villach in beide Richtungen wegen Aufbau für Veranstaltung gesperrt für den motorisierten Verkehr von Sonntag, 10. Jänner 2027, 18.00 Uhr bis 21.00 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-12-18T14:03:58Z",
+    "id": "EVIS-MC/9f1045f3-0295-4ecf-809a-4efb18ca3b9a",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Draulände Straßensperre, Veranstaltung",
+    "text": "Draulände : Im Gemeindegebiet von Villach in Richtung wegen Veranstaltung gesperrt für den motorisierten Verkehr von Montag, 11. Jänner 2027, 06.00 Uhr bis 21.00 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-12-18T14:03:06Z",
+    "id": "EVIS-MC/4fe66f47-3d7f-4851-adc6-2d4973bb29b0",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Ringmauergasse Straßensperre, Veranstaltung",
+    "text": "Ringmauergasse : Im Gemeindegebiet von Villach in beide Richtungen wegen Veranstaltung gesperrt für den motorisierten Verkehr von Montag, 11. Jänner 2027, 06.00 Uhr bis 21.00 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-12-18T13:59:49Z",
+    "id": "EVIS-MC/9b1ca6f0-af4e-4129-996c-eb137f3384da",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Gerlitzen Gipfelstraße Straßensperre, Wintersperre",
+    "text": "Gerlitzen Gipfelstraße zwischen Teuchen Landesstraße und Ende der Straße in beiden Richtungen gesperrt, Wintersperre, bis voraussichtlich 08.05.2027",
+    "author": "EVIS.AT",
+    "updated": "2026-12-11T08:44:37Z",
+    "id": "OEAMTC-EVIS/r_OEAMTC-EVIS/3644_TIC-OEAMTC-EVIS/1",
+    "origin": "EVIS.AT"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "Paul-Jobst-Weg Straßensperre, Bauarbeiten",
+    "text": "Paul-Jobst-Weg : Im Gemeindegebiet von Villach in beide Richtungen Paul-Jobst-Weg wegen Errichtung einer Wohnanlage gesperrt für den motorisierten Verkehr von Montag, 03. August 2026, 08.00 Uhr bis Dienstag, 31. August 2027, 23.55 Uhr.",
+    "author": "Stadt Villach",
+    "updated": "2026-09-21T06:21:16Z",
+    "id": "EVIS-MC/b0ffe4b9-b67e-435d-b83b-d444681a2c4d",
+    "origin": "Stadt Villach"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Reparaturarbeiten, Gegenverkehrsbereich, Geschwindigkeitslimits beachten",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Knoten Villach bei Anschlussstelle Villach-Ossiacher See ist der linke Fahrstreifen gesperrt, 22.09.2026 05:00 - 15.01.2027 07:00, Instandsetzung.",
+    "author": "ASFINAG",
+    "updated": "2026-12-03T06:55:12Z",
+    "id": "2335636_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Reparaturarbeiten, Spursperren",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Knoten Villach nach Salzburg bei Anschlussstelle Villach-Ossiacher See Verkehr wird über die Gegenfahrbahn umgeleitet, 22.09.2026 05:00 - 15.01.2027 07:00, Instandsetzung.",
+    "author": "ASFINAG",
+    "updated": "2026-12-03T06:55:12Z",
+    "id": "2335636_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Reparaturarbeiten, Spursperren",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Villach nach Salzburg zwischen Anschlussstelle Villach-Ossiacher See und Anschlussstelle Villach West Verkehr wird über die Gegenfahrbahn umgeleitet, 15.01.2027 07:00 - 05.05.2027 05:00, Instandsetzung.",
+    "author": "ASFINAG",
+    "updated": "2026-12-03T06:51:12Z",
+    "id": "2374857_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A10 Reparaturarbeiten, Gegenverkehrsbereich, Geschwindigkeitslimits beachten",
+    "text": "A10 Tauern Autobahn: In Fahrtrichtung von Salzburg nach Villach zwischen Anschlussstelle Villach-Ossiacher See und Anschlussstelle Villach West ist der linke Fahrstreifen gesperrt, 15.01.2027 07:00 - 05.05.2027 05:00, Instandsetzung.",
+    "author": "ASFINAG",
+    "updated": "2026-12-03T06:51:12Z",
+    "id": "2374857_1",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A11 Belagsarbeiten, Gegenverkehrsbereich, Geschwindigkeitslimits beachten",
+    "text": "A11 Karawanken Autobahn: In Fahrtrichtung von Ljubljana (SLO) nach Villach bei Anschlussstelle St.Jakob/Rosental ist der linke Fahrstreifen gesperrt, ist der rechte Fahrstreifen in Fahrtrichtung mit Spurverengung befahrbar, 22.09.2026 05:00 - 23.09.2027 18:00, Generalsanierung.",
+    "author": "ASFINAG",
+    "updated": "2026-10-21T12:47:39Z",
+    "id": "2358657_2",
+    "origin": "ASFINAG"
+   },
+   {
+    "section": "Baustellen & Sperren",
+    "title": "A11 Belagsarbeiten, Spursperren, Geschwindigkeitslimits beachten",
+    "text": "A11 Karawanken Autobahn: In Fahrtrichtung von Villach nach Ljubljana (SLO) bei Anschlussstelle St.Jakob/Rosental Verkehr wird über die Gegenfahrbahn umgeleitet, 22.09.2026 05:00 - 23.09.2027 18:00, Generalsanierung.",
+    "author": "ASFINAG",
+    "updated": "2026-10-21T12:47:39Z",
+    "id": "2358657_1",
+    "origin": "ASFINAG"
+   }
+  ],
+  "source_url": "https://villach.at/verkehrsmeldungen",
+  "sources": [
+   {
+    "name": "Stadt Villach",
+    "url": "https://villach.at/verkehrsmeldungen"
+   },
+   {
+    "name": "ASFINAG – Störungen Autobahn",
+    "url": "https://www.asfinag.at/verkehr/verkehrsmeldungen/"
+   },
+   {
+    "name": "Land Kärnten – Störungen",
+    "url": "https://evis.asfinag.at"
+   },
+   {
+    "name": "Polizei – Verkehrsmeldungen Kärnten",
+    "url": "https://evis.asfinag.at"
+   },
+   {
+    "name": "Land Kärnten – Baustellen",
+    "url": "https://evis.asfinag.at"
+   },
+   {
+    "name": "ASFINAG – Baustellen Autobahn",
+    "url": "https://www.asfinag.at/verkehr/baustellen/"
+   }
+  ],
+  "errors": []
+ }
+}

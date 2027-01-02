@@ -1,0 +1,20 @@
+{
+ "updated": "2027-01-02T16:46+01:00",
+ "data": {
+  "place": "Villach",
+  "warnings": [
+   {
+    "id": 4913,
+    "type": "Schnee",
+    "icon": "❄️",
+    "level": 2,
+    "color": "orange",
+    "start": "2027-01-02T14:00+01:00",
+    "end": "2027-01-03T03:00+01:00",
+    "text": "Orange Schneewarnung von Sa, 02.01.2027 14:00 bis So, 03.01.2027 03:00",
+    "impacts": "*  Erhöhte Unfallgefahr auf schneeglatten und noch nicht ausreichend geräumten Straßen",
+    "advice": "*  Reduzieren Sie im Straßenverkehr die Geschwindigkeit, vermeiden Sie Überholmanöver und halten Sie Abstand! Achten Sie auf den verstärkten Einsatz von Schneeräumfahrzeugen!\r\n*  Vermeiden Sie nach Möglichkeit nicht notwendige Autofahrten!\r\n*  Beobachten Sie die lokale Wetterentwicklung, holen Sie Warninformationen der Behörden ein und beachten Sie deren Anweisungen!"
+   }
+  ]
+ }
+}

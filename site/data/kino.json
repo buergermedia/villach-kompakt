@@ -1,0 +1,938 @@
+{
+ "updated": "2027-01-02T15:47+01:00",
+ "data": {
+  "cinemas": [
+   {
+    "name": "Cineplexx Villach",
+    "url": "https://www.cineplexx.at/cinemas/Cineplexx-Villach",
+    "phone": "04242 31330"
+   },
+   {
+    "name": "Stadtkino Villach",
+    "url": "https://www.cineplexx.at/cinemas/Stadtkino-Villach",
+    "phone": "04242 27000"
+   },
+   {
+    "name": "Filmstudio im Stadtkino",
+    "url": "https://filmstudiovillach.at/",
+    "phone": null
+   }
+  ],
+  "shows": [
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Das Neinhorn",
+    "times": [
+     {
+      "t": "15:45",
+      "tag": null
+     },
+     {
+      "t": "17:30",
+      "tag": null
+     }
+    ],
+    "runtime": 72,
+    "genre": "Abenteuer, Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/das-neinhorn"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Angry Birds 3 - Der Film",
+    "times": [
+     {
+      "t": "16:00",
+      "tag": null
+     }
+    ],
+    "runtime": 98,
+    "genre": "Komödie, Action",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/angry-birds-3-der-film"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Avengers: Doomsday",
+    "times": [
+     {
+      "t": "16:30",
+      "tag": null
+     },
+     {
+      "t": "17:30",
+      "tag": "3D ATMOS"
+     },
+     {
+      "t": "20:30",
+      "tag": "3D ATMOS"
+     }
+    ],
+    "runtime": 152,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/avengers-doomsday"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Dune: Part Three",
+    "times": [
+     {
+      "t": "17:00",
+      "tag": null
+     },
+     {
+      "t": "19:30",
+      "tag": null
+     }
+    ],
+    "runtime": 151,
+    "genre": "Action, Science-Fiction",
+    "rating": "ab 14",
+    "url": "https://www.cineplexx.at/film/dune-part-three"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Jumanji: Open World",
+    "times": [
+     {
+      "t": "17:15",
+      "tag": "3D"
+     },
+     {
+      "t": "19:30",
+      "tag": null
+     },
+     {
+      "t": "20:00",
+      "tag": "3D"
+     }
+    ],
+    "runtime": 122,
+    "genre": "Komödie, Action",
+    "rating": "ab 10",
+    "url": "https://www.cineplexx.at/film/jumanji-open-world"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Kochschule Schwarz",
+    "times": [
+     {
+      "t": "18:15",
+      "tag": null
+     }
+    ],
+    "runtime": 105,
+    "genre": "Komödie, Drama",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/kochschule-schwarz"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Die Tribute von Panem: Sunrise on the Reaping",
+    "times": [
+     {
+      "t": "20:00",
+      "tag": null
+     }
+    ],
+    "runtime": 159,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Cineplexx Villach",
+    "title": "Der perfekte Urlaub",
+    "times": [
+     {
+      "t": "20:30",
+      "tag": null
+     }
+    ],
+    "runtime": 126,
+    "genre": "Komödie",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/der-perfekte-urlaub"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Das Neinhorn",
+    "times": [
+     {
+      "t": "14:00",
+      "tag": null
+     },
+     {
+      "t": "15:45",
+      "tag": null
+     }
+    ],
+    "runtime": 72,
+    "genre": "Abenteuer, Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/das-neinhorn"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Angry Birds 3 - Der Film",
+    "times": [
+     {
+      "t": "14:15",
+      "tag": null
+     },
+     {
+      "t": "16:00",
+      "tag": null
+     }
+    ],
+    "runtime": 98,
+    "genre": "Komödie, Action",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/angry-birds-3-der-film"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Auf der Suche nach der Weihnachtswerkstatt",
+    "times": [
+     {
+      "t": "14:15",
+      "tag": null
+     }
+    ],
+    "runtime": 73,
+    "genre": "Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/auf-der-suche-nach-der-weihnachtswerkstatt"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Wie verhext",
+    "times": [
+     {
+      "t": "14:30",
+      "tag": null
+     }
+    ],
+    "runtime": 110,
+    "genre": "Komödie, Fantasy",
+    "rating": "ab 8",
+    "url": "https://www.cineplexx.at/film/wie-verhext"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Asterix und das Königreich Nubien",
+    "times": [
+     {
+      "t": "15:00",
+      "tag": null
+     },
+     {
+      "t": "17:30",
+      "tag": null
+     }
+    ],
+    "runtime": 88,
+    "genre": "Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/asterix-und-das-königreich-nubien"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Jumanji: Open World",
+    "times": [
+     {
+      "t": "15:00",
+      "tag": null
+     },
+     {
+      "t": "17:15",
+      "tag": "3D"
+     },
+     {
+      "t": "20:00",
+      "tag": "3D"
+     }
+    ],
+    "runtime": 122,
+    "genre": "Komödie, Action",
+    "rating": "ab 10",
+    "url": "https://www.cineplexx.at/film/jumanji-open-world"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Avengers: Doomsday",
+    "times": [
+     {
+      "t": "16:30",
+      "tag": null
+     },
+     {
+      "t": "17:30",
+      "tag": "3D ATMOS"
+     },
+     {
+      "t": "20:30",
+      "tag": "3D ATMOS"
+     }
+    ],
+    "runtime": 152,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/avengers-doomsday"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Dune: Part Three",
+    "times": [
+     {
+      "t": "17:00",
+      "tag": null
+     },
+     {
+      "t": "19:30",
+      "tag": null
+     }
+    ],
+    "runtime": 151,
+    "genre": "Action, Science-Fiction",
+    "rating": "ab 14",
+    "url": "https://www.cineplexx.at/film/dune-part-three"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Kochschule Schwarz",
+    "times": [
+     {
+      "t": "18:15",
+      "tag": null
+     }
+    ],
+    "runtime": 105,
+    "genre": "Komödie, Drama",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/kochschule-schwarz"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Die Tribute von Panem: Sunrise on the Reaping",
+    "times": [
+     {
+      "t": "19:30",
+      "tag": null
+     }
+    ],
+    "runtime": 159,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Meine Frau, unsere Schwiegertochter und ich",
+    "times": [
+     {
+      "t": "20:00",
+      "tag": null
+     }
+    ],
+    "runtime": 106,
+    "genre": "Komödie",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/meine-frau-unsere-schwiegertochter-und-ich"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Cineplexx Villach",
+    "title": "Violent Night - Eine tödliche Bescherung",
+    "times": [
+     {
+      "t": "20:30",
+      "tag": null
+     }
+    ],
+    "runtime": 111,
+    "genre": "Komödie, Action",
+    "rating": "ab 16",
+    "url": "https://www.cineplexx.at/film/violent-night-2"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Das Neinhorn",
+    "times": [
+     {
+      "t": "14:00",
+      "tag": null
+     },
+     {
+      "t": "15:45",
+      "tag": null
+     }
+    ],
+    "runtime": 72,
+    "genre": "Abenteuer, Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/das-neinhorn"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Der Kater mit Hut",
+    "times": [
+     {
+      "t": "14:15",
+      "tag": null
+     }
+    ],
+    "runtime": 115,
+    "genre": "Komödie, Abenteuer",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/der-kater-mit-hut"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Asterix und das Königreich Nubien",
+    "times": [
+     {
+      "t": "14:30",
+      "tag": null
+     }
+    ],
+    "runtime": 88,
+    "genre": "Animation/Zeichentrick",
+    "rating": "jugendfrei",
+    "url": "https://www.cineplexx.at/film/asterix-und-das-königreich-nubien"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Jumanji: Open World",
+    "times": [
+     {
+      "t": "14:30",
+      "tag": null
+     },
+     {
+      "t": "17:15",
+      "tag": "3D"
+     },
+     {
+      "t": "20:00",
+      "tag": "3D"
+     }
+    ],
+    "runtime": 122,
+    "genre": "Komödie, Action",
+    "rating": "ab 10",
+    "url": "https://www.cineplexx.at/film/jumanji-open-world"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Angry Birds 3 - Der Film",
+    "times": [
+     {
+      "t": "14:45",
+      "tag": null
+     },
+     {
+      "t": "17:15",
+      "tag": "3D"
+     }
+    ],
+    "runtime": 98,
+    "genre": "Komödie, Action",
+    "rating": "ab 6",
+    "url": "https://www.cineplexx.at/film/angry-birds-3-der-film"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Kochschule Schwarz",
+    "times": [
+     {
+      "t": "15:45",
+      "tag": null
+     }
+    ],
+    "runtime": 105,
+    "genre": "Komödie, Drama",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/kochschule-schwarz"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Avengers: Doomsday",
+    "times": [
+     {
+      "t": "16:30",
+      "tag": null
+     },
+     {
+      "t": "17:30",
+      "tag": "3D ATMOS"
+     },
+     {
+      "t": "19:30",
+      "tag": "OV"
+     },
+     {
+      "t": "20:30",
+      "tag": "3D ATMOS"
+     }
+    ],
+    "runtime": 152,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/avengers-doomsday"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Dune: Part Three",
+    "times": [
+     {
+      "t": "17:00",
+      "tag": null
+     },
+     {
+      "t": "19:30",
+      "tag": null
+     }
+    ],
+    "runtime": 151,
+    "genre": "Action, Science-Fiction",
+    "rating": "ab 14",
+    "url": "https://www.cineplexx.at/film/dune-part-three"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Ebenezer: Eine Weihnachtsgeschichte",
+    "times": [
+     {
+      "t": "18:00",
+      "tag": null
+     }
+    ],
+    "runtime": 116,
+    "genre": "Fantasy",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/ebenezer-a-christmas-carol"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Die Tribute von Panem: Sunrise on the Reaping",
+    "times": [
+     {
+      "t": "20:15",
+      "tag": null
+     }
+    ],
+    "runtime": 159,
+    "genre": "Fantasy, Action",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/die-tribute-von-panem-runrise-on-the-reaping"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Cineplexx Villach",
+    "title": "Der perfekte Urlaub",
+    "times": [
+     {
+      "t": "20:30",
+      "tag": null
+     }
+    ],
+    "runtime": 126,
+    "genre": "Komödie",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/der-perfekte-urlaub"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Stadtkino Villach",
+    "title": "Chopin - Eine Sonate in Paris",
+    "times": [
+     {
+      "t": "16:00",
+      "tag": null
+     }
+    ],
+    "runtime": 114,
+    "genre": "Biografie",
+    "rating": "ab 16",
+    "url": "https://www.cineplexx.at/film/chopin-eine-sonate-in-paris"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Stadtkino Villach",
+    "title": "Kochschule Schwarz",
+    "times": [
+     {
+      "t": "16:15",
+      "tag": null
+     }
+    ],
+    "runtime": 105,
+    "genre": "Komödie, Drama",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/kochschule-schwarz"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Stadtkino Villach",
+    "title": "Lieblingsmenschen - Die außergewöhnliche Freundschaft von Agnes und Amir",
+    "times": [
+     {
+      "t": "18:15",
+      "tag": null
+     }
+    ],
+    "runtime": 108,
+    "genre": "Komödie, Drama",
+    "rating": "ab 8",
+    "url": "https://www.cineplexx.at/film/lieblingsmenschen-agnes-und-amir"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Stadtkino Villach",
+    "title": "Die lieben Eltern",
+    "times": [
+     {
+      "t": "18:30",
+      "tag": null
+     }
+    ],
+    "runtime": 87,
+    "genre": "Komödie",
+    "rating": "ab 10",
+    "url": "https://www.cineplexx.at/film/die-lieben-eltern"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Stadtkino Villach",
+    "title": "Der perfekte Urlaub",
+    "times": [
+     {
+      "t": "20:15",
+      "tag": null
+     }
+    ],
+    "runtime": 126,
+    "genre": "Komödie",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/der-perfekte-urlaub"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Stadtkino Villach",
+    "title": "Wild Horse Nine",
+    "times": [
+     {
+      "t": "20:30",
+      "tag": "OV"
+     }
+    ],
+    "runtime": 117,
+    "genre": "Drama, Thriller",
+    "rating": "ab 16",
+    "url": "https://www.cineplexx.at/film/wild-horse-nine"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Stadtkino Villach",
+    "title": "Die lieben Eltern",
+    "times": [
+     {
+      "t": "16:30",
+      "tag": null
+     }
+    ],
+    "runtime": 87,
+    "genre": "Komödie",
+    "rating": "ab 10",
+    "url": "https://www.cineplexx.at/film/die-lieben-eltern"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Stadtkino Villach",
+    "title": "Nur geträumt",
+    "times": [
+     {
+      "t": "17:15",
+      "tag": null
+     }
+    ],
+    "runtime": 120,
+    "genre": "Komödie",
+    "rating": "ab 8",
+    "url": "https://www.cineplexx.at/film/nur-geträumt"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Stadtkino Villach",
+    "title": "Kochschule Schwarz",
+    "times": [
+     {
+      "t": "18:15",
+      "tag": null
+     }
+    ],
+    "runtime": 105,
+    "genre": "Komödie, Drama",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/kochschule-schwarz"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Stadtkino Villach",
+    "title": "You Can See Everything",
+    "times": [
+     {
+      "t": "19:30",
+      "tag": "OmU"
+     }
+    ],
+    "runtime": 175,
+    "genre": "Dokumentation",
+    "rating": "ab 10",
+    "url": "https://www.cineplexx.at/film/you-can-see-everything"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Stadtkino Villach",
+    "title": "Lieblingsmenschen - Die außergewöhnliche Freundschaft von Agnes und Amir",
+    "times": [
+     {
+      "t": "20:30",
+      "tag": null
+     }
+    ],
+    "runtime": 108,
+    "genre": "Komödie, Drama",
+    "rating": "ab 8",
+    "url": "https://www.cineplexx.at/film/lieblingsmenschen-agnes-und-amir"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Stadtkino Villach",
+    "title": "Wildwood",
+    "times": [
+     {
+      "t": "17:15",
+      "tag": "OV"
+     }
+    ],
+    "runtime": 131,
+    "genre": "Drama, Animation/Zeichentrick",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/wildwood"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Stadtkino Villach",
+    "title": "Kochschule Schwarz",
+    "times": [
+     {
+      "t": "17:30",
+      "tag": null
+     }
+    ],
+    "runtime": 105,
+    "genre": "Komödie, Drama",
+    "rating": "ab 12",
+    "url": "https://www.cineplexx.at/film/kochschule-schwarz"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Stadtkino Villach",
+    "title": "La Bola Negra",
+    "times": [
+     {
+      "t": "19:45",
+      "tag": null
+     }
+    ],
+    "runtime": 160,
+    "genre": "Drama",
+    "rating": "ab 16",
+    "url": "https://www.cineplexx.at/film/la-bola-negra"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Stadtkino Villach",
+    "title": "Nur geträumt",
+    "times": [
+     {
+      "t": "20:00",
+      "tag": null
+     }
+    ],
+    "runtime": 120,
+    "genre": "Komödie",
+    "rating": "ab 8",
+    "url": "https://www.cineplexx.at/film/nur-geträumt"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Coward",
+    "times": [
+     {
+      "t": "18:00",
+      "tag": "OmeU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=23712"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Comédie française",
+    "times": [
+     {
+      "t": "16:30",
+      "tag": null
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24402"
+   },
+   {
+    "date": "2027-01-02",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Broken English – Marianne Faithfull",
+    "times": [
+     {
+      "t": "20:15",
+      "tag": "OmU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=22140"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Coward",
+    "times": [
+     {
+      "t": "20:15",
+      "tag": "OmU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=23712"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Comédie française",
+    "times": [
+     {
+      "t": "18:45",
+      "tag": null
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24402"
+   },
+   {
+    "date": "2027-01-03",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Broken English – Marianne Faithfull",
+    "times": [
+     {
+      "t": "17:00",
+      "tag": "OmU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=22140"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Coward",
+    "times": [
+     {
+      "t": "20:15",
+      "tag": "OmeU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=23712"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Comédie française",
+    "times": [
+     {
+      "t": "17:00",
+      "tag": "OmU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=24402"
+   },
+   {
+    "date": "2027-01-04",
+    "cinema": "Filmstudio im Stadtkino",
+    "title": "Broken English – Marianne Faithfull",
+    "times": [
+     {
+      "t": "18:30",
+      "tag": "OmU"
+     }
+    ],
+    "runtime": null,
+    "genre": null,
+    "rating": null,
+    "url": "https://www.uncut.at/movies/film.php?movie_id=22140"
+   }
+  ],
+  "errors": []
+ }
+}
