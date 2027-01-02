@@ -115,9 +115,11 @@ def test_weekly_html_with_dates():
     a = weekly("augustin_atrio", "augustin", date(2026, 12, 15))
     assert a["dishes"][0]["lines"][0] == "Faschiertes Laibchen" and a["dishes"][0]["price"] == "13,90 €"
     assert weekly("augustin_atrio", "augustin", date(2026, 12, 21)) is None  # nächste Woche -> veraltet
-    z = weekly("zauchnerwirt", "zauchner", TODAY)
+    alt = {"id": "zauchnerwirt", "type": "weekly", "name": "Zauchnerwirt (nicht mehr in der Liste)", "url": "https://example.org",
+           "selector": ".wochenmenue", "stop": "^Menüs$", "menu_price": r"Menüpreis:\s*€?\s*(\d+,\d{2})"}     # Ruhetag und ein Preis für alle Gerichte
+    z = menus.fetch_weekly(_F("zauchner"), alt, TODAY)[0]
     assert z["status"] == "ruhetag"
-    z = weekly("zauchnerwirt", "zauchner", date(2026, 12, 18))
+    z = menus.fetch_weekly(_F("zauchner"), alt, date(2026, 12, 18))[0]
     assert "Speck-Käsespätzle" in " ".join(z["dishes"][0]["lines"]) and z["menu_price"] == "10,90 €"
     i = weekly("inside", "inside", date(2026, 12, 17))
     assert "Wienerschnitzel" in i["dishes"][0]["lines"][0]

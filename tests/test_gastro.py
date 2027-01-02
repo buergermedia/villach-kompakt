@@ -33,6 +33,24 @@ def test_zeiten():
     assert t("kaputt (") is None and t(None) is None
 
 
+def test_schreibfehler_und_unglaubwuerdige_zeiten():
+    mon = date(2027, 1, 11)
+    t = gastro.times("Mo, We-Fr 11:00-14:30, 17:00-21:00; Sa-Su 12:00-21:00", mon, 7)                     # Pizzeria Aroma: war Montag rund um die Uhr
+    assert t[0] == t[2] == [[660, 870], [1020, 1260]] and t[1] == [] and t[6] == [[720, 1260]]
+    t = gastro.times("Mo, Th-Fr 16:30-00:00; We, Sa 08:00-13:00, 16:30-00:00", mon, 7)                    # 29er
+    assert t[0] == [[990, 1440]] and t[2] == t[5] == [[480, 780], [990, 1440]]
+    assert gastro.times("Mo; Tu 10:00-12:00", mon, 3) is None                                             # ganzer Tag ohne 24/7: nicht glauben
+    assert gastro.times('Mo 10:00-12:00 "nur, mit - Karte"', mon, 1) == [[]]
+
+
+def test_gilt_bis_und_winterpause():
+    m = [{"id": "n1", "hours": "Mo-Su 10:00-12:00", "gilt_bis": "2027-01-06"}]
+    assert one(osm(1, "A"), m)["zeiten"] and "zeiten" not in one(osm(1, "A"), m, today=date(2027, 1, 7))
+    m = [{"id": "n1", "urlaub": ["2026-11-01", "2027-02-28"], "hinweis": "Winterpause", "hinweis_bis": "2027-02-28"}]
+    a, b = one(osm(1, "A"), m), one(osm(1, "A"), m, today=date(2027, 3, 1))
+    assert a["hinweis"] == "Winterpause" and not any(a["zeiten"]) and "zeiten" not in b and "hinweis" not in b
+
+
 def test_osm_felder():
     r = gastro.parse_osm({"elements": [osm(1, " Zum  Test ", "Mo 10:00-12:00", "pub", website="www.test.at", phone="+43 1; +43 2", **{"addr:street": "Weg", "addr:housenumber": "3", "check_date": "2026-09-18"}),
                                        osm(2, "Bank", amenity="bank"), {"type": "way", "id": 3, "center": {"lat": 1, "lon": 2}, "tags": {"name": "W", "amenity": "cafe", "contact:facebook": "share/1"}}]})
