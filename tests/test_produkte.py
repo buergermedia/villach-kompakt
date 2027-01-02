@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_produkte():
     items = json.loads((ROOT / "site" / "data" / "orte.json").read_text(encoding="utf-8"))["produkte"]
     app = (ROOT / "site" / "app.js").read_text(encoding="utf-8")
-    kats = set(re.findall(r"(\w+): \[", re.search(r"const PKAT = \{(.*?)\};", app).group(1)))
+    kats = set(re.findall(r"(\w+): \"", re.search(r"const PKAT = \{(.*?)\};", app).group(1)))
     assert len({x["name"] for x in items}) == len(items) >= 10
     for x in items:
         assert x["kat"] in kats and x["info"] and re.search(r"\b9\d{3} ", x["address"]), x["name"]

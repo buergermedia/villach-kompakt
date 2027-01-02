@@ -389,11 +389,11 @@ def test_sport_season_und_newsfilter():
 
 
 # ---------------------------------------------------------------- Mittag: Vorschau nächste Tage
-def test_next_workdays():
+def test_preview_days():
     import run
-    assert [d.isoformat() for d in run.next_workdays(date(2026, 12, 17))] == \
-        ["2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"]          # Do -> Fr, Mo, Di, Mi
-    assert run.next_workdays(date(2026, 12, 13))[0] == date(2026, 12, 14)  # Sonntag -> Montag
+    assert [d.isoformat() for d in run.preview_days(date(2026, 12, 17))] == \
+        ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"]          # Do -> vier Werktage samt Wochenende
+    assert run.preview_days(date(2026, 12, 13))[0] == date(2026, 12, 14)  # Sonntag -> Montag
 
 
 def test_caching_fetcher_laedt_nur_einmal():

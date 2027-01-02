@@ -40,7 +40,7 @@ def test_every_place_is_listed():
     assert now["Baerenwirt"]["label"] == "Kein Mittagsmenü" and f({"b"}, TUE)["Baerenwirt"]["label"] == "Website gerade nicht erreichbar"
     nxt = f(set(), TUE + timedelta(days=1))
     assert nxt["Baerenwirt"]["label"] == "Noch kein Menü veröffentlicht" and nxt["Stadtcafe"]["label"] == "Menü erscheint erst am selben Tag"
-    assert len(f(set(), date(2026, 12, 26))) == 1          # Samstag: nichts ergänzen
+    assert f(set(), date(2026, 12, 26))["Stadtcafe"]["label"] == "Am Wochenende meist kein Mittagsmenü"      # Samstag: ebenfalls vollständig
 
 
 def test_known_places_expire():

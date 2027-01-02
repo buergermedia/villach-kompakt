@@ -24,7 +24,7 @@ async def run():
             await pg.clock.install(time=datetime.fromisoformat(t).replace(tzinfo=ZoneInfo("Europe/Vienna")))
             await pg.goto(BASE + "#start")
             await pg.wait_for_selector("#dash .tile", timeout=10000)
-            hello = await pg.inner_text("#hello h1")
+            hello = await pg.inner_text("#ph-title")
             ids = await pg.eval_on_selector_all("#dash section.tile", "els => els.map(e => e.id.replace('t-',''))")
             errs = [e for e in errs if "net::ERR_FAILED" not in e and "Failed to load resource" not in e]
             ok = ids[-1] == "quick" and not errs
@@ -37,7 +37,7 @@ async def run():
         pg = await ctx.new_page()
         await pg.goto(BASE + "#start"); await pg.wait_for_selector("#t-freizeit")
         await pg.click('#t-freizeit [data-sport="padel"]'); await pg.wait_for_timeout(800)
-        names = await pg.locator("#courts .court h3").all_inner_texts()
+        names = await pg.locator("#courts .z-t").all_inner_texts()
         top = await pg.evaluate("document.querySelector('#courts-h').getBoundingClientRect().top")
         ok = names == ["Padel Ten Villach", "Tennis Center & Padelbase Annenheim"] and abs(top) < 140
         fails += not ok
