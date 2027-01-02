@@ -108,6 +108,21 @@ def test_osm_nur_woechentlich():
         def request(self, *a, **k):
             F.n += 1
             raise OSError("weg")
-    old = {"abgerufen": "2026-12-30", "lokale": [{"id": "n1"}]}
+    old = {"abgerufen": "2026-12-30", "lokale": [{"id": "n1", "cuisine": ""}]}
     assert gastro.load_osm(F(), old, SAT) is old and F.n == 0
     assert gastro.load_osm(F(), old, date(2027, 1, 9)) is old and F.n == 1         # Ausfall: letzter Stand bleibt
+
+
+def test_kategorien():
+    k = lambda c=None, name="A", amenity="restaurant", m=(), **t: one(osm(1, name, None, amenity, **({"cuisine": c} if c else {}), **t), m).get("kueche")  # noqa: E731
+    assert k("italian;pizza") == ["Italienisch", "Pizza"] and k("chinese;sushi") == ["Chinesisch", "Asiatisch", "Sushi"]
+    assert k("regional,_international,_haute_cuisine") == ["Österreichisch", "International"]
+    assert k("greek", **{"diet:vegan": "yes"}) == ["Griechisch", "Vegetarisch & vegan"] and k(**{"diet:vegan": "no"}) is None
+    assert k(name="Gasthaus Muster") == ["Österreichisch"] and k(name="Onkel Kebap", amenity="fast_food") == ["Kebap"] and k(name="Bar X", amenity="bar") is None
+    assert k("pizza", m=[{"id": "n1", "kueche": ["Balkan", "Steak & Grill"]}]) == ["Balkan", "Steak & Grill"]                        # Handeintrag gilt
+    assert all(set(m.get("kueche") or []) <= set(gastro.KATEGORIEN) for m in MANUAL)
+
+
+def test_menue_nur_mit_adresse_verknuepfen():
+    r = one(osm(1, "Interspar Restaurant", **{"addr:street": "Ringmauergasse", "addr:housenumber": "9"}), menus=[{"name": "INTERSPAR Restaurant", "address": "Ringmauergasse 9 9500 Villach"}])
+    assert r["menu"] == r["name"] == "INTERSPAR Restaurant"
